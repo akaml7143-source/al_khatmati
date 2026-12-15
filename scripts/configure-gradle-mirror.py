@@ -7,7 +7,7 @@ MIRROR_URL = "https://maven-central.storage-download.googleapis.com/maven2/"
 if not ANDROID.is_dir():
     raise SystemExit("Android project has not been generated")
 
-pattern = re.compile(r"(?m)^([ \\t]*)mavenCentral\\(\\)[ \\t]*$")
+pattern = re.compile(r"(?m)^([ \t]*)mavenCentral\(\)[ \t]*$")
 patched_files = 0
 replacements = 0
 
@@ -18,12 +18,12 @@ for gradle_file in ANDROID.rglob("*"):
     original = gradle_file.read_text(encoding="utf-8")
     if gradle_file.name.endswith(".gradle.kts"):
         replacement = lambda match: (
-            f'{match.group(1)}maven {{ url = uri("{MIRROR_URL}") }}\\n'
+            f'{match.group(1)}maven {{ url = uri("{MIRROR_URL}") }}\n'
             f"{match.group(1)}mavenCentral()"
         )
     else:
         replacement = lambda match: (
-            f"{match.group(1)}maven {{ url '{MIRROR_URL}' }}\\n"
+            f"{match.group(1)}maven {{ url '{MIRROR_URL}' }}\n"
             f"{match.group(1)}mavenCentral()"
         )
 
