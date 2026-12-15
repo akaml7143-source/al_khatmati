@@ -49,10 +49,9 @@ for density, size in {
 
 # Android adaptive icon: preserve the complete logo inside the central mask-safe region.
 adaptive_size = 432
-safe_size = round(adaptive_size * 0.62)
-art = fit(image, safe_size)
-foreground = Image.new("RGBA", (adaptive_size, adaptive_size), (0, 0, 0, 0))
-foreground.alpha_composite(art, ((adaptive_size - art.width) // 2, (adaptive_size - art.height) // 2))
+# ku.png already includes a centered white safety margin. Keep the complete original
+# artwork at full scale so the launcher icon does not become a tiny mark inside its mask.
+foreground = white_square(image, adaptive_size)
 drawable = RES / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
 foreground.save(drawable / "khatma_launcher_foreground.png", optimize=True)
@@ -77,29 +76,28 @@ adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
 
 if not MANIFEST.is_file():
     raise SystemExit("Generated AndroidManifest.xml is missing")
-manifest_text = MANIFEST.read_text(encoding="utf-8")
-manifest_text, icon_count = re.subn(
-    r'android:icon\s*=\s*"[^"]+"',
-    'android:icon="@mipmap/khatma_launcher"',
-    manifest_text, count=1
-)
-if icon_count != 1:
-    raise SystemExit("Could not set the Android application icon attribute")
-if re.search(r'android:roundIcon\s*=\s*"[^"]+"', manifest_text):
-    manifest_text = re.sub(
-        r'android:roundIcon\s*=\s*"[^"]+"',
-        'android:roundIcon="@mipmap/khatma_launcher_round"',
-        manifest_text, count=1
-    )
-else:
-    manifest_text = manifest_text.replace(
-        'android:icon="@mipmap/khatma_launcher"',
-        'android:icon="@mipmap/khatma_launcher" android:roundIcon="@mipmap/khatma_launcher_round"',
-        1
-    )
-if '@mipmap/khatma_launcher' not in manifest_text or '@mipmap/khatma_launcher_round' not in manifest_text:
-    raise SystemExit("AndroidManifest.xml does not reference the custom khatma launcher icons")
-MANIFEST.write_text(manifest_text, encoding="utf-8")
+ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+android_ns = "http://schemas.android.com/apk/res/android"
+manifest_tree = ET.parse(MANIFEST)
+manifest_root = manifest_tree.getroot()
+application = next((item for item in list(manifest_root) if item.tag.endswith("application")), None)
+if application is None:
+    raise SystemExit("AndroidManifest.xml has no application element")
+application.set(f"{{{android_ns}}}icon", "@mipmap/khatma_launcher")
+application.set(f"{{{android_ns}}}roundIcon", "@mipmap/khatma_launcher_round")
+manifest_tree.write(MANIFEST, encoding="utf-8", xml_declaration=True)
+
+# Verify the actual application node, not merely that icon files exist.
+check_root = ET.parse(MANIFEST).getroot()
+check_application = next((item for item in list(check_root) if item.tag.endswith("application")), None)
+if check_application is None:
+    raise SystemExit("Android application element disappeared after icon configuration")
+if check_application.attrib.get(f"{{{android_ns}}}icon") != "@mipmap/khatma_launcher":
+    raise SystemExit("Android application icon is not linked to the supplied ku.png")
+if check_application.attrib.get(f"{{{android_ns}}}roundIcon") != "@mipmap/khatma_launcher_round":
+    raise SystemExit("Android round icon is not linked to the supplied ku.png")
+if not (adaptive_folder / "khatma_launcher.xml").is_file():
+    raise SystemExit("Adaptive launcher icon resource is missing")
 
 strings = RES / "values" / "strings.xml"
 if not strings.is_file():

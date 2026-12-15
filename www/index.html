@@ -10,14 +10,14 @@
   <style>
     :root {
       color-scheme: light;
-      --cream: #f7f2e7;
-      --paper: #fffdf9;
-      --emerald: #047857;
-      --emerald-dark: #064e3b;
-      --gold: #c28a13;
-      --gold-light: #e7c36b;
+      --cream: #eaf7f7;
+      --paper: #fffefe;
+      --emerald: #087f86;
+      --emerald-dark: #07565f;
+      --gold: #c2a05e;
+      --gold-light: #e5d09b;
       --ink: #20231f;
-      --line: rgba(6, 78, 59, .18);
+      --line: rgba(7, 86, 95, .2);
       --page-gap: 7px;
     }
     * { box-sizing: border-box; }
@@ -98,8 +98,9 @@
     .student-manage-actions { display:flex; gap:6px; flex-shrink:0; }
     .student-manage-actions button { padding:7px 10px; border:1px solid rgba(6,78,59,.18); border-radius:10px; background:#edf6ef; color:#064e3b; font-weight:800; cursor:pointer; }
     .student-manage-actions .delete { background:#fff1f0; color:#a22626; border-color:#f0c5c2; }
-    .settings-screen { min-height:100dvh; padding-bottom:16px; }
-    .settings-screen-card { min-height:calc(100dvh - 16px); padding:22px; }
+    .settings-screen { min-height:100dvh; padding-bottom:104px; }
+    .settings-screen-card { min-height:calc(100dvh - 104px); padding:22px; }
+    .settings-bottom-nav .bottom-nav-btn { flex:1; width:100%; }
     .settings-page-heading { display:flex; align-items:center; gap:14px; padding-bottom:14px; border-bottom:1px solid var(--line); }
     .settings-page-heading h2 { flex:1; margin:0; text-align:center; color:var(--emerald-dark); font-size:clamp(21px,4vw,27px); }
     .settings-menu { display:grid; gap:10px; margin-top:16px; }
@@ -161,7 +162,8 @@
     .certificate-titles { text-align:center; font-weight:900; line-height:1.75; font-size:clamp(12px,2.35vw,19px); }
     .certificate-titles div { white-space:normal; }
     .student-meta { position:relative; direction:rtl; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:15px 18px; min-height:68px; margin:12px 5px 16px; border:4px double #b58a37; border-radius:17px; background:linear-gradient(135deg,#fffdf5,#f5ead0 50%,#fffdf5); color:#183b2e; box-shadow:inset 0 0 0 3px rgba(181,138,55,.12),0 5px 13px rgba(72,49,14,.10); font-size:clamp(11px,2.2vw,18px); font-weight:900; }
-    .student-meta::before,.student-meta::after { content:"۞"; position:absolute; top:-12px; padding:0 5px; background:#fffaf0; color:#a67b2c; font-size:18px; line-height:1; }
+    .student-meta::before,.student-meta::after { content:"۞"; position:absolute; top:-12px; padding:0 6px; background:#fffaf0; color:#a67b2c; font-size:19px; line-height:1; text-shadow:0 1px 0 #fff; }
+    .student-meta { outline:1px solid rgba(181,138,55,.65); outline-offset:3px; }
     .student-meta::before { right:18px; }
     .student-meta::after { left:18px; }
     .meta-name { min-width:0; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -248,6 +250,30 @@
       .settings-screen-card { padding:16px; }
       .student-meta { padding:12px 10px; }
     }
+
+    body[data-app-theme="turquoise"] { --cream:#eaf7f7; --paper:#fffefe; --emerald:#087f86; --emerald-dark:#07565f; --gold:#c2a05e; --gold-light:#e5d09b; --ink:#20231f; --line:rgba(7,86,95,.2); }
+    body[data-app-theme="green"] { --cream:#edf6ef; --paper:#fffefa; --emerald:#187348; --emerald-dark:#0b4d33; --gold:#bd9853; --gold-light:#e4ce96; --ink:#20231f; --line:rgba(11,77,51,.2); }
+    body[data-app-theme="gold"] { --cream:#f7f0e2; --paper:#fffaf0; --emerald:#b38a43; --emerald-dark:#705221; --gold:#c49c59; --gold-light:#e9d5a7; --ink:#2a251b; --line:rgba(112,82,33,.22); }
+    body[data-app-theme="maroon"] { --cream:#f6edef; --paper:#fffafa; --emerald:#87384b; --emerald-dark:#5f2032; --gold:#c4a064; --gold-light:#e8d3a5; --ink:#282025; --line:rgba(95,32,50,.2); }
+    body[data-app-theme] { background-color:var(--cream); }
+    body[data-app-theme] .primary-btn, body[data-app-theme] .serial { background:var(--emerald); }
+    body[data-app-theme] .students-page-header h2, body[data-app-theme] .settings-page-heading h2, body[data-app-theme] .settings-detail-title, body[data-app-theme] .settings-menu-card { color:var(--emerald-dark); }
+    body[data-app-theme] .settings-menu-card { border-color:var(--line); }
+    body[data-app-theme] .settings-menu-card .arrow { color:var(--gold); }
+    body[data-app-theme] .form-row input:focus { border-color:var(--emerald); box-shadow:0 0 0 3px var(--line); }
+    body[data-app-theme] .student-meta { border-color:var(--gold); color:var(--emerald-dark); }
+    body[data-app-theme] .student-meta::before, body[data-app-theme] .student-meta::after { color:var(--gold); }
+    body[data-app-theme] .bottom-nav { border-color:var(--gold); }
+    body[data-app-theme] .bottom-nav-btn { border-color:var(--gold); }
+    .theme-palette { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+    .theme-choice { display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 12px; border:2px solid rgba(6,78,59,.15); border-radius:14px; background:#fff; color:#24342c; font-weight:900; cursor:pointer; text-align:right; }
+    .theme-choice[aria-pressed="true"] { border-color:var(--emerald); box-shadow:0 0 0 3px var(--line); }
+    .theme-choice .theme-swatch { width:27px; height:27px; flex:0 0 27px; border:2px solid rgba(0,0,0,.1); border-radius:50%; background:var(--swatch); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); }
+    .theme-choice .theme-check { margin-right:auto; color:var(--emerald-dark); font-size:18px; opacity:0; }
+    .theme-choice[aria-pressed="true"] .theme-check { opacity:1; }
+    body.dark-mode .theme-choice { background:#202a25; color:#edf2ee; border-color:#42574b; }
+    body.dark-mode .theme-choice[aria-pressed="true"] { border-color:var(--gold); }
+    @media (max-width:420px) { .theme-palette { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -310,7 +336,6 @@
     <section id="settings-screen" class="screen settings-screen" aria-labelledby="settings-title">
       <div class="panel-card settings-screen-card">
         <header class="settings-page-heading">
-          <button id="close-settings" class="settings-back" type="button">رجوع</button>
           <h2 id="settings-title">إعدادات التطبيق</h2>
         </header>
 
@@ -326,6 +351,9 @@
           </button>
           <button class="settings-menu-card" type="button" data-settings-panel="about">
             <span><strong>٤. حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span>
+          </button>
+          <button class="settings-menu-card" type="button" data-settings-panel="colors">
+            <span><strong>٥. تغيير لون التطبيق</strong><small>أخضر، ذهبي رملي، ماروني، فيروزي</small></span><span class="arrow">‹</span>
           </button>
         </div>
 
@@ -364,7 +392,22 @@
           <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
           <p><strong>تصميم: كامل الكميتي</strong></p>
         </section>
+
+        <section id="settings-detail-colors" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">٥. تغيير لون التطبيق</h3>
+          <p>اختر اللون الذي تفضله. اللون الفيروزي هو اللون الافتراضي عند تثبيت التطبيق لأول مرة، وسيُحفظ اختيارك بعد ذلك.</p>
+          <div class="theme-palette" role="group" aria-label="ألوان التطبيق">
+            <button class="theme-choice" type="button" data-color-theme-choice="green" aria-pressed="false"><span class="theme-swatch" style="--swatch:#187348"></span><span>أخضر</span><span class="theme-check">✓</span></button>
+            <button class="theme-choice" type="button" data-color-theme-choice="gold" aria-pressed="false"><span class="theme-swatch" style="--swatch:#c4a15e"></span><span>ذهبي رملي</span><span class="theme-check">✓</span></button>
+            <button class="theme-choice" type="button" data-color-theme-choice="maroon" aria-pressed="false"><span class="theme-swatch" style="--swatch:#87384b"></span><span>ماروني</span><span class="theme-check">✓</span></button>
+            <button class="theme-choice" type="button" data-color-theme-choice="turquoise" aria-pressed="false"><span class="theme-swatch" style="--swatch:#087f86"></span><span>فيروزي</span><span class="theme-check">✓</span></button>
+          </div>
+        </section>
       </div>
+      <nav class="bottom-nav settings-bottom-nav" aria-label="العودة من الإعدادات">
+        <button id="close-settings" class="bottom-nav-btn" type="button">رجوع</button>
+      </nav>
     </section>
   </main>
 
@@ -402,10 +445,11 @@
     let students = [];
     let activeStudentId = null;
     let pendingPinAction = null;
-    let coloringUnlocked = false;
-    let manageStudentsUnlocked = false;
+    let adminAccessGranted = false;
     let editingStudentId = null;
     const THEME_KEY = 'khatma_theme_v1';
+    const COLOR_THEME_KEY = 'khatma_color_theme_v1';
+    const VALID_COLOR_THEMES = ['turquoise', 'green', 'gold', 'maroon'];
 
     const $ = (id) => document.getElementById(id);
     const screens = ['welcome-screen', 'students-screen', 'certificate-screen'];
@@ -543,7 +587,7 @@
           list.append(row);
         });
       }
-      if (manageStudentsUnlocked) renderManageStudents();
+      if (adminAccessGranted) renderManageStudents();
     }
 
     function addStudent(name, dateOfRegistration) {
@@ -576,7 +620,7 @@
     }
 
     function deleteStudent(id) {
-      if (!manageStudentsUnlocked) return;
+      if (!adminAccessGranted) return;
       const index = students.findIndex((student) => student.id === id);
       if (index < 0) return;
       const [removed] = students.splice(index, 1);
@@ -593,7 +637,7 @@
 
     function renderManageStudents() {
       const list = $('manage-students-list');
-      if (!list || !manageStudentsUnlocked) return;
+      if (!list || !adminAccessGranted) return;
       list.replaceChildren();
       if (!students.length) {
         const empty = document.createElement('p');
@@ -630,7 +674,7 @@
     }
 
     function openEditName(id) {
-      if (!manageStudentsUnlocked) return;
+      if (!adminAccessGranted) return;
       const student = students.find((item) => item.id === id);
       if (!student) return;
       editingStudentId = id;
@@ -647,7 +691,7 @@
 
     function saveEditedName(event) {
       event.preventDefault();
-      if (!manageStudentsUnlocked || !editingStudentId) return;
+      if (!adminAccessGranted || !editingStudentId) return;
       const student = students.find((item) => item.id === editingStudentId);
       const nextName = $('edit-student-name').value.trim();
       if (!student || !nextName) return;
@@ -664,7 +708,7 @@
     }
 
     function clearAllStudents() {
-      if (!manageStudentsUnlocked || students.length === 0) return;
+      if (!adminAccessGranted || students.length === 0) return;
       if (!window.confirm('سيتم حذف جميع أسماء الطلاب وبيانات ختماتهم من هذا الجهاز. هل تريد المتابعة؟')) return;
       const previous = students;
       students = [];
@@ -691,9 +735,7 @@
     }
 
     function closeSettings() {
-      manageStudentsUnlocked = false;
       showSettingsPanel('home');
-      updateManageStudentsSettings();
       showScreen(previousScreenId || 'students-screen');
     }
 
@@ -709,19 +751,19 @@
 
     function updateColoringSettings() {
       const status = $('coloring-status');
-      status.textContent = coloringUnlocked ? 'التلوين مفتوح لهذه الجلسة.' : 'التلوين مقفل. أدخل الرمز لفتحه.';
-      status.classList.toggle('unlocked', coloringUnlocked);
-      $('unlock-coloring').hidden = coloringUnlocked;
-      $('lock-coloring').hidden = !coloringUnlocked;
+      status.textContent = adminAccessGranted ? 'التلوين مفتوح لهذه الجلسة.' : 'التلوين مقفل. أدخل الرمز لفتحه.';
+      status.classList.toggle('unlocked', adminAccessGranted);
+      $('unlock-coloring').hidden = adminAccessGranted;
+      $('lock-coloring').hidden = true;
     }
 
     function updateManageStudentsSettings() {
-      $('manage-status').textContent = manageStudentsUnlocked ? 'إدارة الأسماء مفتوحة لهذه الجلسة.' : 'إدارة الأسماء مقفلة.';
-      $('manage-status').classList.toggle('unlocked', manageStudentsUnlocked);
-      $('unlock-manage-students').hidden = manageStudentsUnlocked;
-      $('lock-manage-students').hidden = !manageStudentsUnlocked;
-      $('manage-students-content').hidden = !manageStudentsUnlocked;
-      if (manageStudentsUnlocked) renderManageStudents();
+      $('manage-status').textContent = adminAccessGranted ? 'إدارة الأسماء مفتوحة لهذه الجلسة.' : 'إدارة الأسماء مقفلة.';
+      $('manage-status').classList.toggle('unlocked', adminAccessGranted);
+      $('unlock-manage-students').hidden = adminAccessGranted;
+      $('lock-manage-students').hidden = true;
+      $('manage-students-content').hidden = !adminAccessGranted;
+      if (adminAccessGranted) renderManageStudents();
     }
 
     function applyTheme() {
@@ -729,6 +771,28 @@
       document.body.classList.toggle('dark-mode', dark);
       $('theme-toggle').textContent = dark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
       $('theme-toggle').setAttribute('aria-pressed', String(dark));
+    }
+
+    function applyAppColorTheme() {
+      let selected = 'turquoise';
+      try {
+        const stored = localStorage.getItem(COLOR_THEME_KEY);
+        if (VALID_COLOR_THEMES.includes(stored)) selected = stored;
+      } catch (error) { console.warn('تعذر قراءة لون التطبيق:', error); }
+      document.body.dataset.appTheme = selected;
+      document.querySelectorAll('[data-color-theme-choice]').forEach((button) => {
+        const active = button.dataset.colorThemeChoice === selected;
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function setAppColorTheme(theme) {
+      if (!VALID_COLOR_THEMES.includes(theme)) return;
+      try { localStorage.setItem(COLOR_THEME_KEY, theme); } catch (error) { console.warn('تعذر حفظ لون التطبيق:', error); }
+      document.body.dataset.appTheme = theme;
+      document.querySelectorAll('[data-color-theme-choice]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.colorThemeChoice === theme));
+      });
     }
 
     function toggleTheme() {
@@ -739,6 +803,11 @@
 
     function requestPin(action) {
       if (action !== 'coloring' && action !== 'manage-students') return;
+      if (adminAccessGranted) {
+        updateColoringSettings();
+        updateManageStudentsSettings();
+        return;
+      }
       pendingPinAction = { action };
       $('admin-pin').value = '';
       $('pin-error').classList.remove('show');
@@ -764,15 +833,10 @@
         $('admin-pin').select();
         return;
       }
-      const action = pendingPinAction.action;
       closePinModal();
-      if (action === 'coloring') {
-        coloringUnlocked = true;
-        updateColoringSettings();
-      } else if (action === 'manage-students') {
-        manageStudentsUnlocked = true;
-        updateManageStudentsSettings();
-      }
+      adminAccessGranted = true;
+      updateColoringSettings();
+      updateManageStudentsSettings();
     }
 
     function resetRegistrationForm() {
@@ -843,7 +907,7 @@
     function togglePage(page) {
       const student = students.find((item) => item.id === activeStudentId);
       if (!student) return;
-      if (!coloringUnlocked) {
+      if (!adminAccessGranted) {
         openSettings();
         return;
       }
@@ -868,8 +932,28 @@
     let swipeDistance = 0;
     let lastSwipeHapticStep = 0;
 
-    function vibrate(pattern) {
-      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (error) { /* haptics are optional */ }
+    function vibrate(pattern = 16) {
+      try {
+        const bridge = window.KhatmaHaptics;
+        if (bridge && typeof bridge.pulse === 'function') {
+          if (Array.isArray(pattern)) {
+            let elapsed = 0;
+            pattern.forEach((duration, index) => {
+              if (index % 2 === 0 && Number(duration) > 0) {
+                const pulse = Math.max(10, Math.min(90, Number(duration)));
+                window.setTimeout(() => bridge.pulse(pulse), elapsed);
+              }
+              elapsed += Math.max(0, Number(duration) || 0);
+            });
+          } else {
+            bridge.pulse(Math.max(10, Math.min(90, Number(pattern) || 16)));
+          }
+          return;
+        }
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (error) {
+        try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (fallbackError) { /* vibration is device-dependent */ }
+      }
     }
 
     function resetSwipe() {
@@ -932,7 +1016,7 @@
     });
 
     document.addEventListener('pointerdown', (event) => {
-      const button = event.target.closest('.bottom-nav-btn, .settings-menu-card, .settings-action, .settings-back');
+      const button = event.target.closest('.bottom-nav-btn, .settings-menu-card, .settings-action, .settings-back, .theme-choice');
       if (!button) return;
       vibrate(16);
       const rect = button.getBoundingClientRect();
@@ -974,10 +1058,11 @@
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => showSettingsPanel(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     $('unlock-coloring').addEventListener('click', () => requestPin('coloring'));
-    $('lock-coloring').addEventListener('click', () => { coloringUnlocked = false; updateColoringSettings(); });
     $('theme-toggle').addEventListener('click', toggleTheme);
+    document.querySelectorAll('[data-color-theme-choice]').forEach((button) => {
+      button.addEventListener('click', () => setAppColorTheme(button.dataset.colorThemeChoice));
+    });
     $('unlock-manage-students').addEventListener('click', () => requestPin('manage-students'));
-    $('lock-manage-students').addEventListener('click', () => { manageStudentsUnlocked = false; updateManageStudentsSettings(); });
     $('clear-all-managed').addEventListener('click', clearAllStudents);
 
     $('edit-name-form').addEventListener('submit', saveEditedName);
@@ -1005,6 +1090,7 @@
     renderStudents();
     buildPageGrid();
     applyTheme();
+    applyAppColorTheme();
     updateColoringSettings();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((error) => console.warn('تعذر تفعيل العمل دون اتصال:', error)));
