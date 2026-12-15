@@ -274,6 +274,27 @@
     body.dark-mode .theme-choice { background:#202a25; color:#edf2ee; border-color:#42574b; }
     body.dark-mode .theme-choice[aria-pressed="true"] { border-color:var(--gold); }
     @media (max-width:420px) { .theme-palette { grid-template-columns:1fr; } }
+
+    .students-page-header { position:relative; }
+    .student-search-toggle { position:absolute; left:5px; top:2px; width:38px; height:38px; display:grid; place-items:center; padding:0; border:1px solid rgba(6,78,59,.22); border-radius:50%; background:var(--paper); color:var(--emerald-dark); box-shadow:0 2px 7px rgba(6,78,59,.10); cursor:pointer; }
+    .student-search-toggle svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+    .student-search-toggle[aria-expanded="true"] { border-color:var(--gold); background:var(--cream); }
+    .student-search-panel { display:flex; align-items:center; gap:8px; margin:12px 0 8px; padding:7px 9px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 4px 12px rgba(6,78,59,.06); }
+    .student-search-panel[hidden] { display:none !important; }
+    .student-search-panel input { flex:1; min-width:0; padding:9px 11px; border:0; outline:0; background:transparent; color:var(--ink); font-size:14px; }
+    .student-search-panel input:focus { box-shadow:inset 0 -2px 0 var(--emerald); }
+    .student-search-panel button { width:30px; height:30px; flex:0 0 30px; border:1px solid rgba(120,40,40,.18); border-radius:50%; background:#fff1f0; color:#9b2424; font-size:20px; line-height:1; cursor:pointer; }
+    .student-info { min-width:0; flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
+    .student-name { width:100%; }
+    .student-completion-count { display:inline-flex; align-items:center; min-height:22px; max-width:100%; padding:2px 8px; border:1px solid rgba(202,138,4,.3); border-radius:999px; background:rgba(234,179,8,.10); color:var(--emerald-dark); font-size:11px; font-weight:900; white-space:nowrap; }
+    body.dark-mode .student-search-toggle { background:#202a25; color:#edf2ee; border-color:#53695b; }
+    body.dark-mode .student-search-panel { background:#202a25; border-color:#42574b; }
+    body.dark-mode .student-search-panel input { color:#edf2ee; }
+    body.dark-mode .student-completion-count { background:#3a3424; color:#f3dfad; border-color:#80672f; }
+    @media (max-width:420px) {
+      .student-search-toggle { left:2px; top:0; width:35px; height:35px; }
+      .students-page-header { padding-left:40px; padding-right:40px; }
+    }
   </style>
 </head>
 <body>
@@ -294,9 +315,16 @@
     <section id="students-screen" class="screen" aria-labelledby="students-title">
       <div class="panel-card students-screen-content">
         <header class="students-page-header">
+          <button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          </button>
           <h2 id="students-title">أسماء الطلاب</h2>
           <p class="subtle">عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
         </header>
+        <div id="student-search-panel" class="student-search-panel" hidden>
+          <input id="student-search-input" type="search" inputmode="search" autocomplete="off" placeholder="اكتب اسم الطالب للبحث..." aria-label="البحث عن اسم الطالب">
+          <button id="student-search-clear" type="button" aria-label="مسح البحث">×</button>
+        </div>
         <div class="register-student-wrap">
           <button id="show-add-student" class="primary-btn" type="button">＋ تسجيل طالب جديد</button>
         </div>
@@ -437,6 +465,7 @@
   </div>
 
   <script src="date-utils.js"></script>
+  <script src="student-ranking.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
@@ -555,34 +584,58 @@
       $('students-count').textContent = arabicDigits(students.length);
       const list = $('students-list');
       list.replaceChildren();
-      if (!students.length) {
+
+      const ranking = window.KhatmaStudentRanking.rankStudents(students);
+      const query = $('student-search-input') ? $('student-search-input').value : '';
+      const visibleStudents = window.KhatmaStudentRanking.filterRankedStudents(ranking, query);
+
+      if (students.length === 0 || visibleStudents.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         const title = document.createElement('strong');
-        title.textContent = 'لا توجد أسماء طلاب مسجلة';
         const hint = document.createElement('p');
-        hint.textContent = 'اضغط على «تسجيل طالب جديد» لإضافة أول طالب.';
+        if (students.length === 0) {
+          title.textContent = 'لا توجد أسماء طلاب مسجلة';
+          hint.textContent = 'اضغط على «تسجيل طالب جديد» لإضافة أول طالب.';
+        } else {
+          title.textContent = 'لم يتم العثور على طالب بهذا الاسم';
+          hint.textContent = 'جرّب كتابة جزء آخر من الاسم أو امسح البحث.';
+        }
         empty.append(title, hint);
         list.append(empty);
       } else {
-        students.forEach((student, index) => {
+        visibleStudents.forEach(({ student, rank, completedCount }) => {
           const row = document.createElement('div');
           row.className = 'student-entry';
+
           const open = document.createElement('button');
           open.className = 'student-open';
           open.type = 'button';
+          open.setAttribute('aria-label', student.name + '، عدد القلوب الملونة: ' + arabicDigits(completedCount));
           open.addEventListener('click', () => openStudent(student.id));
+
           const serial = document.createElement('span');
           serial.className = 'serial';
-          serial.textContent = arabicDigits(index + 1);
+          serial.textContent = arabicDigits(rank);
+
+          const info = document.createElement('span');
+          info.className = 'student-info';
+
           const name = document.createElement('span');
           name.className = 'student-name';
           name.textContent = student.name;
+
+          const count = document.createElement('span');
+          count.className = 'student-completion-count';
+          count.textContent = 'ملون في صفحة القلوب: ' + arabicDigits(completedCount);
+
           const arrow = document.createElement('span');
           arrow.className = 'open-mark';
           arrow.setAttribute('aria-hidden', 'true');
           arrow.textContent = '‹';
-          open.append(serial, name, arrow);
+
+          info.append(name, count);
+          open.append(serial, info, arrow);
           row.append(open);
           list.append(row);
         });
@@ -922,6 +975,7 @@
         return;
       }
       updatePageStates(student);
+      renderStudents();
     }
 
     const swipeControl = $('swipe-control');
@@ -1052,6 +1106,41 @@
     $('student-date').value = todayLocalIso();
     $('student-name').addEventListener('input', hideFeedback);
     $('student-date').addEventListener('change', hideFeedback);
+
+    const searchToggle = $('student-search-toggle');
+    const searchPanel = $('student-search-panel');
+    const searchInput = $('student-search-input');
+
+    function closeStudentSearch() {
+      searchPanel.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+      searchToggle.setAttribute('aria-label', 'بحث عن طالب');
+      searchInput.value = '';
+      renderStudents();
+    }
+
+    searchToggle.addEventListener('click', () => {
+      const opening = searchPanel.hidden;
+      searchPanel.hidden = !opening;
+      searchToggle.setAttribute('aria-expanded', String(opening));
+      searchToggle.setAttribute('aria-label', opening ? 'إغلاق البحث' : 'بحث عن طالب');
+      if (opening) {
+        window.setTimeout(() => searchInput.focus(), 40);
+      } else {
+        searchInput.value = '';
+        renderStudents();
+      }
+    });
+
+    searchInput.addEventListener('input', renderStudents);
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeStudentSearch();
+    });
+    $('student-search-clear').addEventListener('click', () => {
+      searchInput.value = '';
+      renderStudents();
+      searchInput.focus();
+    });
 
     document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
     $('close-settings').addEventListener('click', closeSettings);

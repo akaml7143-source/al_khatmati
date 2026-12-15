@@ -1,5 +1,5 @@
-const CACHE_NAME = 'al-khatmati-v8';
-const APP_SHELL = ['./', './index.html', './date-utils.js', './manifest.webmanifest', './assets/ku.png', './assets/kam.jpg'];
+const CACHE_NAME = 'al-khatmati-v9';
+const APP_SHELL = ['./', './index.html', './date-utils.js', './student-ranking.js', './manifest.webmanifest', './assets/ku.png', './assets/kam.jpg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
