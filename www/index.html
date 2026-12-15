@@ -142,8 +142,8 @@
     .settings-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
     .settings-heading h3 { margin:0; color:var(--emerald-dark); font-size:21px; }
     .settings-close { width:36px; height:36px; border:1px solid #ddd2bd; border-radius:11px; background:#f5efe3; color:#333; font-size:22px; cursor:pointer; }
-    .settings-section { padding:14px 0; border-bottom:1px solid rgba(6,78,59,.12); }
-    .settings-section:last-child { border-bottom:0; padding-bottom:0; }
+    .settings-section { margin-top:12px; padding:15px; border:1px solid rgba(6,78,59,.16); border-radius:16px; background:#fcfaf5; box-shadow:0 5px 14px rgba(6,78,59,.06); }
+    .settings-section:last-child { margin-bottom:0; }
     .settings-section h4 { margin:0 0 6px; color:var(--emerald-dark); font-size:16px; }
     .settings-section p { margin:0 0 10px; color:#666; font-size:14px; line-height:1.8; }
     .settings-action { width:100%; padding:10px 13px; border:1px solid rgba(6,78,59,.22); border-radius:12px; background:#edf6ef; color:var(--emerald-dark); font-weight:800; cursor:pointer; text-align:center; }
@@ -151,7 +151,7 @@
     .settings-status { margin:8px 0 0 !important; color:#9a5b10 !important; font-weight:800; }
     .settings-status.unlocked { color:#047857 !important; }
     body.dark-mode { color:#edf2ee; background-color:#151c19; background-image:radial-gradient(circle at 12% 10%,rgba(5,150,105,.12),transparent 42%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px); }
-    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
+    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .settings-section, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
     body.dark-mode .panel-heading h2, body.dark-mode .form-card label, body.dark-mode .list-toolbar strong, body.dark-mode .settings-heading h3, body.dark-mode .settings-section h4 { color:#c8ead5; }
     body.dark-mode .subtle, body.dark-mode .settings-section p { color:#b5c2ba; }
     body.dark-mode .student-name { color:#edf2ee; }
@@ -230,25 +230,14 @@
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
       <div class="certificate-toolbar">
         <button id="back-students" class="secondary-btn" type="button">→ العودة إلى أسماء الطلاب</button>
-        <span class="subtle">اضغط على القلب عند إتمام الصفحة ليتحول إلى الأحمر</span>
       </div>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
-          <header class="certificate-header">
-            <img class="seal" src="assets/logo-left.svg" alt="الشعار الموجود في النموذج">
-            <div class="certificate-titles">
-              <div>الختمة القرآنية الفردية</div>
-              <div>معهد القرآن الكريم في الكميت</div>
-              <div>وحدة التلاوة</div>
-            </div>
-            <img class="seal right" src="assets/logo-right.svg" alt="شعار معهد القرآن الكريم">
-          </header>
           <div class="student-meta" dir="rtl">
             <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
             <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
           </div>
           <div id="pages-grid" class="pages-grid" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
-          <p class="certificate-help">القلب الأبيض يعني أن الصفحة لم تُنجز، والقلب الأحمر يعني إتمامها. اضغط مرة أخرى لإلغاء الإنجاز.</p>
         </article>
       </div>
     </section>
