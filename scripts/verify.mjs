@@ -1,5 +1,4 @@
 import { readFileSync, existsSync } from 'node:fs';
-import vm from 'node:vm';
 
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -33,9 +32,9 @@ const checks = [
   ['إزالة خطوة نسخ مكتبة PDF من البناء', !readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8').includes('html2pdf')]
 ];
 
-const dateSandbox = {};
-vm.runInNewContext(dateUtilsSource, dateSandbox, { filename: 'www/date-utils.js' });
-const normalizeDate = dateSandbox.KhatmaDateUtils?.normalize;
+const loadDateUtils = new Function(dateUtilsSource);
+loadDateUtils();
+const normalizeDate = globalThis.KhatmaDateUtils?.normalize;
 if (typeof normalizeDate !== 'function') throw new Error('KhatmaDateUtils.normalize was not registered');
 
 const dateCases = [
@@ -55,7 +54,7 @@ const scriptOpen = '  <script>\n    \'use strict\';';
 const inlineStart = html.indexOf(scriptOpen);
 const inlineEnd = html.indexOf('</script>', inlineStart);
 if (inlineStart < 0 || inlineEnd < 0) throw new Error('لم يتم العثور على JavaScript داخل index.html');
-new vm.Script(html.slice(inlineStart + scriptOpen.length, inlineEnd), { filename: 'www/index.html:inline-script' });
+new Function(html.slice(inlineStart + scriptOpen.length, inlineEnd));
 checks.push(['صياغة JavaScript في التطبيق صحيحة', true]);
 
 for (const [label, passed] of checks) console.log((passed ? 'PASS ' : 'FAIL ') + label);
