@@ -14,7 +14,7 @@ const checks = [
   ['Settings provide light and dark themes', html.includes('id="theme-toggle"') && html.includes('dark-mode') && html.includes('khatma_theme_v1')],
   ['About section contains the corrected date and credit', html.includes('٢٠٢٦/١٢/١٥') && html.includes('أسأل الله لي ولجميع الطلاب التوفيق') && html.includes('تصميم: كامل الكميتي')],
   ['Student name is right and date is left in one row', html.includes('class="student-meta" dir="rtl"') && html.includes('grid-template-columns:minmax(0,1fr) auto') && html.includes('.meta-date { min-width:0; text-align:left; white-space:nowrap; }')],
-  ['App display name is الختمة', JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8')).appName === 'الختمة']],
+  ['App display name is الختمة', JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8')).appName === 'الختمة'],
   ['Supplied ku.png icon is available for Android and web', existsSync(new URL('../ku.png', import.meta.url)) && existsSync(new URL('../www/assets/ku.png', import.meta.url)) && existsSync(new URL('../scripts/generate-android-icons.py', import.meta.url))],
   ['All 604 page hearts are generated', html.includes('const TOTAL_PAGES = 604') && html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')],
   ['White default hearts and red completed hearts', html.includes('fill:#fff') && html.includes('fill:#e53935')],

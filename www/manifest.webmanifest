@@ -1,18 +1,10 @@
 {
-  "name": "الختمة",
+  "name": "الختمة القرآنية الفردية لكل طالب",
   "short_name": "الختمة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7f2e7",
-  "theme_color": "#f7f2e7",
-  "icons": [
-    {
-      "src": "./assets/ku.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "theme_color": "#f7f2e7"
 }
