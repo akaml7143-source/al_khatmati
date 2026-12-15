@@ -1,8 +1,23 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const studentRanking = require('../www/student-ranking.js');
 
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
+
+const rankingSample = [
+  { id: 'ten', name: 'الطالب الأول', completedPages: [1,2,3,4,5,6,7,8,9,10] },
+  { id: 'nine', name: 'الطالب الثاني', completedPages: [1,2,3,4,5,6,7,8,9] },
+  { id: 'seven', name: 'الطالب الثالث', completedPages: [1,2,3,4,5,6,7] },
+  { id: 'fifty', name: 'الطالب الرابع', completedPages: Array.from({ length: 50 }, (_, index) => index + 1) },
+  { id: 'tie-a', name: 'طالب خامس', completedPages: [1,2,2,605,-1] },
+  { id: 'tie-b', name: 'طالب سادس', completedPages: [4,5] }
+];
+const rankedSample = studentRanking.rankStudents(rankingSample);
+const filteredSample = studentRanking.filterRankedStudents(rankedSample, 'الطّالب الثاني');
 
 const checks = [
   ['Offline cache includes the homepage artwork', readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8').includes("'./assets/kam.jpg'")],
@@ -22,6 +37,11 @@ const checks = [
   ['Settings are a full page with five title cards and individual details', html.includes('<section id="settings-screen"') && !html.includes('id="settings-modal"') && (html.match(/class="settings-menu-card"/g) || []).length === 5 && html.includes('١. الأوضاع') && html.includes('٢. رمز التلوين') && html.includes('٣. تعديل الأسماء') && html.includes('٤. حول التطبيق') && html.includes('٥. تغيير لون التطبيق') && html.includes('id="settings-detail-theme"') && html.includes('id="settings-detail-coloring"') && html.includes('id="settings-detail-manage"') && html.includes('id="settings-detail-about"') && html.includes('id="settings-detail-colors"')],
   ['Settings page has only a fixed bottom back button', html.includes('class="bottom-nav settings-bottom-nav"') && html.includes('id="close-settings"') && html.includes('.settings-bottom-nav .bottom-nav-btn')],
   ['Student and hearts pages use fixed dark navigation with native haptics', (html.match(/class="bottom-nav(?: [^"]+)?"/g) || []).length === 3 && (html.match(/data-open-settings>/g) || []).length === 2 && html.includes('position:fixed; z-index:50') && html.includes('background:rgba(8,24,19,.98)') && html.includes('tap-wave') && html.includes('window.KhatmaHaptics') && html.includes('id="back-welcome"') && html.includes('id="back-students"')],
+  ['Student list has a circular search control and expandable query input', html.includes('id="student-search-toggle"') && html.includes('id="student-search-panel"') && html.includes('id="student-search-input"') && html.includes("searchToggle.addEventListener('click'") && html.includes("searchInput.addEventListener('input', renderStudents)")],
+  ['Student ranking counts unique valid completed hearts', html.includes('window.KhatmaStudentRanking.rankStudents(students)') && html.includes("count.textContent = 'ملون في صفحة القلوب: ' + arabicDigits(completedCount)") && studentRanking.completedHeartCount(rankingSample[4]) === 2],
+  ['Student order is descending by completed hearts and stable on ties', rankedSample.map((entry) => entry.student.id).join(',') === 'fifty,ten,nine,seven,tie-a,tie-b' && rankedSample.every((entry, index) => entry.rank === index + 1)],
+  ['Student search filters names and preserves original rank numbers', filteredSample.length === 1 && filteredSample[0].student.id === 'nine' && filteredSample[0].rank === 3 && studentRanking.filterRankedStudents(rankedSample, '').length === rankingSample.length],
+  ['Ranking helper is loaded locally and included in offline cache', html.includes('<script src="student-ranking.js"></script>') && existsSync(new URL('../www/student-ranking.js', import.meta.url)) && readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8').includes("'./student-ranking.js'")],
   ['Student title is centered and labeled exactly', html.includes('<h2 id="students-title">أسماء الطلاب</h2>') && html.includes('.students-page-header { text-align:center')],
   ['App display name is الختمة', JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8')).appName === 'الختمة'],
   ['Supplied ku.png copies exist and match exactly', existsSync(new URL('../ku.png', import.meta.url)) && existsSync(new URL('../www/assets/ku.png', import.meta.url)) && Buffer.compare(readFileSync(new URL('../ku.png', import.meta.url)), readFileSync(new URL('../www/assets/ku.png', import.meta.url))) === 0],
