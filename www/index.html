@@ -37,11 +37,13 @@
     button, input { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
     .app-shell { width: min(100%, 1004px); margin: 0 auto; padding: 12px; }
-    .welcome-screen { width: calc(100% + 24px); height: 100dvh; min-height: 100dvh; margin: -12px; overflow: hidden; }
-    .welcome-hero { position: relative; width: 100%; height: 100%; min-height: 100dvh; display: grid; place-items: center; overflow: hidden; background: #171717; }
-    .welcome-hero-image { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-    .welcome-enter-btn { position: absolute; z-index: 2; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: auto; min-width: 86px; margin: 0; padding: 7px 23px; border-radius: 999px; font-size: 14px; line-height: 1.3; color: #fff; background: rgba(4,120,87,.94); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 3px 12px rgba(0,0,0,.28); backdrop-filter: blur(5px); }
-    .welcome-enter-btn:active { transform: translateX(-50%) scale(.97); }
+    .welcome-screen { position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#171717; }
+    .welcome-hero { position:relative; width:100vw; height:100vh; height:100dvh; min-height:100svh; display:grid; place-items:center; overflow:hidden; background:#171717; }
+    .welcome-hero-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
+    .swipe-control { position:absolute; z-index:2; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(84vw,340px); height:60px; border:1px solid rgba(255,255,255,.72); border-radius:999px; background:rgba(4,78,59,.78); box-shadow:0 5px 20px rgba(0,0,0,.3); direction:ltr; touch-action:pan-y; overflow:hidden; }
+    .swipe-label { position:absolute; inset:0; display:grid; place-items:center; padding:0 58px; color:#fff; font-weight:900; font-size:15px; text-align:center; direction:rtl; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+    .swipe-thumb { position:absolute; left:5px; top:5px; width:48px; height:48px; display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.9); border-radius:50%; color:#064e3b; background:#fff; font-size:27px; font-weight:900; cursor:grab; touch-action:none; user-select:none; }
+    .swipe-thumb:active { cursor:grabbing; }
     .welcome-card, .panel-card {
       background: linear-gradient(180deg, #fffdf9 0%, #fcfaf5 100%);
       border: 1.5px solid rgba(5,150,105,.25);
@@ -68,6 +70,41 @@
     .primary-btn:hover { background:#065f46; }
     .welcome-footer { text-align:center; border-top:1px solid var(--line); color:var(--emerald-dark); font-size:13px; font-weight:800; padding-top:14px; margin-top:17px; }
     .panel-card { padding:20px; }
+    .students-page-header { text-align:center; padding:6px 0 12px; border-bottom:1px solid var(--line); }
+    .students-page-header h2 { margin:0; color:var(--emerald-dark); font-size:clamp(22px,4.5vw,28px); font-weight:900; }
+    .students-page-header p { margin:5px 0 0; }
+    .register-student-wrap { margin:14px 0; }
+    .register-student-wrap .primary-btn { margin:0; }
+    .form-card[hidden], .settings-detail[hidden], .manage-students-content[hidden] { display:none !important; }
+    .form-card { margin:12px 0 16px; }
+    .form-row { flex-wrap:wrap; }
+    .form-row .primary-btn { flex:0 0 100%; }
+    .bottom-nav { display:flex; direction:rtl; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 max(8px,env(safe-area-inset-bottom)); padding:10px; border:1px solid rgba(6,78,59,.15); border-radius:16px; background:rgba(255,253,249,.96); box-shadow:0 6px 18px rgba(6,78,59,.08); }
+    .bottom-nav-btn { flex:1; min-height:46px; border:1px solid rgba(6,78,59,.2); border-radius:12px; background:#eef6ef; color:var(--emerald-dark); font-weight:900; cursor:pointer; }
+    .bottom-nav-btn.settings { background:#f4eddd; color:#604714; }
+    .students-screen-content { padding-bottom:4px; }
+    .student-manage-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid rgba(6,78,59,.12); }
+    .student-manage-row:last-child { border-bottom:0; }
+    .student-manage-name { min-width:0; flex:1; overflow-wrap:anywhere; font-weight:800; }
+    .student-manage-actions { display:flex; gap:6px; flex-shrink:0; }
+    .student-manage-actions button { padding:7px 10px; border:1px solid rgba(6,78,59,.18); border-radius:10px; background:#edf6ef; color:#064e3b; font-weight:800; cursor:pointer; }
+    .student-manage-actions .delete { background:#fff1f0; color:#a22626; border-color:#f0c5c2; }
+    .settings-menu { display:grid; gap:10px; margin-top:16px; }
+    .settings-menu-card { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:15px; text-align:right; border:1px solid rgba(6,78,59,.18); border-radius:15px; background:#fcfaf5; color:var(--emerald-dark); cursor:pointer; box-shadow:0 5px 14px rgba(6,78,59,.06); }
+    .settings-menu-card strong { display:block; font-size:16px; }
+    .settings-menu-card small { display:block; margin-top:3px; color:#777; font-size:12px; }
+    .settings-menu-card .arrow { font-size:23px; color:var(--gold); }
+    .settings-detail { margin-top:14px; padding-top:8px; }
+    .settings-back { margin-bottom:10px; border:1px solid rgba(6,78,59,.2); border-radius:10px; padding:8px 12px; background:#f3eddf; color:#064e3b; font-weight:800; cursor:pointer; }
+    .settings-detail-title { margin:4px 0 12px; color:var(--emerald-dark); font-weight:900; font-size:18px; }
+    .edit-name-modal { position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,23,42,.5); }
+    .edit-name-modal.show { display:flex; }
+    .edit-name-card { width:min(100%,380px); padding:20px; border-radius:20px; border:1px solid rgba(202,138,4,.4); background:#fffdf8; box-shadow:0 20px 55px rgba(0,0,0,.2); }
+    .edit-name-card label { display:block; margin:0 0 8px; color:var(--emerald-dark); font-weight:900; }
+    .edit-name-card input { width:100%; padding:12px; border:1px solid rgba(6,78,59,.25); border-radius:11px; background:#fff; color:#20231f; }
+    .edit-name-actions { display:flex; gap:8px; margin-top:12px; }
+    .edit-name-actions button { flex:1; padding:10px; border:1px solid rgba(6,78,59,.2); border-radius:11px; background:#edf6ef; color:#064e3b; font-weight:800; cursor:pointer; }
+    .edit-name-actions button:last-child { background:#f5efe3; } 
     .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:13px; border-bottom:1px solid var(--line); }
     .panel-heading h2 { color:var(--emerald-dark); font-size:clamp(19px,4vw,24px); margin:0 0 3px; }
     .subtle { color:#666; font-size:13px; margin:0; }
@@ -97,9 +134,7 @@
     .confirm-actions { display:none; gap:8px; margin-top:10px; }
     .confirm-actions.show { display:flex; }
     .certificate-screen { width:100%; }
-    .certificate-toolbar { display:flex; justify-content:space-between; align-items:center; margin:0 auto 9px; gap:9px; }
-    .certificate-toolbar .secondary-btn { background:#fffdf9; }
-    .certificate-scroll { width:100%; display:block; overflow:visible; padding:2px 0 14px; }
+    .certificate-scroll { width:100%; display:block; overflow:visible; padding:2px 0 4px; }
     .certificate {
       width:100%; min-width:0; margin:0 auto; padding:12px 10px 16px;
       background:#fff; color:#111; border:1px solid #d4d0c8; border-radius:12px;
@@ -151,12 +186,18 @@
     .settings-status { margin:8px 0 0 !important; color:#9a5b10 !important; font-weight:800; }
     .settings-status.unlocked { color:#047857 !important; }
     body.dark-mode { color:#edf2ee; background-color:#151c19; background-image:radial-gradient(circle at 12% 10%,rgba(5,150,105,.12),transparent 42%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px); }
-    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .settings-section, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
+    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .settings-section, body.dark-mode .settings-menu-card, body.dark-mode .edit-name-card, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
     body.dark-mode .panel-heading h2, body.dark-mode .form-card label, body.dark-mode .list-toolbar strong, body.dark-mode .settings-heading h3, body.dark-mode .settings-section h4 { color:#c8ead5; }
     body.dark-mode .subtle, body.dark-mode .settings-section p { color:#b5c2ba; }
     body.dark-mode .student-name { color:#edf2ee; }
     body.dark-mode .form-row input, body.dark-mode .pin-card input { background:#121a16; color:#fff; border-color:#53695b; }
-    body.dark-mode .secondary-btn, body.dark-mode .settings-close { background:#34443a; color:#edf2ee; border-color:#53695b; }
+    body.dark-mode .secondary-btn, body.dark-mode .settings-close, body.dark-mode .settings-back { background:#34443a; color:#edf2ee; border-color:#53695b; }
+    body.dark-mode .bottom-nav { background:#202a25; border-color:#42574b; }
+    body.dark-mode .bottom-nav-btn, body.dark-mode .settings-menu-card, body.dark-mode .edit-name-actions button { background:#294536; color:#e2f4e8; border-color:#557b62; }
+    body.dark-mode .settings-menu-card small { color:#b5c2ba; }
+    body.dark-mode .student-manage-actions button { background:#294536; color:#e2f4e8; border-color:#557b62; }
+    body.dark-mode .student-manage-actions .delete { background:#4a2b2a; color:#ffd8d5; }
+    body.dark-mode .edit-name-card input { background:#121a16; color:#fff; border-color:#53695b; }
     body.dark-mode .settings-btn, body.dark-mode .settings-action { background:#294536; color:#e2f4e8; border-color:#557b62; }
     body.dark-mode .settings-action.secondary { background:#3d3a2e; color:#f5e7c2; }
     body.dark-mode .feedback { background:#44371f; color:#ffe3a5; border-color:#776039; }
@@ -176,12 +217,12 @@
 
     @media (max-width:560px) {
       .app-shell { padding: 10px 8px; }
-      .welcome-screen { width: calc(100% + 16px); margin: -10px -8px; }
-      .welcome-card, .panel-card { padding:16px; border-radius:21px; }
+      .welcome-screen, .welcome-hero { width:100vw; min-height:100svh; }
+      .panel-card { padding:16px; border-radius:21px; }
       .form-row { flex-direction:column; }
-      .form-row .primary-btn { width:100%; }
-      .panel-heading { align-items:flex-start; }
-      .certificate-toolbar .subtle { font-size:11px; }
+      .form-row .primary-btn { width:100%; flex-basis:auto; }
+      .bottom-nav { position:sticky; bottom:0; margin-bottom:0; }
+      .settings-card { max-height:calc(100dvh - 24px); padding:16px; }
     }
   </style>
 </head>
@@ -190,47 +231,41 @@
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
         <img class="welcome-hero-image" src="assets/kam.jpg" alt="الصفحة الرئيسية للختمة القرآنية">
-        <button id="enter-button" class="primary-btn welcome-enter-btn" type="button">دخول</button>
+        <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب إلى اليمين للدخول">
+          <span class="swipe-label">اسحب إلى اليمين للدخول</span>
+          <button id="enter-button" class="swipe-thumb" type="button" aria-label="اسحب إلى اليمين للدخول">➜</button>
+        </div>
       </div>
     </section>
 
     <section id="students-screen" class="screen" aria-labelledby="students-title">
-      <div class="panel-card">
-        <div class="panel-heading">
-          <div>
-            <h2 id="students-title">أسماء الطلاب وبطاقاتهم</h2>
-            <p class="subtle">عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
-          </div>
-          <div class="panel-actions">
-            <button id="open-settings" class="settings-btn" type="button">⚙ الإعدادات</button>
-            <button id="back-welcome" class="secondary-btn" type="button">→ رجوع</button>
-          </div>
+      <div class="panel-card students-screen-content">
+        <header class="students-page-header">
+          <h2 id="students-title">أسماء الطلاب</h2>
+          <p class="subtle">عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
+        </header>
+        <div class="register-student-wrap">
+          <button id="show-add-student" class="primary-btn" type="button">＋ تسجيل طالب جديد</button>
         </div>
-        <form id="add-student-form" class="form-card">
-          <label for="student-name">إضافة طالب جديد</label>
+        <form id="add-student-form" class="form-card" hidden>
+          <label for="student-name">اسم الطالب</label>
           <div class="form-row">
             <input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل اسم الطالب..." required>
             <input id="student-date" type="date" aria-label="تاريخ تسجيل الطالب: اليوم والشهر والسنة" required>
-            <button class="primary-btn" type="submit">＋ تسجيل الطالب</button>
+            <button class="primary-btn" type="submit">حفظ التسجيل</button>
+            <button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button>
           </div>
           <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-          <div id="confirm-actions" class="confirm-actions">
-            <button id="confirm-clear" class="danger-btn" type="button">تأكيد مسح جميع الطلاب</button>
-            <button id="cancel-clear" class="secondary-btn" type="button">إلغاء</button>
-          </div>
         </form>
-        <div class="list-toolbar">
-          <strong>البطاقات التسلسلية:</strong>
-          <button id="clear-all" class="danger-btn" type="button" disabled>مسح الكل</button>
-        </div>
         <div id="students-list" class="students-list" aria-live="polite"></div>
       </div>
+      <nav class="bottom-nav" aria-label="التنقل">
+        <button id="back-welcome" class="bottom-nav-btn" type="button">رجوع</button>
+        <button class="bottom-nav-btn settings" type="button" data-open-settings>الإعدادات</button>
+      </nav>
     </section>
 
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
-      <div class="certificate-toolbar">
-        <button id="back-students" class="secondary-btn" type="button">→ العودة إلى أسماء الطلاب</button>
-      </div>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
           <div class="student-meta" dir="rtl">
@@ -240,6 +275,10 @@
           <div id="pages-grid" class="pages-grid" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
         </article>
       </div>
+      <nav class="bottom-nav" aria-label="التنقل">
+        <button id="back-students" class="bottom-nav-btn" type="button">رجوع</button>
+        <button class="bottom-nav-btn settings" type="button" data-open-settings>الإعدادات</button>
+      </nav>
     </section>
   </main>
 
@@ -249,24 +288,70 @@
         <h3 id="settings-title">إعدادات التطبيق</h3>
         <button id="close-settings" class="settings-close" type="button" aria-label="إغلاق الإعدادات">×</button>
       </div>
-      <section class="settings-section">
-        <h4>تلوين صفحات الختمة</h4>
-        <p>أدخل رمز التلوين ١٩٩١ لفتح إمكانية تحويل قلوب الصفحات إلى اللون الأحمر. لا يُستخدم الرمز لتسجيل الطلاب أو حذفهم.</p>
+
+      <div id="settings-home" class="settings-menu">
+        <button class="settings-menu-card" type="button" data-settings-panel="coloring">
+          <span><strong>رمز تلوين الختمة</strong><small>فتح أو قفل تلوين صفحات الختمة</small></span><span class="arrow">‹</span>
+        </button>
+        <button class="settings-menu-card" type="button" data-settings-panel="theme">
+          <span><strong>الأوضاع</strong><small>اختيار الوضع الفاتح أو الداكن</small></span><span class="arrow">‹</span>
+        </button>
+        <button class="settings-menu-card" type="button" data-settings-panel="manage">
+          <span><strong>تعديل الأسماء</strong><small>تعديل أسماء الطلاب أو حذفها</small></span><span class="arrow">‹</span>
+        </button>
+        <button class="settings-menu-card" type="button" data-settings-panel="about">
+          <span><strong>حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span>
+        </button>
+      </div>
+
+      <section id="settings-detail-coloring" class="settings-detail" hidden>
+        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+        <h4 class="settings-detail-title">رمز تلوين الختمة</h4>
+        <p>أدخل الرمز ١٩٩١ لفتح إمكانية تحويل قلوب الصفحات إلى اللون الأحمر. يقتصر هذا الرمز على التلوين ولا يُستخدم لتسجيل الطلاب أو تعديل أسمائهم.</p>
         <p id="coloring-status" class="settings-status">التلوين مقفل. أدخل الرمز لفتحه.</p>
         <button id="unlock-coloring" class="settings-action" type="button">إدخال رمز التلوين</button>
         <button id="lock-coloring" class="settings-action secondary" type="button" hidden>قفل التلوين</button>
       </section>
-      <section class="settings-section">
-        <h4>مظهر التطبيق</h4>
-        <p>يمكنك التبديل بين الوضع الفاتح والوضع الداكن.</p>
+
+      <section id="settings-detail-theme" class="settings-detail" hidden>
+        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+        <h4 class="settings-detail-title">الأوضاع</h4>
+        <p>اختر المظهر المناسب لك. سيبقى اختيارك محفوظاً عند إعادة فتح التطبيق.</p>
         <button id="theme-toggle" class="settings-action" type="button">تفعيل الوضع الداكن</button>
       </section>
-      <section class="settings-section">
-        <h4>حول التطبيق</h4>
-        <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً وأكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولجميع الطلاب التوفيق في تلاوة القرآن الكريم.</p>
+
+      <section id="settings-detail-manage" class="settings-detail" hidden>
+        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+        <h4 class="settings-detail-title">تعديل الأسماء</h4>
+        <p>يتطلب تعديل أسماء الطلاب أو حذفها إدخال الرمز ١٩٩١.</p>
+        <p id="manage-status" class="settings-status">إدارة الأسماء مقفلة.</p>
+        <button id="unlock-manage-students" class="settings-action" type="button">إدخال رمز الإدارة</button>
+        <button id="lock-manage-students" class="settings-action secondary" type="button" hidden>قفل إدارة الأسماء</button>
+        <div id="manage-students-content" class="manage-students-content" hidden>
+          <div id="manage-students-list"></div>
+          <button id="clear-all-managed" class="danger-btn" type="button" style="width:100%;margin-top:14px">حذف جميع الأسماء والختمات</button>
+        </div>
+      </section>
+
+      <section id="settings-detail-about" class="settings-detail" hidden>
+        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+        <h4 class="settings-detail-title">حول التطبيق</h4>
+        <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
         <p><strong>تصميم: كامل الكميتي</strong></p>
       </section>
     </div>
+  </div>
+
+  <div id="edit-name-modal" class="edit-name-modal" role="dialog" aria-modal="true" aria-labelledby="edit-name-title">
+    <form id="edit-name-form" class="edit-name-card">
+      <h3 id="edit-name-title">تعديل اسم الطالب</h3>
+      <label for="edit-student-name">الاسم الجديد</label>
+      <input id="edit-student-name" type="text" maxlength="120" autocomplete="off" required>
+      <div class="edit-name-actions">
+        <button type="submit">حفظ التعديل</button>
+        <button id="cancel-edit-name" type="button">إلغاء</button>
+      </div>
+    </form>
   </div>
 
   <div id="pin-modal" class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
@@ -290,9 +375,10 @@
     const ADMIN_PIN = '1991';
     let students = [];
     let activeStudentId = null;
-    let pendingClearAll = false;
     let pendingPinAction = null;
     let coloringUnlocked = false;
+    let manageStudentsUnlocked = false;
+    let editingStudentId = null;
     const THEME_KEY = 'khatma_theme_v1';
 
     const $ = (id) => document.getElementById(id);
@@ -387,59 +473,45 @@
 
     function hideFeedback() {
       $('feedback').classList.remove('show');
-      $('confirm-actions').classList.remove('show');
-      pendingClearAll = false;
     }
 
     function renderStudents() {
       $('students-count').textContent = arabicDigits(students.length);
-      $('clear-all').disabled = students.length === 0;
       const list = $('students-list');
       list.replaceChildren();
       if (!students.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         const title = document.createElement('strong');
-        title.textContent = 'لا توجد بطاقات طلاب حتى الآن';
+        title.textContent = 'لا توجد أسماء طلاب مسجلة';
         const hint = document.createElement('p');
-        hint.textContent = 'أضف اسم طالب من النموذج بالأعلى ليبدأ الترقيم التسلسلي تلقائياً.';
+        hint.textContent = 'اضغط على «تسجيل طالب جديد» لإضافة أول طالب.';
         empty.append(title, hint);
         list.append(empty);
-        return;
+      } else {
+        students.forEach((student, index) => {
+          const row = document.createElement('div');
+          row.className = 'student-entry';
+          const open = document.createElement('button');
+          open.className = 'student-open';
+          open.type = 'button';
+          open.addEventListener('click', () => openStudent(student.id));
+          const serial = document.createElement('span');
+          serial.className = 'serial';
+          serial.textContent = arabicDigits(index + 1);
+          const name = document.createElement('span');
+          name.className = 'student-name';
+          name.textContent = student.name;
+          const arrow = document.createElement('span');
+          arrow.className = 'open-mark';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '‹';
+          open.append(serial, name, arrow);
+          row.append(open);
+          list.append(row);
+        });
       }
-
-      students.forEach((student, index) => {
-        const row = document.createElement('div');
-        row.className = 'student-entry';
-        row.setAttribute('role', 'group');
-        const open = document.createElement('button');
-        open.className = 'student-open';
-        open.type = 'button';
-        open.style.flex = '1';
-        open.style.minWidth = '0';
-        open.addEventListener('click', () => openStudent(student.id));
-        const serial = document.createElement('span');
-        serial.className = 'serial';
-        serial.textContent = arabicDigits(index + 1);
-        const name = document.createElement('span');
-        name.className = 'student-name';
-        name.textContent = student.name;
-        const arrow = document.createElement('span');
-        arrow.className = 'open-mark';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '‹';
-        open.append(serial, name, arrow);
-
-        const remove = document.createElement('button');
-        remove.className = 'row-delete';
-        remove.type = 'button';
-        remove.textContent = '×';
-        remove.title = 'حذف الطالب ' + student.name;
-        remove.setAttribute('aria-label', 'حذف الطالب ' + student.name);
-        remove.addEventListener('click', () => deleteStudent(student.id));
-        row.append(open, remove);
-        list.append(row);
-      });
+      if (manageStudentsUnlocked) renderManageStudents();
     }
 
     function addStudent(name, dateOfRegistration) {
@@ -472,6 +544,7 @@
     }
 
     function deleteStudent(id) {
+      if (!manageStudentsUnlocked) return;
       const index = students.findIndex((student) => student.id === id);
       if (index < 0) return;
       const [removed] = students.splice(index, 1);
@@ -486,30 +559,136 @@
       }
     }
 
-    function requestClearAll() {
-      if (!students.length) return;
-      pendingClearAll = true;
-      showFeedback('هل تريد مسح جميع بطاقات الطلاب وبيانات ختماتهم من هذا الجهاز؟');
-      $('confirm-actions').classList.add('show');
+    function renderManageStudents() {
+      const list = $('manage-students-list');
+      if (!list || !manageStudentsUnlocked) return;
+      list.replaceChildren();
+      if (!students.length) {
+        const empty = document.createElement('p');
+        empty.className = 'subtle';
+        empty.textContent = 'لا توجد أسماء مسجلة حالياً.';
+        list.append(empty);
+        $('clear-all-managed').disabled = true;
+        return;
+      }
+      $('clear-all-managed').disabled = false;
+      students.forEach((student) => {
+        const row = document.createElement('div');
+        row.className = 'student-manage-row';
+        const name = document.createElement('span');
+        name.className = 'student-manage-name';
+        name.textContent = student.name;
+        const actions = document.createElement('div');
+        actions.className = 'student-manage-actions';
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.textContent = 'تعديل';
+        edit.addEventListener('click', () => openEditName(student.id));
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'delete';
+        remove.textContent = 'حذف';
+        remove.addEventListener('click', () => {
+          if (window.confirm('هل تريد حذف الطالب «' + student.name + '» وجميع صفحات ختمته؟')) deleteStudent(student.id);
+        });
+        actions.append(edit, remove);
+        row.append(name, actions);
+        list.append(row);
+      });
+    }
+
+    function openEditName(id) {
+      if (!manageStudentsUnlocked) return;
+      const student = students.find((item) => item.id === id);
+      if (!student) return;
+      editingStudentId = id;
+      $('edit-student-name').value = student.name;
+      $('edit-name-modal').classList.add('show');
+      window.setTimeout(() => $('edit-student-name').focus(), 30);
+    }
+
+    function closeEditName() {
+      $('edit-name-modal').classList.remove('show');
+      $('edit-student-name').value = '';
+      editingStudentId = null;
+    }
+
+    function saveEditedName(event) {
+      event.preventDefault();
+      if (!manageStudentsUnlocked || !editingStudentId) return;
+      const student = students.find((item) => item.id === editingStudentId);
+      const nextName = $('edit-student-name').value.trim();
+      if (!student || !nextName) return;
+      const previous = student.name;
+      student.name = nextName;
+      if (!saveStudents()) {
+        student.name = previous;
+        return;
+      }
+      if (activeStudentId === student.id) $('certificate-student-name').textContent = student.name;
+      closeEditName();
+      renderStudents();
+      renderManageStudents();
+    }
+
+    function clearAllStudents() {
+      if (!manageStudentsUnlocked || students.length === 0) return;
+      if (!window.confirm('سيتم حذف جميع أسماء الطلاب وبيانات ختماتهم من هذا الجهاز. هل تريد المتابعة؟')) return;
+      const previous = students;
+      students = [];
+      if (!saveStudents()) {
+        students = previous;
+        renderStudents();
+        renderManageStudents();
+        return;
+      }
+      activeStudentId = null;
+      renderStudents();
+      renderManageStudents();
+      closeSettings();
+      showScreen('students-screen');
     }
 
     function openSettings() {
-      updateColoringSettings();
       $('settings-modal').classList.add('show');
+      showSettingsPanel('home');
+      updateColoringSettings();
+      updateManageStudentsSettings();
+      applyTheme();
     }
 
     function closeSettings() {
       $('settings-modal').classList.remove('show');
+      manageStudentsUnlocked = false;
+      showSettingsPanel('home');
+      updateManageStudentsSettings();
+    }
+
+    function showSettingsPanel(panel) {
+      const home = $('settings-home');
+      home.hidden = panel !== 'home';
+      document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
+      if (panel !== 'home') {
+        const detail = $('settings-detail-' + panel);
+        if (detail) detail.hidden = false;
+      }
     }
 
     function updateColoringSettings() {
       const status = $('coloring-status');
-      status.textContent = coloringUnlocked
-        ? 'التلوين مفتوح لهذه الجلسة.'
-        : 'التلوين مقفل. أدخل الرمز لفتحه.';
+      status.textContent = coloringUnlocked ? 'التلوين مفتوح لهذه الجلسة.' : 'التلوين مقفل. أدخل الرمز لفتحه.';
       status.classList.toggle('unlocked', coloringUnlocked);
       $('unlock-coloring').hidden = coloringUnlocked;
       $('lock-coloring').hidden = !coloringUnlocked;
+    }
+
+    function updateManageStudentsSettings() {
+      $('manage-status').textContent = manageStudentsUnlocked ? 'إدارة الأسماء مفتوحة لهذه الجلسة.' : 'إدارة الأسماء مقفلة.';
+      $('manage-status').classList.toggle('unlocked', manageStudentsUnlocked);
+      $('unlock-manage-students').hidden = manageStudentsUnlocked;
+      $('lock-manage-students').hidden = !manageStudentsUnlocked;
+      $('manage-students-content').hidden = !manageStudentsUnlocked;
+      if (manageStudentsUnlocked) renderManageStudents();
     }
 
     function applyTheme() {
@@ -526,11 +705,14 @@
     }
 
     function requestPin(action) {
-      if (action !== 'coloring') return;
+      if (action !== 'coloring' && action !== 'manage-students') return;
       pendingPinAction = { action };
       $('admin-pin').value = '';
       $('pin-error').classList.remove('show');
-      $('pin-description').textContent = 'أدخل رمز التلوين لفتح إمكانية تلوين صفحات الختمة.';
+      $('pin-description').textContent = action === 'coloring'
+        ? 'أدخل الرمز ١٩٩١ لفتح تلوين صفحات الختمة.'
+        : 'أدخل الرمز ١٩٩١ للسماح بتعديل أسماء الطلاب أو حذفها.';
+      $('pin-title').textContent = action === 'coloring' ? 'رمز تلوين الختمة' : 'رمز إدارة الأسماء';
       $('pin-modal').classList.add('show');
       window.setTimeout(() => $('admin-pin').focus(), 50);
     }
@@ -543,29 +725,29 @@
 
     function confirmPin(event) {
       event.preventDefault();
-      if (!pendingPinAction || pendingPinAction.action !== 'coloring') return;
+      if (!pendingPinAction) return;
       if ($('admin-pin').value !== ADMIN_PIN) {
         $('pin-error').classList.add('show');
         $('admin-pin').select();
         return;
       }
-      coloringUnlocked = true;
+      const action = pendingPinAction.action;
       closePinModal();
-      updateColoringSettings();
+      if (action === 'coloring') {
+        coloringUnlocked = true;
+        updateColoringSettings();
+      } else if (action === 'manage-students') {
+        manageStudentsUnlocked = true;
+        updateManageStudentsSettings();
+      }
     }
 
-    function confirmClearAll() {
-      if (!pendingClearAll) return;
-      const previous = students;
-      students = [];
-      if (!saveStudents()) {
-        students = previous;
-        renderStudents();
-        return;
-      }
+    function resetRegistrationForm() {
+      $('add-student-form').reset();
+      $('student-date').value = todayLocalIso();
+      $('add-student-form').hidden = true;
+      $('show-add-student').hidden = false;
       hideFeedback();
-      activeStudentId = null;
-      renderStudents();
     }
 
     function formatDate(dateValue) {
@@ -645,44 +827,111 @@
       updatePageStates(student);
     }
 
-        $('enter-button').addEventListener('click', () => showScreen('students-screen'));
-    $('back-welcome').addEventListener('click', () => { hideFeedback(); showScreen('welcome-screen'); });
+    const swipeControl = $('swipe-control');
+    const swipeHandle = $('enter-button');
+    let swipePointerId = null;
+    let swipeStartX = 0;
+    let swipeDistance = 0;
+
+    function resetSwipe() {
+      swipeDistance = 0;
+      swipeHandle.style.transform = 'translateX(0)';
+    }
+
+    function finishSwipe() {
+      const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
+      const completed = maxDistance > 0 && swipeDistance >= maxDistance * 0.78;
+      swipePointerId = null;
+      if (completed) {
+        resetSwipe();
+        showScreen('students-screen');
+      } else {
+        resetSwipe();
+      }
+    }
+
+    swipeHandle.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      swipePointerId = event.pointerId;
+      swipeStartX = event.clientX;
+      swipeDistance = 0;
+      swipeHandle.setPointerCapture(event.pointerId);
+    });
+    swipeHandle.addEventListener('pointermove', (event) => {
+      if (swipePointerId !== event.pointerId) return;
+      const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
+      swipeDistance = Math.max(0, Math.min(maxDistance, event.clientX - swipeStartX));
+      swipeHandle.style.transform = 'translateX(' + swipeDistance + 'px)';
+    });
+    swipeHandle.addEventListener('pointerup', (event) => {
+      if (swipePointerId === event.pointerId) finishSwipe();
+    });
+    swipeHandle.addEventListener('pointercancel', () => { swipePointerId = null; resetSwipe(); });
+    swipeHandle.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        showScreen('students-screen');
+      }
+    });
+
+    $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); });
     $('back-students').addEventListener('click', () => { activeStudentId = null; showScreen('students-screen'); });
+    $('show-add-student').addEventListener('click', () => {
+      $('show-add-student').hidden = true;
+      $('add-student-form').hidden = false;
+      $('student-date').value = todayLocalIso();
+      $('student-name').focus();
+    });
+    $('cancel-add-student').addEventListener('click', resetRegistrationForm);
     $('add-student-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      if (!$('student-name').value.trim()) {
-        showFeedback('يرجى كتابة اسم الطالب أولاً.');
-        $('student-name').focus();
-        return;
-      }
       const normalizedDate = normalizeDateInput($('student-date').value);
       if (!normalizedDate) {
-        showFeedback('يرجى اختيار تاريخ اليوم والشهر والسنة.');
+        showFeedback('يرجى اختيار تاريخ التسجيل.');
         $('student-date').focus();
         return;
       }
-      $('student-date').value = normalizedDate;
       if (addStudent($('student-name').value, normalizedDate)) {
-        $('student-name').value = '';
-        $('student-date').value = todayLocalIso();
-        $('student-name').focus();
+        resetRegistrationForm();
       }
     });
     $('student-date').value = todayLocalIso();
-    $('student-name').addEventListener('input', () => { if (!pendingClearAll) hideFeedback(); });
-    $('student-date').addEventListener('change', () => { if (!pendingClearAll) hideFeedback(); });
-    $('clear-all').addEventListener('click', requestClearAll);
-    $('confirm-clear').addEventListener('click', confirmClearAll);
-    $('open-settings').addEventListener('click', openSettings);
+    $('student-name').addEventListener('input', hideFeedback);
+    $('student-date').addEventListener('change', hideFeedback);
+
+    document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
     $('close-settings').addEventListener('click', closeSettings);
     $('settings-modal').addEventListener('click', (event) => { if (event.target === $('settings-modal')) closeSettings(); });
+    document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => showSettingsPanel(button.dataset.settingsPanel)));
+    document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     $('unlock-coloring').addEventListener('click', () => requestPin('coloring'));
     $('lock-coloring').addEventListener('click', () => { coloringUnlocked = false; updateColoringSettings(); });
     $('theme-toggle').addEventListener('click', toggleTheme);
-    $('cancel-clear').addEventListener('click', hideFeedback);
+    $('unlock-manage-students').addEventListener('click', () => requestPin('manage-students'));
+    $('lock-manage-students').addEventListener('click', () => { manageStudentsUnlocked = false; updateManageStudentsSettings(); });
+    $('clear-all-managed').addEventListener('click', clearAllStudents);
+
+    $('edit-name-form').addEventListener('submit', saveEditedName);
+    $('cancel-edit-name').addEventListener('click', closeEditName);
+    $('edit-name-modal').addEventListener('click', (event) => { if (event.target === $('edit-name-modal')) closeEditName(); });
+
     $('pin-form').addEventListener('submit', confirmPin);
     $('pin-cancel').addEventListener('click', closePinModal);
     $('pin-modal').addEventListener('click', (event) => { if (event.target === $('pin-modal')) closePinModal(); });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        closeSettings();
+        closePinModal();
+        closeEditName();
+        resetRegistrationForm();
+        showScreen('welcome-screen');
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      resetSwipe();
+      showScreen('welcome-screen');
+    });
     loadStudents();
     renderStudents();
     buildPageGrid();

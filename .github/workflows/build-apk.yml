@@ -44,14 +44,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Verify app source
-        run: npm test
       - name: Generate Android project
         run: npx cap add android
       - name: Prefer Google-hosted Maven Central mirror
         run: python scripts/configure-gradle-mirror.py
-      - name: Apply supplied Android launcher icon and app label
+      - name: Verify and safely apply supplied Android launcher icon
         run: python scripts/generate-android-icons.py
+      - name: Verify app source
+        run: npm test
       - name: Sync offline web app
         run: npx cap sync android
       - name: Build debug APK
