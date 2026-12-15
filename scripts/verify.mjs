@@ -5,6 +5,7 @@ const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.me
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 
 const checks = [
+  ['Offline cache includes the homepage artwork', readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8').includes("'./assets/kam.jpg'")],
   ['Homepage uses the supplied kam.jpg artwork', html.includes('src="assets/kam.jpg"') && existsSync(new URL('../www/assets/kam.jpg', import.meta.url))],
   ['Homepage has a small دخول button at the bottom', html.includes('id="enter-button"') && html.includes('class="primary-btn welcome-enter-btn"') && html.includes('bottom: max(14px, env(safe-area-inset-bottom))')],
   ['Homepage image scales without cropping', html.includes('object-fit: contain') && html.includes('height: 100dvh')],
