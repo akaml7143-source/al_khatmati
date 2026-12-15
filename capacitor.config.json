@@ -1,0 +1,7 @@
+{
+  "appId": "com.akaml7143.alkhatmati",
+  "appName": "الختمة القرآنية الفردية",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
