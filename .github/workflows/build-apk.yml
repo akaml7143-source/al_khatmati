@@ -48,6 +48,8 @@ jobs:
         run: npm test
       - name: Generate Android project
         run: npx cap add android
+      - name: Prefer Google-hosted Maven Central mirror
+        run: python scripts/configure-gradle-mirror.py
       - name: Apply supplied Android launcher icon and app label
         run: python scripts/generate-android-icons.py
       - name: Sync offline web app
