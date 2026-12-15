@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e7">
+  <meta name="description" content="الختمة القرآنية الفردية لكل طالب - معهد القرآن الكريم في الكميت، وحدة التلاوة">
+  <title>الختمة القرآنية الفردية لكل طالب</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f2e7;
+      --paper: #fffdf9;
+      --emerald: #047857;
+      --emerald-dark: #064e3b;
+      --gold: #c28a13;
+      --gold-light: #e7c36b;
+      --ink: #20231f;
+      --line: rgba(6, 78, 59, .18);
+      --page-gap: 7px;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; width: 100%; margin: 0; }
+    body {
+      min-height: 100dvh;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+      color: var(--ink);
+      font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(5,150,105,.07), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(202,138,4,.08), transparent 42%),
+        radial-gradient(rgba(6,95,70,.055) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .app-shell { width: min(100%, 980px); margin: 0 auto; }
+    .welcome-card, .panel-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fcfaf5 100%);
+      border: 1.5px solid rgba(5,150,105,.25);
+      border-radius: 26px;
+      box-shadow: 0 18px 45px -15px rgba(6,78,59,.14), inset 0 0 0 5px rgba(255,255,255,.92), inset 0 0 0 6.5px rgba(202,138,4,.2);
+    }
+    .screen { display: none; }
+    .screen.active { display: block; animation: enter .25s ease-out; }
+    @keyframes enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .welcome-card { max-width: 640px; margin: 4vh auto 0; padding: 22px; }
+    .ornament { display:flex; align-items:center; justify-content:center; gap:9px; margin: 0 auto 14px; }
+    .ornament span:first-child, .ornament span:last-child { width:48px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+    .ornament span:last-child { transform:scaleX(-1); }
+    .ornament i { width:9px; height:9px; transform:rotate(45deg); border:1px solid var(--emerald); background:rgba(234,179,8,.2); }
+    h1, h2, h3, p { margin-top: 0; }
+    .welcome-title { text-align:center; color:var(--emerald-dark); font-size:clamp(24px,5vw,31px); line-height:1.5; margin:0 0 16px; padding-bottom:13px; border-bottom:1px solid var(--line); font-weight:900; }
+    .intro-copy { background:rgba(252,250,245,.95); border:1px solid rgba(202,138,4,.23); border-radius:18px; padding:17px; font-family:"Noto Naskh Arabic", Tahoma, serif; font-size:clamp(17px,3.8vw,21px); line-height:1.95; text-align:justify; }
+    .intro-prayer { margin:13px 0 0; padding-top:12px; text-align:center; color:var(--emerald); font-weight:800; border-top:1px dashed rgba(202,138,4,.35); }
+    .primary-btn, .secondary-btn, .danger-btn, .icon-btn {
+      border:1px solid transparent; border-radius:14px; cursor:pointer; font-weight:800; transition:background .16s, transform .16s, border-color .16s;
+    }
+    .primary-btn { width:100%; margin-top:16px; padding:13px 18px; color:#fff; background:var(--emerald); border-color:rgba(234,179,8,.65); box-shadow:0 7px 16px rgba(6,78,59,.14); }
+    .primary-btn:active, .secondary-btn:active, .danger-btn:active, .icon-btn:active { transform:scale(.985); }
+    .primary-btn:hover { background:#065f46; }
+    .welcome-footer { text-align:center; border-top:1px solid var(--line); color:var(--emerald-dark); font-size:13px; font-weight:800; padding-top:14px; margin-top:17px; }
+    .panel-card { padding:20px; }
+    .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:13px; border-bottom:1px solid var(--line); }
+    .panel-heading h2 { color:var(--emerald-dark); font-size:clamp(19px,4vw,24px); margin:0 0 3px; }
+    .subtle { color:#666; font-size:13px; margin:0; }
+    .secondary-btn { background:#f3eddf; color:var(--emerald-dark); border-color:rgba(6,78,59,.2); padding:9px 13px; white-space:nowrap; }
+    .form-card { background:#fcfaf5; border:1px solid rgba(202,138,4,.25); border-radius:17px; padding:14px; margin:16px 0; }
+    .form-card label { display:block; margin-bottom:8px; color:var(--emerald-dark); font-weight:800; font-size:14px; }
+    .form-row { display:flex; gap:9px; }
+    .form-row input { min-width:0; flex:1; padding:11px 13px; border-radius:12px; border:1px solid rgba(6,78,59,.22); background:#fff; color:var(--ink); outline:none; }
+    .form-row input:focus { border-color:var(--emerald); box-shadow:0 0 0 3px rgba(5,150,105,.12); }
+    .form-row .primary-btn { width:auto; margin:0; padding:10px 17px; }
+    .list-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 10px; }
+    .list-toolbar strong { color:var(--emerald-dark); font-size:14px; }
+    .danger-btn { padding:8px 12px; color:#a22626; background:#fff1f0; border-color:#f0c5c2; font-size:13px; }
+    .danger-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .students-list { display:grid; gap:9px; max-height:min(58vh,620px); overflow:auto; padding:1px 2px 4px; }
+    .student-entry { display:flex; align-items:center; gap:8px; padding:5px; border:1px solid rgba(6,78,59,.16); border-radius:16px; background:#fff; }
+    .student-open { width:100%; display:flex; align-items:center; gap:12px; text-align:right; padding:11px 12px; border:1px solid rgba(6,78,59,.16); border-radius:16px; background:#fff; cursor:pointer; }
+    .student-entry:hover { border-color:rgba(202,138,4,.65); background:#fffdf8; }
+    .serial { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:12px; color:#fff; background:var(--emerald); border:1px solid var(--gold-light); font-weight:900; }
+    .student-name { min-width:0; flex:1; color:#123e31; font-size:16px; font-weight:800; overflow-wrap:anywhere; }
+    .open-mark { color:var(--gold); font-size:22px; font-weight:700; }
+    .row-delete { width:35px; height:35px; flex:0 0 35px; border-radius:11px; border:1px solid #f1d0ce; background:#fff5f4; color:#a22626; font-size:17px; cursor:pointer; }
+    .empty-state { padding:25px 15px; border:1px dashed rgba(6,78,59,.25); background:#fcfaf5; border-radius:16px; text-align:center; color:var(--emerald-dark); }
+    .empty-state p { margin:5px 0 0; color:#777; font-size:13px; }
+    .feedback { display:none; margin-top:10px; padding:9px 11px; border-radius:11px; color:#70450b; background:#fff8e8; border:1px solid #ecd8ad; font-size:13px; }
+    .feedback.show { display:block; }
+    .confirm-actions { display:none; gap:8px; margin-top:10px; }
+    .confirm-actions.show { display:flex; }
+    .certificate-screen { width:100%; }
+    .certificate-toolbar { display:flex; justify-content:space-between; align-items:center; margin:0 auto 9px; gap:9px; }
+    .certificate-toolbar .secondary-btn { background:#fffdf9; }
+    .certificate-scroll { overflow-x:auto; overscroll-behavior-x:contain; padding:2px 1px 10px; }
+    .certificate {
+      width:100%; min-width:720px; margin:0 auto; padding:10px 11px 14px; background:#fff; color:#111;
+      border:1px solid #d4d0c8; box-shadow:0 10px 28px rgba(31,41,55,.1);
+    }
+    .certificate-header { direction:ltr; min-height:112px; position:relative; display:grid; grid-template-columns:76px 1fr 76px; align-items:center; gap:8px; padding:8px 11px; border:2px solid #555; border-radius:10px; }
+    .certificate-header::before { content:""; position:absolute; width:9px; top:8px; bottom:8px; right:-9px; border:2px solid #555; border-radius:9px; background:#fff; }
+    .certificate-header::after { content:""; position:absolute; width:9px; top:8px; bottom:8px; left:-9px; border:2px solid #555; border-radius:9px; background:#fff; }
+    .seal { width:62px; height:72px; object-fit:contain; justify-self:center; }
+    .seal.right { width:56px; height:70px; }
+    .certificate-titles { text-align:center; font-weight:900; line-height:1.85; font-size:clamp(15px,2.3vw,19px); }
+    .certificate-titles div { white-space:nowrap; }
+    .student-meta { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:13px 17px; min-height:68px; margin:12px 5px 17px; border:2px solid #555; border-radius:15px; font-size:clamp(15px,2.1vw,19px); font-weight:900; }
+    .meta-name { min-width:0; text-align:right; overflow-wrap:anywhere; }
+    .meta-date { flex:0 0 auto; text-align:left; white-space:nowrap; }
+    .pages-grid { display:grid; direction:rtl; grid-template-columns:repeat(22,minmax(0,1fr)); column-gap:var(--page-gap); row-gap:7px; padding:0 3px; }
+    .page-cell { aspect-ratio:1; min-width:0; display:flex; align-items:center; justify-content:center; border:1.5px solid #282828; border-radius:50%; background:#fff; color:#111; font-family:"Noto Naskh Arabic", Tahoma, serif; font-size:clamp(8px,1.15vw,13px); line-height:1; font-weight:800; padding:0; cursor:pointer; }
+    .page-cell.completed { background:#087b55; border-color:#075c42; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24); }
+    .last-pages { display:grid; direction:rtl; grid-template-columns:repeat(10,minmax(0,1fr)); gap:var(--page-gap); width:45.5%; margin:7px auto 0; padding:0 3px; }
+    .certificate-help { text-align:center; color:#777; font-size:12px; margin:8px 0 0; }
+    @media (max-width:560px) {
+      body { padding-inline:8px; }
+      .welcome-card, .panel-card { padding:16px; border-radius:21px; }
+      .form-row { flex-direction:column; }
+      .form-row .primary-btn { width:100%; }
+      .panel-heading { align-items:flex-start; }
+      .certificate-toolbar .subtle { font-size:11px; }
+    }
+    @media print {
+      @page { size:A4 portrait; margin:8mm; }
+      body { padding:0; background:#fff; }
+      body * { visibility:hidden !important; }
+      #certificate, #certificate * { visibility:visible !important; }
+      #certificate { position:absolute; inset:0 auto auto 0; width:100%; }
+      .certificate-toolbar, .certificate-help { display:none !important; }
+      .certificate-scroll { overflow:visible; padding:0; }
+      .certificate { min-width:0; width:100%; box-shadow:none; border:0; padding:0; }
+      .certificate-header { min-height:28mm; }
+      .student-meta { min-height:18mm; }
+      .page-cell { font-size:7pt; }
+      .pages-grid { column-gap:1.5mm; row-gap:1.6mm; }
+      .last-pages { gap:1.5mm; margin-top:1.6mm; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section id="welcome-screen" class="screen active" aria-labelledby="welcome-title">
+      <div class="welcome-card">
+        <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+        <h1 id="welcome-title" class="welcome-title">الختمة القرآنية الفردية لكل طالب</h1>
+        <div class="intro-copy">
+          <p>برنامج الختمة القرآنية الفردية هو منهجٌ شخصيٌّ يجمع بين قراءة القرآن الكريم بشكل منتظم، وبين التعلُّم؛ حيث يلتزم القارئُ بوِردٍ يوميٍّ لا يقتصر على التلاوة فقط، بل يشمل تحسين التلاوة، وتطبيق الأحكام التجويدية، بهدف ختم القرآن مع زيادة الفهم والتطوير القرآني.</p>
+          <p class="intro-prayer">أسأل الله لكم التوفيق</p>
+        </div>
+        <button id="enter-button" class="primary-btn" type="button">الدخول　←</button>
+        <footer class="welcome-footer">معهد القرآن الكريم في الكُميت - وحدة التلاوة</footer>
+      </div>
+    </section>
+
+    <section id="students-screen" class="screen" aria-labelledby="students-title">
+      <div class="panel-card">
+        <div class="panel-heading">
+          <div>
+            <h2 id="students-title">أسماء الطلاب وبطاقاتهم</h2>
+            <p class="subtle">عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
+          </div>
+          <button id="back-welcome" class="secondary-btn" type="button">→ رجوع</button>
+        </div>
+        <form id="add-student-form" class="form-card">
+          <label for="student-name">إضافة طالب جديد</label>
+          <div class="form-row">
+            <input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل اسم الطالب..." required>
+            <button class="primary-btn" type="submit">＋ تسجيل الطالب</button>
+          </div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          <div id="confirm-actions" class="confirm-actions">
+            <button id="confirm-clear" class="danger-btn" type="button">تأكيد مسح جميع الطلاب</button>
+            <button id="cancel-clear" class="secondary-btn" type="button">إلغاء</button>
+          </div>
+        </form>
+        <div class="list-toolbar">
+          <strong>البطاقات التسلسلية:</strong>
+          <button id="clear-all" class="danger-btn" type="button" disabled>مسح الكل</button>
+        </div>
+        <div id="students-list" class="students-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
+      <div class="certificate-toolbar">
+        <button id="back-students" class="secondary-btn" type="button">→ العودة إلى أسماء الطلاب</button>
+        <span class="subtle">اضغط على رقم الصفحة لتحديد إنجازها</span>
+      </div>
+      <div class="certificate-scroll">
+        <article id="certificate" class="certificate">
+          <header class="certificate-header">
+            <img class="seal" src="assets/logo-left.svg" alt="الشعار الموجود في النموذج">
+            <div class="certificate-titles">
+              <div>الختمة القرآنية الفردية</div>
+              <div>معهد القرآن الكريم في الكميت</div>
+              <div>وحدة التلاوة</div>
+            </div>
+            <img class="seal right" src="assets/logo-right.svg" alt="شعار معهد القرآن الكريم">
+          </header>
+          <div class="student-meta">
+            <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
+            <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
+          </div>
+          <div id="pages-grid" class="pages-grid" aria-label="الصفحات من ١ إلى ٥٩٤"></div>
+          <div id="last-pages" class="last-pages" aria-label="الصفحات من ٥٩٥ إلى ٦٠٤"></div>
+          <p class="certificate-help">يمكن تحديد الصفحة عند إتمامها، وسيُحفظ التقدم لهذا الطالب على هذا الجهاز.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+    const STORAGE_KEY = 'khatma_students_cards_v1';
+    const TOTAL_PAGES = 604;
+    let students = [];
+    let activeStudentId = null;
+    let pendingClearAll = false;
+
+    const $ = (id) => document.getElementById(id);
+    const screens = ['welcome-screen', 'students-screen', 'certificate-screen'];
+    const arabicDigits = (value) => String(value).replace(/[0-9]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+    const createId = () => (globalThis.crypto && typeof crypto.randomUUID === 'function')
+      ? crypto.randomUUID()
+      : String(Date.now()) + '_' + Math.random().toString(36).slice(2, 10);
+
+    function showScreen(id) {
+      for (const screenId of screens) $(screenId).classList.toggle('active', screenId === id);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function normalizeStudent(item) {
+      if (!item || typeof item !== 'object') return null;
+      const name = typeof item.name === 'string' ? item.name.trim() : '';
+      if (!name) return null;
+      const completed = Array.isArray(item.completedPages)
+        ? [...new Set(item.completedPages.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_PAGES))]
+        : [];
+      return {
+        id: typeof item.id === 'string' && item.id ? item.id : createId(),
+        name,
+        status: typeof item.status === 'string' ? item.status : 'بانتظار البدء',
+        createdAt: typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt)) ? item.createdAt : new Date().toISOString(),
+        completedPages: completed.sort((a, b) => a - b)
+      };
+    }
+
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        students = Array.isArray(parsed) ? parsed.map(normalizeStudent).filter(Boolean) : [];
+      } catch (error) {
+        students = [];
+        showFeedback('تعذّرت قراءة البيانات المحفوظة على هذا الجهاز. لن يتم حذف أي ملف آخر.', 'error');
+        console.error('تعذر تحميل الطلاب:', error);
+      }
+    }
+
+    function saveStudents() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+        return true;
+      } catch (error) {
+        showFeedback('تعذّر الحفظ في مساحة الجهاز. حرّر مساحة تخزين ثم أعد المحاولة.', 'error');
+        console.error('تعذر حفظ الطلاب:', error);
+        return false;
+      }
+    }
+
+    function showFeedback(message, kind = 'info') {
+      const box = $('feedback');
+      box.textContent = message;
+      box.style.color = kind === 'error' ? '#9b2424' : '';
+      box.style.background = kind === 'error' ? '#fff1f0' : '';
+      box.style.borderColor = kind === 'error' ? '#efc4c1' : '';
+      box.classList.add('show');
+    }
+
+    function hideFeedback() {
+      $('feedback').classList.remove('show');
+      $('confirm-actions').classList.remove('show');
+      pendingClearAll = false;
+    }
+
+    function renderStudents() {
+      $('students-count').textContent = arabicDigits(students.length);
+      $('clear-all').disabled = students.length === 0;
+      const list = $('students-list');
+      list.replaceChildren();
+      if (!students.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const title = document.createElement('strong');
+        title.textContent = 'لا توجد بطاقات طلاب حتى الآن';
+        const hint = document.createElement('p');
+        hint.textContent = 'أضف اسم طالب من النموذج بالأعلى ليبدأ الترقيم التسلسلي تلقائياً.';
+        empty.append(title, hint);
+        list.append(empty);
+        return;
+      }
+
+      students.forEach((student, index) => {
+        const row = document.createElement('div');
+        row.className = 'student-entry';
+        row.setAttribute('role', 'group');
+        const open = document.createElement('button');
+        open.className = 'student-open';
+        open.type = 'button';
+        open.style.flex = '1';
+        open.style.minWidth = '0';
+        open.addEventListener('click', () => openStudent(student.id));
+        const serial = document.createElement('span');
+        serial.className = 'serial';
+        serial.textContent = arabicDigits(index + 1);
+        const name = document.createElement('span');
+        name.className = 'student-name';
+        name.textContent = student.name;
+        const arrow = document.createElement('span');
+        arrow.className = 'open-mark';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '‹';
+        open.append(serial, name, arrow);
+
+        const remove = document.createElement('button');
+        remove.className = 'row-delete';
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.title = 'حذف الطالب ' + student.name;
+        remove.setAttribute('aria-label', 'حذف الطالب ' + student.name);
+        remove.addEventListener('click', () => deleteStudent(student.id));
+        row.append(open, remove);
+        list.append(row);
+      });
+    }
+
+    function addStudent(name) {
+      const trimmed = String(name || '').trim();
+      if (!trimmed) {
+        showFeedback('يرجى كتابة اسم الطالب أولاً.');
+        return false;
+      }
+      hideFeedback();
+      const student = {
+        id: createId(),
+        name: trimmed,
+        status: 'بانتظار البدء',
+        createdAt: new Date().toISOString(),
+        completedPages: []
+      };
+      students.push(student);
+      if (!saveStudents()) {
+        students.pop();
+        return false;
+      }
+      renderStudents();
+      return true;
+    }
+
+    function deleteStudent(id) {
+      const index = students.findIndex((student) => student.id === id);
+      if (index < 0) return;
+      const [removed] = students.splice(index, 1);
+      if (!saveStudents()) {
+        students.splice(index, 0, removed);
+        return;
+      }
+      renderStudents();
+      if (activeStudentId === id) {
+        activeStudentId = null;
+        showScreen('students-screen');
+      }
+    }
+
+    function requestClearAll() {
+      if (!students.length) return;
+      pendingClearAll = true;
+      showFeedback('هل تريد مسح جميع بطاقات الطلاب وبيانات ختماتهم من هذا الجهاز؟');
+      $('confirm-actions').classList.add('show');
+    }
+
+    function confirmClearAll() {
+      if (!pendingClearAll) return;
+      const previous = students;
+      students = [];
+      if (!saveStudents()) {
+        students = previous;
+        renderStudents();
+        return;
+      }
+      hideFeedback();
+      activeStudentId = null;
+      renderStudents();
+    }
+
+    function formatDate(isoDate) {
+      const date = new Date(isoDate);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1);
+      const day = String(date.getDate());
+      return arabicDigits(year) + ' . ' + arabicDigits(month) + ' . ' + arabicDigits(day);
+    }
+
+    function buildPageGrid() {
+      const mainGrid = $('pages-grid');
+      const lastGrid = $('last-pages');
+      mainGrid.replaceChildren();
+      lastGrid.replaceChildren();
+      for (let page = 1; page <= TOTAL_PAGES; page += 1) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'page-cell';
+        cell.dataset.page = String(page);
+        cell.textContent = arabicDigits(page);
+        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page));
+        cell.setAttribute('aria-pressed', 'false');
+        cell.addEventListener('click', () => togglePage(page));
+        (page <= 594 ? mainGrid : lastGrid).append(cell);
+      }
+    }
+
+    function openStudent(id) {
+      const student = students.find((item) => item.id === id);
+      if (!student) return;
+      activeStudentId = id;
+      $('certificate-student-name').textContent = student.name;
+      $('certificate-date').textContent = formatDate(student.createdAt);
+      updatePageStates(student);
+      showScreen('certificate-screen');
+    }
+
+    function updatePageStates(student) {
+      const completed = new Set(student.completedPages);
+      document.querySelectorAll('.page-cell').forEach((cell) => {
+        const isDone = completed.has(Number(cell.dataset.page));
+        cell.classList.toggle('completed', isDone);
+        cell.setAttribute('aria-pressed', String(isDone));
+        cell.title = isDone ? 'صفحة منجزة - اضغط لإلغاء التحديد' : 'اضغط لتحديد الصفحة منجزة';
+      });
+    }
+
+    function togglePage(page) {
+      const student = students.find((item) => item.id === activeStudentId);
+      if (!student) return;
+      const before = student.completedPages;
+      const next = new Set(before);
+      if (next.has(page)) next.delete(page); else next.add(page);
+      student.completedPages = [...next].sort((a, b) => a - b);
+      if (!saveStudents()) {
+        student.completedPages = before;
+        updatePageStates(student);
+        return;
+      }
+      updatePageStates(student);
+    }
+
+    $('enter-button').addEventListener('click', () => showScreen('students-screen'));
+    $('back-welcome').addEventListener('click', () => { hideFeedback(); showScreen('welcome-screen'); });
+    $('back-students').addEventListener('click', () => { activeStudentId = null; showScreen('students-screen'); });
+    $('add-student-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (addStudent($('student-name').value)) {
+        $('student-name').value = '';
+        $('student-name').focus();
+      }
+    });
+    $('student-name').addEventListener('input', () => { if (!pendingClearAll) hideFeedback(); });
+    $('clear-all').addEventListener('click', requestClearAll);
+    $('confirm-clear').addEventListener('click', confirmClearAll);
+    $('cancel-clear').addEventListener('click', hideFeedback);
+
+    loadStudents();
+    renderStudents();
+    buildPageGrid();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((error) => console.warn('تعذر تفعيل العمل دون اتصال:', error)));
+    }
+  </script>
+</body>
+</html>
