@@ -22,11 +22,9 @@ const checks = [
   ['Capacitor Android configuration is present', existsSync(new URL('../capacitor.config.json', import.meta.url)) && Boolean(packageJson.dependencies['@capacitor/android'])]
 ];
 
-const scriptOpen = '  <script>\\n    \\'use strict\\';';
-const scriptStart = html.indexOf(scriptOpen);
-const scriptEnd = html.indexOf('</script>', scriptStart);
-if (scriptStart < 0 || scriptEnd < 0) throw new Error('لم يتم العثور على JavaScript داخل index.html');
-new Function(html.slice(scriptStart + scriptOpen.length, scriptEnd));
+const inlineScript = html.match(/<script>\\s*'use strict';([\\s\\S]*?)<\\/script>/);
+if (!inlineScript) throw new Error('لم يتم العثور على JavaScript داخل index.html');
+new Function(inlineScript[1]);
 checks.push(['Application JavaScript syntax is valid', true]);
 
 for (const [label, passed] of checks) console.log((passed ? 'PASS ' : 'FAIL ') + label);
