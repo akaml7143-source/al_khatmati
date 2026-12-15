@@ -33,6 +33,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Bundle PDF library for offline use
@@ -49,7 +51,16 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --max-workers=2 assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Gradle build attempt $attempt failed; waiting before retry."
+            sleep 25
+          done
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

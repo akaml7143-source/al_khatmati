@@ -258,6 +258,7 @@
     </form>
   </div>
 
+  <script src="date-utils.js"></script>
   <script src="vendor/html2pdf.bundle.min.js"></script>
   <script>
     'use strict';
@@ -298,11 +299,12 @@
       return year + '-' + month + '-' + day;
     }
 
+    function normalizeDateInput(value) {
+      return window.KhatmaDateUtils ? window.KhatmaDateUtils.normalize(value) : null;
+    }
+
     function validIsoDate(value) {
-      if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
-      const [year, month, day] = value.split('-').map(Number);
-      const parsed = new Date(year, month - 1, day);
-      return parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day;
+      return normalizeDateInput(value) !== null;
     }
 
     function normalizeStudent(item) {
@@ -327,7 +329,7 @@
         }
       }
       const legacyDate = createdAt.slice(0, 10);
-      const dateOfRegistration = validIsoDate(item.dateOfRegistration) ? item.dateOfRegistration : (validIsoDate(legacyDate) ? legacyDate : todayLocalIso());
+      const dateOfRegistration = normalizeDateInput(item.dateOfRegistration) || normalizeDateInput(legacyDate) || todayLocalIso();
       return {
         id: typeof item.id === 'string' && item.id ? item.id : createId(),
         name,
@@ -433,7 +435,8 @@
         showFeedback('يرجى كتابة اسم الطالب أولاً.');
         return false;
       }
-      if (!validIsoDate(dateOfRegistration)) {
+      const normalizedDate = normalizeDateInput(dateOfRegistration);
+      if (!normalizedDate) {
         showFeedback('يرجى اختيار اليوم والشهر والسنة.');
         return false;
       }
@@ -443,7 +446,7 @@
         name: trimmed,
         status: 'بانتظار البدء',
         createdAt: new Date().toISOString(),
-        dateOfRegistration,
+        dateOfRegistration: normalizedDate,
         completedColors: {}
       };
       students.push(student);
@@ -534,9 +537,10 @@
       renderStudents();
     }
 
-    function formatDate(isoDate) {
-      if (!validIsoDate(isoDate)) return '';
-      const [year, month, day] = isoDate.split('-').map(Number);
+    function formatDate(dateValue) {
+      const normalized = normalizeDateInput(dateValue);
+      if (!normalized) return '';
+      const [year, month, day] = normalized.split('-').map(Number);
       return arabicDigits(day) + ' . ' + arabicDigits(month) + ' . ' + arabicDigits(year);
     }
 
@@ -660,11 +664,13 @@
         $('student-name').focus();
         return;
       }
-      if (!validIsoDate($('student-date').value)) {
+      const normalizedDate = normalizeDateInput($('student-date').value);
+      if (!normalizedDate) {
         showFeedback('يرجى اختيار تاريخ اليوم والشهر والسنة.');
         $('student-date').focus();
         return;
       }
+      $('student-date').value = normalizedDate;
       requestPin('add');
     });
     $('student-date').value = todayLocalIso();
