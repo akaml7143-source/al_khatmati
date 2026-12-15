@@ -5,6 +5,9 @@ const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.me
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 
 const checks = [
+  ['Homepage uses the supplied kam.jpg artwork', html.includes('src="assets/kam.jpg"') && existsSync(new URL('../www/assets/kam.jpg', import.meta.url))],
+  ['Homepage has a small دخول button at the bottom', html.includes('id="enter-button"') && html.includes('class="primary-btn welcome-enter-btn"') && html.includes('bottom: max(14px, env(safe-area-inset-bottom))')],
+  ['Homepage image scales without cropping', html.includes('object-fit: contain') && html.includes('height: 100dvh')],
   ['Local student storage remains enabled', html.includes('khatma_students_cards_v1') && html.includes('localStorage')],
   ['Admin PIN remains required', html.includes("const ADMIN_PIN = '1991'")],
   ['All 604 page hearts are generated', html.includes('const TOTAL_PAGES = 604') && html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')],
