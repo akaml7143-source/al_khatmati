@@ -35,6 +35,10 @@ jobs:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Bundle PDF library for offline use
+        run: |
+          mkdir -p www/vendor
+          cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/vendor/html2pdf.bundle.min.js
       - name: Verify app source
         run: npm test
       - name: Generate Android project
