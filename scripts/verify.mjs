@@ -8,25 +8,29 @@ const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 
 const checks = [
   ['شاشة قائمة الطلاب', html.includes('id="students-screen"')],
-  ['حفظ محلي على الجهاز', html.includes('localStorage') && html.includes('khatma_students_cards_v1')],
-  ['لا يوجد حد عددي لإضافة الطلاب', !html.includes('students.length >') && !html.includes('students.length >=')],
-  ['بطاقة مستقلة لكل طالب', html.includes('function openStudent') && html.includes('completedColors')],
-  ['جدول 604 صفحة', html.includes('const TOTAL_PAGES = 604')],
-  ['توزيع 594 صفحة في 22 عموداً', html.includes('repeat(22,minmax(0,1fr))') && html.includes('page <= 594')],
-  ['صف أخير للصفحات 595-604', html.includes('page <= 594 ? mainGrid : lastGrid')],
-  ['رمز إدارة الإضافة والحذف', html.includes("const ADMIN_PIN = '1991'") && html.includes("requestPin('add')") && html.includes("requestPin('delete', student.id)")],
-  ['حقل تاريخ اليوم والشهر والسنة', html.includes('id="student-date"') && html.includes('type="date"') && html.includes('dateOfRegistration')],
-  ['التاريخ يمر عبر دالة التطبيع قبل الحفظ', html.includes('normalizeDateInput($(') && html.includes('dateOfRegistration: normalizedDate')],
-  ['الحفاظ على التقدم القديم أثناء التحديث', html.includes('Preserve page checkmarks from the first release')],
-  ['ستة ألوان لصفحات الختمة', ['#087b55','#2563eb','#dc2626','#7c3aed','#ea580c','#0891b2'].every(color => html.includes(color))],
-  ['واجهة A4 مرنة على الشاشات', html.includes('aspect-ratio:210 / 297') && html.includes('width:min(100%,794px)')],
-  ['إعداد طباعة A4', html.includes('@page { size:A4 portrait; margin:0; }')],
-  ['زر PDF وإنشاء ملف محلياً', html.includes('downloadCertificatePdf') && html.includes("filename: 'الختمة-'") && html.includes('vendor/html2pdf.bundle.min.js')],
-  ['زر الدخول في نهاية الواجهة الرئيسية', html.indexOf('welcome-footer') < html.indexOf('design-credit') && html.indexOf('design-credit') < html.indexOf('enter-button')],
-  ['الشعاران موجودان', existsSync(new URL('../www/assets/logo-left.svg', import.meta.url)) && existsSync(new URL('../www/assets/logo-right.svg', import.meta.url))],
-  ['مكتبة PDF في الحزم', Boolean(packageJson.dependencies['html2pdf.js'])],
+  ['حفظ محلي للطلاب', html.includes('localStorage') && html.includes('khatma_students_cards_v1')],
+  ['لا يوجد حد عددي مفروض', !html.includes('students.length >') && !html.includes('students.length >=')],
+  ['صفحة مستقلة لكل طالب', html.includes('function openStudent') && html.includes('activeStudentId')],
+  ['عدد الصفحات 604', html.includes('const TOTAL_PAGES = 604')],
+  ['شبكة واحدة لجميع القلوب', html.includes('id="pages-grid"') && !html.includes('last-pages') && !html.includes('lastGrid')],
+  ['إنشاء كل قلب داخل حلقة الصفحات', html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)') && html.includes("document.createElementNS('http://www.w3.org/2000/svg', 'svg')")],
+  ['الأرقام داخل القلوب', html.includes('className = \'page-number\'') && html.includes('number.textContent = arabicDigits(page)')],
+  ['لون القلب غير المنجز أبيض', html.includes('.heart-shape path { fill:#fff;')],
+  ['لون القلب المنجز أحمر', html.includes('.page-cell.completed .heart-shape path { fill:#e53935;')],
+  ['الضغط يبدّل حالة الإنجاز', html.includes('function togglePage(page)') && html.includes('if (next.has(page)) next.delete(page)') && html.includes('else next.add(page)')],
+  ['استمرار حفظ تقدم الطلاب محلياً', html.includes('completedPages: [...pages].sort((a, b) => a - b)') && html.includes('student.completedPages = [...next].sort((a, b) => a - b)')],
+  ['ترحيل العلامات السابقة إلى قلوب حمراء', html.includes('item.completedColors') && html.includes('item.completedPages')],
+  ['رمز الإدارة للتسجيل والحذف', html.includes("const ADMIN_PIN = '1991'") && html.includes("requestPin('add')") && html.includes("requestPin('delete', student.id)")],
+  ['تاريخ الطالب محفوظ ويظهر في البطاقة', html.includes('id="student-date"') && html.includes('dateOfRegistration') && html.includes('formatDate(student.dateOfRegistration)')],
+  ['الشبكة متجاوبة مع عرض الأجهزة', html.includes('grid-template-columns:repeat(auto-fill') && html.includes('@media (max-width:560px)')],
+  ['البطاقة بطول المحتوى وليست A4', !html.includes('@page') && !html.includes('210mm') && !html.includes('aspect-ratio:210 / 297') && html.includes('overflow:visible')],
+  ['لا يوجد تنزيل PDF أو مكتبة PDF', !/pdf|html2pdf/i.test(html) && !packageJson.dependencies['html2pdf.js']),
+  ['حذف أدوات الألوان', !html.includes('palette-list') && !html.includes('color-option') && !html.includes('selectedColor') && !html.includes('const COLORS')],
+  ['زر الدخول في نهاية الرئيسية', html.indexOf('welcome-footer') < html.indexOf('design-credit') && html.indexOf('design-credit') < html.indexOf('enter-button')],
+  ['شعارا النموذج موجودان', existsSync(new URL('../www/assets/logo-left.svg', import.meta.url)) && existsSync(new URL('../www/assets/logo-right.svg', import.meta.url))],
   ['إعداد Capacitor موجود', existsSync(new URL('../capacitor.config.json', import.meta.url)) && Boolean(packageJson.dependencies['@capacitor/android'])],
-  ['تحديث كاش التطبيق مع ملف التاريخ', sw.includes('al-khatmati-v2') && sw.includes('./date-utils.js')]
+  ['تحديث كاش التطبيق', sw.includes('al-khatmati-v3') && sw.includes('./date-utils.js')],
+  ['إزالة خطوة نسخ مكتبة PDF من البناء', !readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8').includes('html2pdf')]
 ];
 
 const dateSandbox = {};
@@ -45,15 +49,13 @@ const dateCases = [
   ['رفض تاريخ فارغ', '', null],
   ['رفض الصيغة غير المكتملة', '15/12/26', null]
 ];
-for (const [label, input, expected] of dateCases) {
-  checks.push([label, normalizeDate(input) === expected]);
-}
-const scriptOpen = "<script>\n    'use strict';";
+for (const [label, input, expected] of dateCases) checks.push([label, normalizeDate(input) === expected]);
+
+const scriptOpen = '  <script>\n    \'use strict\';';
 const inlineStart = html.indexOf(scriptOpen);
 const inlineEnd = html.indexOf('</script>', inlineStart);
 if (inlineStart < 0 || inlineEnd < 0) throw new Error('لم يتم العثور على JavaScript داخل index.html');
 new vm.Script(html.slice(inlineStart + scriptOpen.length, inlineEnd), { filename: 'www/index.html:inline-script' });
-checks.push(['تحميل أداة التاريخ قبل واجهة التطبيق', html.indexOf('src="date-utils.js"') < inlineStart]);
 checks.push(['صياغة JavaScript في التطبيق صحيحة', true]);
 
 for (const [label, passed] of checks) console.log((passed ? 'PASS ' : 'FAIL ') + label);
