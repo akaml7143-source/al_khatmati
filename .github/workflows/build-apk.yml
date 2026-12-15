@@ -48,12 +48,12 @@ jobs:
         run: npx cap add android
       - name: Prefer Google-hosted Maven Central mirror
         run: python scripts/configure-gradle-mirror.py
-      - name: Verify and safely apply supplied Android launcher icon
-        run: python scripts/generate-android-icons.py
-      - name: Verify app source
-        run: npm test
       - name: Sync offline web app
         run: npx cap sync android
+      - name: Apply supplied ku.png directly to Android manifest and launcher resources
+        run: python scripts/generate-android-icons.py
+      - name: Verify app source and generated Android icon resources
+        run: npm test
       - name: Build debug APK
         working-directory: android
         run: |

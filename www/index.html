@@ -37,13 +37,22 @@
     button, input { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
     .app-shell { width: min(100%, 1004px); margin: 0 auto; padding: 12px; }
-    .welcome-screen { position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#171717; }
-    .welcome-hero { position:relative; width:100vw; height:100vh; height:100dvh; min-height:100svh; display:grid; place-items:center; overflow:hidden; background:#171717; }
-    .welcome-hero-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center center; }
-    .swipe-control { position:absolute; z-index:2; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(84vw,340px); height:60px; border:1px solid rgba(255,255,255,.72); border-radius:999px; background:rgba(4,78,59,.78); box-shadow:0 5px 20px rgba(0,0,0,.3); direction:ltr; touch-action:pan-y; overflow:hidden; }
-    .swipe-label { position:absolute; inset:0; display:grid; place-items:center; padding:0 58px; color:#fff; font-weight:900; font-size:15px; text-align:center; direction:rtl; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.5); }
-    .swipe-thumb { position:absolute; left:5px; top:5px; width:48px; height:48px; display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.9); border-radius:50%; color:#064e3b; background:#fff; font-size:27px; font-weight:900; cursor:grab; touch-action:none; user-select:none; }
+    .welcome-screen { position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#111a1e; }
+    .welcome-hero { position:relative; width:100vw; height:100vh; height:100dvh; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; overflow:hidden; background:#111a1e; }
+    .welcome-hero-image { display:block; flex:1 1 auto; min-height:0; width:100%; height:calc(100dvh - 94px); object-fit:contain; object-position:center top; background:#111a1e; }
+    .home-action-space { flex:0 0 94px; width:100%; display:grid; place-items:center; padding:0 12px max(8px,env(safe-area-inset-bottom)); background:#111a1e; }
+    .swipe-control { position:relative; width:min(86vw,360px); height:60px; border:1px solid rgba(255,255,255,.65); border-radius:999px; background:linear-gradient(135deg,#173a2d,#071e17); box-shadow:0 5px 20px rgba(0,0,0,.38),inset 0 0 0 1px rgba(224,190,103,.18); direction:ltr; touch-action:pan-y; overflow:hidden; }
+    .swipe-wave { position:absolute; inset:0 auto 0 0; width:0; border-radius:999px; pointer-events:none; background:linear-gradient(90deg,rgba(33,173,111,.16),rgba(219,190,105,.52),rgba(33,173,111,.22)); transition:width .05s linear; }
+    .swipe-wave::after { content:""; position:absolute; top:50%; right:0; width:72px; height:72px; border:2px solid rgba(255,255,255,.45); border-radius:50%; transform:translate(50%,-50%) scale(.4); opacity:0; }
+    .swipe-control.swiping .swipe-wave::after { animation:swipe-wave-pulse .65s ease-out infinite; }
+    @keyframes swipe-wave-pulse { 0% { transform:translate(50%,-50%) scale(.25); opacity:.8; } 100% { transform:translate(50%,-50%) scale(1.65); opacity:0; } }
+    .swipe-label { position:absolute; inset:0; display:grid; place-items:center; padding:0 62px; color:#fff; font-weight:900; font-size:15px; text-align:center; direction:rtl; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.55); }
+    .swipe-thumb { position:absolute; z-index:2; left:5px; top:5px; width:48px; height:48px; display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.92); border-radius:50%; color:#064e3b; background:linear-gradient(145deg,#fff,#e8dfc7); font-size:27px; font-weight:900; cursor:grab; touch-action:none; user-select:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }
     .swipe-thumb:active { cursor:grabbing; }
+    button.bottom-nav-btn, button.settings-menu-card, button.settings-action, button.settings-back { position:relative; overflow:hidden; isolation:isolate; }
+    button.bottom-nav-btn::after, button.settings-menu-card::after, button.settings-action::after, button.settings-back::after { content:""; position:absolute; left:var(--tap-x,50%); top:var(--tap-y,50%); width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.35); transform:translate(-50%,-50%) scale(0); opacity:0; pointer-events:none; }
+    button.bottom-nav-btn.tap-wave::after, button.settings-menu-card.tap-wave::after, button.settings-action.tap-wave::after, button.settings-back.tap-wave::after { animation:tap-wave .55s ease-out; }
+    @keyframes tap-wave { 0% { transform:translate(-50%,-50%) scale(0); opacity:.8; } 100% { transform:translate(-50%,-50%) scale(18); opacity:0; } }
     .welcome-card, .panel-card {
       background: linear-gradient(180deg, #fffdf9 0%, #fcfaf5 100%);
       border: 1.5px solid rgba(5,150,105,.25);
@@ -79,16 +88,20 @@
     .form-card { margin:12px 0 16px; }
     .form-row { flex-wrap:wrap; }
     .form-row .primary-btn { flex:0 0 100%; }
-    .bottom-nav { display:flex; direction:rtl; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 max(8px,env(safe-area-inset-bottom)); padding:10px; border:1px solid rgba(6,78,59,.15); border-radius:16px; background:rgba(255,253,249,.96); box-shadow:0 6px 18px rgba(6,78,59,.08); }
-    .bottom-nav-btn { flex:1; min-height:46px; border:1px solid rgba(6,78,59,.2); border-radius:12px; background:#eef6ef; color:var(--emerald-dark); font-weight:900; cursor:pointer; }
-    .bottom-nav-btn.settings { background:#f4eddd; color:#604714; }
-    .students-screen-content { padding-bottom:4px; }
+    .bottom-nav { position:fixed; z-index:50; left:0; right:0; bottom:0; width:min(100%,1004px); display:flex; direction:rtl; align-items:center; justify-content:space-between; gap:12px; margin:0 auto; padding:9px 12px max(9px,env(safe-area-inset-bottom)); border:1px solid rgba(213,180,105,.22); border-bottom:0; border-radius:18px 18px 0 0; background:rgba(8,24,19,.98); box-shadow:0 -8px 28px rgba(0,0,0,.24); backdrop-filter:blur(10px); }
+    .bottom-nav-btn { flex:1; min-height:48px; border:1px solid rgba(219,190,123,.35); border-radius:13px; background:linear-gradient(135deg,#183b2e,#0d271e); color:#fff; font-weight:900; cursor:pointer; }
+    .bottom-nav-btn.settings { background:linear-gradient(135deg,#344333,#1a2a22); color:#fff4d5; }
+    .students-screen-content { padding-bottom:94px; }
     .student-manage-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid rgba(6,78,59,.12); }
     .student-manage-row:last-child { border-bottom:0; }
     .student-manage-name { min-width:0; flex:1; overflow-wrap:anywhere; font-weight:800; }
     .student-manage-actions { display:flex; gap:6px; flex-shrink:0; }
     .student-manage-actions button { padding:7px 10px; border:1px solid rgba(6,78,59,.18); border-radius:10px; background:#edf6ef; color:#064e3b; font-weight:800; cursor:pointer; }
     .student-manage-actions .delete { background:#fff1f0; color:#a22626; border-color:#f0c5c2; }
+    .settings-screen { min-height:100dvh; padding-bottom:16px; }
+    .settings-screen-card { min-height:calc(100dvh - 16px); padding:22px; }
+    .settings-page-heading { display:flex; align-items:center; gap:14px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .settings-page-heading h2 { flex:1; margin:0; text-align:center; color:var(--emerald-dark); font-size:clamp(21px,4vw,27px); }
     .settings-menu { display:grid; gap:10px; margin-top:16px; }
     .settings-menu-card { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:15px; text-align:right; border:1px solid rgba(6,78,59,.18); border-radius:15px; background:#fcfaf5; color:var(--emerald-dark); cursor:pointer; box-shadow:0 5px 14px rgba(6,78,59,.06); }
     .settings-menu-card strong { display:block; font-size:16px; }
@@ -134,7 +147,7 @@
     .confirm-actions { display:none; gap:8px; margin-top:10px; }
     .confirm-actions.show { display:flex; }
     .certificate-screen { width:100%; }
-    .certificate-scroll { width:100%; display:block; overflow:visible; padding:2px 0 4px; }
+    .certificate-scroll { width:100%; display:block; overflow:visible; padding:2px 0 94px; }
     .certificate {
       width:100%; min-width:0; margin:0 auto; padding:12px 10px 16px;
       background:#fff; color:#111; border:1px solid #d4d0c8; border-radius:12px;
@@ -147,7 +160,10 @@
     .seal.right { width:90%; height:82px; }
     .certificate-titles { text-align:center; font-weight:900; line-height:1.75; font-size:clamp(12px,2.35vw,19px); }
     .certificate-titles div { white-space:normal; }
-    .student-meta { direction:rtl; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:12px 14px; min-height:62px; margin:12px 5px 16px; border:2px solid #555; border-radius:14px; font-size:clamp(11px,2.2vw,18px); font-weight:900; }
+    .student-meta { position:relative; direction:rtl; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:15px 18px; min-height:68px; margin:12px 5px 16px; border:4px double #b58a37; border-radius:17px; background:linear-gradient(135deg,#fffdf5,#f5ead0 50%,#fffdf5); color:#183b2e; box-shadow:inset 0 0 0 3px rgba(181,138,55,.12),0 5px 13px rgba(72,49,14,.10); font-size:clamp(11px,2.2vw,18px); font-weight:900; }
+    .student-meta::before,.student-meta::after { content:"۞"; position:absolute; top:-12px; padding:0 5px; background:#fffaf0; color:#a67b2c; font-size:18px; line-height:1; }
+    .student-meta::before { right:18px; }
+    .student-meta::after { left:18px; }
     .meta-name { min-width:0; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .meta-date { min-width:0; text-align:left; white-space:nowrap; }
     .pages-grid { display:grid; direction:rtl; grid-template-columns:repeat(auto-fill,minmax(clamp(37px,5.2vw,54px),1fr)); gap:clamp(5px,1.1vw,11px); padding:2px 3px 6px; width:100%; }
@@ -187,6 +203,8 @@
     .settings-status.unlocked { color:#047857 !important; }
     body.dark-mode { color:#edf2ee; background-color:#151c19; background-image:radial-gradient(circle at 12% 10%,rgba(5,150,105,.12),transparent 42%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px); }
     body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .settings-section, body.dark-mode .settings-menu-card, body.dark-mode .edit-name-card, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
+    body.dark-mode .student-meta { background:linear-gradient(135deg,#263a30,#1b2b23 50%,#263a30); color:#f6e5b5; border-color:#b58a37; }
+    body.dark-mode .student-meta::before, body.dark-mode .student-meta::after { background:#263a30; color:#e0bd73; }
     body.dark-mode .panel-heading h2, body.dark-mode .form-card label, body.dark-mode .list-toolbar strong, body.dark-mode .settings-heading h3, body.dark-mode .settings-section h4 { color:#c8ead5; }
     body.dark-mode .subtle, body.dark-mode .settings-section p { color:#b5c2ba; }
     body.dark-mode .student-name { color:#edf2ee; }
@@ -218,11 +236,17 @@
     @media (max-width:560px) {
       .app-shell { padding: 10px 8px; }
       .welcome-screen, .welcome-hero { width:100vw; min-height:100svh; }
+      .welcome-hero-image { height:calc(100dvh - 94px); }
+      .home-action-space { flex-basis:94px; }
       .panel-card { padding:16px; border-radius:21px; }
       .form-row { flex-direction:column; }
       .form-row .primary-btn { width:100%; flex-basis:auto; }
-      .bottom-nav { position:sticky; bottom:0; margin-bottom:0; }
+      .bottom-nav { position:fixed; bottom:0; margin:0 auto; }
+      .students-screen-content { padding-bottom:94px; }
+      .certificate-scroll { padding-bottom:94px; }
       .settings-card { max-height:calc(100dvh - 24px); padding:16px; }
+      .settings-screen-card { padding:16px; }
+      .student-meta { padding:12px 10px; }
     }
   </style>
 </head>
@@ -231,9 +255,12 @@
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
         <img class="welcome-hero-image" src="assets/kam.jpg" alt="الصفحة الرئيسية للختمة القرآنية">
-        <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب إلى اليمين للدخول">
-          <span class="swipe-label">اسحب إلى اليمين للدخول</span>
-          <button id="enter-button" class="swipe-thumb" type="button" aria-label="اسحب إلى اليمين للدخول">➜</button>
+        <div class="home-action-space">
+          <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب إلى اليمين للدخول">
+            <div id="swipe-wave" class="swipe-wave" aria-hidden="true"></div>
+            <span class="swipe-label">اسحب إلى اليمين للدخول</span>
+            <button id="enter-button" class="swipe-thumb" type="button" aria-label="اسحب إلى اليمين للدخول">➜</button>
+          </div>
         </div>
       </div>
     </section>
@@ -280,67 +307,66 @@
         <button class="bottom-nav-btn settings" type="button" data-open-settings>الإعدادات</button>
       </nav>
     </section>
-  </main>
+    <section id="settings-screen" class="screen settings-screen" aria-labelledby="settings-title">
+      <div class="panel-card settings-screen-card">
+        <header class="settings-page-heading">
+          <button id="close-settings" class="settings-back" type="button">رجوع</button>
+          <h2 id="settings-title">إعدادات التطبيق</h2>
+        </header>
 
-  <div id="settings-modal" class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div class="settings-card">
-      <div class="settings-heading">
-        <h3 id="settings-title">إعدادات التطبيق</h3>
-        <button id="close-settings" class="settings-close" type="button" aria-label="إغلاق الإعدادات">×</button>
-      </div>
-
-      <div id="settings-home" class="settings-menu">
-        <button class="settings-menu-card" type="button" data-settings-panel="coloring">
-          <span><strong>رمز تلوين الختمة</strong><small>فتح أو قفل تلوين صفحات الختمة</small></span><span class="arrow">‹</span>
-        </button>
-        <button class="settings-menu-card" type="button" data-settings-panel="theme">
-          <span><strong>الأوضاع</strong><small>اختيار الوضع الفاتح أو الداكن</small></span><span class="arrow">‹</span>
-        </button>
-        <button class="settings-menu-card" type="button" data-settings-panel="manage">
-          <span><strong>تعديل الأسماء</strong><small>تعديل أسماء الطلاب أو حذفها</small></span><span class="arrow">‹</span>
-        </button>
-        <button class="settings-menu-card" type="button" data-settings-panel="about">
-          <span><strong>حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span>
-        </button>
-      </div>
-
-      <section id="settings-detail-coloring" class="settings-detail" hidden>
-        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-        <h4 class="settings-detail-title">رمز تلوين الختمة</h4>
-        <p>أدخل الرمز ١٩٩١ لفتح إمكانية تحويل قلوب الصفحات إلى اللون الأحمر. يقتصر هذا الرمز على التلوين ولا يُستخدم لتسجيل الطلاب أو تعديل أسمائهم.</p>
-        <p id="coloring-status" class="settings-status">التلوين مقفل. أدخل الرمز لفتحه.</p>
-        <button id="unlock-coloring" class="settings-action" type="button">إدخال رمز التلوين</button>
-        <button id="lock-coloring" class="settings-action secondary" type="button" hidden>قفل التلوين</button>
-      </section>
-
-      <section id="settings-detail-theme" class="settings-detail" hidden>
-        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-        <h4 class="settings-detail-title">الأوضاع</h4>
-        <p>اختر المظهر المناسب لك. سيبقى اختيارك محفوظاً عند إعادة فتح التطبيق.</p>
-        <button id="theme-toggle" class="settings-action" type="button">تفعيل الوضع الداكن</button>
-      </section>
-
-      <section id="settings-detail-manage" class="settings-detail" hidden>
-        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-        <h4 class="settings-detail-title">تعديل الأسماء</h4>
-        <p>يتطلب تعديل أسماء الطلاب أو حذفها إدخال الرمز ١٩٩١.</p>
-        <p id="manage-status" class="settings-status">إدارة الأسماء مقفلة.</p>
-        <button id="unlock-manage-students" class="settings-action" type="button">إدخال رمز الإدارة</button>
-        <button id="lock-manage-students" class="settings-action secondary" type="button" hidden>قفل إدارة الأسماء</button>
-        <div id="manage-students-content" class="manage-students-content" hidden>
-          <div id="manage-students-list"></div>
-          <button id="clear-all-managed" class="danger-btn" type="button" style="width:100%;margin-top:14px">حذف جميع الأسماء والختمات</button>
+        <div id="settings-home" class="settings-menu">
+          <button class="settings-menu-card" type="button" data-settings-panel="theme">
+            <span><strong>١. الأوضاع</strong><small>اختيار الوضع الفاتح أو الداكن</small></span><span class="arrow">‹</span>
+          </button>
+          <button class="settings-menu-card" type="button" data-settings-panel="coloring">
+            <span><strong>٢. رمز التلوين</strong><small>فتح أو قفل تلوين صفحات الختمة</small></span><span class="arrow">‹</span>
+          </button>
+          <button class="settings-menu-card" type="button" data-settings-panel="manage">
+            <span><strong>٣. تعديل الأسماء</strong><small>تعديل أسماء الطلاب أو حذفها</small></span><span class="arrow">‹</span>
+          </button>
+          <button class="settings-menu-card" type="button" data-settings-panel="about">
+            <span><strong>٤. حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span>
+          </button>
         </div>
-      </section>
 
-      <section id="settings-detail-about" class="settings-detail" hidden>
-        <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-        <h4 class="settings-detail-title">حول التطبيق</h4>
-        <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
-        <p><strong>تصميم: كامل الكميتي</strong></p>
-      </section>
-    </div>
-  </div>
+        <section id="settings-detail-theme" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">١. الأوضاع</h3>
+          <p>اختر المظهر المناسب لك. سيبقى اختيارك محفوظاً عند إعادة فتح التطبيق.</p>
+          <button id="theme-toggle" class="settings-action" type="button">تفعيل الوضع الداكن</button>
+        </section>
+
+        <section id="settings-detail-coloring" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">٢. رمز التلوين</h3>
+          <p>أدخل الرمز ١٩٩١ لفتح إمكانية تحويل قلوب الصفحات إلى اللون الأحمر. يقتصر هذا الرمز على التلوين ولا يُستخدم لتسجيل الطلاب أو تعديل أسمائهم.</p>
+          <p id="coloring-status" class="settings-status">التلوين مقفل. أدخل الرمز لفتحه.</p>
+          <button id="unlock-coloring" class="settings-action" type="button">إدخال رمز التلوين</button>
+          <button id="lock-coloring" class="settings-action secondary" type="button" hidden>قفل التلوين</button>
+        </section>
+
+        <section id="settings-detail-manage" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">٣. تعديل الأسماء</h3>
+          <p>يتطلب تعديل أسماء الطلاب أو حذفها إدخال الرمز ١٩٩١.</p>
+          <p id="manage-status" class="settings-status">إدارة الأسماء مقفلة.</p>
+          <button id="unlock-manage-students" class="settings-action" type="button">إدخال رمز الإدارة</button>
+          <button id="lock-manage-students" class="settings-action secondary" type="button" hidden>قفل إدارة الأسماء</button>
+          <div id="manage-students-content" class="manage-students-content" hidden>
+            <div id="manage-students-list"></div>
+            <button id="clear-all-managed" class="danger-btn" type="button" style="width:100%;margin-top:14px">حذف جميع الأسماء والختمات</button>
+          </div>
+        </section>
+
+        <section id="settings-detail-about" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">٤. حول التطبيق</h3>
+          <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
+          <p><strong>تصميم: كامل الكميتي</strong></p>
+        </section>
+      </div>
+    </section>
+  </main>
 
   <div id="edit-name-modal" class="edit-name-modal" role="dialog" aria-modal="true" aria-labelledby="edit-name-title">
     <form id="edit-name-form" class="edit-name-card">
@@ -388,8 +414,14 @@
       ? crypto.randomUUID()
       : String(Date.now()) + '_' + Math.random().toString(36).slice(2, 10);
 
+    let activeScreenId = 'welcome-screen';
+    let previousScreenId = 'students-screen';
+
     function showScreen(id) {
       for (const screenId of screens) $(screenId).classList.toggle('active', screenId === id);
+      const extraScreen = $('settings-screen');
+      if (extraScreen) extraScreen.classList.toggle('active', id === 'settings-screen');
+      activeScreenId = id;
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
@@ -650,18 +682,19 @@
     }
 
     function openSettings() {
-      $('settings-modal').classList.add('show');
+      previousScreenId = activeScreenId === 'settings-screen' ? previousScreenId : activeScreenId;
       showSettingsPanel('home');
       updateColoringSettings();
       updateManageStudentsSettings();
       applyTheme();
+      showScreen('settings-screen');
     }
 
     function closeSettings() {
-      $('settings-modal').classList.remove('show');
       manageStudentsUnlocked = false;
       showSettingsPanel('home');
       updateManageStudentsSettings();
+      showScreen(previousScreenId || 'students-screen');
     }
 
     function showSettingsPanel(panel) {
@@ -829,13 +862,23 @@
 
     const swipeControl = $('swipe-control');
     const swipeHandle = $('enter-button');
+    const swipeWave = $('swipe-wave');
     let swipePointerId = null;
     let swipeStartX = 0;
     let swipeDistance = 0;
+    let lastSwipeHapticStep = 0;
+
+    function vibrate(pattern) {
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (error) { /* haptics are optional */ }
+    }
 
     function resetSwipe() {
       swipeDistance = 0;
+      lastSwipeHapticStep = 0;
       swipeHandle.style.transform = 'translateX(0)';
+      swipeControl.classList.remove('swiping');
+      swipeControl.style.setProperty('--swipe-progress','0');
+      swipeWave.style.width = '0';
     }
 
     function finishSwipe() {
@@ -843,9 +886,13 @@
       const completed = maxDistance > 0 && swipeDistance >= maxDistance * 0.78;
       swipePointerId = null;
       if (completed) {
+        vibrate([24,35,28]);
+        swipeControl.classList.add('swiping');
+        swipeWave.style.width = '100%';
         resetSwipe();
         showScreen('students-screen');
       } else {
+        vibrate(12);
         resetSwipe();
       }
     }
@@ -855,13 +902,23 @@
       swipePointerId = event.pointerId;
       swipeStartX = event.clientX;
       swipeDistance = 0;
+      lastSwipeHapticStep = 0;
+      swipeControl.classList.add('swiping');
+      vibrate(18);
       swipeHandle.setPointerCapture(event.pointerId);
     });
     swipeHandle.addEventListener('pointermove', (event) => {
       if (swipePointerId !== event.pointerId) return;
       const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
       swipeDistance = Math.max(0, Math.min(maxDistance, event.clientX - swipeStartX));
+      const progress = maxDistance ? swipeDistance / maxDistance : 0;
       swipeHandle.style.transform = 'translateX(' + swipeDistance + 'px)';
+      swipeWave.style.width = Math.round(progress * 100) + '%';
+      const hapticStep = Math.floor(progress * 4);
+      if (hapticStep > lastSwipeHapticStep) {
+        lastSwipeHapticStep = hapticStep;
+        vibrate(8);
+      }
     });
     swipeHandle.addEventListener('pointerup', (event) => {
       if (swipePointerId === event.pointerId) finishSwipe();
@@ -872,6 +929,19 @@
         event.preventDefault();
         showScreen('students-screen');
       }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      const button = event.target.closest('.bottom-nav-btn, .settings-menu-card, .settings-action, .settings-back');
+      if (!button) return;
+      vibrate(16);
+      const rect = button.getBoundingClientRect();
+      button.style.setProperty('--tap-x', Math.max(0, Math.min(rect.width, event.clientX - rect.left)) + 'px');
+      button.style.setProperty('--tap-y', Math.max(0, Math.min(rect.height, event.clientY - rect.top)) + 'px');
+      button.classList.remove('tap-wave');
+      void button.offsetWidth;
+      button.classList.add('tap-wave');
+      window.setTimeout(() => button.classList.remove('tap-wave'), 600);
     });
 
     $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); });
@@ -901,7 +971,6 @@
 
     document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
     $('close-settings').addEventListener('click', closeSettings);
-    $('settings-modal').addEventListener('click', (event) => { if (event.target === $('settings-modal')) closeSettings(); });
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => showSettingsPanel(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     $('unlock-coloring').addEventListener('click', () => requestPin('coloring'));
