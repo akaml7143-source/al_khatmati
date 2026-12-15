@@ -6,7 +6,7 @@ const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.me
 const checks = [
   ['شاشة قائمة الطلاب', html.includes('id="students-screen"')],
   ['حفظ محلي على الجهاز', html.includes('localStorage') && html.includes('khatma_students_cards_v1')],
-  ['لا يوجد حد عددي لإضافة الطلاب', !/students\\.length\\s*[<>]=?\\s*\\d+/.test(html)],
+  ['لا يوجد حد عددي لإضافة الطلاب', !html.includes('students.length >') && !html.includes('students.length >=')],
   ['بطاقة مستقلة لكل طالب', html.includes('function openStudent') && html.includes('completedColors')],
   ['جدول 604 صفحة', html.includes('const TOTAL_PAGES = 604')],
   ['توزيع 594 صفحة في 22 عموداً', html.includes('repeat(22,minmax(0,1fr))') && html.includes('page <= 594')],
@@ -24,8 +24,10 @@ const checks = [
   ['ملف مكتبة PDF مضمّن للبناء دون اتصال', existsSync(new URL('../www/vendor/html2pdf.bundle.min.js', import.meta.url))],
   ['إعداد Capacitor موجود', existsSync(new URL('../capacitor.config.json', import.meta.url)) && Boolean(packageJson.dependencies['@capacitor/android'])]
 ];
-const inlineScript = html.match(/<script>([\\s\\S]*?)<\\/script>/i)?.[1];
-if (!inlineScript) throw new Error('لم يتم العثور على JavaScript داخل index.html');
+const scriptStart = html.indexOf('<script>');
+const scriptEnd = html.indexOf('</script>', scriptStart);
+if (scriptStart < 0 || scriptEnd < 0) throw new Error('لم يتم العثور على JavaScript داخل index.html');
+const inlineScript = html.slice(scriptStart + '<script>'.length, scriptEnd);
 new vm.Script(inlineScript, { filename: 'www/index.html:inline-script' });
 checks.push(['صياغة JavaScript صحيحة', true]);
 for (const [label, passed] of checks) console.log((passed ? 'PASS ' : 'FAIL ') + label);
