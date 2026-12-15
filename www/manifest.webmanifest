@@ -1,0 +1,10 @@
+{
+  "name": "الختمة القرآنية الفردية لكل طالب",
+  "short_name": "الختمة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e7",
+  "theme_color": "#f7f2e7"
+}
