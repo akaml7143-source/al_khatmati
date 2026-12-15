@@ -413,7 +413,7 @@
         status: 'بانتظار البدء',
         createdAt: new Date().toISOString(),
         dateOfRegistration: normalizedDate,
-        completedColors: {}
+        completedPages: []
       };
       students.push(student);
       if (!saveStudents()) {
@@ -511,17 +511,6 @@
     }
 
     function buildPageGrid() {
-      const mainGrid = $('pages-grid');
-      const lastGrid = $('last-pages');
-      mainGrid.replaceChildren();
-      lastGrid.replaceChildren();
-      for (let page = 1; page <= TOTAL_PAGES; page += 1) {
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'page-cell';
-        cell.dataset.page = String(page);
-        cell.textContent = arabicDigits(page);
-       function buildPageGrid() {
       const grid = $('pages-grid');
       grid.replaceChildren();
       for (let page = 1; page <= TOTAL_PAGES; page += 1) {
