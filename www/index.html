@@ -94,34 +94,41 @@
     .certificate-screen { width:100%; }
     .certificate-toolbar { display:flex; justify-content:space-between; align-items:center; margin:0 auto 9px; gap:9px; }
     .certificate-toolbar .secondary-btn { background:#fffdf9; }
-    .certificate-scroll { width:100%; display:flex; justify-content:center; padding:2px 0 10px; }
+    .certificate-scroll { width:100%; display:block; overflow:visible; padding:2px 0 14px; }
     .certificate {
-      width:min(100%,794px); aspect-ratio:210 / 297; min-width:0; margin:0 auto; padding:1.3%;
-      background:#fff; color:#111; border:1px solid #d4d0c8; box-shadow:0 10px 28px rgba(31,41,55,.1);
-      display:flex; flex-direction:column; overflow:hidden;
+      width:100%; min-width:0; margin:0 auto; padding:12px 10px 16px;
+      background:#fff; color:#111; border:1px solid #d4d0c8; border-radius:12px;
+      box-shadow:0 10px 28px rgba(31,41,55,.1); display:block; overflow:visible;
     }
-    .certificate-header { direction:ltr; height:15%; flex:0 0 15%; min-height:0; position:relative; display:grid; grid-template-columns:12% 1fr 12%; align-items:center; gap:2%; padding:1% 2%; border:2px solid #555; border-radius:10px; }
+    .certificate-header { direction:ltr; min-height:100px; position:relative; display:grid; grid-template-columns:minmax(48px,12%) 1fr minmax(48px,12%); align-items:center; gap:2%; padding:8px 2%; border:2px solid #555; border-radius:10px; }
     .certificate-header::before { content:""; position:absolute; width:7px; top:5px; bottom:5px; right:-8px; border:2px solid #555; border-radius:9px; background:#fff; }
     .certificate-header::after { content:""; position:absolute; width:7px; top:5px; bottom:5px; left:-8px; border:2px solid #555; border-radius:9px; background:#fff; }
-    .seal { width:90%; height:90%; object-fit:contain; justify-self:center; }
-    .seal.right { width:90%; height:90%; }
-    .certificate-titles { text-align:center; font-weight:900; line-height:1.75; font-size:clamp(10px,2.35vw,19px); }
-    .certificate-titles div { white-space:nowrap; }
-    .student-meta { display:flex; justify-content:space-between; align-items:center; gap:7px; padding:1.5% 2%; height:9%; flex:0 0 9%; min-height:0; margin:1.5% .5% 2%; border:2px solid #555; border-radius:14px; font-size:clamp(10px,2.2vw,18px); font-weight:900; }
+    .seal { width:90%; max-width:76px; height:82px; object-fit:contain; justify-self:center; }
+    .seal.right { width:90%; height:82px; }
+    .certificate-titles { text-align:center; font-weight:900; line-height:1.75; font-size:clamp(12px,2.35vw,19px); }
+    .certificate-titles div { white-space:normal; }
+    .student-meta { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:7px 16px; padding:12px 14px; min-height:62px; margin:12px 5px 16px; border:2px solid #555; border-radius:14px; font-size:clamp(13px,2.2vw,18px); font-weight:900; }
     .meta-name { min-width:0; text-align:right; overflow-wrap:anywhere; }
     .meta-date { flex:0 0 auto; text-align:left; white-space:nowrap; }
-    .pages-grid { display:grid; direction:rtl; grid-template-columns:repeat(22,minmax(0,1fr)); grid-template-rows:repeat(27,minmax(0,1fr)); column-gap:clamp(1px,.55vw,6px); row-gap:clamp(1px,.45vw,5px); padding:0 .5%; flex:1; min-height:0; }
-    .page-cell { width:100%; height:auto; max-height:100%; aspect-ratio:1; min-width:0; justify-self:center; align-self:center; display:flex; align-items:center; justify-content:center; border:1.25px solid #282828; border-radius:50%; background:#fff; color:#111; font-family:"Noto Naskh Arabic", Tahoma, serif; font-size:clamp(6px,1.05vw,12px); line-height:1; font-weight:800; padding:0; cursor:pointer; }
-    .page-cell.completed { background:var(--page-color,#087b55); border-color:var(--page-color,#075c42); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24); }
-    .last-pages { display:grid; direction:rtl; grid-template-columns:repeat(10,minmax(0,1fr)); gap:clamp(1px,.55vw,6px); width:45.5%; height:3.8%; flex:0 0 3.8%; margin:1% auto 0; padding:0 .5%; }
-    .certificate-help { text-align:center; color:#777; font-size:clamp(7px,1vw,11px); margin:1% 0 0; }
-    .palette-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:0 auto 9px; max-width:794px; }
-    .palette-list { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .color-option { display:inline-flex; align-items:center; gap:5px; border:1px solid #cfc8b7; border-radius:999px; padding:6px 9px; color:#333; background:#fff; cursor:pointer; font-size:12px; font-weight:800; }
-    .color-option .swatch { display:inline-block; width:13px; height:13px; border-radius:50%; background:var(--swatch); border:1px solid rgba(0,0,0,.17); }
-    .color-option.active { outline:2px solid var(--emerald); outline-offset:1px; border-color:var(--emerald); }
-    .pdf-btn { white-space:nowrap; padding:8px 12px; color:#fff; background:#075f46; border:1px solid #c79a36; border-radius:12px; font-weight:800; cursor:pointer; }
+    .pages-grid { display:grid; direction:rtl; grid-template-columns:repeat(auto-fill,minmax(clamp(37px,5.2vw,54px),1fr)); gap:clamp(5px,1.1vw,11px); padding:2px 3px 6px; width:100%; }
+    .page-cell { position:relative; display:grid; place-items:center; min-width:0; width:100%; aspect-ratio:1 / 1.08; border:0; border-radius:0; background:transparent; color:#222; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .heart-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .heart-shape path { fill:#fff; stroke:#555; stroke-width:3.2; stroke-linejoin:round; transition:fill .14s ease,stroke .14s ease; }
+    .page-number { position:relative; z-index:1; font-size:clamp(9px,1.35vw,13px); line-height:1; font-weight:900; color:#222; pointer-events:none; }
+    .page-cell.completed .heart-shape path { fill:#e53935; stroke:#b42318; }
+    .page-cell.completed .page-number { color:#fff; }
+    .page-cell:focus-visible { outline:2px solid #b42318; outline-offset:2px; border-radius:8px; }
+    .certificate-help { text-align:center; color:#777; font-size:12px; margin:12px 0 0; }
     .design-credit { margin:7px 0 0; text-align:center; color:#777; font-size:10px; font-weight:600; }
+    @media (max-width:560px) {
+      .certificate { padding:9px 7px 12px; }
+      .certificate-header { min-height:86px; grid-template-columns:44px minmax(0,1fr) 44px; gap:5px; padding-inline:7px; }
+      .seal,.seal.right { width:44px; height:58px; }
+      .certificate-titles { font-size:clamp(11px,3.15vw,15px); line-height:1.8; }
+      .student-meta { padding:9px 10px; margin:9px 2px 12px; font-size:clamp(12px,3.3vw,15px); }
+      .pages-grid { grid-template-columns:repeat(auto-fill,minmax(36px,1fr)); gap:5px; }
+      .page-number { font-size:10px; }
+    }
     .pin-modal { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,23,42,.48); }
     .pin-modal.show { display:flex; }
     .pin-card { width:min(100%,360px); padding:21px; border-radius:20px; border:1px solid rgba(202,138,4,.5); background:#fffdf8; box-shadow:0 20px 55px rgba(0,0,0,.2); }
@@ -141,22 +148,6 @@
       .form-row .primary-btn { width:100%; }
       .panel-heading { align-items:flex-start; }
       .certificate-toolbar .subtle { font-size:11px; }
-    }
-    @media print {
-      @page { size:A4 portrait; margin:0; }
-      html, body { width:210mm; height:297mm; padding:0; margin:0; background:#fff; }
-      body * { visibility:hidden !important; }
-      #certificate, #certificate * { visibility:visible !important; }
-      #certificate { position:absolute; inset:0 auto auto 0; width:210mm; height:297mm; }
-      .certificate-toolbar, .palette-tools, .certificate-help { display:none !important; }
-      .certificate-scroll { display:block; overflow:visible; padding:0; }
-      .certificate { width:210mm; height:297mm; max-width:none; min-width:0; aspect-ratio:auto; box-shadow:none; border:0; padding:4mm; }
-      .certificate-header { height:28mm; flex:0 0 28mm; min-height:0; }
-      .student-meta { height:16mm; flex:0 0 16mm; min-height:0; margin:3mm 1mm; padding:2mm 4mm; font-size:12pt; }
-      .pages-grid { column-gap:1.1mm; row-gap:1mm; padding:0 1mm; }
-      .page-cell { width:100%; max-height:100%; font-size:7pt; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      .last-pages { gap:1.1mm; height:8mm; flex:0 0 8mm; margin:1.5mm auto 0; }
-      .page-cell.completed { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     }
   </style>
 </head>
@@ -209,18 +200,7 @@
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
       <div class="certificate-toolbar">
         <button id="back-students" class="secondary-btn" type="button">→ العودة إلى أسماء الطلاب</button>
-        <span class="subtle">اختر لوناً ثم اضغط على الصفحة لتلوينها</span>
-      </div>
-      <div class="palette-tools">
-        <div id="palette-list" class="palette-list" aria-label="ألوان تمييز الصفحات">
-          <button class="color-option active" type="button" data-color="#087b55" style="--swatch:#087b55" aria-pressed="true"><span class="swatch"></span>أخضر</button>
-          <button class="color-option" type="button" data-color="#2563eb" style="--swatch:#2563eb" aria-pressed="false"><span class="swatch"></span>أزرق</button>
-          <button class="color-option" type="button" data-color="#dc2626" style="--swatch:#dc2626" aria-pressed="false"><span class="swatch"></span>أحمر</button>
-          <button class="color-option" type="button" data-color="#7c3aed" style="--swatch:#7c3aed" aria-pressed="false"><span class="swatch"></span>بنفسجي</button>
-          <button class="color-option" type="button" data-color="#ea580c" style="--swatch:#ea580c" aria-pressed="false"><span class="swatch"></span>برتقالي</button>
-          <button class="color-option" type="button" data-color="#0891b2" style="--swatch:#0891b2" aria-pressed="false"><span class="swatch"></span>فيروزي</button>
-        </div>
-        <button id="download-pdf" class="pdf-btn" type="button">تنزيل الملف PDF</button>
+        <span class="subtle">اضغط على القلب عند إتمام الصفحة ليتحول إلى الأحمر</span>
       </div>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
@@ -237,9 +217,8 @@
             <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
             <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
           </div>
-          <div id="pages-grid" class="pages-grid" aria-label="الصفحات من ١ إلى ٥٩٤"></div>
-          <div id="last-pages" class="last-pages" aria-label="الصفحات من ٥٩٥ إلى ٦٠٤"></div>
-          <p class="certificate-help">يمكن تحديد الصفحة عند إتمامها، وسيُحفظ التقدم لهذا الطالب على هذا الجهاز.</p>
+          <div id="pages-grid" class="pages-grid" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
+          <p class="certificate-help">القلب الأبيض يعني أن الصفحة لم تُنجز، والقلب الأحمر يعني إتمامها. اضغط مرة أخرى لإلغاء الإنجاز.</p>
         </article>
       </div>
     </section>
@@ -259,25 +238,15 @@
   </div>
 
   <script src="date-utils.js"></script>
-  <script src="vendor/html2pdf.bundle.min.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
     const TOTAL_PAGES = 604;
     const ADMIN_PIN = '1991';
-    const COLORS = [
-      { value:'#087b55', label:'أخضر' },
-      { value:'#2563eb', label:'أزرق' },
-      { value:'#dc2626', label:'أحمر' },
-      { value:'#7c3aed', label:'بنفسجي' },
-      { value:'#ea580c', label:'برتقالي' },
-      { value:'#0891b2', label:'فيروزي' }
-    ];
     let students = [];
     let activeStudentId = null;
     let pendingClearAll = false;
     let pendingPinAction = null;
-    let selectedColor = COLORS[0].value;
 
     const $ = (id) => document.getElementById(id);
     const screens = ['welcome-screen', 'students-screen', 'certificate-screen'];
@@ -312,35 +281,32 @@
       const name = typeof item.name === 'string' ? item.name.trim() : '';
       if (!name) return null;
       const createdAt = typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt)) ? item.createdAt : new Date().toISOString();
-      const completedColors = {};
+      const dateOfRegistration = normalizeDateInput(item.dateOfRegistration) || normalizeDateInput(createdAt.slice(0, 10)) || todayLocalIso();
+      const pages = new Set();
+      // Preserve completed pages stored by earlier builds, including the previous multi-color format.
       if (item.completedColors && typeof item.completedColors === 'object' && !Array.isArray(item.completedColors)) {
-        for (const [page, color] of Object.entries(item.completedColors)) {
+        for (const page of Object.keys(item.completedColors)) {
           const number = Number(page);
-          if (Number.isInteger(number) && number >= 1 && number <= TOTAL_PAGES && COLORS.some((entry) => entry.value === color)) {
-            completedColors[number] = color;
-          }
+          if (Number.isInteger(number) && number >= 1 && number <= TOTAL_PAGES) pages.add(number);
         }
       }
-      // Preserve page checkmarks from the first release, assigning them the original green.
       if (Array.isArray(item.completedPages)) {
         for (const rawPage of item.completedPages) {
           const page = Number(rawPage);
-          if (Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES && !completedColors[page]) completedColors[page] = COLORS[0].value;
+          if (Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES) pages.add(page);
         }
       }
-      const legacyDate = createdAt.slice(0, 10);
-      const dateOfRegistration = normalizeDateInput(item.dateOfRegistration) || normalizeDateInput(legacyDate) || todayLocalIso();
       return {
         id: typeof item.id === 'string' && item.id ? item.id : createId(),
         name,
         status: typeof item.status === 'string' ? item.status : 'بانتظار البدء',
         createdAt,
         dateOfRegistration,
-        completedColors
+        completedPages: [...pages].sort((a, b) => a - b)
       };
     }
 
-    function loadStudents() {
+        function loadStudents() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
@@ -544,20 +510,6 @@
       return arabicDigits(day) + ' . ' + arabicDigits(month) + ' . ' + arabicDigits(year);
     }
 
-    function renderPalette() {
-      document.querySelectorAll('.color-option').forEach((button) => {
-        const active = button.dataset.color === selectedColor;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    function selectColor(color) {
-      if (!COLORS.some((entry) => entry.value === color)) return;
-      selectedColor = color;
-      renderPalette();
-    }
-
     function buildPageGrid() {
       const mainGrid = $('pages-grid');
       const lastGrid = $('last-pages');
@@ -569,14 +521,35 @@
         cell.className = 'page-cell';
         cell.dataset.page = String(page);
         cell.textContent = arabicDigits(page);
-        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page));
+       function buildPageGrid() {
+      const grid = $('pages-grid');
+      grid.replaceChildren();
+      for (let page = 1; page <= TOTAL_PAGES; page += 1) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'page-cell';
+        cell.dataset.page = String(page);
+        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير منجزة');
         cell.setAttribute('aria-pressed', 'false');
+
+        const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        heart.setAttribute('viewBox', '0 0 100 92');
+        heart.setAttribute('aria-hidden', 'true');
+        heart.classList.add('heart-shape');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M50 88 C43 81 7 53 7 29 C7 13 18 5 31 5 C41 5 47 11 50 21 C54 11 60 5 70 5 C83 5 94 13 94 29 C94 53 57 81 50 88 Z');
+        heart.append(path);
+
+        const number = document.createElement('span');
+        number.className = 'page-number';
+        number.textContent = arabicDigits(page);
+        cell.append(heart, number);
         cell.addEventListener('click', () => togglePage(page));
-        (page <= 594 ? mainGrid : lastGrid).append(cell);
+        grid.append(cell);
       }
     }
 
-    function openStudent(id) {
+        function openStudent(id) {
       const student = students.find((item) => item.id === id);
       if (!student) return;
       activeStudentId = id;
@@ -587,74 +560,34 @@
     }
 
     function updatePageStates(student) {
-      const colors = student.completedColors || {};
+      const completed = new Set(student.completedPages || []);
       document.querySelectorAll('.page-cell').forEach((cell) => {
-        const color = colors[Number(cell.dataset.page)] || '';
-        cell.classList.toggle('completed', Boolean(color));
-        if (color) cell.style.setProperty('--page-color', color);
-        else cell.style.removeProperty('--page-color');
-        cell.setAttribute('aria-pressed', String(Boolean(color)));
-        const label = COLORS.find((entry) => entry.value === color)?.label;
-        cell.title = color ? 'صفحة ملوّنة باللون ' + label + ' - اضغط لإلغاء التلوين أو تغيير اللون' : 'اضغط لتلوين الصفحة باللون المختار';
+        const isDone = completed.has(Number(cell.dataset.page));
+        cell.classList.toggle('completed', isDone);
+        cell.setAttribute('aria-pressed', String(isDone));
+        const pageLabel = arabicDigits(Number(cell.dataset.page));
+        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة' : ' - غير منجزة'));
+        cell.title = isDone ? 'الصفحة منجزة - اضغط لإرجاع القلب إلى الأبيض' : 'اضغط لتحويل القلب إلى الأحمر';
       });
     }
 
     function togglePage(page) {
       const student = students.find((item) => item.id === activeStudentId);
       if (!student) return;
-      const before = { ...(student.completedColors || {}) };
-      const next = { ...before };
-      if (next[page] === selectedColor) delete next[page];
-      else next[page] = selectedColor;
-      student.completedColors = next;
+      const before = [...(student.completedPages || [])];
+      const next = new Set(before);
+      if (next.has(page)) next.delete(page);
+      else next.add(page);
+      student.completedPages = [...next].sort((a, b) => a - b);
       if (!saveStudents()) {
-        student.completedColors = before;
+        student.completedPages = before;
         updatePageStates(student);
         return;
       }
       updatePageStates(student);
     }
 
-    async function downloadCertificatePdf() {
-      if (typeof window.html2pdf !== 'function') {
-        showFeedback('أداة إنشاء PDF غير متوفرة حالياً. جرّب تحديث التطبيق أو استخدم الطباعة بصيغة PDF.', 'error');
-        return;
-      }
-      const student = students.find((item) => item.id === activeStudentId);
-      if (!student) return;
-      const source = $('certificate');
-      const clone = source.cloneNode(true);
-      clone.style.width = '794px';
-      clone.style.height = '1123px';
-      clone.style.maxWidth = 'none';
-      clone.style.minWidth = '0';
-      clone.style.aspectRatio = 'auto';
-      clone.style.boxShadow = 'none';
-      clone.style.border = '0';
-      clone.style.padding = '12px';
-      clone.querySelector('.certificate-help')?.remove();
-      const staging = document.createElement('div');
-      staging.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;height:1123px;overflow:hidden;background:#fff;z-index:-1;';
-      staging.append(clone);
-      document.body.append(staging);
-      const safeName = student.name.replace(/[\\/:*?"<>|]/g, '-').trim() || 'طالب';
-      try {
-        await window.html2pdf().set({
-          margin: 0,
-          filename: 'الختمة-' + safeName + '.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123, windowWidth: 794 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(clone).save();
-      } catch (error) {
-        console.error('تعذر إنشاء PDF:', error);
-        showFeedback('تعذّر إنشاء ملف PDF. يمكنك المحاولة مرة أخرى.', 'error');
-      } finally {
-        staging.remove();
-      }
-    }
-
-    $('enter-button').addEventListener('click', () => showScreen('students-screen'));
+        $('enter-button').addEventListener('click', () => showScreen('students-screen'));
     $('back-welcome').addEventListener('click', () => { hideFeedback(); showScreen('welcome-screen'); });
     $('back-students').addEventListener('click', () => { activeStudentId = null; showScreen('students-screen'); });
     $('add-student-form').addEventListener('submit', (event) => {
@@ -682,16 +615,9 @@
     $('pin-form').addEventListener('submit', confirmPin);
     $('pin-cancel').addEventListener('click', closePinModal);
     $('pin-modal').addEventListener('click', (event) => { if (event.target === $('pin-modal')) closePinModal(); });
-    $('palette-list').addEventListener('click', (event) => {
-      const button = event.target.closest('.color-option');
-      if (button) selectColor(button.dataset.color);
-    });
-    $('download-pdf').addEventListener('click', downloadCertificatePdf);
-
     loadStudents();
     renderStudents();
     buildPageGrid();
-    renderPalette();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((error) => console.warn('تعذر تفعيل العمل دون اتصال:', error)));
     }
