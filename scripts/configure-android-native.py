@@ -34,6 +34,35 @@ if not has_permission:
     if application is None:
         raise SystemExit("Android manifest has no application element")
     manifest.insert(list(manifest).index(application), permission)
+# Keep the activity's WebView viewport fixed instead of resizing or panning when the keyboard appears.
+launcher_activity = None
+for activity in manifest.iter():
+    if not activity.tag.endswith("activity"):
+        continue
+    has_launcher = False
+    for intent_filter in activity:
+        if not intent_filter.tag.endswith("intent-filter"):
+            continue
+        actions = {
+            item.attrib.get(f"{{{ANDROID_NS}}}name")
+            for item in intent_filter
+            if item.tag.endswith("action")
+        }
+        categories = {
+            item.attrib.get(f"{{{ANDROID_NS}}}name")
+            for item in intent_filter
+            if item.tag.endswith("category")
+        }
+        if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+            has_launcher = True
+            break
+    if has_launcher:
+        launcher_activity = activity
+        break
+if launcher_activity is None:
+    raise SystemExit("Android launcher activity was not found")
+launcher_activity.set(f"{{{ANDROID_NS}}}windowSoftInputMode", "adjustNothing")
+
 tree.write(MANIFEST, encoding="utf-8", xml_declaration=True)
 
 main_activity = JAVA_ROOT / "MainActivity.java"
@@ -51,6 +80,7 @@ public class MainActivity extends BridgeActivity {{
     @Override
     public void onCreate(Bundle savedInstanceState) {{
         super.onCreate(savedInstanceState);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
         WebView webView = getBridge().getWebView();
         webView.setHapticFeedbackEnabled(true);
         webView.addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics");
@@ -67,6 +97,7 @@ import android.content.Context;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 
 public final class KhatmaHapticsBridge {{
@@ -107,6 +138,14 @@ if not any(
     raise SystemExit("Android VIBRATE permission was not added")
 if not main_activity.is_file() or "KhatmaHaptics" not in main_activity.read_text(encoding="utf-8"):
     raise SystemExit("MainActivity did not install the haptics bridge")
+if "SOFT_INPUT_ADJUST_NOTHING" not in main_activity.read_text(encoding="utf-8"):
+    raise SystemExit("MainActivity does not preserve the display viewport while the keyboard is open")
+checked_launcher = next(
+    activity for activity in check_root.iter()
+    if activity.tag.endswith("activity") and activity.attrib.get(f"{{{ANDROID_NS}}}windowSoftInputMode") == "adjustNothing"
+)
+if checked_launcher is None:
+    raise SystemExit("Android launcher activity does not use adjustNothing")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
 print("Configured the native Android haptics bridge and VIBRATE permission.")
