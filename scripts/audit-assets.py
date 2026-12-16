@@ -3,7 +3,8 @@ from zipfile import ZipFile, BadZipFile
 from PIL import Image
 import json
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "www" / "assets"
+WWW = ROOT / "www"
+ASSETS = WWW / "assets"
 def check_image(path: Path, expected_format: str, minimum: int):
     if not path.is_file():
         raise SystemExit(f"Missing image asset: {path.relative_to(ROOT)}")

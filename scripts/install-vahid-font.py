@@ -49,13 +49,14 @@ def weight(name):
     return "400"
 rules=[]
 for filename,fmt,original,digest in generated:
-    rules.append("@font-face{font-family:'Vahid';src:url('./"+filename+"') format('"+fmt+"');font-style:normal;font-weight:"+weight(original)+";font-display:swap;}")
+    family = "Vahid Arabic" if "arabic" in original.lower() else "Vahid"
+    rules.append("@font-face{font-family:'"+family+"';src:url('./"+filename+"') format('"+fmt+"');font-style:normal;font-weight:"+weight(original)+";font-display:swap;}")
 (OUTPUT/"fonts.css").write_text("\n".join(rules)+"\n",encoding="utf-8")
 html=HTML.read_text(encoding="utf-8")
 link='<link rel="stylesheet" href="assets/vahid-fonts/fonts.css">'
 if link not in html:
     html=html.replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest.webmanifest">\n  '+link)
-rule='*, *::before, *::after { font-family: "Vahid", Tahoma, Arial, sans-serif !important; }'
+rule='*, *::before, *::after { font-family: "Vahid Arabic", "Vahid", Tahoma, Arial, sans-serif !important; }'
 if rule not in html:
     html=html.replace('</style>','\n    /* Vahid is the unified application font. */\n    '+rule+'\n  </style>')
 HTML.write_text(html,encoding="utf-8")
