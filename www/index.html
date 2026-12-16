@@ -1822,7 +1822,11 @@
       updateColorThemeChoices();
     }
     function setAppColorTheme(theme) {
-      if (!VALID_COLOR_THEMES.includes(theme) || Date.now() >= themeAccessUntil) return;
+      if (!VALID_COLOR_THEMES.includes(theme)) return;
+      if (Date.now() >= themeAccessUntil) {
+        requestPin('color-theme');
+        return;
+      }
       try {
         localStorage.setItem(COLOR_THEME_KEY, theme);
       } catch (error) {
