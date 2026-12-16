@@ -44,8 +44,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Install Vahid font for all app screens and offline use
-        run: python scripts/install-vahid-font.py
+      - name: Install Markazi Text font for all app screens and offline use
+        run: python scripts/install-markazi-text-font.py
       - name: Generate Android project
         run: npx cap add android
       - name: Prefer Google-hosted Maven Central mirror
@@ -56,7 +56,7 @@ jobs:
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission
         run: python scripts/configure-android-native.py
-      - name: Audit supplied image files and Vahid font archive
+      - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
       - name: Verify app source, launcher icon and native haptics
         run: npm test

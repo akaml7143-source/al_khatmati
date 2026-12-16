@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f2e7">
+  <meta id="app-theme-color" name="theme-color" content="#eaf7f7">
   <meta name="description" content="الختمة القرآنية الفردية لكل طالب - معهد القرآن الكريم في الكميت، وحدة التلاوة">
   <title>الختمة</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   <style>
     :root {
       color-scheme: light;
@@ -326,6 +327,180 @@
       .student-search-toggle { left:2px; top:0; width:35px; height:35px; }
       .students-page-header { padding-left:40px; padding-right:40px; }
     }
+  
+    /* Markazi Text is the only application font, including controls and dialogs. */
+    *, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
+  
+    /* One color system for every application screen and every interactive component. */
+    body[data-app-theme] {
+      --ui-bg: var(--cream);
+      --ui-panel: var(--paper);
+      --ui-panel-soft: color-mix(in srgb, var(--paper) 76%, var(--cream));
+      --ui-field: var(--paper);
+      --ui-text: var(--ink);
+      --ui-muted: color-mix(in srgb, var(--ink) 62%, transparent);
+      --ui-border: var(--line);
+      --ui-accent: var(--emerald);
+      --ui-accent-strong: var(--emerald-dark);
+      --ui-nav: color-mix(in srgb, var(--emerald-dark) 84%, #101916);
+      --ui-nav-text: #ffffff;
+      --ui-danger-bg: #fff1f0;
+      --ui-danger-text: #a22626;
+      --ui-gold-bg: color-mix(in srgb, var(--gold-light) 28%, var(--paper));
+      --ui-shadow: 0 8px 24px color-mix(in srgb, var(--emerald-dark) 10%, transparent);
+    }
+    body.dark-mode[data-app-theme] {
+      --ui-bg: #151c19;
+      --ui-panel: #202a25;
+      --ui-panel-soft: #26352c;
+      --ui-field: #121a16;
+      --ui-text: #edf2ee;
+      --ui-muted: #b5c2ba;
+      --ui-border: #42574b;
+      --ui-nav: color-mix(in srgb, var(--emerald-dark) 72%, #080f0c);
+      --ui-nav-text: #f2f6f3;
+      --ui-danger-bg: #4a2b2a;
+      --ui-danger-text: #ffd8d5;
+      --ui-gold-bg: #3a3424;
+      --ui-shadow: 0 8px 24px rgba(0,0,0,.24);
+    }
+    body[data-app-theme] { color: var(--ui-text); background-color: var(--ui-bg); }
+    body[data-app-theme] .welcome-screen,
+    body[data-app-theme] .welcome-hero,
+    body[data-app-theme] .home-action-space { background: var(--ui-nav); }
+    body[data-app-theme] .swipe-control {
+      border-color: color-mix(in srgb, var(--gold-light) 70%, white);
+      background: linear-gradient(135deg, var(--ui-accent-strong), var(--ui-nav));
+    }
+    body[data-app-theme] .swipe-wave {
+      background: linear-gradient(90deg,
+        color-mix(in srgb, var(--emerald) 18%, transparent),
+        color-mix(in srgb, var(--gold) 58%, transparent),
+        color-mix(in srgb, var(--emerald) 22%, transparent));
+    }
+    body[data-app-theme] .swipe-thumb { color: var(--ui-accent-strong); }
+    body[data-app-theme] .panel-card,
+    body[data-app-theme] .welcome-card,
+    body[data-app-theme] .settings-card,
+    body[data-app-theme] .settings-section,
+    body[data-app-theme] .form-card,
+    body[data-app-theme] .empty-state,
+    body[data-app-theme] .edit-name-card,
+    body[data-app-theme] .pin-card,
+    body[data-app-theme] .settings-menu-card,
+    body[data-app-theme] .student-entry,
+    body[data-app-theme] .student-ranking-heading,
+    body[data-app-theme] .student-search-panel,
+    body[data-app-theme] .theme-choice {
+      background: var(--ui-panel);
+      color: var(--ui-text);
+      border-color: var(--ui-border);
+      box-shadow: var(--ui-shadow);
+    }
+    body[data-app-theme] .students-page-header,
+    body[data-app-theme] .settings-page-heading,
+    body[data-app-theme] .panel-heading,
+    body[data-app-theme] .settings-heading { border-color: var(--ui-border); }
+    body[data-app-theme] .welcome-title,
+    body[data-app-theme] .students-page-header h2,
+    body[data-app-theme] .settings-page-heading h2,
+    body[data-app-theme] .settings-detail-title,
+    body[data-app-theme] .panel-heading h2,
+    body[data-app-theme] .settings-heading h3,
+    body[data-app-theme] .settings-section h4,
+    body[data-app-theme] .form-card label,
+    body[data-app-theme] .list-toolbar strong,
+    body[data-app-theme] .pin-card h3 { color: var(--ui-accent-strong); }
+    body[data-app-theme] .subtle,
+    body[data-app-theme] .settings-menu-card small,
+    body[data-app-theme] .settings-section p,
+    body[data-app-theme] .pin-card p,
+    body[data-app-theme] .empty-state p,
+    body[data-app-theme] .certificate-help,
+    body[data-app-theme] .design-credit { color: var(--ui-muted); }
+    body[data-app-theme] .primary-btn,
+    body[data-app-theme] .serial,
+    body[data-app-theme] .pin-actions .pin-confirm {
+      background: var(--ui-accent); color: #fff; border-color: var(--gold);
+    }
+    body[data-app-theme] .secondary-btn,
+    body[data-app-theme] .settings-btn,
+    body[data-app-theme] .settings-action,
+    body[data-app-theme] .settings-back,
+    body[data-app-theme] .settings-close,
+    body[data-app-theme] .edit-name-actions button,
+    body[data-app-theme] .student-manage-actions button,
+    body[data-app-theme] .theme-choice {
+      background: var(--ui-panel-soft); color: var(--ui-accent-strong); border-color: var(--ui-border);
+    }
+    body[data-app-theme] .settings-action.secondary {
+      background: var(--ui-gold-bg); color: var(--ui-accent-strong); border-color: var(--gold);
+    }
+    body[data-app-theme] .bottom-nav { background: var(--ui-nav); border-color: var(--gold); }
+    body[data-app-theme] .bottom-nav-btn {
+      background: linear-gradient(135deg, var(--ui-accent-strong), var(--ui-nav));
+      color: var(--ui-nav-text); border-color: var(--gold);
+    }
+    body[data-app-theme] .student-name { color: var(--ui-accent-strong); }
+    body[data-app-theme] .student-pages-cell {
+      background: color-mix(in srgb, var(--emerald) 9%, var(--ui-panel));
+      border-color: var(--ui-border);
+    }
+    body[data-app-theme] .student-completion-count {
+      background: var(--ui-gold-bg); color: var(--ui-accent-strong); border-color: var(--gold);
+    }
+    body[data-app-theme] .student-meta {
+      background: linear-gradient(135deg, var(--ui-panel), var(--ui-panel-soft) 52%, var(--ui-panel));
+      color: var(--ui-accent-strong); border-color: var(--gold); outline-color: var(--gold);
+      box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent), var(--ui-shadow);
+    }
+    body[data-app-theme] .student-meta::before,
+    body[data-app-theme] .student-meta::after { background: var(--ui-panel); color: var(--gold); }
+    body[data-app-theme] .student-search-toggle {
+      background: var(--ui-panel); color: var(--ui-accent-strong); border-color: var(--ui-border);
+    }
+    body[data-app-theme] .student-search-toggle[aria-expanded="true"] {
+      background: var(--ui-panel-soft); border-color: var(--gold);
+    }
+    body[data-app-theme] .student-search-panel input,
+    body[data-app-theme] .form-row input,
+    body[data-app-theme] .pin-card input,
+    body[data-app-theme] .edit-name-card input {
+      background: var(--ui-field); color: var(--ui-text); border-color: var(--ui-border);
+    }
+    body[data-app-theme] input::placeholder { color: var(--ui-muted); }
+    body[data-app-theme] .student-search-panel button,
+    body[data-app-theme] .student-manage-actions .delete,
+    body[data-app-theme] .danger-btn {
+      background: var(--ui-danger-bg); color: var(--ui-danger-text);
+      border-color: color-mix(in srgb, var(--ui-danger-text) 24%, transparent);
+    }
+    body[data-app-theme] .feedback {
+      background: var(--ui-gold-bg); color: var(--ui-accent-strong); border-color: var(--gold);
+    }
+    body[data-app-theme] .student-list-table-heading {
+      background: linear-gradient(135deg, var(--ui-panel), var(--ui-panel-soft));
+      color: var(--ui-accent-strong); border-color: var(--gold);
+    }
+    body[data-app-theme] .settings-menu-card .arrow,
+    body[data-app-theme] .theme-choice .theme-check { color: var(--gold); }
+    body[data-app-theme] .theme-choice[aria-pressed="true"] {
+      border-color: var(--ui-accent); box-shadow: 0 0 0 3px var(--ui-border);
+    }
+    body[data-app-theme] .certificate {
+      background: var(--ui-panel); color: var(--ui-text); border-color: var(--ui-border);
+      box-shadow: var(--ui-shadow);
+    }
+    body[data-app-theme] .certificate-header {
+      border-color: var(--gold); background: var(--ui-panel); color: var(--ui-text);
+    }
+    body[data-app-theme] .certificate-header::before,
+    body[data-app-theme] .certificate-header::after {
+      background: var(--ui-panel); border-color: var(--gold);
+    }
+    body[data-app-theme] .student-list-table-heading,
+    body[data-app-theme] .student-ranking-heading { border-color: var(--gold); }
+
   </style>
 </head>
 <body>
@@ -871,11 +1046,20 @@
       if (adminAccessGranted) renderManageStudents();
     }
 
+    function updateBrowserThemeColor() {
+      const palette = { turquoise: '#eaf7f7', green: '#edf6ef', gold: '#f7f0e2', maroon: '#f6edef' };
+      const dark = document.body.classList.contains('dark-mode');
+      const selected = document.body.dataset.appTheme || 'turquoise';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#151c19' : (palette[selected] || palette.turquoise));
+    }
+
     function applyTheme() {
       const dark = localStorage.getItem(THEME_KEY) === 'dark';
       document.body.classList.toggle('dark-mode', dark);
       $('theme-toggle').textContent = dark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن';
       $('theme-toggle').setAttribute('aria-pressed', String(dark));
+      updateBrowserThemeColor();
     }
 
     function applyAppColorTheme() {
@@ -885,6 +1069,7 @@
         if (VALID_COLOR_THEMES.includes(stored)) selected = stored;
       } catch (error) { console.warn('تعذر قراءة لون التطبيق:', error); }
       document.body.dataset.appTheme = selected;
+      updateBrowserThemeColor();
       document.querySelectorAll('[data-color-theme-choice]').forEach((button) => {
         const active = button.dataset.colorThemeChoice === selected;
         button.setAttribute('aria-pressed', String(active));
@@ -895,6 +1080,7 @@
       if (!VALID_COLOR_THEMES.includes(theme)) return;
       try { localStorage.setItem(COLOR_THEME_KEY, theme); } catch (error) { console.warn('تعذر حفظ لون التطبيق:', error); }
       document.body.dataset.appTheme = theme;
+      updateBrowserThemeColor();
       document.querySelectorAll('[data-color-theme-choice]').forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.colorThemeChoice === theme));
       });
