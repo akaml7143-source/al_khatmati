@@ -835,10 +835,11 @@
   
     /* Fixed black footer bar; its frame and buttons stay green across every palette. */
     body[data-app-theme] .bottom-nav {
-      background:#050607 !important;
-      border:1.5px solid #21804e !important;
+      /* The lower frame follows the selected palette; the home cover itself remains black. */
+      background:var(--cream) !important;
+      border:1.5px solid var(--gold) !important;
       border-bottom:0 !important;
-      box-shadow:0 -8px 26px rgba(0,0,0,.32) !important;
+      box-shadow:0 -8px 26px rgba(0,0,0,.24) !important;
     }
     body[data-app-theme] .bottom-nav .bottom-nav-btn {
       background:linear-gradient(135deg,#2c8b55,#105c37) !important;
@@ -860,15 +861,17 @@
       align-self:stretch;
     }
     #attendance-search-panel {
-      position:absolute !important;
-      top:calc(100% + 7px) !important;
-      left:50% !important;
+      /* Fixed to the viewport so transformed screen animations cannot shift the page. */
+      position:fixed !important;
+      top:var(--attendance-search-top, 80px) !important;
+      left:var(--attendance-search-left, 12px) !important;
       right:auto !important;
       inset-inline-start:auto !important;
       inset-inline-end:auto !important;
-      transform:translateX(-50%) !important;
-      z-index:250 !important;
-      width:min(88vw,340px) !important;
+      transform:none !important;
+      z-index:1200 !important;
+      width:var(--attendance-search-width, min(88vw,340px)) !important;
+      max-width:calc(100vw - 24px) !important;
       max-height:min(60vh,420px);
       overflow:auto;
       margin:0;
@@ -1519,14 +1522,42 @@
       results.replaceChildren(result);
     }
     function initializeAttendanceSearch() {
-      $('attendance-search-toggle').addEventListener('click', () => {
-        const panel = $('attendance-search-panel');
+      const toggle = $('attendance-search-toggle');
+      const panel = $('attendance-search-panel');
+      const input = $('attendance-search-input');
+      function positionAttendanceSearchPanel() {
+        if (panel.hidden) return;
+        const rect = toggle.getBoundingClientRect();
+        const width = Math.min(Math.round(window.innerWidth * 0.88), 340);
+        const left = Math.max(12, Math.min(
+          Math.round(rect.left + rect.width / 2 - width / 2),
+          window.innerWidth - width - 12
+        ));
+        panel.style.setProperty('--attendance-search-top', Math.round(rect.bottom + 7) + 'px');
+        panel.style.setProperty('--attendance-search-left', left + 'px');
+        panel.style.setProperty('--attendance-search-width', width + 'px');
+      }
+      toggle.addEventListener('click', () => {
         panel.hidden = !panel.hidden;
-        $('attendance-search-toggle').setAttribute('aria-expanded', String(!panel.hidden));
-        if (!panel.hidden) window.setTimeout(() => $('attendance-search-input').focus(), 30);
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        if (!panel.hidden) positionAttendanceSearchPanel();
+      });
+      window.addEventListener('resize', positionAttendanceSearchPanel, { passive:true });
+      window.addEventListener('scroll', positionAttendanceSearchPanel, { passive:true, capture:true });
+      document.addEventListener('pointerdown', event => {
+        if (panel.hidden || panel.contains(event.target) || toggle.contains(event.target)) return;
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+          panel.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus({ preventScroll:true });
+        }
       });
       $('attendance-search-submit').addEventListener('click', performAttendanceSearch);
-      $('attendance-search-input').addEventListener('keydown', event => {
+      input.addEventListener('keydown', event => {
         if (event.key === 'Enter') {
           event.preventDefault();
           performAttendanceSearch();
