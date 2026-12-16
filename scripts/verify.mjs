@@ -53,7 +53,7 @@ const checks = [
  ['All 604 hearts remain generated and completion remains per student',html.includes('const TOTAL_PAGES = 604')&&html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')&&html.includes('student.completedPages = [...next].sort((a, b) => a - b)')],
  ['App display name and package identifier remain unchanged',config.appName==='الختمة'&&config.appId==='com.akaml7143.alkhatmati'],
  ['Original home artwork and Android icon generator remain',html.includes('src="assets/kam.jpg"')&&existsSync(new URL('../www/assets/kam.jpg',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
- ['Native Android haptics and keyboard-stable viewport remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode'),
+ ['Native Android haptics and keyboard-stable viewport remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
  ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v22')&&!sw.includes('al-khatmati-v21')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
@@ -80,7 +80,7 @@ const checks = [
  ['Duplicate registered triple names remain safely ambiguous',ambiguousAttendanceMatch.status==='ambiguous'],
  ['Attendance sheet uses a heritage parchment design',html.includes('دفتر المتابعة اليومي')&&html.includes('border:5px double #927044 !important;')&&html.includes('background-color:#f0e1bd !important;')&&html.includes('.attendance-paper::before')], 
  ['All buttons except the home slide-to-enter control use compact rectangular styling',html.includes('body[data-app-theme] button:not(#enter-button)')&&html.includes('.bottom-nav-btn { min-height:40px !important; }')&&html.includes('#enter-button')&&html.includes("button === swipeHandle || button.closest('.welcome-screen')")],
- ['Android keyboard does not resize the fixed bottom navigation',html.includes('.bottom-nav { position:fixed !important; left:0; right:0; bottom:0 !important; }')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode'), 
+ ['Android keyboard does not resize the fixed bottom navigation',html.includes('.bottom-nav { position:fixed !important; left:0; right:0; bottom:0 !important; }')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode')],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()]
 ];
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
