@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ranker = require('../www/student-ranking.js');
+const attendanceLinker = require('../www/attendance-student-link.js');
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
@@ -12,6 +13,10 @@ const ranked = ranker.rankStudents([
   {id:'c',name:'ثالث',completedPages:[1]}
 ]);
 const filtered = ranker.filterRankedStudents(ranked,'حسن');
+const exactAttendanceMatch = attendanceLinker.matchStudentName([{id:'student-1',name:'أَحْمَدُ مُحَمَّدٌ عَلِيٌّ'}],'احمد محمد علي');
+const incompleteAttendanceMatch = attendanceLinker.matchStudentName([{id:'student-1',name:'أحمد محمد علي'}],'أحمد');
+const wrongAttendanceMatch = attendanceLinker.matchStudentName([{id:'student-1',name:'أحمد محمد علي'}],'أحمد محمد حسن');
+const ambiguousAttendanceMatch = attendanceLinker.matchStudentName([{id:'student-1',name:'أحمد محمد علي'},{id:'student-2',name:'احمد محمد علي'}],'احمد محمد علي');
 const checks = [
  ['Student storage key and local persistence remain unchanged',html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('localStorage.getItem(STORAGE_KEY)')&&html.includes('localStorage.setItem(STORAGE_KEY')],
  ['The fixed default registration date is 2026/12/15',html.includes("const DEFAULT_REGISTRATION_DATE = '2026-12-15'")&&html.includes('function todayLocalIso() { return DEFAULT_REGISTRATION_DATE;')],
@@ -33,7 +38,7 @@ const checks = [
  ['App display name and package identifier remain unchanged',config.appName==='الختمة'&&config.appId==='com.akaml7143.alkhatmati'],
  ['Original home artwork and Android icon generator remain',html.includes('src="assets/kam.jpg"')&&existsSync(new URL('../www/assets/kam.jpg',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
  ['Native Android haptics remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')],
-  ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v16')&&!sw.includes('al-khatmati-v15')],
+  ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v17')&&!sw.includes('al-khatmati-v16')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -50,6 +55,12 @@ const checks = [
  ['Offline Markazi Text font install remains in the workflow',workflow.includes('scripts/install-markazi-text-font.py')&&workflow.includes('Markazi Text')],
  ['Page numbers remain Arabic-Indic',html.includes('number.textContent = arabicDigits(page)')],
  ['Student ranking and name search helper still work',ranked.map(x=>x.student.id).join(',')==='a,b,c'&&filtered.length===1&&filtered[0].student.id==='b'],
+ ['Attendance uses exact full-three-part Arabic name matching and opens the student's heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = result.student.id')&&html.includes('field.readOnly = true')&&html.includes('attendance-name-linked')],
+ ['Matched attendance names can be edited again with a dedicated edit control',html.includes('attendance-edit-name')&&html.includes('name.readOnly = false')&&html.includes('name.setSelectionRange(name.value.length, name.value.length)')],
+ ['Heart-card back navigation returns to the attendance screen',html.includes('studentCardReturnScreen = returnScreen')&&html.includes('showScreen(destination)')],
+ ['Full Arabic triple names match despite diacritics and hamza variants',exactAttendanceMatch.status==='matched'&&exactAttendanceMatch.student.id==='student-1'],
+ ['Matcher requires three name parts and rejects a different full name',incompleteAttendanceMatch.status==='incomplete'&&wrongAttendanceMatch.status==='not-found'],
+ ['Duplicate registered triple names remain safely ambiguous',ambiguousAttendanceMatch.status==='ambiguous'],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()]
 ];
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);

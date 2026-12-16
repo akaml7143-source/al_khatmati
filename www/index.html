@@ -636,6 +636,19 @@
       font-size:17px; text-align:right;
     }
     .attendance-name-input:focus { border-color:#367da8; box-shadow:0 0 0 2px rgba(54,125,168,.13); background:#fff; }
+    .attendance-name-cell { display:flex; align-items:center; gap:5px; min-width:0; }
+    .attendance-name-cell .attendance-name-input { flex:1; }
+    .attendance-name-input.attendance-name-linked {
+      border-color:#c5a15c; background:#fff8e9; color:#58451f; font-weight:800;
+      cursor:pointer; box-shadow:inset 0 0 0 1px rgba(197,165,92,.12);
+    }
+    .attendance-name-input.attendance-name-linked:focus { border-color:#a98236; box-shadow:0 0 0 2px rgba(197,165,92,.2); }
+    .attendance-edit-name {
+      flex:0 0 30px; width:30px; height:32px; display:grid; place-items:center; padding:0;
+      border:1px solid #c6a45e; border-radius:7px; background:#f7edd8; color:#6d5426;
+      font-size:18px; line-height:1; cursor:pointer;
+    }
+    .attendance-edit-name[hidden] { display:none !important; }
     .attendance-bottom-nav { display:flex; gap:8px; margin-top:13px; }
     .attendance-bottom-nav .bottom-nav-btn { flex:1; }
     @media(max-width:520px) {
@@ -872,6 +885,7 @@
 
   <script src="date-utils.js"></script>
   <script src="student-ranking.js"></script>
+  <script src="attendance-student-link.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
@@ -895,12 +909,14 @@
 
     let activeScreenId = 'welcome-screen';
     let previousScreenId = 'students-screen';
+    let studentCardReturnScreen = 'students-screen';
 
     function showScreen(id) {
       for (const screenId of screens) $(screenId).classList.toggle('active', screenId === id);
       const extraScreen = $('settings-screen');
       if (extraScreen) extraScreen.classList.toggle('active', id === 'settings-screen');
       activeScreenId = id;
+      if (id === 'attendance-screen') refreshAttendanceNameLinks();
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
@@ -1006,9 +1022,41 @@
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
       $('attendance-day-label').textContent = weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate);
     }
+    function syncAttendanceStudentLink(field, editButton) {
+      if (!field || !editButton || !window.KhatmaAttendanceStudentLink) return;
+      const result = window.KhatmaAttendanceStudentLink.matchStudentName(students, field.value);
+      if (result.status === 'matched') {
+        field.dataset.studentId = result.student.id;
+        field.readOnly = true;
+        field.classList.add('attendance-name-linked');
+        field.title = 'اسم مطابق لطالب مسجل — اضغط لفتح بطاقة القلوب';
+        field.setAttribute('aria-label', 'فتح بطاقة القلوب للطالب ' + result.student.name);
+        editButton.hidden = false;
+        editButton.setAttribute('aria-label', 'تعديل اسم الطالب ' + result.student.name);
+      } else {
+        delete field.dataset.studentId;
+        field.readOnly = false;
+        field.classList.remove('attendance-name-linked');
+        field.title = result.status === 'ambiguous'
+          ? 'يوجد أكثر من طالب مسجل بالاسم نفسه؛ لا يمكن تحديد بطاقة واحدة.'
+          : '';
+        field.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(Number(field.dataset.attendanceIndex || 0) + 1));
+        editButton.hidden = true;
+      }
+    }
+    function refreshAttendanceNameLinks() {
+      document.querySelectorAll('.attendance-name-input').forEach(field => {
+        const cell = field.closest('.attendance-name-cell');
+        const editButton = cell ? cell.querySelector('.attendance-edit-name') : null;
+        syncAttendanceStudentLink(field, editButton);
+      });
+    }
     function renderAttendanceInputs() {
       $('attendance-rows').querySelectorAll('.attendance-name-input').forEach((field, index) => {
         field.value = attendanceNames[index] || '';
+        const cell = field.closest('.attendance-name-cell');
+        const editButton = cell ? cell.querySelector('.attendance-edit-name') : null;
+        syncAttendanceStudentLink(field, editButton);
       });
     }
     function loadAttendanceDay() {
@@ -1052,18 +1100,44 @@
         const serial = document.createElement('span');
         serial.className = 'attendance-serial';
         serial.textContent = arabicDigits(index + 1);
+        const nameCell = document.createElement('div');
+        nameCell.className = 'attendance-name-cell';
         const name = document.createElement('input');
         name.className = 'attendance-name-input';
         name.type = 'text';
         name.maxLength = 120;
         name.autocomplete = 'off';
         name.spellcheck = false;
+        name.dataset.attendanceIndex = String(index);
         name.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(index + 1));
+        const editButton = document.createElement('button');
+        editButton.className = 'attendance-edit-name';
+        editButton.type = 'button';
+        editButton.textContent = '✎';
+        editButton.hidden = true;
+        editButton.setAttribute('aria-label', 'تعديل اسم الطالب');
+        editButton.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          name.readOnly = false;
+          delete name.dataset.studentId;
+          name.classList.remove('attendance-name-linked');
+          name.title = '';
+          editButton.hidden = true;
+          name.focus();
+          name.setSelectionRange(name.value.length, name.value.length);
+        });
         name.addEventListener('input', () => {
           attendanceNames[index] = name.value;
           saveAttendanceDay();
+          syncAttendanceStudentLink(name, editButton);
         });
-        row.append(serial, name);
+        name.addEventListener('click', () => {
+          const studentId = name.dataset.studentId;
+          if (studentId) openStudent(studentId, 'attendance-screen');
+        });
+        nameCell.append(name, editButton);
+        row.append(serial, nameCell);
         container.append(row);
       }
     }
@@ -1284,6 +1358,7 @@
         });
       }
       if (adminAccessGranted) renderManageStudents();
+      refreshAttendanceNameLinks();
     }
 
     function addStudent(name, dateOfRegistration, phone, address) {
@@ -1586,9 +1661,10 @@
       }
     }
 
-        function openStudent(id) {
+        function openStudent(id, returnScreen = 'students-screen') {
       const student = students.find((item) => item.id === id);
       if (!student) return;
+      studentCardReturnScreen = returnScreen;
       activeStudentId = id;
       $('certificate-student-name').textContent = student.name;
       $('certificate-date').textContent = formatDate(student.dateOfRegistration);
@@ -1738,7 +1814,12 @@
     $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('attendance-screen'); });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
-    $('back-students').addEventListener('click', () => { activeStudentId = null; showScreen('students-screen'); });
+    $('back-students').addEventListener('click', () => {
+      activeStudentId = null;
+      const destination = studentCardReturnScreen || 'students-screen';
+      studentCardReturnScreen = 'students-screen';
+      showScreen(destination);
+    });
     $('show-add-student').addEventListener('click', () => {
       $('show-add-student').hidden = true;
       $('add-student-form').hidden = false;

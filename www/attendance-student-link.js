@@ -1,0 +1,37 @@
+(function (root) {
+  'use strict';
+
+  function normalizeName(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKC')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/[،,؛;:!؟?()[\]{}"'’]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLocaleLowerCase('ar');
+  }
+
+  function matchStudentName(students, value) {
+    const normalized = normalizeName(value);
+    if (!normalized) return { status: 'empty' };
+    if (normalized.split(' ').length < 3) return { status: 'incomplete' };
+
+    const matches = (Array.isArray(students) ? students : []).filter((student) => {
+      if (!student || typeof student.name !== 'string') return false;
+      const candidate = normalizeName(student.name);
+      return candidate === normalized && candidate.split(' ').length >= 3;
+    });
+
+    if (matches.length === 1) return { status: 'matched', student: matches[0] };
+    if (matches.length > 1) return { status: 'ambiguous', matches };
+    return { status: 'not-found' };
+  }
+
+  const api = Object.freeze({ normalizeName, matchStudentName });
+  root.KhatmaAttendanceStudentLink = api;
+  if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
