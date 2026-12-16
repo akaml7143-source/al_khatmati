@@ -64,7 +64,8 @@ sw=SW.read_text(encoding="utf-8")
 sw=re.sub(r"const CACHE_NAME = '[^']+';","const CACHE_NAME = 'al-khatmati-v11';",sw)
 shell=["./","./index.html","./date-utils.js","./student-ranking.js","./manifest.webmanifest","./assets/Qu.png","./assets/kam.jpg","./assets/vahid-fonts/fonts.css"]
 shell.extend("./assets/vahid-fonts/"+item[0] for item in generated)
-sw=re.sub(r"const APP_SHELL = \[.*?\];","const APP_SHELL = "+json.dumps(shell,ensure_ascii=False)+";",sw,count=1,flags=re.S)
+shell_js = "[" + ", ".join("'" + item + "'" for item in shell) + "]"
+sw=re.sub(r"const APP_SHELL = \[.*?\];", "const APP_SHELL = " + shell_js + ";", sw, count=1, flags=re.S)
 SW.write_text(sw,encoding="utf-8")
 print("Vahid font extracted and applied to every app element.")
 for filename,fmt,original,digest in generated: print(f"FONT {original} -> {filename} sha256={digest}")
