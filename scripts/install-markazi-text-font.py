@@ -105,7 +105,7 @@ if "Vahid" in html or "vahid-fonts" in html:
     raise SystemExit("Old Vahid font reference remains in the app HTML")
 
 sw = SW.read_text(encoding="utf-8")
-sw = re.sub(r"const CACHE_NAME = '[^']+';", "const CACHE_NAME = 'al-khatmati-v12';", sw)
+# Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
     "./", "./index.html", "./date-utils.js", "./student-ranking.js",
     "./manifest.webmanifest", "./assets/Qu.png", "./assets/kam.jpg",
