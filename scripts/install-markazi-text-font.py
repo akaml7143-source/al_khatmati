@@ -69,6 +69,9 @@ except BadZipFile as error:
 
 def font_weight(filename):
     name = filename.lower()
+    numeric_weight = re.search(r"(?<![0-9])([1-9]00)(?![0-9])", name)
+    if numeric_weight:
+        return numeric_weight.group(1)
     if any(term in name for term in ("variable", "[wght]", "wght")):
         return "400 700"
     for term, value in [
@@ -82,10 +85,14 @@ def font_weight(filename):
 rules = []
 for filename, fmt, original, digest in generated:
     weight = font_weight(original)
+    if "arabic" in original.lower():
+        unicode_range = "unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;"
+    else:
+        unicode_range = "unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20AB,U+20AD-20CF;"
     rules.append(
         "@font-face{font-family:'Markazi Text';src:url('./" + filename +
         "') format('" + fmt + "');font-style:normal;font-weight:" + weight +
-        ";font-display:swap;}"
+        ";" + unicode_range + "font-display:swap;}"
     )
 (OUTPUT / "fonts.css").write_text("\n".join(rules) + "\n", encoding="utf-8")
 
