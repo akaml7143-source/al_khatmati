@@ -60,10 +60,20 @@ jobs:
             if [ -z "${!name:-}" ]; then echo "::error::Missing required GitHub Actions secret: $name"; exit 1; fi
           done
           mkdir -p "$RUNNER_TEMP/android-signing"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android-signing/al_khatmati_release.jks"
-          test -s "$RUNNER_TEMP/android-signing/al_khatmati_release.jks"
-          keytool -list -keystore "$RUNNER_TEMP/android-signing/al_khatmati_release.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
-          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/android-signing/al_khatmati_release.jks" >> "$GITHUB_ENV"
+          KEYSTORE="$RUNNER_TEMP/android-signing/al_khatmati_release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+          if ! keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/keystore-open-check.log" 2>&1; then
+            echo "::error::The JKS file could not be opened. Check ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD."
+            cat "$RUNNER_TEMP/keystore-open-check.log"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > "$RUNNER_TEMP/keystore-alias-check.log" 2>&1; then
+            echo "::error::The JKS opens, but ANDROID_KEY_ALIAS was not found. Check that secret."
+            cat "$RUNNER_TEMP/keystore-alias-check.log"
+            exit 1
+          fi
+          echo "ANDROID_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
       - name: Prefer Google-hosted Maven Central mirror
         run: python scripts/configure-gradle-mirror.py
       - name: Sync offline web app
@@ -94,8 +104,14 @@ jobs:
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          apksigner verify --verbose "$APK"
-          keytool -printcert -jarfile "$APK" | grep -F "C1:96:66:83:F6:39:C7:F4:F7:D1:AA:7C:3C:89:03:71:01:80:1C:66:08:06:7B:EE:61:0A:4B:BB:F3:1B:72:D3"
+          apksigner verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-certificate-check.txt"
+          cat "$RUNNER_TEMP/apk-certificate-check.txt"
+          ACTUAL_CERT="$(sed -n 's/.*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-certificate-check.txt" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
+          EXPECTED_CERT="c1966683f639c7f4f7d1aa7c3c89037101801c6608067bee610a4bbbf31b72d3"
+          if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
+            echo "::error::APK signature fingerprint does not match the persistent release key."
+            exit 1
+          fi
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
