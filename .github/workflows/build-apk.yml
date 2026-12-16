@@ -48,6 +48,14 @@ jobs:
         run: python scripts/install-markazi-text-font.py
       - name: Generate Android project
         run: npx cap add android
+      - name: Set increasing Android app version
+        run: |
+          set -euo pipefail
+          GRADLE_FILE="android/app/build.gradle"
+          test -s "$GRADLE_FILE"
+          sed -i -E "s/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode ${GITHUB_RUN_NUMBER}/" "$GRADLE_FILE"
+          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+\"[^\"]+\"/        versionName \"1.0.${GITHUB_RUN_NUMBER}\"/" "$GRADLE_FILE"
+          grep -E 'versionCode|versionName' "$GRADLE_FILE"
       - name: Configure persistent release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
