@@ -20,7 +20,7 @@ try:
     probe.verify()
     image = Image.open(SOURCE).convert("RGBA")
 except Exception as error:
-    raise SystemExit(f"The supplied ku.png image is damaged or unreadable: {error}")
+    raise SystemExit(f"The supplied Qu.png image is damaged or unreadable: {error}")
 
 if image.width < 512 or image.height < 512:
     raise SystemExit(f"ku.png resolution is too small for a launcher icon: {image.size}")

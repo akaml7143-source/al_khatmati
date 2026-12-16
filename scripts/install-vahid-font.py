@@ -8,7 +8,7 @@ ARCHIVE = ASSETS / "vahid.zip"
 OUTPUT = ASSETS / "vahid-fonts"
 HTML = WWW / "index.html"
 SW = WWW / "sw.js"
-SUPPORTED = {".ttf": ("truetype", b"\\x00\\x01\\x00\\x00"), ".otf": ("opentype", b"OTTO"),
+SUPPORTED = {".ttf": ("truetype", b"\x00\x01\x00\x00"), ".otf": ("opentype", b"OTTO"),
              ".woff": ("woff", b"wOFF"), ".woff2": ("woff2", b"wOF2"), ".ttc": ("truetype", b"ttcf")}
 if not ARCHIVE.is_file() or not HTML.is_file() or not SW.is_file():
     raise SystemExit("Missing Vahid ZIP, app HTML, or service worker")
@@ -50,20 +50,20 @@ def weight(name):
 rules=[]
 for filename,fmt,original,digest in generated:
     rules.append("@font-face{font-family:'Vahid';src:url('./"+filename+"') format('"+fmt+"');font-style:normal;font-weight:"+weight(original)+";font-display:swap;}")
-(OUTPUT/"fonts.css").write_text("\\n".join(rules)+"\\n",encoding="utf-8")
+(OUTPUT/"fonts.css").write_text("\n".join(rules)+"\n",encoding="utf-8")
 html=HTML.read_text(encoding="utf-8")
 link='<link rel="stylesheet" href="assets/vahid-fonts/fonts.css">'
 if link not in html:
-    html=html.replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest.webmanifest">\\n  '+link)
+    html=html.replace('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="manifest.webmanifest">\n  '+link)
 rule='*, *::before, *::after { font-family: "Vahid", Tahoma, Arial, sans-serif !important; }'
 if rule not in html:
-    html=html.replace('</style>','\\n    /* Vahid is the unified application font. */\\n    '+rule+'\\n  </style>')
+    html=html.replace('</style>','\n    /* Vahid is the unified application font. */\n    '+rule+'\n  </style>')
 HTML.write_text(html,encoding="utf-8")
 sw=SW.read_text(encoding="utf-8")
 sw=re.sub(r"const CACHE_NAME = '[^']+';","const CACHE_NAME = 'al-khatmati-v11';",sw)
 shell=["./","./index.html","./date-utils.js","./student-ranking.js","./manifest.webmanifest","./assets/Qu.png","./assets/kam.jpg","./assets/vahid-fonts/fonts.css"]
 shell.extend("./assets/vahid-fonts/"+item[0] for item in generated)
-sw=re.sub(r"const APP_SHELL = \\[.*?\\];","const APP_SHELL = "+json.dumps(shell,ensure_ascii=False)+";",sw,count=1,flags=re.S)
+sw=re.sub(r"const APP_SHELL = \[.*?\];","const APP_SHELL = "+json.dumps(shell,ensure_ascii=False)+";",sw,count=1,flags=re.S)
 SW.write_text(sw,encoding="utf-8")
 print("Vahid font extracted and applied to every app element.")
 for filename,fmt,original,digest in generated: print(f"FONT {original} -> {filename} sha256={digest}")

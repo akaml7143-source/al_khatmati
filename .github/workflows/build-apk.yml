@@ -7,7 +7,7 @@ on:
       - 'www/**'
       - 'package.json'
       - 'capacitor.config.json'
-      - 'ku.png'
+      - 'www/assets/Qu.png'
       - 'scripts/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission
         run: python scripts/configure-android-native.py
-      - name: Audit all project image and SVG assets
+      - name: Audit supplied image files and Vahid font archive
         run: python scripts/audit-assets.py
       - name: Verify app source, launcher icon and native haptics
         run: npm test
