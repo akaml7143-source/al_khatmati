@@ -38,18 +38,17 @@
     button, input { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
     .app-shell { width: min(100%, 1004px); margin: 0 auto; padding: 12px; }
-    .welcome-screen { position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#111a1e; }
-    .welcome-hero { position:relative; width:100vw; height:100vh; height:100dvh; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; overflow:hidden; background:#111a1e; }
-    .welcome-hero-image { display:block; flex:1 1 auto; min-height:0; width:100%; height:calc(100dvh - 94px); object-fit:contain; object-position:center top; background:#111a1e; }
-    .home-action-space { flex:0 0 94px; width:100%; display:grid; place-items:center; padding:0 12px max(8px,env(safe-area-inset-bottom)); background:#111a1e; }
-    .swipe-control { position:relative; width:min(86vw,360px); height:60px; border:0; border-radius:0; background:transparent; box-shadow:none; direction:ltr; touch-action:pan-y; overflow:visible; }
-    .swipe-wave { display:none; }
+    .welcome-screen { position:fixed; inset:0; z-index:100; width:100vw; height:100vh; height:100dvh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#08090b; }
+    .welcome-hero { position:relative; width:100vw; height:100vh; height:100dvh; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; overflow:hidden; background:#08090b; }
+    .welcome-hero-image { display:block; flex:1 1 auto; min-height:0; width:100%; height:calc(100dvh - 108px); object-fit:contain; object-position:center top; background:#08090b; }
+    .home-action-space { flex:0 0 108px; width:100%; display:grid; place-items:center; padding:0 12px max(8px,env(safe-area-inset-bottom)); background:#08090b; }
+    .swipe-control { position:relative; width:min(88vw,320px); height:64px; border:1px solid rgba(220,190,125,.92); border-radius:999px; background:linear-gradient(135deg,#17191c,#070809); box-shadow:0 6px 20px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.04); direction:ltr; touch-action:pan-y; overflow:hidden; }
     .swipe-wave { position:absolute; inset:0 auto 0 0; width:0; border-radius:999px; pointer-events:none; background:linear-gradient(90deg,rgba(33,173,111,.16),rgba(219,190,105,.52),rgba(33,173,111,.22)); transition:width .05s linear; }
     .swipe-wave::after { content:""; position:absolute; top:50%; right:0; width:72px; height:72px; border:2px solid rgba(255,255,255,.45); border-radius:50%; transform:translate(50%,-50%) scale(.4); opacity:0; }
     .swipe-control.swiping .swipe-wave::after { animation:swipe-wave-pulse .65s ease-out infinite; }
     @keyframes swipe-wave-pulse { 0% { transform:translate(50%,-50%) scale(.25); opacity:.8; } 100% { transform:translate(50%,-50%) scale(1.65); opacity:0; } }
-    .swipe-label { position:absolute; inset:0; display:grid; place-items:center; padding:0 62px; color:#fff; font-weight:900; font-size:15px; text-align:center; direction:rtl; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.55); }
-    .swipe-thumb { position:absolute; z-index:2; left:5px; top:5px; width:50px; height:50px; display:grid; place-items:center; padding:0; border:2px solid rgba(255,255,255,.96); border-radius:50%; color:#064e3b; background:linear-gradient(145deg,#fff,#e8dfc7); font-size:27px; font-weight:900; cursor:grab; touch-action:none; user-select:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    .swipe-label { position:absolute; inset:0; display:grid; place-items:center; padding:0 66px; color:#f2dfb6; font-weight:800; font-size:19px; text-align:center; direction:rtl; pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+    .swipe-thumb { position:absolute; z-index:2; left:5px; top:5px; width:52px; height:52px; display:grid; place-items:center; padding:0; border:2px solid #f4dfae; border-radius:50%; color:#17120a; background:linear-gradient(145deg,#fff7e7,#d9b66f); font-size:29px; font-weight:900; cursor:grab; touch-action:none; user-select:none; box-shadow:0 2px 10px rgba(0,0,0,.34); }
     .swipe-thumb:active { cursor:grabbing; }
     button.bottom-nav-btn, button.settings-menu-card, button.settings-action, button.settings-back { position:relative; overflow:hidden; isolation:isolate; }
     button.bottom-nav-btn::after, button.settings-menu-card::after, button.settings-action::after, button.settings-back::after { content:""; position:absolute; left:var(--tap-x,50%); top:var(--tap-y,50%); width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.35); transform:translate(-50%,-50%) scale(0); opacity:0; pointer-events:none; }
@@ -553,29 +552,63 @@
     body[data-app-theme] .student-ranking-heading { border-color: var(--gold); }
 
 
+
+    body[data-app-theme="black"] {
+      --cream:#08090b; --paper:#17191d; --emerald:#b99a5f; --emerald-dark:#e2c98e;
+      --gold:#c7a765; --gold-light:#f0dba8; --ink:#f1eee6; --line:rgba(207,177,111,.26);
+      --ui-bg:#08090b; --ui-panel:#17191d; --ui-panel-soft:#22252a; --ui-field:#101215;
+      --ui-text:#f1eee6; --ui-muted:#b9b3a6; --ui-border:#514735;
+      --ui-accent:#a8894f; --ui-accent-strong:#ead7a8; --ui-nav:#050607; --ui-nav-text:#f5e8c7;
+      --ui-danger-bg:#392324; --ui-danger-text:#f4c7c3; --ui-gold-bg:#30291d;
+      --ui-shadow:0 8px 24px rgba(0,0,0,.38);
+      background-image:radial-gradient(circle at 50% 0%,rgba(189,153,84,.06),transparent 46%);
+    }
+    body[data-app-theme="black"] .attendance-paper {
+      background-color:#141619;
+      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,rgba(193,164,104,.14) 48px,transparent 49px);
+      border-color:#a9894f; color:#f0eadb;
+      box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 0 0 5px rgba(255,255,255,.015);
+    }
+    body[data-app-theme="black"] .attendance-paper-heading h2,
+    body[data-app-theme="black"] .attendance-paper-kicker,
+    body[data-app-theme="black"] .attendance-day-label,
+    body[data-app-theme="black"] .attendance-columns { color:#e2c98e; }
+    body[data-app-theme="black"] .attendance-day-nav-btn { color:#e2c98e; border-color:rgba(199,167,101,.58); }
+    body[data-app-theme="black"] .attendance-search-toggle {
+      color:#f2dfb6; background:#17191d; border-color:#8f7442; box-shadow:0 3px 12px rgba(0,0,0,.32);
+    }
+    body[data-app-theme="black"] .attendance-search-panel { background:#17191d; color:#f1eee6; border-color:#927744; }
+    body[data-app-theme="black"] .attendance-search-input { background:#0c0e11; color:#f1eee6; border-color:#554a35; }
+    body[data-app-theme="black"] .attendance-search-hint,
+    body[data-app-theme="black"] .attendance-search-empty { color:#b9b3a6; }
+    body[data-app-theme="black"] .attendance-search-result { background:#23262b; color:#f1e4c5; border-color:#77613b; }
+    body[data-app-theme="black"] .attendance-serial { background:linear-gradient(145deg,#29251d,#17191d); border-color:#8c7447; color:#f0dba8; }
+    body[data-app-theme="black"] .attendance-name-input { background:rgba(7,9,11,.7); color:#f1eee6; border-color:#555b61; }
+    body[data-app-theme="black"] .attendance-name-input:focus { border-color:#c7a765; box-shadow:0 0 0 2px rgba(199,167,101,.16); background:#0c0e11; }
+    body[data-app-theme="black"] .attendance-row { border-color:rgba(199,167,101,.18); }
+    body[data-app-theme="black"] .attendance-save-state { color:#c9b487; }
+    body[data-app-theme="black"] .swipe-control {
+      border-color:#c7a765; background:linear-gradient(135deg,#1c1e22,#050607);
+      box-shadow:0 6px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.035);
+    }
+
     /* Daily attendance notebook */
     .attendance-screen { min-height:100dvh; padding:0 0 28px; }
     .attendance-shell { width:min(100%,900px); margin:0 auto; }
-    .attendance-toolbar {
-      position:sticky; top:0; z-index:30; display:flex; flex-wrap:wrap; align-items:center;
-      justify-content:space-between; gap:10px; padding:11px; margin:0 0 13px;
-      color:#fff; background:linear-gradient(135deg,#192b31,#263d43);
-      border:1px solid rgba(214,185,120,.65); border-radius:17px;
-      box-shadow:0 8px 22px rgba(12,28,31,.22);
+    .attendance-topline {
+      position:relative; z-index:35; display:flex; align-items:center; justify-content:space-between;
+      gap:12px; min-height:43px; margin:0 0 5px; padding:1px 8px;
+      background:transparent; border:0; box-shadow:none;
     }
-    .attendance-date-controls,.attendance-tool-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-    .attendance-toolbar button {
-      min-height:37px; padding:7px 10px; border:1px solid rgba(235,216,173,.48);
-      border-radius:10px; background:rgba(255,255,255,.09); color:#fff; font-weight:800; cursor:pointer;
+    .attendance-date-controls { display:flex; align-items:center; gap:16px; }
+    .attendance-day-nav-btn {
+      min-height:34px; padding:2px 12px; border:0;
+      border-bottom:1px solid rgba(194,160,94,.72); border-radius:0;
+      background:transparent; color:#6f5b35; font-size:19px;
+      font-weight:500; letter-spacing:.1px; cursor:pointer;
     }
-    .attendance-toolbar button:active { transform:scale(.97); }
-    .attendance-date-input {
-      width:155px; min-height:37px; padding:5px 8px; border:1px solid #cfb477;
-      border-radius:10px; background:#fffdf7; color:#1c2b30; direction:ltr; text-align:center;
-    }
-    .attendance-toolbar .attendance-action-copy { background:#e9d6a7; color:#263b3b; border-color:#e9d6a7; }
-    .attendance-toolbar .attendance-action-clear { background:rgba(153,53,44,.22); border-color:rgba(255,190,180,.6); }
-    .attendance-save-state { min-width:100px; color:#f3e5c3; font-size:12px; font-weight:800; text-align:center; }
+    .attendance-day-nav-btn:active { transform:translateY(1px); color:#c19a50; }
+    .attendance-save-state { min-width:100px; margin:4px auto 0; color:#8e784d; font-size:13px; font-weight:600; text-align:center; }
     .attendance-paper {
       overflow:hidden; padding:17px 15px 20px; border:2px solid #c6a45e; border-radius:17px;
       background-color:#fffdf5;
@@ -606,10 +639,9 @@
     .attendance-bottom-nav { display:flex; gap:8px; margin-top:13px; }
     .attendance-bottom-nav .bottom-nav-btn { flex:1; }
     @media(max-width:520px) {
-      .attendance-toolbar { border-radius:0 0 15px 15px; padding:9px; gap:8px; }
-      .attendance-date-controls,.attendance-tool-actions { width:100%; justify-content:center; }
-      .attendance-toolbar button { padding:7px 8px; font-size:12px; }
-      .attendance-date-input { width:132px; }
+      .attendance-topline { min-height:41px; margin-bottom:3px; padding-inline:5px; }
+      .attendance-date-controls { gap:10px; }
+      .attendance-day-nav-btn { min-height:32px; padding-inline:9px; font-size:17px; }
       .attendance-paper { padding:13px 8px 16px; border-radius:13px; }
       .attendance-columns,.attendance-row { grid-template-columns:58px minmax(0,1fr); gap:7px; }
       .attendance-row { min-height:47px; padding-inline:3px; }
@@ -620,7 +652,7 @@
 
 
     .attendance-search-wrap { position:relative; display:flex; align-items:center; flex:0 0 auto; }
-    .attendance-toolbar .attendance-search-toggle {
+    .attendance-search-toggle {
       display:grid; place-items:center; width:37px; min-width:37px; height:37px; padding:0;
       border-radius:50%; color:#f8ebcf; background:rgba(255,255,255,.10);
       border:1px solid rgba(235,216,173,.62);
@@ -640,7 +672,7 @@
       background:#fff; color:#1f3035; font-size:14px; text-align:right;
     }
     .attendance-search-input:focus { border-color:#367da8; box-shadow:0 0 0 2px rgba(54,125,168,.13); }
-    .attendance-toolbar .attendance-search-submit {
+    .attendance-search-submit {
       flex:0 0 auto; min-width:65px; padding:7px 10px;
       background:#e9d6a7; border-color:#d3b66f; color:#263b3b;
     }
@@ -664,10 +696,10 @@
       <div class="welcome-hero">
         <img class="welcome-hero-image" src="assets/kam.jpg" alt="الصفحة الرئيسية للختمة القرآنية">
         <div class="home-action-space">
-          <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب إلى اليمين للدخول">
+          <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
             <div id="swipe-wave" class="swipe-wave" aria-hidden="true"></div>
-            <span class="swipe-label">اسحب إلى اليمين للدخول</span>
-            <button id="enter-button" class="swipe-thumb" type="button" aria-label="اسحب إلى اليمين للدخول">➜</button>
+            <span class="swipe-label">اسحب للدخول</span>
+            <button id="enter-button" class="swipe-thumb" type="button" aria-label="اسحب للدخول">➜</button>
           </div>
         </div>
       </div>
@@ -675,7 +707,7 @@
 
     <section id="attendance-screen" class="screen attendance-screen" aria-labelledby="attendance-title">
       <div class="attendance-shell">
-        <header class="attendance-toolbar" aria-label="أدوات سجل الحضور">
+        <div class="attendance-topline" aria-label="البحث والتنقل بين الأيام">
           <div class="attendance-search-wrap">
             <button id="attendance-search-toggle" class="attendance-search-toggle" type="button" aria-label="البحث في سجل الأيام" aria-expanded="false" aria-controls="attendance-search-panel">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -685,27 +717,21 @@
                 <input id="attendance-search-input" class="attendance-search-input" type="search" autocomplete="off" placeholder="اسم الطالب أو التاريخ..." aria-label="ابحث باسم طالب أو تاريخ">
                 <button id="attendance-search-submit" class="attendance-search-submit" type="button">بحث</button>
               </div>
-              <p class="attendance-search-hint">اكتب اسم الطالب لعرض آخر يوم سُجّل فيه، أو التاريخ بصيغة سنة-شهر-يوم.</p>
+              <p class="attendance-search-hint">اكتب اسم الطالب لعرض أحدث يوم سُجّل فيه، أو التاريخ للاطلاع على سجل ذلك اليوم.</p>
               <div id="attendance-search-results" class="attendance-search-results" role="status" aria-live="polite"></div>
             </div>
           </div>
           <div class="attendance-date-controls">
-            <button id="attendance-prev-day" type="button" aria-label="اليوم السابق">‹ السابق</button>
-            <input id="attendance-date-input" class="attendance-date-input" type="date" aria-label="اختيار تاريخ سجل الحضور">
-            <button id="attendance-next-day" type="button" aria-label="اليوم التالي">التالي ›</button>
-            <button id="attendance-today" type="button">اليوم</button>
+            <button id="attendance-prev-day" class="attendance-day-nav-btn" type="button" aria-label="السابق">السابق</button>
+            <button id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="التالي">التالي</button>
           </div>
-          <div class="attendance-tool-actions">
-            <button id="attendance-copy-names" class="attendance-action-copy" type="button">نسخ أسماء آخر يوم</button>
-            <button id="attendance-clear-day" class="attendance-action-clear" type="button">مسح هذا اليوم</button>
-            <span id="attendance-save-state" class="attendance-save-state" role="status" aria-live="polite">جاهز</span>
-          </div>
-        </header>
+        </div>
         <article class="attendance-paper">
           <header class="attendance-paper-heading">
             <p class="attendance-paper-kicker">سجل يومي مستقل</p>
             <h2 id="attendance-title">سجّل الحضور</h2>
             <p id="attendance-day-label" class="attendance-day-label"></p>
+            <p id="attendance-save-state" class="attendance-save-state" role="status" aria-live="polite">جاهز</p>
           </header>
           <div class="attendance-columns" aria-hidden="true">
             <span>الرقم</span><span>اسم الطالب</span>
@@ -809,8 +835,9 @@
         <section id="settings-detail-colors" class="settings-detail" hidden>
           <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
           <h3 class="settings-detail-title">٣. تغيير لون التطبيق</h3>
-          <p>اختر اللون الذي تفضله. اللون الفيروزي هو اللون الافتراضي عند تثبيت التطبيق لأول مرة، وسيُحفظ اختيارك بعد ذلك.</p>
+          <p>اختر اللون الذي تفضله. اللون الأسود هو اللون الأساسي الافتراضي، وسيُحفظ اختيارك بعد ذلك.</p>
           <div class="theme-palette" role="group" aria-label="ألوان التطبيق">
+            <button class="theme-choice" type="button" data-color-theme-choice="black" aria-pressed="false"><span class="theme-swatch" style="--swatch:#090a0c"></span><span>أسود</span><span class="theme-check">✓</span></button>
             <button class="theme-choice" type="button" data-color-theme-choice="green" aria-pressed="false"><span class="theme-swatch" style="--swatch:#187348"></span><span>أخضر</span><span class="theme-check">✓</span></button>
             <button class="theme-choice" type="button" data-color-theme-choice="gold" aria-pressed="false"><span class="theme-swatch" style="--swatch:#c4a15e"></span><span>ذهبي رملي</span><span class="theme-check">✓</span></button>
             <button class="theme-choice" type="button" data-color-theme-choice="turquoise" aria-pressed="false"><span class="theme-swatch" style="--swatch:#087f86"></span><span>فيروزي</span><span class="theme-check">✓</span></button>
@@ -857,7 +884,7 @@
     let editingStudentId = null;
     const THEME_KEY = 'khatma_theme_v1';
     const COLOR_THEME_KEY = 'khatma_color_theme_v1';
-    const VALID_COLOR_THEMES = ['turquoise', 'green', 'gold'];
+    const VALID_COLOR_THEMES = ['black', 'turquoise', 'green', 'gold'];
 
     const $ = (id) => document.getElementById(id);
     const screens = ['welcome-screen', 'attendance-screen', 'students-screen', 'certificate-screen'];
@@ -977,7 +1004,6 @@
       const [year, month, day] = attendanceSelectedDate.split('-').map(Number);
       const date = new Date(year, month - 1, day);
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
-      $('attendance-date-input').value = attendanceSelectedDate;
       $('attendance-day-label').textContent = weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate);
     }
     function renderAttendanceInputs() {
@@ -1151,52 +1177,12 @@
       });
     }
 
-    function copyAttendanceNamesFromLatestDay() {
-      try {
-        const matchingDates = Object.keys(localStorage)
-          .filter((key) => key.startsWith(ATTENDANCE_STORAGE_PREFIX))
-          .map((key) => key.slice(ATTENDANCE_STORAGE_PREFIX.length))
-          .filter((date) => isValidAttendanceDate(date) && date !== attendanceSelectedDate && date < attendanceSelectedDate)
-          .sort((a, b) => b.localeCompare(a));
-        const latestDate = matchingDates[0] || '';
-        if (!latestDate) {
-          setAttendanceSaveState('لا يوجد يوم سابق محفوظ', true);
-          return;
-        }
-        const raw = localStorage.getItem(attendanceStorageKey(latestDate));
-        const parsed = raw ? JSON.parse(raw) : [];
-        const sourceNames = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.names) ? parsed.names : []);
-        attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, (_, index) =>
-          typeof sourceNames[index] === 'string' ? sourceNames[index].slice(0, 120) : '');
-        renderAttendanceInputs();
-        saveAttendanceDay();
-      } catch (error) {
-        setAttendanceSaveState('تعذّر نسخ الأسماء', true);
-        console.error('تعذر نسخ أسماء الحضور:', error);
-      }
-    }
-    function clearAttendanceDay() {
-      if (!window.confirm('هل تريد مسح أسماء هذا اليوم فقط؟ لن تتأثر سجلات الأيام الأخرى.')) return;
-      try {
-        localStorage.removeItem(attendanceStorageKey(attendanceSelectedDate));
-        attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
-        renderAttendanceInputs();
-        setAttendanceSaveState('تم مسح هذا اليوم');
-      } catch (error) {
-        setAttendanceSaveState('تعذّر مسح هذا اليوم', true);
-        console.error('تعذر مسح سجل الحضور:', error);
-      }
-    }
     function initializeAttendance() {
       buildAttendanceRows();
       attendanceSelectedDate = localTodayIso();
       loadAttendanceDay();
       $('attendance-prev-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, -1)));
       $('attendance-next-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, 1)));
-      $('attendance-today').addEventListener('click', () => selectAttendanceDate(localTodayIso()));
-      $('attendance-date-input').addEventListener('change', (event) => selectAttendanceDate(event.target.value));
-      $('attendance-copy-names').addEventListener('click', copyAttendanceNamesFromLatestDay);
-      $('attendance-clear-day').addEventListener('click', clearAttendanceDay);
       initializeAttendanceSearch();
       attendanceLastObservedLocalDate = attendanceSelectedDate;
       scheduleAttendanceMidnightCheck();
@@ -1453,17 +1439,17 @@
     }
 
     function updateBrowserThemeColor() {
-      const palette = { turquoise: '#eaf7f7', green: '#edf6ef', gold: '#f7f0e2' };
-      const selected = document.body.dataset.appTheme || 'turquoise';
+      const palette = { black: '#090a0c', turquoise: '#eaf7f7', green: '#edf6ef', gold: '#f7f0e2' };
+      const selected = document.body.dataset.appTheme || 'black';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', palette[selected] || palette.turquoise);
+      if (meta) meta.setAttribute('content', palette[selected] || palette.black);
     }
     function applyAppColorTheme() {
-      let selected = 'turquoise';
+      let selected = 'black';
       try {
         const stored = localStorage.getItem(COLOR_THEME_KEY);
-        if (VALID_COLOR_THEMES.includes(stored)) selected = stored;
-        else localStorage.setItem(COLOR_THEME_KEY, selected);
+        if (VALID_COLOR_THEMES.includes(stored) && stored !== 'turquoise') selected = stored;
+        localStorage.setItem(COLOR_THEME_KEY, selected);
       } catch (error) { console.warn('تعذر قراءة لون التطبيق:', error); }
       document.body.dataset.appTheme = selected;
       updateBrowserThemeColor();
