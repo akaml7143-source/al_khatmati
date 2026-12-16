@@ -833,24 +833,24 @@
     }
 
   
-    /* Fixed black footer bar; its frame and buttons stay green across every palette. */
+    /* Footer frame and both buttons follow the selected palette on every app screen. */
     body[data-app-theme] .bottom-nav {
-      /* The lower frame follows the selected palette; the home cover itself remains black. */
-      background:var(--cream) !important;
+      background:var(--ui-nav) !important;
       border:1.5px solid var(--gold) !important;
       border-bottom:0 !important;
       box-shadow:0 -8px 26px rgba(0,0,0,.24) !important;
     }
-    body[data-app-theme] .bottom-nav .bottom-nav-btn {
-      background:linear-gradient(135deg,#2c8b55,#105c37) !important;
-      color:#fff !important;
-      border:1.5px solid #70bd88 !important;
+    body[data-app-theme] .bottom-nav .bottom-nav-btn,
+    body[data-app-theme] .bottom-nav .bottom-nav-btn.settings {
+      background:linear-gradient(135deg,var(--ui-accent-strong),var(--ui-nav)) !important;
+      color:var(--ui-nav-text) !important;
+      border:1.5px solid var(--gold) !important;
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
     }
-    body[data-app-theme] .bottom-nav .bottom-nav-btn.settings {
-      background:linear-gradient(135deg,#2c8b55,#105c37) !important;
-      color:#fff !important;
-      border-color:#70bd88 !important;
+    /* Explicit exception: the welcome-page footer frame is always black. */
+    body[data-app-theme] .welcome-screen .bottom-nav {
+      background:#08090b !important;
+      border-color:#08090b !important;
     }
     /* All dropdowns are positioned under their own trigger and never affect page layout. */
     .attendance-topline { position:relative; z-index:150; overflow:visible !important; }
