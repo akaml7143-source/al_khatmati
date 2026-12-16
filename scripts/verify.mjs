@@ -8,6 +8,7 @@ const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', impo
 const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font.py', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
+const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
 const ranked = ranker.rankStudents([
   {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
@@ -52,10 +53,10 @@ const checks = [
   ['Redesigned home slide button retains its arrow and short Arabic prompt',html.includes('class="swipe-control"')&&html.includes('class="swipe-thumb"')&&html.includes('class="swipe-label"')&&html.includes('اسحب للدخول')&&html.includes('width:min(88vw,320px)')],
  ['All 604 hearts remain generated and completion remains per student',html.includes('const TOTAL_PAGES = 604')&&html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')&&html.includes('student.completedPages = [...next].sort((a, b) => a - b)')],
  ['App display name and package identifier remain unchanged',config.appName==='الختمة'&&config.appId==='com.akaml7143.alkhatmati'],
- ['Original home artwork and Android icon generator remain',html.includes('src="assets/kam.jpg"')&&existsSync(new URL('../www/assets/kam.jpg',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
+ ['New Kh.png home artwork and Android icon generator remain',html.includes('src="assets/Kh.png"')&&existsSync(new URL('../www/assets/Kh.png',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
  ['Native Android haptics and keyboard-stable viewport remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode')&&nativeScript.includes('import android.view.WindowManager;')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v22')&&!sw.includes('al-khatmati-v21')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v23')&&!sw.includes('al-khatmati-v22')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -81,6 +82,10 @@ const checks = [
  ['Attendance sheet uses a heritage parchment design',html.includes('دفتر المتابعة اليومي')&&html.includes('border:5px double #927044 !important;')&&html.includes('background-color:#f0e1bd !important;')&&html.includes('.attendance-paper::before')], 
  ['All buttons except the home slide-to-enter control use compact rectangular styling',html.includes('body[data-app-theme] button:not(#enter-button)')&&html.includes('.bottom-nav-btn { min-height:40px !important; }')&&html.includes('#enter-button')&&html.includes("button === swipeHandle || button.closest('.welcome-screen')")],
  ['Android keyboard does not resize the fixed bottom navigation',html.includes('.bottom-nav { position:fixed !important; left:0; right:0; bottom:0 !important; }')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode')],
+ ['New home artwork is checked as a high-resolution PNG',audit.includes('check_image(ASSETS / "Kh.png", "PNG", 512)')&&!audit.includes('check_image(ASSETS / "kam.jpg"')],
+ ['Kh.png is cached offline and the removed home image is no longer referenced',sw.includes("'./assets/Kh.png'")&&!sw.includes("'./assets/kam.jpg'")&&!html.includes('assets/kam.jpg')],
+ ['Entry slider keeps its geometry and uses the navy-and-gold palette from Kh.png',html.includes('width:min(88vw,320px)')&&html.includes('height:64px')&&html.includes('background:linear-gradient(135deg,#e4c16e 0%,#c99436 52%,#9b6d25 100%)')&&html.includes('background:linear-gradient(145deg,#263d58,#0c1b2d)')&&html.includes('id="enter-button"')],
+ ['Attendance toolbar, date title and serial/name headings remain fixed while only rows scroll',html.includes('.attendance-screen .attendance-topline {\\n      flex:0 0 auto;')&&html.includes('.attendance-screen .attendance-paper-heading,\\n    .attendance-screen .attendance-columns {\\n      flex:0 0 auto;')&&html.includes('.attendance-screen .attendance-rows {\\n      flex:1 1 auto;')&&html.includes('overflow-y:auto;')&&html.includes('overflow-x:hidden;')&&html.includes('touch-action:pan-y;')],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()]
 ];
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);

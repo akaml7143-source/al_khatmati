@@ -1146,13 +1146,82 @@
     .students-screen-content { padding-bottom:110px !important; }
     .settings-screen { padding-bottom:110px !important; }
 
+
+    /* The entry slider keeps its original shape and interaction; colors are sampled from Kh.png. */
+    .swipe-control {
+      border-color:#f0cf7b;
+      background:linear-gradient(135deg,#e4c16e 0%,#c99436 52%,#9b6d25 100%);
+      box-shadow:0 6px 20px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,249,220,.32);
+    }
+    .swipe-wave {
+      background:linear-gradient(90deg,rgba(15,31,49,.12),rgba(255,245,207,.62),rgba(15,31,49,.16));
+    }
+    .swipe-wave::after { border-color:rgba(255,239,188,.8); }
+    .swipe-label {
+      color:#14243a;
+      text-shadow:0 1px 0 rgba(255,255,255,.32);
+    }
+    .swipe-thumb {
+      border-color:#f7e3ab;
+      color:#f1d17d;
+      background:linear-gradient(145deg,#263d58,#0c1b2d);
+      box-shadow:0 2px 10px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.10);
+    }
+
+    /* The attendance sheet stays still; only the numbered name fields scroll. */
+    .attendance-screen.active {
+      height:calc(100dvh - 24px);
+      min-height:0 !important;
+      max-height:calc(100dvh - 24px);
+      overflow:hidden !important;
+      padding:0 0 100px !important;
+    }
+    .attendance-screen .attendance-shell {
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      min-height:0;
+      overflow:hidden;
+      gap:4px;
+    }
+    .attendance-screen .attendance-topline {
+      flex:0 0 auto;
+      position:relative;
+      z-index:35;
+    }
+    .attendance-screen .attendance-paper {
+      display:flex;
+      flex:1 1 auto;
+      flex-direction:column;
+      min-height:0;
+      overflow:hidden;
+    }
+    .attendance-screen .attendance-paper-heading,
+    .attendance-screen .attendance-columns {
+      flex:0 0 auto;
+    }
+    .attendance-screen .attendance-rows {
+      flex:1 1 auto;
+      min-height:0;
+      overflow-y:auto;
+      overflow-x:hidden;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      touch-action:pan-y;
+      scrollbar-width:thin;
+      padding-bottom:10px;
+    }
+    .attendance-screen .attendance-row {
+      flex:0 0 auto;
+    }
+
   </style>
 </head>
 <body>
   <main class="app-shell">
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
-        <img class="welcome-hero-image" src="assets/kam.jpg" alt="الصفحة الرئيسية للختمة القرآنية">
+        <img class="welcome-hero-image" src="assets/Kh.png" alt="الصفحة الرئيسية للختمة القرآنية">
         <div class="home-action-space">
           <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
             <div id="swipe-wave" class="swipe-wave" aria-hidden="true"></div>
