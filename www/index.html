@@ -291,6 +291,36 @@
     body[data-app-theme] .student-meta::before, body[data-app-theme] .student-meta::after { color:var(--gold); }
     body[data-app-theme] .bottom-nav { border-color:var(--gold); }
     body[data-app-theme] .bottom-nav-btn { border-color:var(--gold); }
+
+    /* Midnight theme sampled from the user's reference image: #0C141B */
+    body[data-app-theme="midnight"] { --cream:#0c141b; --paper:#111c25; --emerald:#263d4b; --emerald-dark:#d7e3ea; --gold:#b9a16a; --gold-light:#d5c18d; --ink:#e7edf1; --line:rgba(185,161,106,.30); color:var(--ink); }
+    body[data-app-theme="midnight"] .panel-card,
+    body[data-app-theme="midnight"] .settings-card,
+    body[data-app-theme="midnight"] .settings-screen-card,
+    body[data-app-theme="midnight"] .student-entry,
+    body[data-app-theme="midnight"] .student-search-panel,
+    body[data-app-theme="midnight"] .empty-state,
+    body[data-app-theme="midnight"] .bottom-nav,
+    body[data-app-theme="midnight"] .settings-menu-card { background:#111c25; color:#e7edf1; border-color:#344653; }
+    body[data-app-theme="midnight"] .student-name,
+    body[data-app-theme="midnight"] .students-page-header h2,
+    body[data-app-theme="midnight"] .settings-page-heading h2,
+    body[data-app-theme="midnight"] .settings-detail-title,
+    body[data-app-theme="midnight"] .settings-menu-card { color:#e7edf1; }
+    body[data-app-theme="midnight"] input,
+    body[data-app-theme="midnight"] textarea,
+    body[data-app-theme="midnight"] select { background:#0c141b; color:#e7edf1; border-color:#405564; }
+    body[data-app-theme="midnight"] .student-pages-cell { background:#172630; border-color:#344653; }
+    body[data-app-theme="midnight"] .student-completion-count { background:#26313a; color:#e7d7ae; border-color:#756746; }
+    body[data-app-theme="midnight"] .theme-choice { background:#111c25; color:#e7edf1; border-color:#344653; }
+    body[data-app-theme="midnight"] .theme-choice[aria-pressed="true"] { border-color:#b9a16a; }
+    body[data-app-theme="midnight"] .student-search-toggle { background:#111c25; color:#e7edf1; border-color:#405564; }
+    body[data-app-theme="midnight"] .bottom-nav-btn { color:#e7edf1; border-color:#756746; }
+    body[data-app-theme="midnight"] .welcome-screen,
+    body[data-app-theme="midnight"] .settings-screen,
+    body[data-app-theme="midnight"] .students-screen,
+    body[data-app-theme="midnight"] .certificate-screen { background:#0c141b; color:#e7edf1; }
+
     .theme-palette { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
     .theme-choice { display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 12px; border:2px solid rgba(6,78,59,.15); border-radius:14px; background:#fff; color:#24342c; font-weight:900; cursor:pointer; text-align:right; }
     .theme-choice[aria-pressed="true"] { border-color:var(--emerald); box-shadow:0 0 0 3px var(--line); }
@@ -643,6 +673,7 @@
             <button class="theme-choice" type="button" data-color-theme-choice="gold" aria-pressed="false"><span class="theme-swatch" style="--swatch:#c4a15e"></span><span>ذهبي رملي</span><span class="theme-check">✓</span></button>
             <button class="theme-choice" type="button" data-color-theme-choice="maroon" aria-pressed="false"><span class="theme-swatch" style="--swatch:#87384b"></span><span>ماروني</span><span class="theme-check">✓</span></button>
             <button class="theme-choice" type="button" data-color-theme-choice="turquoise" aria-pressed="false"><span class="theme-swatch" style="--swatch:#087f86"></span><span>فيروزي</span><span class="theme-check">✓</span></button>
+            <button class="theme-choice" type="button" data-color-theme-choice="midnight" aria-pressed="false"><span class="theme-swatch" style="--swatch:#0C141B"></span><span>كحلي فحمي</span><span class="theme-check">✓</span></button>
           </div>
         </section>
       </div>
@@ -691,7 +722,7 @@
     let editingStudentId = null;
     const THEME_KEY = 'khatma_theme_v1';
     const COLOR_THEME_KEY = 'khatma_color_theme_v1';
-    const VALID_COLOR_THEMES = ['turquoise', 'green', 'gold', 'maroon'];
+    const VALID_COLOR_THEMES = ['turquoise', 'green', 'gold', 'maroon', 'midnight'];
 
     const $ = (id) => document.getElementById(id);
     const screens = ['welcome-screen', 'students-screen', 'certificate-screen'];
@@ -1047,7 +1078,7 @@
     }
 
     function updateBrowserThemeColor() {
-      const palette = { turquoise: '#eaf7f7', green: '#edf6ef', gold: '#f7f0e2', maroon: '#f6edef' };
+      const palette = { turquoise: '#eaf7f7', green: '#edf6ef', gold: '#f7f0e2', maroon: '#f6edef', midnight: '#0c141b' };
       const dark = document.body.classList.contains('dark-mode');
       const selected = document.body.dataset.appTheme || 'turquoise';
       const meta = document.querySelector('meta[name="theme-color"]');
