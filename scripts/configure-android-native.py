@@ -73,6 +73,7 @@ package_name = package_match.group(1) if package_match else APP_ID
 activity_source = f'''package {package_name};
 
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 
@@ -97,7 +98,6 @@ import android.content.Context;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 
 public final class KhatmaHapticsBridge {{
