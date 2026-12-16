@@ -284,9 +284,15 @@
     .student-search-panel input { flex:1; min-width:0; padding:9px 11px; border:0; outline:0; background:transparent; color:var(--ink); font-size:14px; }
     .student-search-panel input:focus { box-shadow:inset 0 -2px 0 var(--emerald); }
     .student-search-panel button { width:30px; height:30px; flex:0 0 30px; border:1px solid rgba(120,40,40,.18); border-radius:50%; background:#fff1f0; color:#9b2424; font-size:20px; line-height:1; cursor:pointer; }
-    .student-info { min-width:0; flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
-    .student-name { width:100%; }
-    .student-completion-count { display:inline-flex; align-items:center; min-height:22px; max-width:100%; padding:2px 8px; border:1px solid rgba(202,138,4,.3); border-radius:999px; background:rgba(234,179,8,.10); color:var(--emerald-dark); font-size:11px; font-weight:900; white-space:nowrap; }
+    .student-info { min-width:0; flex:1; display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:9px; }
+    .student-name { min-width:0; flex:1; color:#123e31; font-size:16px; font-weight:900; overflow-wrap:anywhere; text-align:right; }
+    .student-completion-count { display:inline-flex; align-items:center; justify-content:center; min-height:25px; flex:0 0 auto; padding:3px 10px; border:1px solid rgba(202,138,4,.34); border-radius:999px; background:rgba(234,179,8,.10); color:var(--emerald-dark); font-size:13px; font-weight:900; white-space:nowrap; }
+    .student-ranking-heading { display:flex; align-items:center; justify-content:center; gap:9px; margin:12px 0 8px; padding:9px 12px; border:1px solid var(--line); border-radius:13px; background:var(--paper); color:var(--emerald-dark); font-size:15px; font-weight:900; text-align:center; }
+    .student-ranking-check { color:#159447; font-size:22px; font-weight:1000; line-height:1; text-shadow:0 1px 0 rgba(15,100,45,.12); }
+    body.dark-mode .student-ranking-heading { background:#202a25; color:#eaf4ee; border-color:#42574b; }
+    body.dark-mode .student-ranking-check { color:#46d477; }
+    body.dark-mode .student-completion-count { background:#3a3424; color:#f3dfad; border-color:#80672f; }
+    @media (max-width:420px) { .student-info { gap:5px; } .student-completion-count { padding-inline:7px; font-size:11px; } .student-name { font-size:14px; } }
     body.dark-mode .student-search-toggle { background:#202a25; color:#edf2ee; border-color:#53695b; }
     body.dark-mode .student-search-panel { background:#202a25; border-color:#42574b; }
     body.dark-mode .student-search-panel input { color:#edf2ee; }
@@ -338,6 +344,10 @@
           </div>
           <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
         </form>
+        <div class="student-ranking-heading" aria-label="الطالب القرآني قرأ">
+          <span>الطالب القرآني قرأ</span>
+          <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
+        </div>
         <div id="students-list" class="students-list" aria-live="polite"></div>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -624,18 +634,14 @@
           const name = document.createElement('span');
           name.className = 'student-name';
           name.textContent = student.name;
+          name.setAttribute('aria-label', 'فتح صفحة القلوب للطالب ' + student.name);
 
           const count = document.createElement('span');
           count.className = 'student-completion-count';
-          count.textContent = 'ملون في صفحة القلوب: ' + arabicDigits(completedCount);
-
-          const arrow = document.createElement('span');
-          arrow.className = 'open-mark';
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.textContent = '‹';
+          count.textContent = arabicDigits(completedCount) + ' صفحة';
 
           info.append(name, count);
-          open.append(serial, info, arrow);
+          open.append(serial, info);
           row.append(open);
           list.append(row);
         });
