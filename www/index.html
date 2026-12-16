@@ -108,7 +108,7 @@
     .settings-menu-card strong { display:block; font-size:16px; }
     .settings-menu-card small { display:block; margin-top:3px; color:#777; font-size:12px; }
     .settings-menu-card .arrow { font-size:23px; color:var(--gold); }
-    .settings-detail { margin-top:14px; padding-top:8px; }
+    .settings-detail { margin-top:14px; padding-top:8px; scroll-margin-top:14px; }
     .settings-back { margin-bottom:10px; border:1px solid rgba(6,78,59,.2); border-radius:10px; padding:8px 12px; background:#f3eddf; color:#064e3b; font-weight:800; cursor:pointer; }
     .settings-detail-title { margin:4px 0 12px; color:var(--emerald-dark); font-weight:900; font-size:18px; }
     .edit-name-modal { position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,23,42,.5); }
@@ -406,19 +406,19 @@
         </header>
 
         <div id="settings-home" class="settings-menu">
-          <button class="settings-menu-card" type="button" data-settings-panel="theme">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-theme" aria-expanded="false" data-settings-panel="theme">
             <span><strong>١. الأوضاع</strong><small>اختيار الوضع الفاتح أو الداكن</small></span><span class="arrow">‹</span>
           </button>
-          <button class="settings-menu-card" type="button" data-settings-panel="coloring">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-coloring" aria-expanded="false" data-settings-panel="coloring">
             <span><strong>٢. رمز التلوين</strong><small>فتح أو قفل تلوين صفحات الختمة</small></span><span class="arrow">‹</span>
           </button>
-          <button class="settings-menu-card" type="button" data-settings-panel="manage">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage">
             <span><strong>٣. تعديل الأسماء</strong><small>تعديل أسماء الطلاب أو حذفها</small></span><span class="arrow">‹</span>
           </button>
-          <button class="settings-menu-card" type="button" data-settings-panel="about">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about">
             <span><strong>٤. حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span>
           </button>
-          <button class="settings-menu-card" type="button" data-settings-panel="colors">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-colors" aria-expanded="false" data-settings-panel="colors">
             <span><strong>٥. تغيير لون التطبيق</strong><small>أخضر، ذهبي رملي، ماروني، فيروزي</small></span><span class="arrow">‹</span>
           </button>
         </div>
@@ -830,12 +830,27 @@
     }
 
     function showSettingsPanel(panel) {
+      const allowedPanels = ['home', 'theme', 'coloring', 'manage', 'about', 'colors'];
+      if (!allowedPanels.includes(panel)) panel = 'home';
       const home = $('settings-home');
       home.hidden = panel !== 'home';
       document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
+      document.querySelectorAll('[data-settings-panel]').forEach((button) => {
+        button.setAttribute('aria-expanded', String(button.dataset.settingsPanel === panel));
+      });
       if (panel !== 'home') {
         const detail = $('settings-detail-' + panel);
         if (detail) detail.hidden = false;
+      }
+    }
+
+    function openSettingsDetail(panel) {
+      const allowedPanels = ['theme', 'coloring', 'manage', 'about', 'colors'];
+      if (!allowedPanels.includes(panel)) return;
+      showSettingsPanel(panel);
+      const detail = $('settings-detail-' + panel);
+      if (detail && typeof detail.scrollIntoView === 'function') {
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
@@ -1181,7 +1196,7 @@
 
     document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
     $('close-settings').addEventListener('click', closeSettings);
-    document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => showSettingsPanel(button.dataset.settingsPanel)));
+    document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => openSettingsDetail(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     $('unlock-coloring').addEventListener('click', () => requestPin('coloring'));
     $('theme-toggle').addEventListener('click', toggleTheme);

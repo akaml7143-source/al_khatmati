@@ -5,21 +5,18 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "ku.png"
-WEB_COPY = ROOT / "www" / "assets" / "ku.png"
+SOURCE = ROOT / "www" / "assets" / "Qu.png"
 ANDROID = ROOT / "android" / "app" / "src" / "main"
 RES = ANDROID / "res"
 MANIFEST = ANDROID / "AndroidManifest.xml"
 
-if not SOURCE.is_file() or not WEB_COPY.is_file():
-    raise SystemExit("Missing project ku.png source or web copy")
-if hashlib.sha256(SOURCE.read_bytes()).digest() != hashlib.sha256(WEB_COPY.read_bytes()).digest():
-    raise SystemExit("Root ku.png and www/assets/ku.png are not identical")
+if not SOURCE.is_file():
+    raise SystemExit("Missing supplied icon: www/assets/Qu.png")
 
 try:
     probe = Image.open(SOURCE)
     if probe.format != "PNG":
-        raise SystemExit("The supplied ku.png file is not a PNG image")
+        raise SystemExit("The supplied Qu.png file is not a PNG image")
     probe.verify()
     image = Image.open(SOURCE).convert("RGBA")
 except Exception as error:

@@ -44,13 +44,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install Vahid font for all app screens and offline use
+        run: python scripts/install-vahid-font.py
       - name: Generate Android project
         run: npx cap add android
       - name: Prefer Google-hosted Maven Central mirror
         run: python scripts/configure-gradle-mirror.py
       - name: Sync offline web app
         run: npx cap sync android
-      - name: Apply supplied ku.png directly to Android manifest and launcher resources
+      - name: Apply supplied Qu.png directly to Android manifest and launcher resources
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission
         run: python scripts/configure-android-native.py
