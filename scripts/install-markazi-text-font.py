@@ -108,7 +108,7 @@ sw = SW.read_text(encoding="utf-8")
 # Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
     "./", "./index.html", "./date-utils.js", "./student-ranking.js",
-    "./manifest.webmanifest", "./assets/Qu.png", "./assets/kam.jpg",
+    "./attendance-student-link.js", "./manifest.webmanifest", "./assets/Qu.png", "./assets/kam.jpg",
     "./assets/markazi-text-fonts/fonts.css"
 ]
 shell.extend("./assets/markazi-text-fonts/" + item[0] for item in generated)

@@ -5,6 +5,7 @@ const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
+const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font.py', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
 const ranked = ranker.rankStudents([
@@ -38,7 +39,8 @@ const checks = [
  ['App display name and package identifier remain unchanged',config.appName==='الختمة'&&config.appId==='com.akaml7143.alkhatmati'],
  ['Original home artwork and Android icon generator remain',html.includes('src="assets/kam.jpg"')&&existsSync(new URL('../www/assets/kam.jpg',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
  ['Native Android haptics remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')],
-  ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v17')&&!sw.includes('al-khatmati-v16')&&sw.includes('attendance-student-link.js')],
+  ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
+ ['Offline service worker cache is incremented for the new UI',sw.includes('al-khatmati-v17')&&!sw.includes('al-khatmati-v16')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
