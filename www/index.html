@@ -966,6 +966,20 @@
       .students-page-header > .subtle { font-size:13px; }
     }
 
+
+    /* Keep every part of the welcome screen black regardless of the selected palette. */
+    .welcome-screen,.welcome-hero,.home-action-space { background:#08090b !important; }
+    /* The student identity plaque remains legible even with the dark navy palette. */
+    body[data-app-theme] .student-meta {
+      background:linear-gradient(120deg,#f4fbf5,#e6f3e9) !important;
+      color:#105c37 !important;
+    }
+    body[data-app-theme] .student-meta .meta-name,
+    body[data-app-theme] .student-meta .meta-date {
+      background:#fbfffb !important;
+      color:#105c37 !important;
+    }
+
   </style>
 </head>
 <body>
