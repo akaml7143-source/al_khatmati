@@ -94,10 +94,10 @@ public class MainActivity extends BridgeActivity {{
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {{
             window.setStatusBarContrastEnforced(false);
             window.setNavigationBarContrastEnforced(false);
-        }
+        }}
         View decor = window.getDecorView();
         decor.setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE

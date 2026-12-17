@@ -89,7 +89,9 @@ jobs:
       - name: Apply supplied Qu.png directly to Android manifest and launcher resources
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission
-        run: python scripts/configure-android-native.py
+        run: |
+          python -m py_compile scripts/configure-android-native.py
+          python scripts/configure-android-native.py
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
       - name: Verify app source, launcher icon and native haptics
