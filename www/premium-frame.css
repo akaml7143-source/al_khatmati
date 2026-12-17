@@ -16,7 +16,7 @@
   border-style: solid !important;
   border-color: transparent !important;
   border-width: var(--premium-frame-border) !important;
-  border-image-source: url("./assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg") !important;
+  border-image-source: url("./assets/premium-frame-original.webp") !important;
   border-image-slice: 90 fill !important;
   border-image-width: 1 !important;
   border-image-repeat: stretch !important;
