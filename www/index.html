@@ -735,7 +735,7 @@
     }
     .attendance-topline {
       display:grid;
-      grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);
+      grid-template-columns:minmax(0,1fr) 42px 38px minmax(0,1fr);
       direction:rtl;
       align-items:center;
       justify-content:initial;
@@ -745,7 +745,8 @@
     }
     .attendance-topline > #attendance-prev-day { grid-column:1; justify-self:start; }
     .attendance-topline > .attendance-search-wrap { grid-column:2; justify-self:center; width:42px; }
-    .attendance-topline > #attendance-next-day { grid-column:3; justify-self:end; }
+    .attendance-topline > #attendance-note-toggle { grid-column:3; justify-self:center; }
+    .attendance-topline > #attendance-next-day { grid-column:4; justify-self:end; }
     .attendance-day-nav-btn {
       min-height:35px;
       padding:3px 8px;
@@ -1862,6 +1863,138 @@
       border-radius:8px !important;
     }
 
+
+    /* Daily attendance note: green diamond paper slip inspired by the supplied reference. */
+    .attendance-topline > #attendance-note-toggle {
+      grid-column:3;
+      justify-self:center;
+      width:34px !important;
+      min-width:34px !important;
+      height:30px !important;
+      min-height:30px !important;
+      padding:2px !important;
+      border-radius:7px !important;
+      color:#46651b !important;
+      border:1px solid #7ca83e !important;
+      background:linear-gradient(145deg,#f2f8e4,#dcebbd) !important;
+      font-size:16px !important;
+      font-weight:1000 !important;
+      box-shadow:0 2px 6px rgba(67,104,31,.18);
+    }
+    .attendance-note-overlay {
+      position:fixed;
+      inset:0;
+      z-index:2400;
+      display:grid;
+      place-items:center;
+      padding:12px;
+      overflow:hidden;
+      background:rgba(20,38,20,.16);
+      -webkit-backdrop-filter:blur(1.5px);
+      backdrop-filter:blur(1.5px);
+    }
+    .attendance-note-overlay[hidden] { display:none !important; }
+    .attendance-note-diamond {
+      width:min(68vw,64vh,480px);
+      aspect-ratio:1;
+      display:grid;
+      place-items:center;
+      transform:rotate(45deg);
+      border:1.5px solid rgba(93,130,40,.82);
+      background:linear-gradient(145deg,#c5e66b 0%,#a7d548 54%,#8fc237 100%);
+      box-shadow:0 18px 42px rgba(37,65,20,.30),inset 0 0 0 4px rgba(239,255,199,.16),inset 0 0 24px rgba(69,112,24,.10);
+    }
+    .attendance-note-content {
+      width:70%;
+      height:70%;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+      min-height:0;
+      transform:rotate(-45deg);
+      color:#30451c;
+      direction:rtl;
+    }
+    .attendance-note-heading {
+      flex:0 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+      margin:0 0 6px;
+    }
+    .attendance-note-heading h3 {
+      margin:0;
+      color:#38551f;
+      font-size:clamp(15px,3.8vw,21px);
+      font-weight:1000;
+    }
+    .attendance-note-close {
+      min-width:23px !important;
+      width:23px;
+      min-height:23px !important;
+      height:23px;
+      padding:0 !important;
+      border:1px solid rgba(55,82,27,.28) !important;
+      border-radius:50% !important;
+      background:rgba(255,255,255,.24) !important;
+      color:#38551f !important;
+      font-size:17px !important;
+      line-height:1 !important;
+    }
+    .attendance-note-input {
+      flex:1 1 auto;
+      min-height:0;
+      width:100%;
+      resize:none;
+      padding:7px 5px;
+      border:0;
+      border-top:1px solid rgba(60,91,29,.24);
+      border-bottom:1px solid rgba(60,91,29,.24);
+      outline:none;
+      border-radius:0;
+      color:#283d18;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(65,93,35,.20) 26px,transparent 27px);
+      font:700 clamp(12px,3vw,16px)/1.8 "Markazi Text",serif;
+      text-align:right;
+      overflow:auto;
+    }
+    .attendance-note-input::placeholder { color:rgba(49,73,27,.58); }
+    .attendance-note-input:focus { box-shadow:inset 0 0 0 1px rgba(65,94,34,.12); }
+    .attendance-note-input[readonly] { opacity:.83; }
+    .attendance-note-status {
+      flex:0 0 auto;
+      margin:4px 0 3px;
+      color:#4f6d2d;
+      font-size:clamp(9px,2.3vw,11px);
+      font-weight:800;
+      text-align:center;
+      line-height:1.25;
+    }
+    .attendance-note-actions {
+      flex:0 0 auto;
+      display:flex;
+      justify-content:center;
+      gap:6px;
+    }
+    .attendance-note-actions button {
+      min-height:25px !important;
+      padding:3px 10px !important;
+      border:1px solid rgba(52,84,24,.48) !important;
+      border-radius:7px !important;
+      background:rgba(245,255,224,.55) !important;
+      color:#314a1c !important;
+      font-size:11px !important;
+      font-weight:900 !important;
+    }
+    .attendance-note-actions button:disabled { opacity:.55; }
+    @media(max-width:380px) {
+      .attendance-note-content { width:69%; height:69%; }
+      .attendance-note-heading h3 { font-size:14px; }
+      .attendance-note-status { font-size:9px; }
+      .attendance-note-actions button { min-height:22px !important; padding:2px 7px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1896,7 +2029,24 @@
               <div id="attendance-search-results" class="attendance-search-results" role="status" aria-live="polite"></div>
             </div>
           </div>
+          <button id="attendance-note-toggle" class="attendance-search-toggle attendance-note-toggle" type="button" aria-label="فتح قصاصة الملاحظات" aria-expanded="false" aria-controls="attendance-note-overlay" title="ملاحظات">م</button>
           <button id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم التالي">اليوم التالي</button>
+        </div>
+        <div id="attendance-note-overlay" class="attendance-note-overlay" hidden>
+          <div class="attendance-note-diamond" role="dialog" aria-modal="true" aria-labelledby="attendance-note-title">
+            <div class="attendance-note-content">
+              <div class="attendance-note-heading">
+                <h3 id="attendance-note-title">ملاحظات :</h3>
+                <button id="attendance-note-close" class="attendance-note-close" type="button" aria-label="إغلاق القصاصة">×</button>
+              </div>
+              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب ملاحظات هذا اليوم هنا..." aria-label="ملاحظات سجل الحضور"></textarea>
+              <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
+              <div class="attendance-note-actions">
+                <button id="attendance-note-save" type="button">حفظ</button>
+                <button id="attendance-note-dismiss" type="button">إغلاق</button>
+              </div>
+            </div>
+          </div>
         </div>
         <article class="attendance-paper">
           <header class="attendance-paper-heading">
@@ -2129,6 +2279,7 @@
     
     // Attendance records are deliberately independent from student-card completion data.
     const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_';
+    const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_';
     const ATTENDANCE_ROW_COUNT = 40;
     const ATTENDANCE_FIRST_DAY = '2026-12-15';
     let attendanceSelectedDate = localTodayIso();
@@ -2165,6 +2316,7 @@
         const previousDate = attendanceLastObservedLocalDate;
         attendanceLastObservedLocalDate = today;
         if (attendanceSelectedDate === previousDate) {
+          closeAttendanceNote(true);
           attendanceSelectedDate = today;
           loadAttendanceDay();
         }
@@ -2188,6 +2340,95 @@
         : shifted > attendanceCurrentDay() ? attendanceCurrentDay() : shifted;
     }
     function attendanceStorageKey(date) { return ATTENDANCE_STORAGE_PREFIX + date; }
+    function attendanceNoteStorageKey(date) { return ATTENDANCE_NOTE_STORAGE_PREFIX + date; }
+
+    function setAttendanceNoteStatus(message, isError = false) {
+      const status = $('attendance-note-status');
+      if (!status) return;
+      status.textContent = message;
+      status.style.color = isError ? '#8b2d1d' : '#4f6d2d';
+    }
+
+    function loadAttendanceNote() {
+      const input = $('attendance-note-input');
+      const saveButton = $('attendance-note-save');
+      if (!input || !saveButton) return;
+      try {
+        const raw = localStorage.getItem(attendanceNoteStorageKey(attendanceSelectedDate));
+        if (!raw) input.value = '';
+        else {
+          const parsed = JSON.parse(raw);
+          input.value = typeof parsed === 'string'
+            ? parsed.slice(0, 3000)
+            : (parsed && typeof parsed.note === 'string' ? parsed.note.slice(0, 3000) : '');
+        }
+        const editable = isAttendanceDayEditable();
+        input.readOnly = !editable;
+        saveButton.disabled = !editable;
+        setAttendanceNoteStatus(editable
+          ? 'ملاحظات هذا اليوم — تُحفظ تلقائياً'
+          : 'ملاحظات اليوم السابق — للقراءة فقط');
+      } catch (error) {
+        input.value = '';
+        setAttendanceNoteStatus('تعذّرت قراءة ملاحظات هذا اليوم', true);
+        console.error('تعذر تحميل ملاحظات الحضور:', error);
+      }
+    }
+
+    function saveAttendanceNote() {
+      const input = $('attendance-note-input');
+      if (!input) return false;
+      if (!isAttendanceDayEditable()) {
+        setAttendanceNoteStatus('ملاحظات الأيام السابقة محفوظة للقراءة فقط', true);
+        return false;
+      }
+      try {
+        localStorage.setItem(attendanceNoteStorageKey(attendanceSelectedDate), JSON.stringify({
+          note: input.value.slice(0, 3000),
+          updatedAt: new Date().toISOString()
+        }));
+        setAttendanceNoteStatus('حُفظت الملاحظة تلقائياً ✓');
+        return true;
+      } catch (error) {
+        setAttendanceNoteStatus('تعذّر حفظ الملاحظة على هذا الجهاز', true);
+        console.error('تعذر حفظ ملاحظات الحضور:', error);
+        return false;
+      }
+    }
+
+    function openAttendanceNote() {
+      loadAttendanceNote();
+      $('attendance-note-overlay').hidden = false;
+      $('attendance-note-toggle').setAttribute('aria-expanded', 'true');
+    }
+
+    function closeAttendanceNote(save = true) {
+      const overlay = $('attendance-note-overlay');
+      if (!overlay || overlay.hidden) return;
+      if (save) saveAttendanceNote();
+      overlay.hidden = true;
+      $('attendance-note-toggle').setAttribute('aria-expanded', 'false');
+    }
+
+    function initializeAttendanceNotes() {
+      const toggle = $('attendance-note-toggle');
+      const overlay = $('attendance-note-overlay');
+      const input = $('attendance-note-input');
+      toggle.addEventListener('click', openAttendanceNote);
+      $('attendance-note-save').addEventListener('click', saveAttendanceNote);
+      $('attendance-note-close').addEventListener('click', () => closeAttendanceNote(true));
+      $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
+      input.addEventListener('input', saveAttendanceNote);
+      overlay.addEventListener('click', event => {
+        if (event.target === overlay) closeAttendanceNote(true);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !overlay.hidden) {
+          closeAttendanceNote(true);
+          toggle.focus({ preventScroll:true });
+        }
+      });
+    }
     function formatAttendanceDate(value) {
       const [year, month, day] = value.split('-').map(Number);
       return arabicDigits(year) + '/' + String(arabicDigits(month)).padStart(2, '٠') + '/' + String(arabicDigits(day)).padStart(2, '٠');
@@ -2263,6 +2504,7 @@
       updateAttendanceDateLabels();
       renderAttendanceInputs();
       updateAttendanceNavigation();
+      if (!$('attendance-note-overlay').hidden) loadAttendanceNote();
     }
     function saveAttendanceDay() {
       if (!isAttendanceDayEditable()) {
@@ -2347,6 +2589,7 @@
           : 'لا يمكن فتح تاريخ خارج فترة سجل التطبيق', true);
         return;
       }
+      closeAttendanceNote(true);
       attendanceSelectedDate = date;
       loadAttendanceDay();
     }
@@ -2490,6 +2733,7 @@
       $('attendance-prev-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, -1)));
       $('attendance-next-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, 1)));
       initializeAttendanceSearch();
+      initializeAttendanceNotes();
       attendanceLastObservedLocalDate = attendanceSelectedDate;
       scheduleAttendanceMidnightCheck();
     }
