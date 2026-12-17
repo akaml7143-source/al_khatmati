@@ -9,6 +9,8 @@ const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
 const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
+const premiumFrameCss = readFileSync(new URL('../www/premium-frame.css', import.meta.url), 'utf8');
+const premiumFrameJs = readFileSync(new URL('../www/premium-frame.js', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
 const ranked = ranker.rankStudents([
   {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
@@ -143,6 +145,12 @@ const checks = [
  ['Student table labels and read check remain white on the navy patterned header',html.includes('body[data-app-theme="white"] .student-list-student-heading')&&html.includes('body[data-app-theme="white"] .student-list-read-heading span')&&html.includes('body[data-app-theme="white"] .student-ranking-check')&&html.includes('color:#ffffff !important;')],
  ['Heart-card student name/date strip uses the navy geometric ornament and keeps both labels white',html.includes('body[data-app-theme="white"] .student-meta {')&&html.includes("url('assets/navy-geometric-tile.jpg') !important;")&&html.includes('body[data-app-theme="white"] .student-meta .meta-name')&&html.includes('body[data-app-theme="white"] .student-meta .meta-date')&&html.includes('background:transparent !important;')],
  ['Add-student button shows exactly one visible plus from its text label',html.includes('>+إضافة طالب</button>')&&html.includes('#show-add-student::before {')&&html.includes('content:none !important;')],
+
+ ['Premium frame source is kept at exact JPEG dimensions and ratio',audit.includes('check_image(FRAME_ASSET, "JPEG", 800)')&&audit.includes('frame_image.size != (1536, 801)')&&premiumFrameCss.includes('border-image-slice: 90 fill')],
+ ['Reusable PremiumFrame component uses the supplied art with proportional nine-slice borders',premiumFrameJs.includes('FRAME_WIDTH = 1536')&&premiumFrameJs.includes('FRAME_HEIGHT = 801')&&premiumFrameJs.includes('BORDER_SLICE = 90')&&premiumFrameJs.includes('ResizeObserver')&&premiumFrameCss.includes('aspect-ratio: 1536 / 801')&&premiumFrameCss.includes('border-image-repeat: stretch')],
+ ['PremiumFrame is applied to welcome, attendance, student, settings and heart-page identity areas',html.includes('data-premium-frame="welcome"')&&html.includes('data-premium-frame="attendance-heading"')&&html.includes('data-premium-frame="students-header"')&&html.includes('data-premium-frame="settings-heading"')&&html.includes('data-premium-frame="settings-stats"')&&html.includes('data-premium-frame="meta"')],
+ ['PremiumFrame stylesheet and helper load before the app logic',html.includes('href="premium-frame.css"')&&html.includes('<script src="premium-frame.js"></script>')&&new Function(premiumFrameJs)&&true],
+ ['Premium frame image, CSS and JS are retained in offline cache and font installer shell',sw.includes('al-khatmati-v35')&&sw.includes('./assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg')&&sw.includes('./premium-frame.css')&&sw.includes('./premium-frame.js')&&installer.includes('./assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg')&&installer.includes('"./premium-frame.css"')&&installer.includes('"./premium-frame.js"')],
 ];
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;

@@ -1,0 +1,207 @@
+/* Premium silver-and-navy frame component.
+   The source artwork is 1536x801. Each target keeps that exact ratio so the
+   90px nine-slice regions scale by one uniform factor without cropping. */
+.premium-frame {
+  --premium-frame-border: 20px;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 640px;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1536 / 801 !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: var(--premium-frame-border) !important;
+  border-image-source: url("./assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg") !important;
+  border-image-slice: 90 fill !important;
+  border-image-width: 1 !important;
+  border-image-repeat: stretch !important;
+  border-radius: 0 !important;
+  background: #031129 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.premium-frame > .premium-frame-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(2px, 1.4vw, 12px);
+  color: #ffffff;
+  background: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.premium-frame,
+.premium-frame * {
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.premium-frame--meta {
+  width: min(100%, 540px) !important;
+  max-width: 540px !important;
+  margin: 12px auto 16px !important;
+}
+.premium-frame--meta > .premium-frame-content {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  gap: 6px 12px;
+  padding-inline: clamp(4px, 2.5vw, 18px);
+}
+.premium-frame--meta .meta-name,
+.premium-frame--meta .meta-date,
+body[data-app-theme="white"] .premium-frame--meta .meta-name,
+body[data-app-theme="white"] .premium-frame--meta .meta-date {
+  min-width: 0;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 0 !important;
+  text-align: right;
+  white-space: normal;
+  font-size: clamp(12px, 3.2vw, 18px);
+  font-weight: 900;
+}
+.premium-frame--meta .meta-date { text-align: left; }
+.premium-frame--attendance-heading {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto 12px !important;
+}
+.premium-frame--attendance-heading > .premium-frame-content {
+  gap: 1px;
+  padding-inline: 3%;
+  text-align: center;
+}
+.premium-frame--attendance-heading .attendance-paper-kicker,
+.premium-frame--attendance-heading #attendance-title,
+.premium-frame--attendance-heading .attendance-day-label,
+.premium-frame--attendance-heading .attendance-save-state {
+  color: #ffffff !important;
+  margin: 0;
+}
+.premium-frame--attendance-heading .attendance-paper-kicker,
+.premium-frame--attendance-heading .attendance-day-label,
+.premium-frame--attendance-heading .attendance-save-state {
+  color: #aeb8c5 !important;
+}
+.premium-frame--attendance-heading #attendance-title { font-size: clamp(16px, 4vw, 23px); }
+.premium-frame--students-header {
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  margin: 0 auto 12px !important;
+}
+.premium-frame--students-header > .premium-frame-content {
+  align-items: stretch;
+  gap: 3px;
+  padding-inline: clamp(5px, 2.2vw, 16px);
+}
+.premium-frame--students-header h2,
+.premium-frame--students-header #students-count {
+  color: #ffffff !important;
+}
+.premium-frame--students-header .subtle {
+  color: #aeb8c5 !important;
+  margin: 0;
+  text-align: center;
+}
+.premium-frame--students-header .students-header-actions {
+  width: 100%;
+  min-width: 0;
+}
+.premium-frame--settings-heading {
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  margin: 0 auto 12px !important;
+}
+.premium-frame--settings-heading h2 {
+  color: #ffffff !important;
+  margin: 0;
+  text-align: center;
+}
+.premium-frame--settings-stats {
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  margin: 0 auto 14px !important;
+}
+.premium-frame--settings-stats > .premium-frame-content {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-content: center;
+  gap: 5px 8px;
+  padding-inline: clamp(4px,2vw,14px);
+}
+.premium-frame--settings-stats .settings-statistics-title {
+  grid-column: 1 / -1;
+  color: #ffffff !important;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(14px,3.2vw,19px);
+}
+.premium-frame--settings-stats .settings-statistics-item {
+  min-width: 0;
+  padding: 4px 5px;
+  border: 1px solid rgba(207,212,217,.48) !important;
+  border-radius: 5px !important;
+  background: rgba(3,17,41,.72) !important;
+  box-shadow: inset 0 0 10px rgba(156,161,169,.08);
+}
+.premium-frame--settings-stats .settings-statistics-value {
+  color: #cfd4d9 !important;
+  font-size: clamp(19px,5vw,29px);
+}
+.premium-frame--settings-stats .settings-statistics-label {
+  color: #aeb8c5 !important;
+  font-size: clamp(10px,2.7vw,13px);
+}
+.premium-frame--welcome {
+  flex: 0 0 auto !important;
+  width: min(92vw, 560px) !important;
+  max-width: 560px !important;
+  margin: 0 auto 8px !important;
+  padding: 0 !important;
+}
+.premium-frame--welcome > .premium-frame-content {
+  display: grid;
+  place-items: center;
+  padding-inline: 3%;
+}
+.premium-frame--welcome .swipe-control {
+  width: min(100%, 320px);
+  max-width: 320px;
+}
+.premium-frame--welcome .swipe-label {
+  color: #ffffff !important;
+}
+@media (max-width: 390px) {
+  .premium-frame--meta > .premium-frame-content {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 4px 6px;
+  }
+  .premium-frame--meta .meta-name,
+  .premium-frame--meta .meta-date {
+    font-size: clamp(11px,3.4vw,14px);
+  }
+  .premium-frame--students-header > .premium-frame-content {
+    padding-inline: 3px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .premium-frame--welcome {
+    width: min(76vw, 430px) !important;
+    margin-bottom: 4px !important;
+  }
+}
