@@ -1807,6 +1807,61 @@
       .student-manage-info { font-size:9px !important; }
     }
 
+
+    /* Inner pages only: reserve Android's transparent status-bar inset.
+       The welcome artwork remains untouched and still extends edge-to-edge. */
+    .screen:not(.welcome-screen) {
+      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;
+    }
+    .screen:not(.welcome-screen)::before {
+      content:"";
+      position:fixed;
+      z-index:10000;
+      top:0;
+      left:0;
+      right:0;
+      height:max(env(safe-area-inset-top, 0px),24px);
+      background:var(--ui-nav,#0d4b32);
+      pointer-events:none;
+    }
+
+    /* Reduce controls on all inner pages, without changing the home swipe slider. */
+    .screen:not(.welcome-screen) button:not(#enter-button) {
+      min-height:30px !important;
+      padding:4px 8px !important;
+      border-radius:7px !important;
+      font-size:13px !important;
+      line-height:1.25 !important;
+    }
+    .screen:not(.welcome-screen) .attendance-topline {
+      min-height:36px !important;
+      gap:8px !important;
+      margin-bottom:3px !important;
+    }
+    .screen:not(.welcome-screen) .attendance-day-nav-btn {
+      min-height:28px !important;
+      padding:3px 7px !important;
+      font-size:13px !important;
+      border-radius:6px !important;
+    }
+    .screen:not(.welcome-screen) .attendance-search-toggle {
+      width:34px !important;
+      min-width:34px !important;
+      height:30px !important;
+      min-height:30px !important;
+      padding:4px !important;
+    }
+    .screen:not(.welcome-screen) .bottom-nav {
+      padding:6px 9px max(7px,env(safe-area-inset-bottom)) !important;
+      gap:8px !important;
+    }
+    .screen:not(.welcome-screen) .bottom-nav-btn {
+      min-height:33px !important;
+      padding:5px 8px !important;
+      font-size:13px !important;
+      border-radius:8px !important;
+    }
+
   </style>
 </head>
 <body>
