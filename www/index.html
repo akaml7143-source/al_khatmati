@@ -1929,19 +1929,6 @@
       font-size:clamp(15px,3.8vw,21px);
       font-weight:1000;
     }
-    .attendance-note-close {
-      min-width:23px !important;
-      width:23px;
-      min-height:23px !important;
-      height:23px;
-      padding:0 !important;
-      border:1px solid rgba(55,82,27,.28) !important;
-      border-radius:50% !important;
-      background:rgba(255,255,255,.24) !important;
-      color:#38551f !important;
-      font-size:17px !important;
-      line-height:1 !important;
-    }
     .attendance-note-input {
       flex:1 1 auto;
       min-height:0;
@@ -1958,9 +1945,11 @@
       font:700 clamp(12px,3vw,16px)/1.8 "Markazi Text",serif;
       text-align:right;
       overflow:auto;
-      width:110%;
-      align-self:center;
-      transform:rotate(-8deg);
+      width:100%;
+      align-self:stretch;
+      direction:rtl;
+      text-align:right;
+      transform:none;
       transform-origin:center center;
     }
     .attendance-note-input::placeholder { color:rgba(49,73,27,.58); }
@@ -2124,11 +2113,7 @@
       box-shadow:0 18px 42px rgba(0,0,0,.62),inset 0 0 0 4px rgba(231,211,168,.05),inset 0 0 24px rgba(0,0,0,.34) !important;
     }
     body[data-app-theme="black"] .attendance-note-content,
-    body[data-app-theme="black"] .attendance-note-heading h3,
-    body[data-app-theme="black"] .attendance-note-close { color:#f0dfb8 !important; }
-    body[data-app-theme="black"] .attendance-note-close {
-      background:#22252a !important; border-color:#806b46 !important;
-    }
+    body[data-app-theme="black"] .attendance-note-heading h3 { color:#f0dfb8 !important; }
     body[data-app-theme="black"] .attendance-note-input {
       color:#f3ead8 !important;
       background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(199,167,101,.28) 26px,transparent 27px) !important;
