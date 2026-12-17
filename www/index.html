@@ -1911,7 +1911,7 @@
       flex-direction:column;
       min-width:0;
       min-height:0;
-      transform:rotate(-45deg);
+      transform:none;
       color:#30451c;
       direction:rtl;
     }
@@ -2133,7 +2133,7 @@
       color:#f3ead8 !important;
       background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(199,167,101,.28) 26px,transparent 27px) !important;
       border-top-color:rgba(199,167,101,.38) !important; border-bottom-color:rgba(199,167,101,.38) !important;
-      font-style:italic; transform:rotate(-8deg);
+      font-style:normal; transform:none !important;
     }
     body[data-app-theme="black"] .attendance-note-input::placeholder { color:rgba(240,223,184,.58) !important; }
     body[data-app-theme="black"] .attendance-note-status { color:#d6c18f !important; }
@@ -2168,6 +2168,273 @@
       min-height:34px !important; padding:5px 9px !important;
     }
     /* Home artwork and entry slider remain unchanged. */
+
+
+    /* White application theme: black headings, student names and controls. */
+    body[data-app-theme="white"] {
+      color-scheme:light;
+      --cream:#ffffff;
+      --paper:#ffffff;
+      --emerald:#08090b;
+      --emerald-dark:#08090b;
+      --gold:#08090b;
+      --gold-light:#333333;
+      --ink:#111111;
+      --line:#d9d9d9;
+      --ui-bg:#ffffff;
+      --ui-panel:#ffffff;
+      --ui-panel-soft:#f7f7f7;
+      --ui-field:#ffffff;
+      --ui-text:#111111;
+      --ui-muted:#595959;
+      --ui-border:#bdbdbd;
+      --ui-accent:#08090b;
+      --ui-accent-strong:#08090b;
+      --ui-nav:#08090b;
+      --ui-nav-text:#ffffff;
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#242424 !important;
+    }
+    body[data-app-theme="white"] .screen:not(.welcome-screen),
+    body[data-app-theme="white"] .app-shell {
+      background:#ffffff !important;
+      color:#242424 !important;
+    }
+    body[data-app-theme="white"] .panel-card,
+    body[data-app-theme="white"] .settings-screen-card,
+    body[data-app-theme="white"] .settings-menu-card,
+    body[data-app-theme="white"] .student-entry,
+    body[data-app-theme="white"] .form-card,
+    body[data-app-theme="white"] .attendance-paper,
+    body[data-app-theme="white"] .student-search-panel,
+    body[data-app-theme="white"] .empty-state,
+    body[data-app-theme="white"] .student-manage-row,
+    body[data-app-theme="white"] .edit-name-card,
+    body[data-app-theme="white"] .pin-card,
+    body[data-app-theme="white"] .settings-statistics-card,
+    body[data-app-theme="white"] .settings-statistics-item,
+    body[data-app-theme="white"] .student-meta {
+      background:#ffffff !important;
+      color:#242424 !important;
+      border-color:#d0d0d0 !important;
+      box-shadow:0 2px 9px rgba(0,0,0,.045) !important;
+    }
+    body[data-app-theme="white"] .bottom-nav {
+      background:#ffffff !important;
+      border:1px solid #d0d0d0 !important;
+      border-bottom:0 !important;
+      box-shadow:0 -3px 12px rgba(0,0,0,.05) !important;
+      backdrop-filter:none !important;
+    }
+    body[data-app-theme="white"] .bottom-nav-btn,
+    body[data-app-theme="white"] .bottom-nav-btn.settings,
+    body[data-app-theme="white"] .primary-btn,
+    body[data-app-theme="white"] .secondary-btn,
+    body[data-app-theme="white"] .settings-menu-card,
+    body[data-app-theme="white"] .settings-back,
+    body[data-app-theme="white"] .settings-action,
+    body[data-app-theme="white"] .form-date-trigger,
+    body[data-app-theme="white"] .date-picker-close,
+    body[data-app-theme="white"] .attendance-day-nav-btn,
+    body[data-app-theme="white"] .attendance-search-toggle,
+    body[data-app-theme="white"] .attendance-note-toggle,
+    body[data-app-theme="white"] .attendance-search-submit,
+    body[data-app-theme="white"] .attendance-note-actions button,
+    body[data-app-theme="white"] .attendance-edit-name,
+    body[data-app-theme="white"] .student-add-btn,
+    body[data-app-theme="white"] .student-manage-actions button,
+    body[data-app-theme="white"] .edit-name-actions button,
+    body[data-app-theme="white"] .pin-actions button {
+      background:#08090b !important;
+      color:#ffffff !important;
+      border:1px solid #08090b !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.12) !important;
+    }
+    body[data-app-theme="white"] .settings-menu-card {
+      justify-content:space-between;
+      text-align:right;
+    }
+    body[data-app-theme="white"] .settings-menu-card strong,
+    body[data-app-theme="white"] .students-page-header h2,
+    body[data-app-theme="white"] .settings-page-heading h2,
+    body[data-app-theme="white"] .settings-detail-title,
+    body[data-app-theme="white"] .settings-statistics-title,
+    body[data-app-theme="white"] .attendance-paper-heading h2,
+    body[data-app-theme="white"] .attendance-paper-kicker,
+    body[data-app-theme="white"] .attendance-day-label,
+    body[data-app-theme="white"] .attendance-columns,
+    body[data-app-theme="white"] .attendance-save-state,
+    body[data-app-theme="white"] .student-list-student-heading,
+    body[data-app-theme="white"] .student-list-read-heading,
+    body[data-app-theme="white"] .student-manage-headings span,
+    body[data-app-theme="white"] h1,
+    body[data-app-theme="white"] h2,
+    body[data-app-theme="white"] h3 {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] .settings-menu-card small,
+    body[data-app-theme="white"] .settings-statistics-label,
+    body[data-app-theme="white"] .subtle,
+    body[data-app-theme="white"] .attendance-search-hint {
+      color:#555555 !important;
+    }
+    body[data-app-theme="white"] .student-name,
+    body[data-app-theme="white"] .student-manage-name,
+    body[data-app-theme="white"] .student-manage-info,
+    body[data-app-theme="white"] .attendance-name-input,
+    body[data-app-theme="white"] .meta-name,
+    body[data-app-theme="white"] .meta-date,
+    body[data-app-theme="white"] .page-number,
+    body[data-app-theme="white"] #students-count,
+    body[data-app-theme="white"] .student-ranking-check {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] .student-meta .meta-name,
+    body[data-app-theme="white"] .student-meta .meta-date {
+      background:#ffffff !important;
+      color:#08090b !important;
+      border-color:#c8c8c8 !important;
+    }
+    body[data-app-theme="white"] .settings-statistics-value { color:#08090b !important; }
+    body[data-app-theme="white"] .attendance-paper {
+      background:#ffffff !important;
+      color:#222222 !important;
+      border-color:#b8b8b8 !important;
+      box-shadow:0 2px 10px rgba(0,0,0,.045) !important;
+    }
+    body[data-app-theme="white"] .attendance-paper-heading h2,
+    body[data-app-theme="white"] .attendance-paper-kicker,
+    body[data-app-theme="white"] .attendance-day-label,
+    body[data-app-theme="white"] .attendance-columns {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] .attendance-row { border-color:#d6d6d6 !important; }
+    body[data-app-theme="white"] .attendance-serial {
+      background:#ffffff !important;
+      border-color:#08090b !important;
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] .attendance-name-input,
+    body[data-app-theme="white"] input:not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] textarea,
+    body[data-app-theme="white"] select {
+      background:#ffffff !important;
+      color:#08090b !important;
+      border-color:#bdbdbd !important;
+    }
+    body[data-app-theme="white"] input::placeholder,
+    body[data-app-theme="white"] textarea::placeholder { color:#777777 !important; }
+    body[data-app-theme="white"] .attendance-name-input:focus,
+    body[data-app-theme="white"] input:focus,
+    body[data-app-theme="white"] textarea:focus {
+      border-color:#08090b !important;
+      box-shadow:0 0 0 2px rgba(0,0,0,.10) !important;
+    }
+    body[data-app-theme="white"] .attendance-search-panel,
+    body[data-app-theme="white"] .attendance-search-result {
+      background:#ffffff !important;
+      color:#08090b !important;
+      border-color:#bdbdbd !important;
+    }
+    body[data-app-theme="white"] .attendance-note-overlay {
+      background:rgba(0,0,0,.12) !important;
+      -webkit-backdrop-filter:blur(2px);
+      backdrop-filter:blur(2px);
+    }
+    body[data-app-theme="white"] .attendance-note-diamond {
+      border-color:#08090b !important;
+      background:linear-gradient(145deg,#ffffff 0%,#f8f8f8 60%,#eeeeee 100%) !important;
+      box-shadow:0 18px 42px rgba(0,0,0,.16),inset 0 0 0 4px rgba(0,0,0,.025) !important;
+    }
+    body[data-app-theme="white"] .attendance-note-content,
+    body[data-app-theme="white"] .attendance-note-heading h3,
+    body[data-app-theme="white"] .attendance-note-status {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] .attendance-note-input {
+      color:#08090b !important;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(0,0,0,.16) 26px,transparent 27px) !important;
+      border-top-color:rgba(0,0,0,.24) !important;
+      border-bottom-color:rgba(0,0,0,.24) !important;
+      direction:rtl !important;
+      text-align:right !important;
+      font-style:normal !important;
+      transform:none !important;
+    }
+    body[data-app-theme="white"] .attendance-note-actions button {
+      background:#08090b !important;
+      color:#ffffff !important;
+      border-color:#08090b !important;
+    }
+    body[data-app-theme="white"] .page-cell {
+      background:transparent !important;
+      border-color:transparent !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] .page-cell.completed .heart-shape path {
+      fill:#e53935 !important;
+      stroke:#b42318 !important;
+    }
+    body[data-app-theme="white"] .page-cell.completed .page-number { color:#ffffff !important; }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):active {
+      transform:translateY(1px) scale(.985);
+    }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):focus-visible {
+      outline:2px solid #08090b;
+      outline-offset:2px;
+    }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(.page-cell):not(#enter-button) {
+      min-height:34px;
+      padding:5px 10px;
+      border-radius:7px;
+      font-size:13px;
+      font-weight:850;
+      line-height:1.2;
+      letter-spacing:0;
+      -webkit-tap-highlight-color:transparent;
+      transition:transform .13s ease,box-shadow .13s ease,background .13s ease;
+    }
+
+    /* Settings cards open as dedicated full-screen subpages with an in-page back action. */
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open .settings-screen-card {
+      min-height:0 !important;
+      padding:0 !important;
+      margin:0 !important;
+      border:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open .settings-page-heading,
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open #settings-home,
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open .settings-bottom-nav {
+      display:none !important;
+    }
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
+      position:fixed;
+      z-index:800;
+      top:calc(max(env(safe-area-inset-top, 0px),24px) + 4px);
+      left:0;
+      right:0;
+      bottom:0;
+      display:block;
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      margin:0;
+      padding:14px 16px max(22px,env(safe-area-inset-bottom));
+      background:#ffffff !important;
+      color:#242424 !important;
+      border-top:1px solid #dddddd;
+      box-shadow:0 -3px 12px rgba(0,0,0,.04);
+      scroll-margin-top:0;
+    }
+    body[data-app-theme="white"] .settings-screen.settings-subpage-open .settings-back {
+      position:sticky;
+      top:0;
+      z-index:2;
+      margin:0 0 14px;
+    }
+    /* The welcome image and its swipe-to-enter button keep their original design. */
 
   </style>
 </head>
@@ -2211,7 +2478,6 @@
             <div class="attendance-note-content">
               <div class="attendance-note-heading">
                 <h3 id="attendance-note-title">ملاحظات :</h3>
-                <button id="attendance-note-close" class="attendance-note-close" type="button" aria-label="إغلاق القصاصة">×</button>
               </div>
               <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب ملاحظات هذا اليوم هنا..." aria-label="ملاحظات سجل الحضور"></textarea>
               <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
@@ -2590,7 +2856,6 @@
       const input = $('attendance-note-input');
       toggle.addEventListener('click', openAttendanceNote);
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
-      $('attendance-note-close').addEventListener('click', () => closeAttendanceNote(true));
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
       input.addEventListener('input', saveAttendanceNote);
       overlay.addEventListener('click', event => {
@@ -3206,10 +3471,16 @@
     function showSettingsPanel(panel) {
       const allowedPanels = ['home', 'manage', 'about'];
       if (!allowedPanels.includes(panel)) panel = 'home';
+      const settingsScreen = $('settings-screen');
+      settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
       $('settings-home').hidden = panel !== 'home';
       document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
       document.querySelectorAll('[data-settings-panel]').forEach((button) => button.setAttribute('aria-expanded', String(button.dataset.settingsPanel === panel)));
-      if (panel !== 'home') { const detail = $('settings-detail-' + panel); if (detail) detail.hidden = false; }
+      if (panel !== 'home') {
+        const detail = $('settings-detail-' + panel);
+        if (detail) detail.hidden = false;
+        window.scrollTo({ top:0, behavior:'auto' });
+      }
     }
     function openSettingsDetail(panel) {
       if (!['manage', 'about'].includes(panel)) return;
@@ -3225,13 +3496,13 @@
 
     function updateBrowserThemeColor() {
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', '#08090b');
+      if (meta) meta.setAttribute('content', '#ffffff');
     }
     function applyAppColorTheme() {
-      // Black is the single fixed theme throughout the application.
-      document.body.dataset.appTheme = 'black';
-      try { localStorage.setItem('khatma_color_theme_v1', 'black'); }
-      catch (error) { console.warn('تعذر حفظ الثيم الأسود الافتراضي:', error); }
+      // White is the fixed page surface; titles, names and controls use black.
+      document.body.dataset.appTheme = 'white';
+      try { localStorage.setItem('khatma_color_theme_v1', 'white'); }
+      catch (error) { console.warn('تعذر حفظ الثيم الأبيض الافتراضي:', error); }
       updateBrowserThemeColor();
     }
 
