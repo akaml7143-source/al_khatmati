@@ -10,14 +10,14 @@
   min-width: 0 !important;
   min-height: 0 !important;
   height: auto !important;
-  aspect-ratio: 1536 / 801 !important;
+  aspect-ratio: 897 / 468 !important;
   box-sizing: border-box !important;
   padding: 0 !important;
   border-style: solid !important;
   border-color: transparent !important;
   border-width: var(--premium-frame-border) !important;
-  border-image-source: url("./assets/premium-frame-original.webp") !important;
-  border-image-slice: 90 fill !important;
+  border-image-source: url("./assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg") !important;
+  border-image-slice: 52 fill !important;
   border-image-width: 1 !important;
   border-image-repeat: stretch !important;
   border-radius: 0 !important;
