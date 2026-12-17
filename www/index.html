@@ -1607,6 +1607,206 @@
       .student-manage-info { font-size:9px !important; }
     }
 
+
+    /* Final responsive home composition: the original artwork is fully visible.
+       A softened copy of the same artwork fills all aspect ratios behind it. */
+    .welcome-screen {
+      position:fixed !important;
+      inset:0 !important;
+      width:100vw !important;
+      height:100vh !important;
+      height:100dvh !important;
+      min-height:100svh !important;
+      max-height:100dvh !important;
+      margin:0 !important;
+      padding:0 !important;
+      overflow:hidden !important;
+      background:#0a1722 !important;
+    }
+    .welcome-hero {
+      position:relative !important;
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      min-height:0 !important;
+      max-height:100% !important;
+      margin:0 !important;
+      padding:0 !important;
+      overflow:hidden !important;
+      isolation:isolate;
+      background:#0a1722 !important;
+    }
+    .welcome-hero::before {
+      content:"";
+      position:absolute;
+      z-index:0;
+      inset:-24px;
+      pointer-events:none;
+      background-image:url("assets/Kh.png");
+      background-position:center center;
+      background-repeat:no-repeat;
+      background-size:cover;
+      filter:blur(18px) brightness(.66) saturate(1.08);
+      opacity:1;
+      transform:scale(1.045);
+    }
+    .welcome-hero-image {
+      position:absolute !important;
+      z-index:1;
+      inset:0;
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      min-width:0 !important;
+      min-height:0 !important;
+      max-width:none !important;
+      max-height:none !important;
+      object-fit:contain !important;
+      object-position:center center !important;
+      background:transparent !important;
+    }
+    .home-action-space {
+      position:absolute !important;
+      z-index:3 !important;
+      left:0 !important;
+      right:0 !important;
+      bottom:0 !important;
+      display:grid !important;
+      place-items:center !important;
+      width:100% !important;
+      height:clamp(88px,12dvh,132px) !important;
+      min-height:0 !important;
+      margin:0 !important;
+      padding:8px max(16px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-bottom)) !important;
+      box-sizing:border-box !important;
+      background:linear-gradient(180deg,rgba(5,15,24,0) 0%,rgba(5,15,24,.20) 55%,rgba(5,15,24,.38) 100%) !important;
+    }
+    .swipe-control {
+      width:min(88vw,460px) !important;
+      max-width:calc(100vw - 32px) !important;
+      height:clamp(58px,7.2dvh,76px) !important;
+      margin:0 auto !important;
+    }
+    .swipe-thumb { top:50% !important; margin-top:-24px !important; }
+    @media (max-width:360px) and (orientation:portrait) {
+      .welcome-hero-image { object-fit:contain !important; }
+      .home-action-space { height:clamp(82px,11dvh,104px) !important; }
+      .swipe-control { width:92vw !important; height:56px !important; }
+    }
+    @media (orientation:landscape) and (max-height:600px) {
+      .home-action-space { height:clamp(66px,15dvh,88px) !important; }
+      .swipe-control { width:min(62vw,360px) !important; height:48px !important; }
+      .swipe-thumb { width:40px !important; height:40px !important; margin-top:-20px !important; }
+    }
+
+    /* Settings statistics: live totals are calculated only from saved student records and coloured hearts. */
+    .settings-statistics-card {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      width:100%;
+      margin:0 0 14px;
+      padding:13px;
+      border:1.5px solid rgba(33,128,78,.34);
+      border-radius:15px;
+      background:linear-gradient(145deg,#f7fcf7,#e6f3e9);
+      box-shadow:0 5px 16px rgba(18,83,49,.08),inset 0 0 0 3px rgba(255,255,255,.65);
+    }
+    .settings-statistics-title {
+      grid-column:1/-1;
+      margin:0;
+      color:#105c37;
+      font-size:16px;
+      font-weight:1000;
+      text-align:center;
+    }
+    .settings-statistics-item {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:3px;
+      padding:10px 6px;
+      border:1px solid rgba(33,128,78,.19);
+      border-radius:11px;
+      background:rgba(255,255,255,.76);
+      text-align:center;
+    }
+    .settings-statistics-value {
+      display:block;
+      color:#105c37;
+      font-size:clamp(25px,6vw,34px);
+      line-height:1.15;
+      font-weight:1000;
+      font-variant-numeric:tabular-nums;
+      direction:ltr;
+    }
+    .settings-statistics-label {
+      color:#53685b;
+      font-size:clamp(11px,2.8vw,13px);
+      font-weight:800;
+      line-height:1.4;
+    }
+
+    /* Student information rows: name | details | edit | delete in one aligned row. */
+    .student-manage-headings,
+    .student-manage-row {
+      display:grid !important;
+      grid-template-columns:minmax(66px,.78fr) minmax(0,1.45fr) 48px 48px !important;
+      direction:rtl;
+      align-items:center !important;
+      gap:6px;
+    }
+    .student-manage-headings {
+      text-align:center;
+      align-items:center;
+    }
+    .student-manage-row {
+      padding:8px 6px !important;
+      border-radius:10px !important;
+    }
+    .student-manage-name {
+      grid-column:1 !important;
+      min-width:0;
+      margin:0;
+      font-size:clamp(11px,2.8vw,14px) !important;
+      line-height:1.45;
+      overflow-wrap:anywhere;
+    }
+    .student-manage-info {
+      grid-column:2 !important;
+      min-width:0;
+      display:grid;
+      gap:3px !important;
+      font-size:clamp(10px,2.5vw,12px) !important;
+      line-height:1.4;
+      overflow-wrap:anywhere;
+    }
+    .student-manage-actions { display:contents !important; }
+    .student-manage-actions button {
+      min-width:0 !important;
+      width:48px;
+      min-height:34px;
+      grid-row:1;
+      padding:5px 3px !important;
+      border-radius:7px !important;
+      font-size:11px !important;
+      white-space:nowrap;
+    }
+    .student-manage-actions button:first-child { grid-column:3; }
+    .student-manage-actions button:last-child { grid-column:4; }
+    @media(max-width:380px) {
+      .student-manage-headings,
+      .student-manage-row {
+        grid-template-columns:minmax(58px,.72fr) minmax(0,1.4fr) 42px 42px !important;
+        gap:4px;
+      }
+      .student-manage-row { padding:7px 5px !important; }
+      .student-manage-actions button { width:42px; font-size:9px !important; }
+      .student-manage-info { font-size:9px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1732,6 +1932,17 @@
         </header>
 
         <div id="settings-home" class="settings-menu">
+          <section class="settings-statistics-card" aria-label="إحصائيات الختمة">
+            <h3 class="settings-statistics-title">إحصائيات الختمة</h3>
+            <div class="settings-statistics-item">
+              <strong id="total-students-stat" class="settings-statistics-value" data-stat-value="0">٠</strong>
+              <span class="settings-statistics-label">عدد الطلاب الكلي</span>
+            </div>
+            <div class="settings-statistics-item">
+              <strong id="total-pages-stat" class="settings-statistics-value" data-stat-value="0">٠</strong>
+              <span class="settings-statistics-label">عدد الصفحات المقروءة</span>
+            </div>
+          </section>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong>١. معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong>٢. حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
                   </div>
@@ -1813,6 +2024,7 @@
       if (extraScreen) extraScreen.classList.toggle('active', id === 'settings-screen');
       activeScreenId = id;
       if (id === 'attendance-screen') refreshAttendanceNameLinks();
+      if (id === 'settings-screen') updateSettingsStatistics(true);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
@@ -2239,9 +2451,66 @@
       }
     }
 
+    function calculateStudentStatistics(sourceStudents) {
+      const records = Array.isArray(sourceStudents) ? sourceStudents : [];
+      return {
+        totalStudents: records.length,
+        totalPagesRead: records.reduce((total, student) => {
+          const pages = Array.isArray(student && student.completedPages)
+            ? new Set(student.completedPages.map(Number).filter(page =>
+                Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES
+              ))
+            : new Set();
+          return total + pages.size;
+        }, 0)
+      };
+    }
+
+    function animateStatisticValue(element, target, animate) {
+      if (!element) return;
+      if (element._statAnimationFrame) window.cancelAnimationFrame(element._statAnimationFrame);
+      const startValue = Math.max(0, Number(element.dataset.statValue || 0));
+      const safeTarget = Math.max(0, Math.floor(Number(target) || 0));
+      if (!animate || typeof window.requestAnimationFrame !== 'function' || startValue === safeTarget) {
+        element.textContent = arabicDigits(safeTarget.toLocaleString('en-US'));
+        element.dataset.statValue = String(safeTarget);
+        element._statAnimationFrame = 0;
+        return;
+      }
+      const startedAt = window.performance && typeof window.performance.now === 'function'
+        ? window.performance.now() : Date.now();
+      const duration = 950;
+      const draw = (now) => {
+        const elapsed = Math.max(0, now - startedAt);
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + (safeTarget - startValue) * eased);
+        element.textContent = arabicDigits(current.toLocaleString('en-US'));
+        if (progress < 1) {
+          element._statAnimationFrame = window.requestAnimationFrame(draw);
+        } else {
+          element.textContent = arabicDigits(safeTarget.toLocaleString('en-US'));
+          element.dataset.statValue = String(safeTarget);
+          element._statAnimationFrame = 0;
+        }
+      };
+      element._statAnimationFrame = window.requestAnimationFrame(draw);
+    }
+
+    function updateSettingsStatistics(animate = false) {
+      const studentsValue = $('total-students-stat');
+      const pagesValue = $('total-pages-stat');
+      if (!studentsValue || !pagesValue) return;
+      const totals = calculateStudentStatistics(students);
+      const shouldAnimate = Boolean(animate && activeScreenId === 'settings-screen');
+      animateStatisticValue(studentsValue, totals.totalStudents, shouldAnimate);
+      animateStatisticValue(pagesValue, totals.totalPagesRead, shouldAnimate);
+    }
+
     function saveStudents() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+        updateSettingsStatistics(activeScreenId === 'settings-screen');
         return true;
       } catch (error) {
         showFeedback('تعذّر الحفظ في مساحة الجهاز. حرّر مساحة تخزين ثم أعد المحاولة.', 'error');
