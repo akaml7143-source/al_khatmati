@@ -37,7 +37,7 @@ with Image.open(FRAME_ASSET) as frame_image:
         raise SystemExit(f"Premium frame must remain the available repository 897x468 source size, got {frame_image.size}")
     if abs((frame_image.width / frame_image.height) - (897 / 468)) > 0.00001:
         raise SystemExit("Premium frame aspect ratio changed")
-print("PASS Premium silver/navy frame source geometry (1536x801)")
+print("PASS Premium silver/navy frame source geometry (897x468)")
 
 if not FONT_ARCHIVE.is_file():
     raise SystemExit("Missing scripts/markazi-text.zip")
