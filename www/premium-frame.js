@@ -2,10 +2,10 @@
 (function (global) {
   'use strict';
 
-  const FRAME_WIDTH = 1536;
-  const FRAME_HEIGHT = 801;
-  const BORDER_SLICE = 90;
-  const IMAGE = 'assets/premium-frame-original.webp';
+  const FRAME_WIDTH = 897;
+  const FRAME_HEIGHT = 468;
+  const BORDER_SLICE = 52;
+  const IMAGE = 'assets/Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg';
   const observers = new WeakMap();
 
   function updateBorder(target) {
