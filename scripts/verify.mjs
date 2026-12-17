@@ -138,7 +138,7 @@ const checks = [
  ['Attendance previous and next buttons show text only without added arrow marks',html.includes('id="attendance-prev-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم السابق">اليوم السابق</button>')&&html.includes('id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم التالي">اليوم التالي</button>')&&html.includes('#attendance-prev-day::before,#attendance-next-day::before')&&html.includes('content:none !important;')],
  ['Heart cards remain white before completion and red after completion',html.includes('.page-cell:not(.completed) .heart-shape path { fill:#fff !important; stroke:#0a1b30 !important; }')&&html.includes('.page-cell.completed .heart-shape path { fill:#e53935 !important; stroke:#b42318 !important; }')],
  ['The add-student action uses the exact +إضافة طالب wording',html.includes('id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button>')],
- ['Font installer preserves the navy geometric asset when rebuilding the offline app shell',installer.includes('"./assets/navy-geometric-tile.jpg"')&&installer.includes('shell_js = "["')&&installer.includes('SW.write_text(sw, encoding="utf-8")')],
+ ['Font installer preserves the navy geometric asset when rebuilding the offline app shell',fontInstaller.includes('"./assets/navy-geometric-tile.jpg"')&&fontInstaller.includes('shell_js = "["')&&fontInstaller.includes('SW.write_text(sw, encoding="utf-8")')],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()]
 ];
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
