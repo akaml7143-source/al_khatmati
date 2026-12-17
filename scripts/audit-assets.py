@@ -30,14 +30,14 @@ check_image(ASSETS / "Qu.png", "PNG", 512)
 check_image(ASSETS / "Kh.png", "PNG", 512)
 
 
-FRAME_ASSET = ASSETS / "Screenshot_٢٠٢٦١٢١٨_٠٠١٥٢٩_ChatGPT.jpg"
-check_image(FRAME_ASSET, "JPEG", 400)
+FRAME_ASSET = ASSETS / "premium-frame-original.webp"
+check_image(FRAME_ASSET, "WEBP", 800)
 with Image.open(FRAME_ASSET) as frame_image:
-    if frame_image.size != (897, 468):
-        raise SystemExit(f"Premium frame must remain the stored 897x468 source size, got {frame_image.size}")
-    if abs((frame_image.width / frame_image.height) - (897 / 468)) > 0.00001:
+    if frame_image.size != (1536, 801):
+        raise SystemExit(f"Premium frame must remain the original 1536x801 source size, got {frame_image.size}")
+    if abs((frame_image.width / frame_image.height) - (1536 / 801)) > 0.00001:
         raise SystemExit("Premium frame aspect ratio changed")
-print("PASS Premium silver/navy frame source geometry (897x468)")
+print("PASS Premium silver/navy frame source geometry (1536x801)")
 
 if not FONT_ARCHIVE.is_file():
     raise SystemExit("Missing scripts/markazi-text.zip")
