@@ -72,7 +72,11 @@ package_name = package_match.group(1) if package_match else APP_ID
 
 activity_source = f'''package {package_name};
 
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
@@ -81,7 +85,26 @@ public class MainActivity extends BridgeActivity {{
     @Override
     public void onCreate(Bundle savedInstanceState) {{
         super.onCreate(savedInstanceState);
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+        Window window = getWindow();
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+
+        // Draw the artwork behind Android status/navigation bars (edge-to-edge).
+        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
+            | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setStatusBarContrastEnforced(false);
+            window.setNavigationBarContrastEnforced(false);
+        }
+        View decor = window.getDecorView();
+        decor.setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        );
+
         WebView webView = getBridge().getWebView();
         webView.setHapticFeedbackEnabled(true);
         webView.addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics");
@@ -148,4 +171,4 @@ if checked_launcher is None:
     raise SystemExit("Android launcher activity does not use adjustNothing")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
-print("Configured the native Android haptics bridge and VIBRATE permission.")
+print("Configured the native Android haptics bridge, VIBRATE permission, and transparent edge-to-edge system bars.")

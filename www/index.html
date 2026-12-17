@@ -1647,7 +1647,7 @@
       background-repeat:no-repeat;
       background-size:cover;
       filter:blur(18px) brightness(.66) saturate(1.08);
-      opacity:1;
+      opacity:0;
       transform:scale(1.045);
     }
     .welcome-hero-image {
@@ -1661,7 +1661,7 @@
       min-height:0 !important;
       max-width:none !important;
       max-height:none !important;
-      object-fit:contain !important;
+      object-fit:cover !important;
       object-position:center center !important;
       background:transparent !important;
     }
@@ -1677,7 +1677,7 @@
       height:clamp(88px,12dvh,132px) !important;
       min-height:0 !important;
       margin:0 !important;
-      padding:8px max(16px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-bottom)) !important;
+      padding:8px max(16px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-bottom)) !important;
       box-sizing:border-box !important;
       background:linear-gradient(180deg,rgba(5,15,24,0) 0%,rgba(5,15,24,.20) 55%,rgba(5,15,24,.38) 100%) !important;
     }
@@ -1689,7 +1689,7 @@
     }
     .swipe-thumb { top:50% !important; margin-top:-24px !important; }
     @media (max-width:360px) and (orientation:portrait) {
-      .welcome-hero-image { object-fit:contain !important; }
+      .welcome-hero-image { object-fit:cover !important; }
       .home-action-space { height:clamp(82px,11dvh,104px) !important; }
       .swipe-control { width:92vw !important; height:56px !important; }
     }
