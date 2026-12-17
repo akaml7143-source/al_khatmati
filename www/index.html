@@ -2529,7 +2529,45 @@
     body[data-app-theme="white"] .page-cell,body[data-app-theme="white"] .page-cell:not(.completed) { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
     body[data-app-theme="white"] .page-cell:not(.completed) .heart-shape path { fill:#fff !important; stroke:#0a1b30 !important; }
     body[data-app-theme="white"] .page-cell.completed .heart-shape path { fill:#e53935 !important; stroke:#b42318 !important; }
-  </style>
+  
+    /* Final white-theme refinements: white student headings and navy ornament on the heart-card identity strip. */
+    body[data-app-theme="white"] .student-list-table-heading,
+    body[data-app-theme="white"] .student-list-student-heading,
+    body[data-app-theme="white"] .student-list-read-heading,
+    body[data-app-theme="white"] .student-list-read-heading span,
+    body[data-app-theme="white"] .student-ranking-check {
+      color:#ffffff !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.55) !important;
+    }
+    body[data-app-theme="white"] .student-meta {
+      color:#ffffff !important;
+      background-color:#071526 !important;
+      background-image:linear-gradient(rgba(4,14,27,.20),rgba(4,14,27,.20)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,128px 128px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:4px double #536b88 !important;
+      box-shadow:inset 0 0 0 3px rgba(255,255,255,.06),0 5px 13px rgba(7,21,38,.18) !important;
+    }
+    body[data-app-theme="white"] .student-meta .meta-name,
+    body[data-app-theme="white"] .student-meta .meta-date {
+      color:#ffffff !important;
+      background:transparent !important;
+      border-color:rgba(255,255,255,.28) !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.55) !important;
+    }
+    body[data-app-theme="white"] .student-meta::before,
+    body[data-app-theme="white"] .student-meta::after {
+      background:#071526 !important;
+      color:#c6d3e4 !important;
+      text-shadow:none !important;
+    }
+    /* The visible + is already present in the button label; disable the extra CSS-generated +. */
+    #show-add-student::before {
+      content:none !important;
+      display:none !important;
+      margin:0 !important;
+    }
+</style>
 </head>
 <body>
   <main class="app-shell">
