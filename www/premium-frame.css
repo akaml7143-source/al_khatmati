@@ -77,8 +77,8 @@ body[data-app-theme="white"] .premium-frame--meta .meta-date {
 }
 .premium-frame--meta .meta-date { text-align: left; }
 .premium-frame--attendance-heading {
-  width: 100% !important;
-  max-width: 100% !important;
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
   margin: 0 auto 12px !important;
 }
 .premium-frame--attendance-heading > .premium-frame-content {
