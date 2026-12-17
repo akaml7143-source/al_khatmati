@@ -1,6 +1,6 @@
 /* Premium silver-and-navy frame component.
-   The source artwork is 1536x801. Each target keeps that exact ratio so the
-   90px nine-slice regions scale by one uniform factor without cropping. */
+   Bundled source file is 897x468. Each target keeps its native ratio so the
+   52px nine-slice regions scale by one uniform factor without cropping. */
 .premium-frame {
   --premium-frame-border: 20px;
   position: relative !important;
