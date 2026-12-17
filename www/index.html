@@ -2478,6 +2478,57 @@
       }
     }
 
+    /* Navy geometric ornament from the supplied reference: white page canvas, navy patterned UI pieces. */
+    :root { --navy-ornament:#071526; --navy-ornament-border:#536b88; }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):not(.page-cell) {
+      color:#fff !important; background-color:var(--navy-ornament) !important;
+      background-image:linear-gradient(rgba(4,14,27,.20),rgba(4,14,27,.20)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,128px 128px !important; background-repeat:no-repeat,repeat !important;
+      border:1px solid var(--navy-ornament-border) !important;
+      box-shadow:0 2px 7px rgba(7,21,38,.16),inset 0 1px 0 rgba(255,255,255,.10) !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.55);
+    }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):not(.page-cell):active { filter:brightness(1.12); transform:translateY(1px) scale(.985); }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):not(.page-cell) svg { stroke:currentColor !important; }
+    #attendance-prev-day::before,#attendance-next-day::before { content:none !important; display:none !important; margin:0 !important; }
+    #attendance-prev-day,#attendance-next-day { white-space:nowrap; letter-spacing:0 !important; }
+    body[data-app-theme="white"] .student-list-table-heading,
+    body[data-app-theme="white"] .student-entry,
+    body[data-app-theme="white"] .student-manage-row,
+    body[data-app-theme="white"] .settings-menu-card {
+      color:#fff !important; background-color:var(--navy-ornament) !important;
+      background-image:linear-gradient(rgba(4,14,27,.24),rgba(4,14,27,.24)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,128px 128px !important; background-repeat:no-repeat,repeat !important;
+      border:1px solid var(--navy-ornament-border) !important;
+      box-shadow:0 3px 10px rgba(7,21,38,.12),inset 0 0 0 1px rgba(255,255,255,.035) !important;
+    }
+    body[data-app-theme="white"] .student-open.student-open-table { color:#fff !important; background:transparent !important; }
+    body[data-app-theme="white"] .student-name,body[data-app-theme="white"] .student-manage-name,
+    body[data-app-theme="white"] .student-manage-info,body[data-app-theme="white"] .student-manage-info div,
+    body[data-app-theme="white"] .settings-menu-card strong,body[data-app-theme="white"] .settings-menu-card small { color:#fff !important; }
+    body[data-app-theme="white"] .student-identity { background:transparent !important; border:0 !important; }
+    body[data-app-theme="white"] .serial,body[data-app-theme="white"] .student-completion-count,
+    body[data-app-theme="white"] .attendance-serial {
+      color:#fff !important; background-color:#0a1b30 !important;
+      background-image:linear-gradient(rgba(4,14,27,.16),rgba(4,14,27,.16)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,96px 96px !important; border:1px solid #6b809a !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
+    }
+    body[data-app-theme="white"] .student-pages-cell { background:transparent !important; border-color:rgba(255,255,255,.20) !important; }
+    body[data-app-theme="white"] .student-ranking-check { color:#fff !important; }
+    body[data-app-theme="white"] .attendance-paper { background-color:#fff !important; border:4px double var(--navy-ornament-border) !important; color:#111 !important; box-shadow:0 6px 20px rgba(7,21,38,.06),inset 0 0 0 4px rgba(255,255,255,.85) !important; }
+    body[data-app-theme="white"] .attendance-name-input,body[data-app-theme="white"] .form-field input,
+    body[data-app-theme="white"] #edit-name-modal input,body[data-app-theme="white"] .attendance-search-input {
+      background:#fff !important; color:#111 !important; border:1px solid var(--navy-ornament-border) !important; box-shadow:inset 0 1px 3px rgba(7,21,38,.035) !important;
+    }
+    .student-extra-fields { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(82px,.65fr); gap:8px; align-items:end; margin:3px 0 10px; }
+    .student-extra-fields .compact-extra-field { min-width:0; margin:0; }
+    .student-extra-fields .compact-extra-field label { margin:0 0 4px; font-size:11px; line-height:1.25; }
+    .student-extra-fields .compact-extra-field input { width:100%; min-width:0; min-height:34px; height:34px; padding:5px 7px; border:1px solid var(--navy-ornament-border); border-radius:6px; font-size:12px; }
+    #edit-name-modal .student-extra-fields { margin-top:8px; }
+    body[data-app-theme="white"] .page-cell,body[data-app-theme="white"] .page-cell:not(.completed) { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+    body[data-app-theme="white"] .page-cell:not(.completed) .heart-shape path { fill:#fff !important; stroke:#0a1b30 !important; }
+    body[data-app-theme="white"] .page-cell.completed .heart-shape path { fill:#e53935 !important; stroke:#b42318 !important; }
   </style>
 </head>
 <body>
@@ -2553,7 +2604,7 @@
       <div class="panel-card students-screen-content">
         <header class="students-page-header">
           <div class="students-header-actions">
-            <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button">＋ إضافة طالب</button></div>
+            <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button></div>
             <h2 id="students-title">أسماء الطلاب الكرام</h2>
             <button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -2568,6 +2619,10 @@
           <div class="form-field"><label for="student-name">اسم الطالب</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل اسم الطالب..." required></div>
           <div class="form-field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="أدخل رقم الهاتف"></div>
           <div class="form-field"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="أدخل عنوان السكن"></div>
+          <div class="student-extra-fields">
+            <div class="form-field compact-extra-field"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div>
+            <div class="form-field compact-extra-field"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div>
+          </div>
           <div class="form-field">
             <label for="student-date-trigger">تاريخ التسجيل</label>
             <button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button>
@@ -2662,6 +2717,10 @@
       <label for="edit-student-name">اسم الطالب</label><input id="edit-student-name" type="text" maxlength="120" autocomplete="off" required>
       <label for="edit-student-phone">رقم الهاتف</label><input id="edit-student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel">
       <label for="edit-student-address">عنوان السكن</label><input id="edit-student-address" type="text" maxlength="240" autocomplete="street-address">
+      <div class="student-extra-fields edit-extra-fields">
+        <div class="form-field compact-extra-field"><label for="edit-student-education">التحصيل الدراسي</label><input id="edit-student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div>
+        <div class="form-field compact-extra-field"><label for="edit-student-age">العمر</label><input id="edit-student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div>
+      </div>
       <div class="edit-name-actions"><button type="submit">حفظ التعديلات</button><button id="cancel-edit-name" type="button">إلغاء</button></div>
     </form>
   </div>
@@ -2754,6 +2813,8 @@
         dateOfRegistration,
         phone: typeof item.phone === 'string' ? item.phone : '',
         address: typeof item.address === 'string' ? item.address : '',
+        education: typeof item.education === 'string' ? item.education : '',
+        age: typeof item.age === 'string' || typeof item.age === 'number' ? String(item.age) : '',
         completedPages: [...pages].sort((a, b) => a - b)
       };
     }
@@ -3375,7 +3436,7 @@
       refreshAttendanceNameLinks();
     }
 
-    function addStudent(name, dateOfRegistration, phone, address) {
+    function addStudent(name, dateOfRegistration, phone, address, education, age) {
       const trimmed = String(name || '').trim();
       if (!trimmed) {
         showFeedback('يرجى كتابة اسم الطالب أولاً.');
@@ -3395,6 +3456,8 @@
         dateOfRegistration: normalizedDate,
         phone: String(phone || '').trim(),
         address: String(address || '').trim(),
+        education: String(education || '').trim(),
+        age: String(age || '').trim(),
         completedPages: []
       };
       students.push(student);
@@ -3445,9 +3508,13 @@
         phone.textContent = 'رقم الهاتف: ' + (student.phone || 'غير مسجل');
         const address = document.createElement('div');
         address.textContent = 'عنوان السكن: ' + (student.address || 'غير مسجل');
+        const education = document.createElement('div');
+        education.textContent = 'التحصيل الدراسي: ' + (student.education || 'غير مسجل');
+        const age = document.createElement('div');
+        age.textContent = 'العمر: ' + (student.age ? arabicDigits(student.age) : 'غير مسجل');
         const date = document.createElement('div');
         date.textContent = 'تاريخ التسجيل: ' + formatDate(student.dateOfRegistration);
-        info.append(phone, address, date);
+        info.append(phone, address, education, age, date);
         const actions = document.createElement('div');
         actions.className = 'student-manage-actions';
         const edit = document.createElement('button');
@@ -3472,6 +3539,8 @@
       $('edit-student-name').value = student.name;
       $('edit-student-phone').value = student.phone || '';
       $('edit-student-address').value = student.address || '';
+      $('edit-student-education').value = student.education || '';
+      $('edit-student-age').value = student.age || '';
       $('edit-name-modal').classList.add('show');
       window.setTimeout(() => $('edit-student-name').focus(), 30);
     }
@@ -3481,6 +3550,8 @@
       $('edit-student-name').value = '';
       $('edit-student-phone').value = '';
       $('edit-student-address').value = '';
+      $('edit-student-education').value = '';
+      $('edit-student-age').value = '';
       editingStudentId = null;
     }
 
@@ -3490,10 +3561,14 @@
       const student = students.find((item) => item.id === editingStudentId);
       const nextName = $('edit-student-name').value.trim();
       if (!student || !nextName) return;
-      const previous = { name: student.name, phone: student.phone || '', address: student.address || '' };
+      const nextAge = $('edit-student-age').value.trim();
+      if (nextAge && (!Number.isInteger(Number(nextAge)) || Number(nextAge) < 1 || Number(nextAge) > 120)) return;
+      const previous = { name:student.name, phone:student.phone || '', address:student.address || '', education:student.education || '', age:student.age || '' };
       student.name = nextName;
       student.phone = $('edit-student-phone').value.trim();
       student.address = $('edit-student-address').value.trim();
+      student.education = $('edit-student-education').value.trim();
+      student.age = nextAge;
       if (!saveStudents()) {
         Object.assign(student, previous);
         return;
@@ -3873,7 +3948,13 @@
         $('student-date').focus();
         return;
       }
-      if (addStudent($('student-name').value, normalizedDate, $('student-phone').value, $('student-address').value)) {
+      const ageValue = $('student-age').value.trim();
+      if (ageValue && (!Number.isInteger(Number(ageValue)) || Number(ageValue) < 1 || Number(ageValue) > 120)) {
+        showFeedback('يرجى إدخال عمر صحيح بين ١ و١٢٠.');
+        $('student-age').focus();
+        return;
+      }
+      if (addStudent($('student-name').value, normalizedDate, $('student-phone').value, $('student-address').value, $('student-education').value, ageValue)) {
         resetRegistrationForm();
       }
     });
