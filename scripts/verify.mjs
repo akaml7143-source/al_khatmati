@@ -8,6 +8,30 @@ const studentHeaderStart = html.indexOf('<div class="student-list-table-heading"
 const studentHeaderEnd = html.indexOf('<div id="students-list"', studentHeaderStart);
 const studentHeaderMarkup = studentHeaderStart >= 0 && studentHeaderEnd > studentHeaderStart
   ? html.slice(studentHeaderStart, studentHeaderEnd) : '';
+const studentPageHeaderStart = html.indexOf('<header class="students-page-header">');
+const studentPageHeaderEnd = html.indexOf('</header>', studentPageHeaderStart);
+const studentPageHeaderMarkup = studentPageHeaderStart >= 0 && studentPageHeaderEnd > studentPageHeaderStart
+  ? html.slice(studentPageHeaderStart, studentPageHeaderEnd) : '';
+const studentPageHeaderText = studentPageHeaderMarkup.replace(/<[^>]*>/g, '');
+const studentsBottomNavStart = html.indexOf('<nav class="bottom-nav students-bottom-nav"');
+const studentsBottomNavEnd = html.indexOf('</nav>', studentsBottomNavStart);
+const studentsBottomNavMarkup = studentsBottomNavStart >= 0 && studentsBottomNavEnd > studentsBottomNavStart
+  ? html.slice(studentsBottomNavStart, studentsBottomNavEnd) : '';
+const studentSerialStart = html.indexOf('#students-screen .serial{');
+const studentSerialEnd = html.indexOf('}', studentSerialStart);
+const studentSerialRule = studentSerialStart >= 0 && studentSerialEnd > studentSerialStart
+  ? html.slice(studentSerialStart, studentSerialEnd) : '';
+const studentReadStart = html.indexOf('#students-screen .student-row-check{');
+const studentReadEnd = html.indexOf('}', studentReadStart);
+const studentReadRule = studentReadStart >= 0 && studentReadEnd > studentReadStart
+  ? html.slice(studentReadStart, studentReadEnd) : '';
+const studentHeaderHasNonShaddaMarks = Array.from(studentPageHeaderText).some((character) => {
+  const point = character.codePointAt(0);
+  return (point >= 0x0610 && point <= 0x061A) ||
+    (point >= 0x064B && point <= 0x0650) ||
+    (point >= 0x0652 && point <= 0x065F) ||
+    point === 0x0670;
+});
 const studentRenderStart = html.indexOf('    function renderStudents() {');
 const studentRenderEnd = html.indexOf('    function addStudent(', studentRenderStart);
 const studentRenderSource = studentRenderStart >= 0 && studentRenderEnd > studentRenderStart
@@ -99,7 +123,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v50')&&!sw.includes('al-khatmati-v49')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v51')&&!sw.includes('al-khatmati-v50')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -224,7 +248,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v46 after the student-list update',sw.includes('al-khatmati-v50')&&!sw.includes('al-khatmati-v49')],
+  ['Offline cache is advanced to al-khatmati-v46 after the student-list update',sw.includes('al-khatmati-v51')&&!sw.includes('al-khatmati-v50')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -239,6 +263,27 @@ checks.push(
 checks.push(
   ['Final student CSS explicitly outranks the legacy global button selector',html.includes('Final CSS specificity guard v44')&&html.includes('#students-screen button:not(#enter-button):not(.student-open-table):not(.page-cell)')&&html.includes('.student-open.student-open-table:not(#enter-button):not(.page-cell)')],
   ['Student register controls keep Slate Blue while name cells remain white after legacy styles',html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('#students-screen .student-name')&&html.includes('background:#fff!important;')],
+);
+checks.push(
+  ['Student header removes vowel marks but retains shadda in the title and introduction',
+    studentPageHeaderMarkup.includes('<h2 id="students-title">قائمة طلّاب</h2>') &&
+    studentPageHeaderMarkup.includes('هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم، ونسأل الله له التوفيق والقبول.') &&
+    !studentHeaderHasNonShaddaMarks],
+  ['Student add action is a plus-only button with an accessible Arabic name',
+    html.includes('aria-label="إضافة طالب"') &&
+    html.includes('<span aria-hidden="true">+</span>') &&
+    html.includes('#show-add-student::before') &&
+    html.includes('content:none !important;')],
+  ['Student name column is explicitly labelled الاسم الثلاثي',
+    studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>')],
+  ['Read checkbox exactly matches serial badge width and height',
+    studentSerialRule.includes('width:var(--students-cell-size)!important;') &&
+    studentSerialRule.includes('height:var(--students-cell-size)!important;') &&
+    studentReadRule.includes('width:var(--students-cell-size)!important;') &&
+    studentReadRule.includes('height:var(--students-cell-size)!important;')],
+  ['Bottom navigation labels and right-to-left order are الرئيسية then أسماء الطلاب',
+    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') >= 0 &&
+    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') < studentsBottomNavMarkup.indexOf('<span>أسماء الطلاب</span>')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
