@@ -8,7 +8,6 @@
   <title>الختمة</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
-  <link rel="stylesheet" href="premium-frame.css">
   <style>
     :root {
       color-scheme: light;
@@ -2575,7 +2574,7 @@
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
         <img class="welcome-hero-image" src="assets/Kh.png" alt="الصفحة الرئيسية للختمة القرآنية">
-        <div class="home-action-space" data-premium-frame="welcome">
+        <div class="home-action-space">
           <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
             <div id="swipe-wave" class="swipe-wave" aria-hidden="true"></div>
             <span class="swipe-label">اسحب للدخول</span>
@@ -2621,7 +2620,7 @@
           </div>
         </div>
         <article class="attendance-paper">
-          <header class="attendance-paper-heading" data-premium-frame="attendance-heading">
+          <header class="attendance-paper-heading">
             <p class="attendance-paper-kicker">دفتر المتابعة اليومي</p>
             <h2 id="attendance-title">سجّل الحضور اليومي</h2>
             <p id="attendance-day-label" class="attendance-day-label"></p>
@@ -2641,7 +2640,7 @@
 
     <section id="students-screen" class="screen" aria-labelledby="students-title">
       <div class="panel-card students-screen-content">
-        <header class="students-page-header" data-premium-frame="students-header">
+        <header class="students-page-header">
           <div class="students-header-actions">
             <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button></div>
             <h2 id="students-title">أسماء الطلاب الكرام</h2>
@@ -2694,7 +2693,7 @@
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
-          <div class="student-meta" dir="rtl" data-premium-frame="meta">
+          <div class="student-meta" dir="rtl">
             <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
             <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
           </div>
@@ -2708,12 +2707,12 @@
     </section>
     <section id="settings-screen" class="screen settings-screen" aria-labelledby="settings-title">
       <div class="panel-card settings-screen-card">
-        <header class="settings-page-heading" data-premium-frame="settings-heading">
+        <header class="settings-page-heading">
           <h2 id="settings-title">إعدادات التطبيق</h2>
         </header>
 
         <div id="settings-home" class="settings-menu">
-          <section class="settings-statistics-card" aria-label="إحصائيات الختمة" data-premium-frame="settings-stats">
+          <section class="settings-statistics-card" aria-label="إحصائيات الختمة">
             <h3 class="settings-statistics-title">إحصائيات الختمة</h3>
             <div class="settings-statistics-item">
               <strong id="total-students-stat" class="settings-statistics-value" data-stat-value="0">٠</strong>
@@ -2777,7 +2776,6 @@
   <script src="date-utils.js"></script>
   <script src="student-ranking.js"></script>
   <script src="attendance-student-link.js"></script>
-  <script src="premium-frame.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
