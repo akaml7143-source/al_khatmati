@@ -104,7 +104,7 @@ root = tree.getroot()
 app_name = root.find("./string[@name='app_name']")
 if app_name is None:
     app_name = ET.SubElement(root, "string", {"name": "app_name"})
-app_name.text = "الختمة"
+app_name.text = "الختمة الفردية"
 tree.write(strings, encoding="utf-8", xml_declaration=True)
 
 # Validate every generated raster file after writing.

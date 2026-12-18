@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-  <meta id="app-theme-color" name="theme-color" content="#eaf7f7">
+  <meta id="app-theme-color" name="theme-color" content="#ffffff">
   <meta name="description" content="الختمة القرآنية الفردية لكل طالب - معهد القرآن الكريم في الكميت، وحدة التلاوة">
-  <title>الختمة</title>
+  <title>الختمة الفردية</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   <style>
@@ -2479,10 +2479,10 @@
     }
 
     /* Navy geometric ornament from the supplied reference: white page canvas, navy patterned UI pieces. */
-    :root { --navy-ornament:#071526; --navy-ornament-border:#536b88; }
+    :root { --navy-ornament:#2A3E56; --navy-ornament-border:#879BB1; }
     body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):not(.page-cell) {
       color:#fff !important; background-color:var(--navy-ornament) !important;
-      background-image:linear-gradient(rgba(4,14,27,.20),rgba(4,14,27,.20)),url('assets/navy-geometric-tile.jpg') !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
       background-size:auto,128px 128px !important; background-repeat:no-repeat,repeat !important;
       border:1px solid var(--navy-ornament-border) !important;
       box-shadow:0 2px 7px rgba(7,21,38,.16),inset 0 1px 0 rgba(255,255,255,.10) !important;
@@ -2497,7 +2497,7 @@
     body[data-app-theme="white"] .student-manage-row,
     body[data-app-theme="white"] .settings-menu-card {
       color:#fff !important; background-color:var(--navy-ornament) !important;
-      background-image:linear-gradient(rgba(4,14,27,.24),rgba(4,14,27,.24)),url('assets/navy-geometric-tile.jpg') !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
       background-size:auto,128px 128px !important; background-repeat:no-repeat,repeat !important;
       border:1px solid var(--navy-ornament-border) !important;
       box-shadow:0 3px 10px rgba(7,21,38,.12),inset 0 0 0 1px rgba(255,255,255,.035) !important;
@@ -2509,9 +2509,9 @@
     body[data-app-theme="white"] .student-identity { background:transparent !important; border:0 !important; }
     body[data-app-theme="white"] .serial,body[data-app-theme="white"] .student-completion-count,
     body[data-app-theme="white"] .attendance-serial {
-      color:#fff !important; background-color:#0a1b30 !important;
-      background-image:linear-gradient(rgba(4,14,27,.16),rgba(4,14,27,.16)),url('assets/navy-geometric-tile.jpg') !important;
-      background-size:auto,96px 96px !important; border:1px solid #6b809a !important;
+      color:#fff !important; background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,96px 96px !important; border:1px solid #879BB1 !important;
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
     }
     body[data-app-theme="white"] .student-pages-cell { background:transparent !important; border-color:rgba(255,255,255,.20) !important; }
@@ -2541,11 +2541,11 @@
     }
     body[data-app-theme="white"] .student-meta {
       color:#ffffff !important;
-      background-color:#071526 !important;
-      background-image:linear-gradient(rgba(4,14,27,.20),rgba(4,14,27,.20)),url('assets/navy-geometric-tile.jpg') !important;
+      background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
       background-size:auto,128px 128px !important;
       background-repeat:no-repeat,repeat !important;
-      border:4px double #536b88 !important;
+      border:4px double #879BB1 !important;
       box-shadow:inset 0 0 0 3px rgba(255,255,255,.06),0 5px 13px rgba(7,21,38,.18) !important;
     }
     body[data-app-theme="white"] .student-meta .meta-name,
@@ -2557,7 +2557,7 @@
     }
     body[data-app-theme="white"] .student-meta::before,
     body[data-app-theme="white"] .student-meta::after {
-      background:#071526 !important;
+      background:#2A3E56 !important;
       color:#c6d3e4 !important;
       text-shadow:none !important;
     }
@@ -2589,6 +2589,130 @@
     body[data-app-theme="white"] .backup-notice, body[data-app-theme="white"] .backup-record { background:#f8f8f5 !important; color:#17283a !important; }
     body[data-app-theme="white"] .backup-field label, body[data-app-theme="white"] .backup-record strong { color:#17283a !important; }
     @media (max-width:420px) { .backup-record-actions { display:grid; grid-template-columns:1fr 1fr; } .backup-record-actions .backup-action { min-width:0; } }
+
+    /* Slate Blue identity system: #2A3E56, with the geometric ornament retained. */
+    :root {
+      --navy-ornament:#2A3E56;
+      --navy-ornament-border:#879BB1;
+      --slate-ornament-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg');
+    }
+    body[data-app-theme="white"] .screen:not(.welcome-screen),
+    body[data-app-theme="white"] .app-shell { background:#ffffff !important; }
+    body[data-app-theme="white"] .screen:not(.welcome-screen) button:not(#enter-button):not(.page-cell) {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:var(--slate-ornament-image) !important;
+      background-blend-mode:screen !important;
+      background-size:auto,128px 128px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:0 2px 7px rgba(42,62,86,.17),inset 0 1px 0 rgba(255,255,255,.10) !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.32) !important;
+    }
+    body[data-app-theme="white"] .panel-card,
+    body[data-app-theme="white"] .settings-screen-card,
+    body[data-app-theme="white"] .settings-section,
+    body[data-app-theme="white"] .form-card,
+    body[data-app-theme="white"] .edit-name-card,
+    body[data-app-theme="white"] .pin-card,
+    body[data-app-theme="white"] .empty-state,
+    body[data-app-theme="white"] .student-ranking-heading,
+    body[data-app-theme="white"] .student-search-panel,
+    body[data-app-theme="white"] .settings-statistics-card,
+    body[data-app-theme="white"] .settings-statistics-item,
+    body[data-app-theme="white"] .backup-notice,
+    body[data-app-theme="white"] .backup-record,
+    body[data-app-theme="white"] .backup-empty,
+    body[data-app-theme="white"] .student-list-table-heading,
+    body[data-app-theme="white"] .student-entry,
+    body[data-app-theme="white"] .student-manage-row,
+    body[data-app-theme="white"] .settings-menu-card,
+    body[data-app-theme="white"] .student-meta {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:var(--slate-ornament-image) !important;
+      background-blend-mode:screen !important;
+      background-size:auto,128px 128px !important;
+      background-repeat:no-repeat,repeat !important;
+      border-color:#879BB1 !important;
+      box-shadow:0 3px 10px rgba(42,62,86,.13),inset 0 0 0 1px rgba(255,255,255,.035) !important;
+    }
+    body[data-app-theme="white"] .student-meta { border:4px double #879BB1 !important; }
+    body[data-app-theme="white"] .student-meta::before,
+    body[data-app-theme="white"] .student-meta::after {
+      background:#2A3E56 !important;
+      color:#d4deea !important;
+    }
+    body[data-app-theme="white"] .student-name,
+    body[data-app-theme="white"] .student-manage-name,
+    body[data-app-theme="white"] .student-manage-info,
+    body[data-app-theme="white"] .student-manage-info div,
+    body[data-app-theme="white"] .meta-name,
+    body[data-app-theme="white"] .meta-date,
+    body[data-app-theme="white"] .student-list-student-heading,
+    body[data-app-theme="white"] .student-list-read-heading,
+    body[data-app-theme="white"] .student-list-read-heading span,
+    body[data-app-theme="white"] .student-ranking-heading,
+    body[data-app-theme="white"] .student-ranking-check,
+    body[data-app-theme="white"] .settings-menu-card strong,
+    body[data-app-theme="white"] .settings-menu-card small,
+    body[data-app-theme="white"] .settings-section h4,
+    body[data-app-theme="white"] .settings-section p,
+    body[data-app-theme="white"] .form-card label,
+    body[data-app-theme="white"] .pin-card h3,
+    body[data-app-theme="white"] .pin-card p,
+    body[data-app-theme="white"] .edit-name-card label,
+    body[data-app-theme="white"] .settings-statistics-title,
+    body[data-app-theme="white"] .settings-statistics-label,
+    body[data-app-theme="white"] .settings-statistics-value,
+    body[data-app-theme="white"] .empty-state,
+    body[data-app-theme="white"] .empty-state p,
+    body[data-app-theme="white"] .backup-notice,
+    body[data-app-theme="white"] .backup-record strong,
+    body[data-app-theme="white"] .backup-record small,
+    body[data-app-theme="white"] .backup-empty {
+      color:#ffffff !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.26);
+    }
+    body[data-app-theme="white"] .serial,
+    body[data-app-theme="white"] .student-completion-count,
+    body[data-app-theme="white"] .attendance-serial {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:var(--slate-ornament-image) !important;
+      background-blend-mode:screen !important;
+      background-size:auto,96px 96px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.09) !important;
+    }
+    /* Input fields, note writing and the attendance sheet retain white paper. */
+    body[data-app-theme="white"] .attendance-paper,
+    body[data-app-theme="white"] .attendance-name-input,
+    body[data-app-theme="white"] .form-card input,
+    body[data-app-theme="white"] .form-card textarea,
+    body[data-app-theme="white"] .form-card select,
+    body[data-app-theme="white"] .settings-section input,
+    body[data-app-theme="white"] .settings-section textarea,
+    body[data-app-theme="white"] .settings-section select,
+    body[data-app-theme="white"] .student-search-panel input {
+      background:#ffffff !important;
+      color:#111111 !important;
+    }
+    body[data-app-theme="white"] .student-pages-cell {
+      background:transparent !important;
+      border-color:rgba(255,255,255,.24) !important;
+    }
+    body[data-app-theme="white"] .student-open.student-open-table {
+      color:#ffffff !important;
+      background:transparent !important;
+    }
+    body[data-app-theme="white"] .page-cell,
+    body[data-app-theme="white"] .page-cell:not(.completed) {
+      background:transparent !important;
+      box-shadow:none !important;
+    }
+    /* The home image and swipe entry control remain unchanged. */
 
   </style>
 </head>

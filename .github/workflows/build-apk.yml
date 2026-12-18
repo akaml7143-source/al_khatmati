@@ -110,9 +110,14 @@ jobs:
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+      - name: Copy APK with requested download name
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/Al-Khatmati.apk
+          test -s android/app/build/outputs/apk/release/Al-Khatmati.apk
       - name: Verify release APK signature
         run: |
-          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APK="android/app/build/outputs/apk/release/Al-Khatmati.apk"
           test -s "$APK"
           APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
           if [ ! -x "$APKSIGNER" ]; then
@@ -131,7 +136,7 @@ jobs:
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Khatmati-Signed-Release-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Al-Khatmati-APK
+          path: android/app/build/outputs/apk/release/Al-Khatmati.apk
           if-no-files-found: error
           retention-days: 30

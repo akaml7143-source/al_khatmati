@@ -10,6 +10,8 @@ const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
 const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+const manifestForTests = JSON.parse(readFileSync(new URL('../www/manifest.webmanifest', import.meta.url), 'utf8'));
+const workflowSource = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 const androidPackagePath = config.appId.split('.').join('/');
 const backupBridgePath = new URL('../android/app/src/main/java/' + androidPackagePath + '/KhatmaBackupBridge.java', import.meta.url);
 const backupBridge = existsSync(backupBridgePath) ? readFileSync(backupBridgePath, 'utf8') : '';
@@ -82,7 +84,7 @@ const checks = [
   ['Home artwork fills the full viewport edge-to-edge with cover scaling and no contain letterboxing',html.includes('.welcome-hero-image {')&&html.includes('object-fit:cover !important;')&&html.includes('background-image:url("assets/Kh.png");')&&html.includes('.welcome-screen {')&&html.includes('inset:0 !important;')&&html.includes('height:100dvh !important;')],
   ['Redesigned home slide button retains its arrow and short Arabic prompt',html.includes('class="swipe-control"')&&html.includes('class="swipe-thumb"')&&html.includes('class="swipe-label"')&&html.includes('اسحب للدخول')&&html.includes('width:min(88vw,320px)')],
  ['All 604 hearts remain generated and completion remains per student',html.includes('const TOTAL_PAGES = 604')&&html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')&&html.includes('student.completedPages = [...next].sort((a, b) => a - b)')],
- ['App display name and package identifier remain unchanged',config.appName==='الختمة'&&config.appId==='com.akaml7143.alkhatmati'],
+ ['Installed label is الختمة الفردية and package identifier is preserved',config.appName==='الختمة الفردية'&&config.appId==='com.akaml7143.alkhatmati'],
  ['New Kh.png home artwork and Android icon generator remain',html.includes('src="assets/Kh.png"')&&existsSync(new URL('../www/assets/Kh.png',import.meta.url))&&existsSync(new URL('../scripts/generate-android-icons.py',import.meta.url))],
  ['Native Android haptics and keyboard-stable viewport remain enabled',existsSync(new URL('../scripts/configure-android-native.py',import.meta.url))&&html.includes('window.KhatmaHaptics')&&html.includes('bridge.pulse')&&nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING')&&nativeScript.includes('windowSoftInputMode')&&nativeScript.includes('import android.view.WindowManager;')],
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
@@ -172,5 +174,15 @@ checks.push(
   ['Android notification permission and backup-complete notification are wired',nativeScript.includes('POST_NOTIFICATIONS')&&nativeScript.includes('requestWeeklyBackupNotificationPermission')&&nativeScript.includes('اكتمل النسخ الاحتياطي الأسبوعي')&&nativeScript.includes('NotificationCompat.Builder')],
   ['README documents weekly full backup and warns against publishing student data in public channels',readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('كل يوم جمعة')&&readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('قناة عامة')&&readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('وجهة خاصة')]
 );
+
+checks.push(
+ ['Slate Blue uses reference color #2A3E56 and geometric tile texture',html.includes('--navy-ornament:#2A3E56')&&html.includes('background-color:#2A3E56 !important;')&&html.includes("url('assets/navy-geometric-tile.jpg')")],
+ ['Inner content canvas stays white and home controls are excluded from Slate Blue',html.includes('body[data-app-theme="white"] .screen:not(.welcome-screen)')&&html.includes('background:#ffffff !important;')&&html.includes('button:not(#enter-button):not(.page-cell)')],
+ ['Names, labels, serial numbers and button text use white contrast on Slate Blue',html.includes('body[data-app-theme="white"] .student-name')&&html.includes('body[data-app-theme="white"] .student-manage-name')&&html.includes('body[data-app-theme="white"] .serial')&&html.includes('body[data-app-theme="white"] .attendance-serial')&&html.includes('color:#ffffff !important;')],
+ ['Text-entry fields and attendance paper remain white with dark text',html.includes('body[data-app-theme="white"] .attendance-paper')&&html.includes('body[data-app-theme="white"] .student-search-panel input')&&html.includes('color:#111111 !important;')],
+ ['Android installed label is الختمة الفردية and release filename is Al-Khatmati.apk',iconScript.includes('app_name.text = "الختمة الفردية"')&&workflowSource.includes('Al-Khatmati.apk')],
+ ['PWA name and theme match الختمة الفردية on a white canvas',manifestForTests.name==='الختمة الفردية'&&manifestForTests.short_name==='الختمة الفردية'&&manifestForTests.background_color==='#ffffff'&&manifestForTests.theme_color==='#ffffff']
+);
+
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
