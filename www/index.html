@@ -4101,11 +4101,14 @@
         }
       });
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
+        if (document.hidden) {
+          syncWeeklyBackupSnapshot();
+        } else {
           syncWeeklyBackupSnapshot();
           refreshWeeklyBackupStatus();
         }
       });
+      window.addEventListener('pagehide', syncWeeklyBackupSnapshot);
     }
 
     async function restoreLocalBackup(fileName) {
