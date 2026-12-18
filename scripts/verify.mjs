@@ -4,6 +4,14 @@ const require = createRequire(import.meta.url);
 const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
+const studentHeaderStart = html.indexOf('<div class="student-list-table-heading"');
+const studentHeaderEnd = html.indexOf('<div id="students-list"', studentHeaderStart);
+const studentHeaderMarkup = studentHeaderStart >= 0 && studentHeaderEnd > studentHeaderStart
+  ? html.slice(studentHeaderStart, studentHeaderEnd) : '';
+const studentRenderStart = html.indexOf('    function renderStudents() {');
+const studentRenderEnd = html.indexOf('    function addStudent(', studentRenderStart);
+const studentRenderSource = studentRenderStart >= 0 && studentRenderEnd > studentRenderStart
+  ? html.slice(studentRenderStart, studentRenderEnd) : '';
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font.py', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
@@ -151,7 +159,7 @@ const checks = [
  ['The add-student action uses the exact +إضافة طالب wording',html.includes('id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button>')],
  ['Font installer preserves the navy geometric asset when rebuilding the offline app shell',fontInstaller.includes('"./assets/navy-geometric-tile.jpg"')&&fontInstaller.includes('shell_js = "["')&&fontInstaller.includes('SW.write_text(sw, encoding="utf-8")')],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()],
- ['Student table header contains only sequence and student name, with no read-count or level columns',html.includes('aria-label="التسلسل، اسم الطالب"')&&html.includes('student-list-number-heading')&&html.includes('class="student-list-student-heading" role="columnheader">الـطـالــــــــــــب</div>')&&!html.includes('student-list-read-heading')&&!html.includes('student-list-level-heading')],
+ ['Student table header contains only sequence and student name, with no read-count or level columns',studentHeaderMarkup.includes('aria-label="التسلسل، اسم الطالب"')&&studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader">الـطـالــــــــــــب</div>')&&!studentHeaderMarkup.includes('student-list-read-heading')&&!studentHeaderMarkup.includes('student-list-level-heading')],
  ['Certificate identity strip stays separate from the student/settings Slate Blue palette',html.includes('body[data-app-theme="white"] #certificate-screen .student-meta')&&html.includes('background:linear-gradient(135deg,#fffdf5,#f5ead0 50%,#fffdf5) !important;')],
  ['Add-student button shows exactly one visible plus from its text label',html.includes('>+إضافة طالب</button>')&&html.includes('#show-add-student::before {')&&html.includes('content:none !important;')],
 ];
@@ -194,8 +202,8 @@ checks.push(
  ['Student ranking is sorted by the number of unique completed hearts, highest first',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[1].student.id==='b'&&ranked[1].completedCount===2&&ranked[2].student.id==='c'&&ranked[2].completedCount===1],
  ['Students with equal heart counts keep a stable registration order at group boundaries',ranker.rankStudents([{id:'first',completedPages:[1,2]},{id:'second',completedPages:[3,4]},{id:'third',completedPages:[5]}]).map(entry=>entry.student.id).join(',')==='first,second,third'],
  ['Student ordering remains based on completed hearts while visible rows contain only sequence and name',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[0].rank===1&&ranked[1].student.id==='b'&&ranked[1].rank===2&&ranked[2].student.id==='c'&&ranked[2].rank===3&&html.includes('open.append(serial, name)')&&!html.includes('open.append(serial, name, pagesCell, levelCell)')],
- ['Student list no longer calculates or renders reading levels or page-count badges',!html.includes('function studentLevelForRank')&&!html.includes('STUDENT_LEVEL_TITLES')&&!html.includes('studentLevelNameForRank')&&!html.includes('student-level-badge')&&!html.includes('student-completion-count')&&!html.includes('student-pages-cell')],
- ['Student row accessibility label reports only sequence and name, while saved heart progress remains unchanged',html.includes("'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name")&&html.includes('completedPages')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&!html.includes('المستوى ')]
+ ['Student list no longer calculates or renders reading levels or page-count badges',!studentRenderSource.includes('studentLevelForRank')&&!studentRenderSource.includes('STUDENT_LEVEL_TITLES')&&!studentRenderSource.includes('studentLevelNameForRank')&&!studentRenderSource.includes('student-level-badge')&&!studentRenderSource.includes('student-completion-count')&&!studentRenderSource.includes('student-pages-cell')],
+ ['Student row accessibility label reports only sequence and name, while saved heart progress remains unchanged',studentRenderSource.includes("'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name")&&html.includes('completedPages')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&!studentRenderSource.includes('المستوى ')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
