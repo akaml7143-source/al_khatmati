@@ -3226,6 +3226,217 @@
       }
     }
 
+  
+    /* Match the attendance page visual identity on student names and settings:
+       white paper, dark ink, fine blue-grey rules, and black action buttons. */
+    body[data-app-theme="white"] #students-screen > .students-screen-content,
+    body[data-app-theme="white"] #settings-screen > .settings-screen-card {
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      border:4px double #879BB1 !important;
+      border-radius:17px !important;
+      box-shadow:0 6px 20px rgba(7,21,38,.06),inset 0 0 0 4px rgba(255,255,255,.85) !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header,
+    body[data-app-theme="white"] #settings-screen .settings-page-heading {
+      border-color:#bfc7cf !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header h2,
+    body[data-app-theme="white"] #settings-screen .settings-page-heading h2,
+    body[data-app-theme="white"] #settings-screen .settings-detail-title,
+    body[data-app-theme="white"] #students-screen .students-page-header .subtle,
+    body[data-app-theme="white"] #students-screen #students-count,
+    body[data-app-theme="white"] #settings-screen .settings-section h4,
+    body[data-app-theme="white"] #settings-screen .settings-section p,
+    body[data-app-theme="white"] #settings-screen .settings-statistics-title,
+    body[data-app-theme="white"] #settings-screen .settings-statistics-label,
+    body[data-app-theme="white"] #settings-screen .settings-statistics-value,
+    body[data-app-theme="white"] #settings-screen .backup-field label,
+    body[data-app-theme="white"] #settings-screen .backup-record strong,
+    body[data-app-theme="white"] #settings-screen .backup-record small,
+    body[data-app-theme="white"] #settings-screen .subtle {
+      color:#08090b !important;
+      text-shadow:none !important;
+    }
+
+    /* Student register form, search area and settings panels use the same white paper as attendance. */
+    body[data-app-theme="white"] #students-screen .form-card,
+    body[data-app-theme="white"] #students-screen .student-search-panel,
+    body[data-app-theme="white"] #students-screen .empty-state,
+    body[data-app-theme="white"] #settings-screen .settings-section,
+    body[data-app-theme="white"] #settings-screen .settings-statistics-card,
+    body[data-app-theme="white"] #settings-screen .settings-statistics-item,
+    body[data-app-theme="white"] #settings-screen .student-manage-row,
+    body[data-app-theme="white"] #settings-screen .backup-notice,
+    body[data-app-theme="white"] #settings-screen .backup-record,
+    body[data-app-theme="white"] #settings-screen .backup-empty {
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      border-color:#d0d6dc !important;
+      box-shadow:0 2px 9px rgba(0,0,0,.045) !important;
+    }
+    body[data-app-theme="white"] #students-screen .form-card label,
+    body[data-app-theme="white"] #students-screen .student-name,
+    body[data-app-theme="white"] #students-screen .student-list-number-heading,
+    body[data-app-theme="white"] #students-screen .student-list-student-heading,
+    body[data-app-theme="white"] #students-screen .student-list-read-heading,
+    body[data-app-theme="white"] #settings-screen .student-manage-name,
+    body[data-app-theme="white"] #settings-screen .student-manage-info,
+    body[data-app-theme="white"] #settings-screen .settings-menu-card strong,
+    body[data-app-theme="white"] #settings-screen .settings-menu-card small {
+      color:#08090b !important;
+      text-shadow:none !important;
+    }
+
+    /* Student table follows the attendance notebook: white rows, dark labels and clear divider lines. */
+    body[data-app-theme="white"] #students-screen .student-list-table-heading {
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      border:0 !important;
+      border-bottom:2px solid #879BB1 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-entry {
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      border:0 !important;
+      border-bottom:1px solid #d6d6d6 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-name { color:#08090b !important; }
+    body[data-app-theme="white"] #students-screen .student-list-read-heading,
+    body[data-app-theme="white"] #students-screen .student-list-number-heading,
+    body[data-app-theme="white"] #students-screen .student-list-student-heading {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-pages-cell {
+      background:#ffffff !important;
+      border-right:1px solid #d6d6d6 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-completion-count {
+      background:#ffffff !important;
+      color:#08090b !important;
+      border:1px solid #bfc7cf !important;
+      box-shadow:none !important;
+    }
+    /* Keep the same navy patterned number tile used by the attendance serial badges. */
+    body[data-app-theme="white"] #students-screen .serial {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:var(--slate-ornament-image) !important;
+      background-blend-mode:screen !important;
+      background-size:auto,96px 96px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.09) !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-ranking-check,
+    body[data-app-theme="white"] #students-screen .student-row-check.is-read {
+      color:#198b43 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-pages-cell { color:#08090b !important; }
+
+    /* All action buttons, including delete/cancel/back and icon buttons, match attendance black controls. */
+    body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell),
+    body[data-app-theme="white"] #settings-screen button,
+    body[data-app-theme="white"] #edit-name-modal button,
+    body[data-app-theme="white"] #pin-modal button {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-image:none !important;
+      border:1px solid #08090b !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.12) !important;
+      text-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell) *,
+    body[data-app-theme="white"] #settings-screen button *,
+    body[data-app-theme="white"] #edit-name-modal button *,
+    body[data-app-theme="white"] #pin-modal button * {
+      color:#ffffff !important;
+      fill:currentColor;
+      stroke:currentColor;
+    }
+
+    /* Text inputs remain white like the attendance name fields, with matching blue-grey outlines. */
+    body[data-app-theme="white"] #students-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #students-screen textarea,
+    body[data-app-theme="white"] #students-screen select,
+    body[data-app-theme="white"] #settings-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #settings-screen textarea,
+    body[data-app-theme="white"] #settings-screen select,
+    body[data-app-theme="white"] #edit-name-modal input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #edit-name-modal textarea,
+    body[data-app-theme="white"] #edit-name-modal select,
+    body[data-app-theme="white"] #pin-modal input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+      color:#08090b !important;
+      caret-color:#08090b !important;
+      background:#ffffff !important;
+      background-image:none !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:inset 0 1px 3px rgba(7,21,38,.035) !important;
+    }
+    body[data-app-theme="white"] #students-screen input::placeholder,
+    body[data-app-theme="white"] #students-screen textarea::placeholder,
+    body[data-app-theme="white"] #settings-screen input::placeholder,
+    body[data-app-theme="white"] #settings-screen textarea::placeholder,
+    body[data-app-theme="white"] #edit-name-modal input::placeholder,
+    body[data-app-theme="white"] #pin-modal input::placeholder {
+      color:#777777 !important;
+      opacity:1 !important;
+    }
+    body[data-app-theme="white"] #settings-screen input[type="checkbox"],
+    body[data-app-theme="white"] #settings-screen input[type="radio"] {
+      accent-color:#08090b !important;
+    }
+    body[data-app-theme="white"] #settings-screen input[type="file"]::file-selector-button {
+      color:#ffffff !important;
+      background:#08090b !important;
+      border:1px solid #08090b !important;
+      border-radius:7px !important;
+      padding:6px 10px !important;
+    }
+    body[data-app-theme="white"] #settings-screen option,
+    body[data-app-theme="white"] #edit-name-modal option {
+      color:#08090b !important;
+      background:#ffffff !important;
+    }
+    body[data-app-theme="white"] #students-screen button:focus-visible,
+    body[data-app-theme="white"] #students-screen input:focus-visible,
+    body[data-app-theme="white"] #settings-screen button:focus-visible,
+    body[data-app-theme="white"] #settings-screen input:focus-visible,
+    body[data-app-theme="white"] #settings-screen textarea:focus-visible,
+    body[data-app-theme="white"] #settings-screen select:focus-visible,
+    body[data-app-theme="white"] #edit-name-modal button:focus-visible,
+    body[data-app-theme="white"] #edit-name-modal input:focus-visible,
+    body[data-app-theme="white"] #pin-modal button:focus-visible,
+    body[data-app-theme="white"] #pin-modal input:focus-visible {
+      outline:2px solid #879BB1 !important;
+      outline-offset:2px !important;
+    }
+    body[data-app-theme="white"] #students-screen button:disabled,
+    body[data-app-theme="white"] #settings-screen button:disabled {
+      opacity:.62 !important;
+      cursor:not-allowed !important;
+    }
+    body[data-app-theme="white"] #settings-screen .backup-field label,
+    body[data-app-theme="white"] #settings-screen .backup-record strong,
+    body[data-app-theme="white"] #settings-screen .backup-record small {
+      color:#08090b !important;
+    }
+    /* Home screen artwork and Quran heart cells deliberately remain untouched. */
+
   </style>
 </head>
 <body>
