@@ -170,7 +170,7 @@ checks.push(
   ['WorkManager schedules a recurring Friday 19:00 local-time backup even when app UI is closed',nativeScript.includes('PeriodicWorkRequest.Builder')&&nativeScript.includes('Calendar.FRIDAY')&&nativeScript.includes('Calendar.HOUR_OF_DAY, 19')&&nativeScript.includes('enqueueUniquePeriodicWork')&&nativeScript.includes('7, TimeUnit.DAYS')],
   ['Background worker creates a compatible encrypted AES-256-GCM backup and retains the latest ten copies',nativeScript.includes('KhatmaWeeklyBackupWorker')&&nativeScript.includes('FULL_CUMULATIVE_SNAPSHOT')&&nativeScript.includes('AL_KHATMATI_ENCRYPTED_BACKUP')&&nativeScript.includes('MAX_BACKUPS = 10')&&nativeScript.includes('AES/GCM/NoPadding')],
   ['Android notification permission and backup-complete notification are wired',nativeScript.includes('POST_NOTIFICATIONS')&&nativeScript.includes('requestWeeklyBackupNotificationPermission')&&nativeScript.includes('اكتمل النسخ الاحتياطي الأسبوعي')&&nativeScript.includes('NotificationCompat.Builder')],
-  ['README documents local weekly automation and requires manual WhatsApp channel confirmation',readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('الجمعة')&&readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('قناة واتساب')]
+  ['README documents local weekly automation and requires manual WhatsApp channel confirmation',readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('كل يوم جمعة')&&readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('قناة واتساب')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
