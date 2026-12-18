@@ -162,5 +162,15 @@ checks.push(
  ['Android sharing uses FileProvider grants and exposes only the private backup folder',nativeScript.includes('androidx.core.content.FileProvider')&&nativeScript.includes('khatma_backup_paths.xml')&&androidManifest.includes('com.akaml7143.alkhatmati.fileprovider')&&androidManifest.includes('android:allowBackup="false"')&&backupPaths.includes('<files-path name="private_backups" path="backups/"/>')&&backupBridge.includes('Intent.ACTION_SEND')],
  ['Settings navigation includes the backup page while retaining student management and about pages',html.includes("const allowedPanels = ['home', 'manage', 'about', 'backup']")&&html.includes("if (!['manage', 'about', 'backup'].includes(panel)) return;")&&html.includes('renderBackupList();')]
 );
+checks.push(
+  ['Weekly backup settings preserve the existing visual theme and expose enable/disable controls',html.includes('id="backup-weekly-status"')&&html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')],
+  ['Every weekly backup is a full cumulative snapshot from the app creation date',html.includes("backupStartDate: '2026-12-15'")&&html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'")&&html.includes('function collectBackupPayload()')],
+  ['Weekly snapshots are kept current when localStorage changes and sent to the encrypted native store',html.includes('function initializeWeeklyBackupSync()')&&html.includes('Storage.prototype.setItem')&&html.includes('updateWeeklyBackupSnapshot(JSON.stringify(storage))')],
+  ['Weekly password-derived key is wrapped using Android Keystore and not stored as plaintext',nativeScript.includes('protect(key)')&&nativeScript.includes('AndroidKeyStore')&&nativeScript.includes('configureWeeklyBackup')],
+  ['WorkManager schedules a recurring Friday 19:00 local-time backup even when app UI is closed',nativeScript.includes('PeriodicWorkRequest.Builder')&&nativeScript.includes('Calendar.FRIDAY')&&nativeScript.includes('Calendar.HOUR_OF_DAY, 19')&&nativeScript.includes('enqueueUniquePeriodicWork')&&nativeScript.includes('7, TimeUnit.DAYS')],
+  ['Background worker creates a compatible encrypted AES-256-GCM backup and retains the latest ten copies',nativeScript.includes('KhatmaWeeklyBackupWorker')&&nativeScript.includes('FULL_CUMULATIVE_SNAPSHOT')&&nativeScript.includes('AL_KHATMATI_ENCRYPTED_BACKUP')&&nativeScript.includes('MAX_BACKUPS = 10')&&nativeScript.includes('AES/GCM/NoPadding')],
+  ['Android notification permission and backup-complete notification are wired',nativeScript.includes('POST_NOTIFICATIONS')&&nativeScript.includes('requestWeeklyBackupNotificationPermission')&&nativeScript.includes('اكتمل النسخ الاحتياطي الأسبوعي')&&nativeScript.includes('NotificationCompat.Builder')],
+  ['README documents local weekly automation and requires manual WhatsApp channel confirmation',readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('الجمعة')&&readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes('قناة واتساب')]
+);
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
