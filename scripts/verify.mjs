@@ -139,7 +139,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v52')&&!sw.includes('al-khatmati-v51')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v53')&&!sw.includes('al-khatmati-v52')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -264,7 +264,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v52')&&!sw.includes('al-khatmati-v51')],
+  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v53')&&!sw.includes('al-khatmati-v52')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -351,6 +351,39 @@ checks.push(
     studentReadRule.includes('width:var(--students-cell-size)!important;') &&
     studentsBottomNavMarkup.includes('<span>الرئيسية</span>') &&
     studentsBottomNavMarkup.includes('<span>أسماء الطلاب</span>')]
+);
+checks.push(
+  ['Empty student directory renders ten numbered reference rows rather than a generic empty-state card',
+    studentRenderSource.includes('function appendStudentPlaceholder(sequence)') &&
+    studentRenderSource.includes("row.className = 'student-entry student-entry-placeholder'") &&
+    studentRenderSource.includes('const targetRows = Math.max(10, visibleStudents.length)') &&
+    studentRenderSource.includes('for (let index = visibleStudents.length; index < targetRows; index += 1)') &&
+    studentRenderSource.includes('appendStudentPlaceholder(index + 1)')],
+  ['Final student action buttons override the old black CSS guard with Slate Blue and aligned toolbar geometry',
+    html.includes('Final user-reference implementation v53') &&
+    html.lastIndexOf('Final user-reference implementation v53') > html.lastIndexOf('Final CSS specificity guard v44') &&
+    html.includes('body[data-app-theme="white"] #students-screen #show-add-student') &&
+    html.includes('body[data-app-theme="white"] #students-screen #student-search-toggle') &&
+    html.includes('background-color:#2A3E56!important;')],
+  ['Final page title and institute typography override the legacy undersized heading rules',
+    html.lastIndexOf('Final user-reference implementation v53') > html.lastIndexOf('body[data-app-theme="white"] #students-screen .students-page-header h2') &&
+    html.includes('font-size:clamp(27px,5.8vw,36px)!important;') &&
+    html.includes('font-size:clamp(22px,5.1vw,32px)!important;')],
+  ['Final sequence and read controls have identical CSS variable width and height after legacy overrides',
+    html.includes('Final user-reference implementation v53') &&
+    html.includes('body[data-app-theme="white"] #students-screen .serial{') &&
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check{') &&
+    html.includes('width:var(--students-cell-size)!important;') &&
+    html.includes('height:var(--students-cell-size)!important;')],
+  ['Final bottom navigation buttons use Slate Blue rather than the legacy black fallback',
+    html.includes('Final user-reference implementation v53') &&
+    html.includes('body[data-app-theme="white"] #students-screen .students-bottom-nav .bottom-nav-btn{') &&
+    html.includes('background-color:#2A3E56!important;') &&
+    html.includes('color:#fff!important;')],
+  ['Search toolbar is in normal flex flow so the magnifier sits opposite the plus without clipping',
+    html.includes('body[data-app-theme="white"] #students-screen .students-header-actions{') &&
+    html.includes('position:relative!important;') &&
+    html.includes('position:static!important;inset:auto!important;transform:none!important;')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
