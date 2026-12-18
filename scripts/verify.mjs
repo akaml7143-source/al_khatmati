@@ -20,7 +20,7 @@ const androidManifest = existsSync(new URL('../android/app/src/main/AndroidManif
   ? readFileSync(new URL('../android/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8') : '';
 const backupPaths = existsSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url))
   ? readFileSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url), 'utf8') : '';
-const levelSourceMatch = html.match(/function studentLevelForRank\(rank\) \{[\\s\\S]*?\\n    \}/);
+const levelSourceMatch = html.match(/function studentLevelForRank\(rank\) \{[\s\S]*?\n    \}/);
 const studentLevelForRank = levelSourceMatch
   ? new Function(levelSourceMatch[0] + '; return studentLevelForRank;')()
   : null;
