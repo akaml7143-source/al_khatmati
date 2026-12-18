@@ -34,10 +34,11 @@ const studentHeaderHasNonShaddaMarks = Array.from(studentPageHeaderText).some((c
     (point >= 0x0652 && point <= 0x065F) ||
     point === 0x0670;
 });
+const studentPlaceholderStart = html.indexOf('    function appendStudentPlaceholder(sequence) {');
 const studentRenderStart = html.indexOf('    function renderStudents() {');
 const studentRenderEnd = html.indexOf('    function addStudent(', studentRenderStart);
-const studentRenderSource = studentRenderStart >= 0 && studentRenderEnd > studentRenderStart
-  ? html.slice(studentRenderStart, studentRenderEnd) : '';
+const studentRenderSource = studentPlaceholderStart >= 0 && studentRenderEnd > studentPlaceholderStart
+  ? html.slice(studentPlaceholderStart, studentRenderEnd) : '';
 const attendanceSearchStart = html.indexOf('    function normalizeAttendanceSearchName(value) {');
 const attendanceSearchEnd = html.indexOf('    function showAttendanceSearchMessage(message) {', attendanceSearchStart);
 const attendanceSearchSource = attendanceSearchStart >= 0 && attendanceSearchEnd > attendanceSearchStart
@@ -366,8 +367,8 @@ checks.push(
     html.includes('body[data-app-theme="white"] #students-screen #student-search-toggle') &&
     html.includes('background-color:#2A3E56!important;')],
   ['Final page title and institute typography override the legacy undersized heading rules',
-    html.lastIndexOf('Final user-reference implementation v53') > html.lastIndexOf('body[data-app-theme="white"] #students-screen .students-page-header h2') &&
-    html.includes('font-size:clamp(27px,5.8vw,36px)!important;') &&
+    html.lastIndexOf('font-size:clamp(27px,5.8vw,36px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
+    html.lastIndexOf('font-size:clamp(22px,5.1vw,32px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
     html.includes('font-size:clamp(22px,5.1vw,32px)!important;')],
   ['Final sequence and read controls have identical CSS variable width and height after legacy overrides',
     html.includes('Final user-reference implementation v53') &&
