@@ -3954,7 +3954,7 @@
       <div class="panel-card students-screen-content">
         <aside class="students-hadith-card" aria-label="حديث شريف في فضل تعلم القرآن وتعليمه">
           <p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p>
-          <p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩؛ وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p>
+          <p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٦، ح ٧٦٤١.</p>
         </aside>
         <header class="students-page-header">
           <div class="students-header-actions">
@@ -3995,7 +3995,7 @@
           <div class="student-list-number-heading" role="columnheader">التسلسل</div>
           <div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>
           <div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح">
-            <span>قــــــــــــرأ</span>
+            <span>قرأ</span>
             <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
           </div>
         </div>
@@ -4793,6 +4793,7 @@
         list.append(empty);
       } else {
         visibleStudents.forEach(({ student, rank, completedCount }) => {
+          const pageCount = Math.min(TOTAL_PAGES, Math.max(0, Number(completedCount) || 0));
           const row = document.createElement('div');
           row.className = 'student-entry';
 
@@ -4802,7 +4803,7 @@
           open.setAttribute(
             'aria-label',
             'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name
-              + '، قرأ ' + arabicDigits(completedCount) + ' صفحة'
+              + '، قرأ ' + arabicDigits(pageCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES)
           );
           open.addEventListener('click', () => openStudent(student.id));
 
@@ -4819,17 +4820,10 @@
           pagesCell.className = 'student-pages-cell';
           const count = document.createElement('span');
           count.className = 'student-completion-count';
-          count.textContent = arabicDigits(completedCount);
-          count.setAttribute('aria-label', arabicDigits(completedCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES));
-          count.title = arabicDigits(completedCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES);
-          const readMark = document.createElement('span');
-          readMark.className = 'student-row-check ' + (completedCount > 0 ? 'is-read' : 'is-empty');
-          readMark.textContent = completedCount > 0 ? '✔' : '—';
-          readMark.setAttribute(
-            'aria-label',
-            completedCount > 0 ? 'توجد صفحات مقروءة' : 'لا توجد صفحات مقروءة بعد'
-          );
-          pagesCell.append(readMark, count);
+          count.textContent = arabicDigits(pageCount);
+          count.setAttribute('aria-label', arabicDigits(pageCount) + ' صفحة مقروءة من أصل ' + arabicDigits(TOTAL_PAGES));
+          count.title = arabicDigits(pageCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES);
+          pagesCell.append(count);
 
           open.append(serial, name, pagesCell);
           row.append(open);
