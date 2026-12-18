@@ -227,5 +227,11 @@ checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')]
 );
 
+checks.push(
+  ['Student page uses attendance-style white paper with a double blue-grey frame',html.includes('Attendance-matched student directory v43')&&html.includes('border:4px double #879BB1 !important;')],
+  ['Student list uses ruled white rows rather than blue-filled cards',html.includes('border-bottom:1px solid #d9e0e7 !important;')&&html.includes('border-radius:0 !important;')],
+  ['Student page add/search and bottom navigation buttons use black with white labels',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .bottom-nav .bottom-nav-btn')&&html.includes('background:#08090b !important;')&&html.includes('color:#ffffff !important;')],
+  ['Student sequence badge keeps Slate Blue while read count and green check are preserved',html.includes('#students-screen .serial')&&html.includes('background-color:#2A3E56 !important;')&&studentRenderSource.includes('pagesCell.append(readMark, count)')&&html.includes('.student-row-check.is-read')&&html.includes('.student-completion-count')]
+);
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;

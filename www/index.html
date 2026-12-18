@@ -3445,6 +3445,254 @@
     }
     /* Home screen artwork and Quran heart cells deliberately remain untouched. */
 
+
+    /* Attendance-matched student directory v43: ruled paper rows and consistent controls. */
+    body[data-app-theme="white"] #students-screen > .students-screen-content {
+      width:min(calc(100% - 28px),900px) !important;
+      min-height:calc(100dvh - 132px) !important;
+      margin:8px auto 110px !important;
+      padding:15px 12px 104px !important;
+      overflow:hidden !important;
+      border:4px double #879BB1 !important;
+      border-radius:12px !important;
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      box-shadow:0 6px 20px rgba(7,21,38,.06),inset 0 0 0 4px rgba(255,255,255,.86) !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header {
+      padding:5px 4px 13px !important;
+      margin:0 0 8px !important;
+      border-bottom:1px solid #bfc7cf !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-header-actions {
+      grid-template-columns:38px minmax(0,1fr) auto !important;
+      gap:8px !important;
+      align-items:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header h2 {
+      color:#08090b !important;
+      font-size:clamp(18px,4.2vw,25px) !important;
+      font-weight:900 !important;
+      text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header .subtle,
+    body[data-app-theme="white"] #students-screen #students-count {
+      color:#08090b !important;
+      font-size:14px !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-add-btn,
+    body[data-app-theme="white"] #students-screen .student-search-toggle {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-image:none !important;
+      border:1px solid #08090b !important;
+      border-radius:10px !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.12) !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-add-btn {
+      min-height:38px !important;
+      padding:6px 11px !important;
+      font-size:13px !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-search-toggle {
+      width:38px !important;
+      height:38px !important;
+      display:grid !important;
+      place-items:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-search-toggle svg {
+      width:21px !important;
+      height:21px !important;
+      stroke:#ffffff !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-search-panel,
+    body[data-app-theme="white"] #students-screen .form-card {
+      background:#ffffff !important;
+      background-image:none !important;
+      border:1px solid #879BB1 !important;
+      border-radius:12px !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-table-heading,
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+      display:grid !important;
+      grid-template-columns:48px minmax(0,1fr) minmax(84px,96px) !important;
+      direction:rtl !important;
+      align-items:center !important;
+      gap:8px !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-table-heading {
+      min-height:44px !important;
+      margin:7px 1px 0 !important;
+      padding:7px 8px !important;
+      border:0 !important;
+      border-bottom:1px solid #bfc7cf !important;
+      border-radius:0 !important;
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+      font-size:14px !important;
+      font-weight:900 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-number-heading,
+    body[data-app-theme="white"] #students-screen .student-list-student-heading,
+    body[data-app-theme="white"] #students-screen .student-list-read-heading {
+      color:#08090b !important;
+      text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-student-heading {
+      text-align:right !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-read-heading {
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:4px !important;
+      white-space:nowrap !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-list {
+      display:grid !important;
+      gap:0 !important;
+      max-height:min(56dvh,620px) !important;
+      overflow-y:auto !important;
+      overscroll-behavior:contain !important;
+      padding:0 1px 8px !important;
+      border-top:0 !important;
+      background:#ffffff !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-entry {
+      display:block !important;
+      margin:0 !important;
+      overflow:hidden !important;
+      border:0 !important;
+      border-bottom:1px solid #d9e0e7 !important;
+      border-radius:0 !important;
+      background:#ffffff !important;
+      background-image:none !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+      width:100% !important;
+      min-height:49px !important;
+      padding:4px 7px !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+      text-shadow:none !important;
+      text-align:right !important;
+    }
+    body[data-app-theme="white"] #students-screen .serial {
+      width:36px !important;
+      height:34px !important;
+      flex:0 0 36px !important;
+      display:grid !important;
+      place-items:center !important;
+      border:1px solid #879BB1 !important;
+      border-radius:8px !important;
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,96px 96px !important;
+      background-repeat:no-repeat,repeat !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
+      font-size:14px !important;
+      font-weight:900 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-name {
+      min-width:0 !important;
+      color:#08090b !important;
+      font-size:14px !important;
+      font-weight:900 !important;
+      text-align:right !important;
+      overflow-wrap:anywhere !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-pages-cell {
+      min-width:0 !important;
+      min-height:38px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:5px !important;
+      padding:3px 4px !important;
+      border-right:1px solid #e0e5ea !important;
+      background:#ffffff !important;
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-row-check.is-read {
+      color:#198b43 !important;
+      font-size:17px !important;
+      font-weight:1000 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-row-check.is-empty {
+      color:#98a3af !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-completion-count {
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      min-height:29px !important;
+      padding:4px 7px !important;
+      border:1px solid #c7cfd7 !important;
+      border-radius:8px !important;
+      background:#ffffff !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+      font-size:11px !important;
+      font-weight:850 !important;
+      white-space:nowrap !important;
+    }
+    body[data-app-theme="white"] #students-screen .bottom-nav {
+      background:#08090b !important;
+      border-color:#08090b !important;
+      box-shadow:0 -5px 18px rgba(0,0,0,.13) !important;
+    }
+    body[data-app-theme="white"] #students-screen .bottom-nav .bottom-nav-btn,
+    body[data-app-theme="white"] #students-screen .bottom-nav .bottom-nav-btn.settings {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-image:none !important;
+      border:1px solid #333333 !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.16) !important;
+    }
+    body[data-app-theme="white"] #students-screen button:focus-visible,
+    body[data-app-theme="white"] #students-screen input:focus-visible {
+      outline:2px solid #879BB1 !important;
+      outline-offset:2px !important;
+    }
+    @media(max-width:420px) {
+      body[data-app-theme="white"] #students-screen > .students-screen-content {
+        width:calc(100% - 20px) !important;
+        padding:13px 9px 100px !important;
+      }
+      body[data-app-theme="white"] #students-screen .students-header-actions {
+        grid-template-columns:36px minmax(0,1fr) auto !important;
+        gap:5px !important;
+      }
+      body[data-app-theme="white"] #students-screen .students-add-btn {
+        padding:6px 8px !important;
+        font-size:11px !important;
+      }
+      body[data-app-theme="white"] #students-screen .students-page-header h2 {
+        font-size:clamp(16px,4vw,20px) !important;
+      }
+      body[data-app-theme="white"] #students-screen .student-list-table-heading,
+      body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+        grid-template-columns:39px minmax(0,1fr) minmax(76px,84px) !important;
+        gap:5px !important;
+      }
+      body[data-app-theme="white"] #students-screen .serial {
+        width:32px !important;
+        height:32px !important;
+        flex-basis:32px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
