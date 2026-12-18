@@ -22,6 +22,7 @@ ANDROID_NS = "http://schemas.android.com/apk/res/android"
 tree = ET.parse(MANIFEST)
 manifest = tree.getroot()
 permission_name = "android.permission.VIBRATE"
+notification_permission_name = "android.permission.POST_NOTIFICATIONS"
 has_permission = any(
     element.tag.endswith("uses-permission")
     and element.attrib.get(f"{{{ANDROID_NS}}}name") == permission_name
@@ -34,6 +35,18 @@ if not has_permission:
     if application is None:
         raise SystemExit("Android manifest has no application element")
     manifest.insert(list(manifest).index(application), permission)
+
+if not any(
+    element.tag.endswith("uses-permission")
+    and element.attrib.get(f"{{{ANDROID_NS}}}name") == notification_permission_name
+    for element in list(manifest)
+):
+    notification_permission = ET.Element("uses-permission")
+    notification_permission.set(f"{{{ANDROID_NS}}}name", notification_permission_name)
+    application_for_permission = next((item for item in list(manifest) if item.tag.endswith("application")), None)
+    if application_for_permission is None:
+        raise SystemExit("Android manifest has no application element")
+    manifest.insert(list(manifest).index(application_for_permission), notification_permission)
 # Keep the activity's WebView viewport fixed instead of resizing or panning when the keyboard appears.
 launcher_activity = None
 for activity in manifest.iter():
@@ -103,6 +116,22 @@ paths_xml.write_text(
 
 tree.write(MANIFEST, encoding="utf-8", xml_declaration=True)
 
+# WorkManager runs the weekly encrypted snapshot even when the app UI is closed.
+gradle_app = ROOT / "android" / "app" / "build.gradle"
+if not gradle_app.is_file():
+    raise SystemExit("Android app Gradle file was not generated")
+gradle_text = gradle_app.read_text(encoding="utf-8")
+if "androidx.work:work-runtime" not in gradle_text:
+    if not re.search(r"(?m)^dependencies\s*\{", gradle_text):
+        raise SystemExit("Android dependencies block was not found")
+    gradle_text = re.sub(
+        r"(?m)^dependencies\s*\{",
+        'dependencies {\n    implementation "androidx.work:work-runtime:2.9.1"',
+        gradle_text,
+        count=1
+    )
+    gradle_app.write_text(gradle_text, encoding="utf-8")
+
 main_activity = JAVA_ROOT / "MainActivity.java"
 existing = main_activity.read_text(encoding="utf-8") if main_activity.is_file() else ""
 package_match = re.search(r"(?m)^\s*package\s+([A-Za-z0-9_.]+)\s*;", existing)
@@ -110,6 +139,8 @@ package_name = package_match.group(1) if package_match else APP_ID
 
 activity_source = f'''package {package_name};
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -120,6 +151,13 @@ import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {{
+    public void requestWeeklyBackupNotificationPermission() {{
+        if (Build.VERSION.SDK_INT >= 33
+            && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {{
+            requestPermissions(new String[]{{Manifest.permission.POST_NOTIFICATIONS}}, 8217);
+        }}
+    }}
+
     @Override
     public void onCreate(Bundle savedInstanceState) {{
         super.onCreate(savedInstanceState);
@@ -334,10 +372,353 @@ public final class KhatmaBackupBridge {
             return "ERROR";
         }
     }
+
+    @JavascriptInterface
+    public String updateWeeklyBackupSnapshot(String storageJson) {
+        try {
+            return KhatmaWeeklyBackupWorker.saveSnapshot(activity, storageJson) ? "OK" : "ERROR";
+        } catch (Exception error) {
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
+    public String configureWeeklyBackup(String saltBase64, String keyBase64) {
+        try {
+            if (!KhatmaWeeklyBackupWorker.configure(activity, saltBase64, keyBase64)) return "ERROR";
+            activity.runOnUiThread(activity::requestWeeklyBackupNotificationPermission);
+            return "OK";
+        } catch (Exception error) {
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
+    public String disableWeeklyBackup() {
+        try {
+            KhatmaWeeklyBackupWorker.disable(activity);
+            return "OK";
+        } catch (Exception error) {
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
+    public String getWeeklyBackupStatus() {
+        return KhatmaWeeklyBackupWorker.status(activity);
+    }
+
+    @JavascriptInterface
+    public String isWeeklyBackupEnabled() {
+        return KhatmaWeeklyBackupWorker.isEnabled(activity) ? "YES" : "NO";
+    }
+
 }
 '''
 backup_bridge_source = backup_bridge_source.replace("PACKAGE_NAME", package_name).replace("APP_ID", APP_ID)
 (JAVA_ROOT / "KhatmaBackupBridge.java").write_text(backup_bridge_source, encoding="utf-8")
+
+weekly_worker_source = r'''package PACKAGE_NAME;
+
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
+import android.util.Base64;
+import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+import androidx.work.Worker;
+import androidx.work.WorkerParameters;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+
+public final class KhatmaWeeklyBackupWorker extends Worker {
+    private static final String PREFS = "khatma_weekly_backup";
+    private static final String KEY_ALIAS = "khatma_weekly_backup_master_v1";
+    private static final String WORK_NAME = "khatma_weekly_cumulative_backup";
+    private static final String SNAPSHOT_FILE = "weekly_backup_snapshot.bin";
+    private static final String WRAPPED_KEY_FILE = "weekly_backup_key.bin";
+    private static final int MAX_BACKUPS = 10;
+    private static final int MAX_BYTES = 25 * 1024 * 1024;
+    private static final String CHANNEL_ID = "khatma_weekly_backup";
+    private static final Pattern BACKUP_PATTERN = Pattern.compile("khatmati_backup_[A-Za-z0-9_-]{1,80}\\.khatmati");
+
+    public KhatmaWeeklyBackupWorker(Context context, WorkerParameters parameters) {
+        super(context, parameters);
+    }
+
+    private static File privateFile(Context context, String name) {
+        return new File(context.getFilesDir(), name);
+    }
+
+    private static SecretKey masterKey() throws Exception {
+        KeyStore store = KeyStore.getInstance("AndroidKeyStore");
+        store.load(null);
+        if (store.containsAlias(KEY_ALIAS)) return (SecretKey) store.getKey(KEY_ALIAS, null);
+        KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+        generator.init(new KeyGenParameterSpec.Builder(
+            KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT
+        ).setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+         .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+         .setRandomizedEncryptionRequired(true)
+         .build());
+        return generator.generateKey();
+    }
+
+    private static byte[] protect(byte[] clear) throws Exception {
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.ENCRYPT_MODE, masterKey());
+        byte[] iv = cipher.getIV();
+        byte[] encrypted = cipher.doFinal(clear);
+        byte[] result = new byte[1 + iv.length + encrypted.length];
+        result[0] = (byte) iv.length;
+        System.arraycopy(iv, 0, result, 1, iv.length);
+        System.arraycopy(encrypted, 0, result, 1 + iv.length, encrypted.length);
+        return result;
+    }
+
+    private static byte[] unprotect(byte[] protectedBytes) throws Exception {
+        if (protectedBytes == null || protectedBytes.length < 30) throw new IllegalStateException("Protected data is missing");
+        int ivLength = protectedBytes[0] & 0xff;
+        if (ivLength != 12 || protectedBytes.length <= 1 + ivLength + 16) throw new IllegalStateException("Protected data is invalid");
+        byte[] iv = Arrays.copyOfRange(protectedBytes, 1, 1 + ivLength);
+        byte[] encrypted = Arrays.copyOfRange(protectedBytes, 1 + ivLength, protectedBytes.length);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, masterKey(), new GCMParameterSpec(128, iv));
+        return cipher.doFinal(encrypted);
+    }
+
+    private static byte[] read(File file) throws Exception {
+        if (!file.isFile() || file.length() < 30 || file.length() > MAX_BYTES + 64) throw new IllegalStateException("Protected file unavailable");
+        byte[] result = new byte[(int) file.length()];
+        try (FileInputStream input = new FileInputStream(file)) {
+            int offset = 0;
+            while (offset < result.length) {
+                int count = input.read(result, offset, result.length - offset);
+                if (count < 0) throw new IllegalStateException("Unexpected end of protected file");
+                offset += count;
+            }
+        }
+        return result;
+    }
+
+    private static void writeAtomic(File target, byte[] bytes) throws Exception {
+        File temporary = new File(target.getParentFile(), target.getName() + ".tmp");
+        try (FileOutputStream output = new FileOutputStream(temporary, false)) {
+            output.write(bytes);
+            output.flush();
+            output.getFD().sync();
+        }
+        if (target.exists() && !target.delete()) throw new IllegalStateException("Cannot replace protected file");
+        if (!temporary.renameTo(target)) throw new IllegalStateException("Cannot finalize protected file");
+    }
+
+    public static boolean saveSnapshot(Context context, String storageJson) {
+        try {
+            if (storageJson == null || storageJson.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) return false;
+            JSONObject storage = new JSONObject(storageJson);
+            if (!storage.has("khatma_students_cards_v1")) return false;
+            writeAtomic(privateFile(context, SNAPSHOT_FILE), protect(storageJson.getBytes(StandardCharsets.UTF_8)));
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putLong("snapshot_updated_at", System.currentTimeMillis()).apply();
+            return true;
+        } catch (Exception error) {
+            return false;
+        }
+    }
+
+    public static boolean configure(Context context, String saltBase64, String keyBase64) {
+        try {
+            byte[] salt = Base64.decode(saltBase64, Base64.DEFAULT);
+            byte[] key = Base64.decode(keyBase64, Base64.DEFAULT);
+            if (salt.length != 16 || key.length != 32) return false;
+            writeAtomic(privateFile(context, WRAPPED_KEY_FILE), protect(key));
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
+                .putBoolean("enabled", true)
+                .apply();
+            schedule(context);
+            return true;
+        } catch (Exception error) {
+            return false;
+        }
+    }
+
+    public static boolean isEnabled(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("enabled", false);
+    }
+
+    public static String status(Context context) {
+        try {
+            android.content.SharedPreferences preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            JSONObject result = new JSONObject();
+            result.put("enabled", preferences.getBoolean("enabled", false));
+            result.put("snapshotUpdatedAt", preferences.getLong("snapshot_updated_at", 0L));
+            boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
+                || context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
+            result.put("notificationsAllowed", notificationsAllowed);
+            return result.toString();
+        } catch (Exception error) {
+            return "{\"enabled\":false,\"snapshotUpdatedAt\":0,\"notificationsAllowed\":false}";
+        }
+    }
+
+    public static void disable(Context context) {
+        WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME);
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply();
+        privateFile(context, SNAPSHOT_FILE).delete();
+        privateFile(context, WRAPPED_KEY_FILE).delete();
+    }
+
+    private static void schedule(Context context) {
+        Calendar now = Calendar.getInstance();
+        Calendar next = (Calendar) now.clone();
+        next.set(Calendar.DAY_OF_WEEK, Calendar.FRIDAY);
+        next.set(Calendar.HOUR_OF_DAY, 19);
+        next.set(Calendar.MINUTE, 0);
+        next.set(Calendar.SECOND, 0);
+        next.set(Calendar.MILLISECOND, 0);
+        if (!next.after(now)) next.add(Calendar.DAY_OF_YEAR, 7);
+        long delay = Math.max(1000L, next.getTimeInMillis() - now.getTimeInMillis());
+        PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
+            KhatmaWeeklyBackupWorker.class, 7, TimeUnit.DAYS, 15, TimeUnit.MINUTES
+        ).setInitialDelay(delay, TimeUnit.MILLISECONDS).build();
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request
+        );
+    }
+
+    private static File backupDirectory(Context context) throws Exception {
+        File directory = new File(context.getFilesDir(), "backups");
+        if (!directory.exists() && !directory.mkdirs()) throw new IllegalStateException("Cannot create backup folder");
+        return directory;
+    }
+
+    private static void pruneBackups(Context context) throws Exception {
+        File[] files = backupDirectory(context).listFiles((directory, name) -> BACKUP_PATTERN.matcher(name).matches());
+        if (files == null || files.length <= MAX_BACKUPS) return;
+        Arrays.sort(files, Comparator.comparingLong(File::lastModified).reversed());
+        for (int index = MAX_BACKUPS; index < files.length; index++) files[index].delete();
+    }
+
+    private static String isoUtcNow() {
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        format.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return format.format(new Date());
+    }
+
+    private static void showCompletedNotification(Context context) {
+        if (Build.VERSION.SDK_INT >= 33
+            && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel channel = new NotificationChannel(
+                CHANNEL_ID, "النسخ الاحتياطي الأسبوعي", NotificationManager.IMPORTANCE_DEFAULT
+            );
+            channel.setDescription("إشعار عند إنشاء النسخة الاحتياطية الأسبوعية المشفّرة.");
+            manager.createNotificationChannel(channel);
+        }
+        Intent open = new Intent(context, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pending = PendingIntent.getActivity(
+            context, 8271, open,
+            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+        );
+        NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(context.getApplicationInfo().icon)
+            .setContentTitle("اكتمل النسخ الاحتياطي الأسبوعي")
+            .setContentText("تم حفظ نسخة كاملة ومشفّرة. افتح التطبيق لمشاركتها على قناة واتساب.")
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(
+                "تم إنشاء النسخة الأسبوعية الكاملة وحفظها بأمان على الجهاز. افتح الختمة، ثم الإعدادات والنسخ الاحتياطي، واختر مشاركة الملف وحدد قناة واتساب."
+            ))
+            .setContentIntent(pending)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        manager.notify(8271, notification.build());
+    }
+
+    @NonNull
+    @Override
+    public Result doWork() {
+        Context context = getApplicationContext();
+        try {
+            if (!isEnabled(context)) return Result.success();
+            byte[] storageBytes = unprotect(read(privateFile(context, SNAPSHOT_FILE)));
+            JSONObject storage = new JSONObject(new String(storageBytes, StandardCharsets.UTF_8));
+            if (!storage.has("khatma_students_cards_v1")) return Result.retry();
+            String salt = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("salt", "");
+            if (salt.isEmpty()) return Result.failure();
+            byte[] derivedKey = unprotect(read(privateFile(context, WRAPPED_KEY_FILE)));
+            if (derivedKey.length != 32) return Result.failure();
+
+            JSONObject payload = new JSONObject();
+            payload.put("format", "AL_KHATMATI_BACKUP_DATA");
+            payload.put("schemaVersion", 1);
+            payload.put("appId", "com.akaml7143.alkhatmati");
+            payload.put("createdAt", isoUtcNow());
+            payload.put("backupStartDate", "2026-12-15");
+            payload.put("backupMode", "FULL_CUMULATIVE_SNAPSHOT");
+            payload.put("storage", storage);
+
+            byte[] iv = new byte[12];
+            new java.security.SecureRandom().nextBytes(iv);
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(derivedKey, "AES"), new GCMParameterSpec(128, iv));
+            byte[] encrypted = cipher.doFinal(payload.toString().getBytes(StandardCharsets.UTF_8));
+            JSONObject envelope = new JSONObject();
+            envelope.put("format", "AL_KHATMATI_ENCRYPTED_BACKUP");
+            envelope.put("version", 1);
+            envelope.put("kdf", "PBKDF2-SHA256");
+            envelope.put("iterations", 310000);
+            envelope.put("cipher", "AES-256-GCM");
+            envelope.put("salt", salt);
+            envelope.put("iv", Base64.encodeToString(iv, Base64.NO_WRAP));
+            envelope.put("ciphertext", Base64.encodeToString(encrypted, Base64.NO_WRAP));
+            byte[] fileBytes = envelope.toString().getBytes(StandardCharsets.UTF_8);
+            if (fileBytes.length > MAX_BYTES) return Result.failure();
+
+            String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+            String name = "khatmati_backup_auto_" + stamp + "_" + UUID.randomUUID().toString().substring(0, 8) + ".khatmati";
+            writeAtomic(new File(backupDirectory(context), name), fileBytes);
+            pruneBackups(context);
+            showCompletedNotification(context);
+            return Result.success();
+        } catch (Exception error) {
+            return Result.retry();
+        }
+    }
+}
+'''
+weekly_worker_source = weekly_worker_source.replace("PACKAGE_NAME", package_name)
+(JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").write_text(weekly_worker_source, encoding="utf-8")
 
 
 # Read back manifest and generated sources to catch missing native wiring before Gradle.
@@ -360,6 +741,16 @@ if checked_launcher is None:
     raise SystemExit("Android launcher activity does not use adjustNothing")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
+if not (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").is_file():
+    raise SystemExit("Khatma weekly backup worker was not generated")
+if "androidx.work:work-runtime:2.9.1" not in gradle_app.read_text(encoding="utf-8"):
+    raise SystemExit("Android WorkManager dependency was not installed")
+if not any(
+    element.tag.endswith("uses-permission")
+    and element.attrib.get(f"{{{ANDROID_NS}}}name") == notification_permission_name
+    for element in list(check_root)
+):
+    raise SystemExit("Android notification permission was not added")
 
 backup_bridge = JAVA_ROOT / "KhatmaBackupBridge.java"
 if not backup_bridge.is_file() or "FileProvider.getUriForFile" not in backup_bridge.read_text(encoding="utf-8"):
@@ -368,4 +759,4 @@ if not paths_xml.is_file() or "private_backups" not in paths_xml.read_text(encod
     raise SystemExit("Secure FileProvider backup paths were not generated")
 if not any(item.tag.endswith("provider") and item.attrib.get(f"{{{ANDROID_NS}}}authorities") == provider_authority for item in list(check_root.find("application"))):
     raise SystemExit("Secure backup FileProvider was not registered in the manifest")
-print("Configured the native Android haptics bridge, VIBRATE permission, and transparent edge-to-edge system bars.")
+print("Configured haptics, secure backup sharing, WorkManager weekly cumulative backups, and Android notifications.")
