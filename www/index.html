@@ -3780,7 +3780,106 @@
       color:#ffffff !important;
     }
 
-  </style>
+  
+    /* Student register v45: full-width aligned columns and page-level scrolling. */
+    body[data-app-theme="white"] #students-screen > .students-screen-content {
+      width:100% !important; max-width:none !important; min-height:calc(100dvh - 110px) !important;
+      margin:0 0 110px !important; padding:12px 8px 116px !important; overflow:visible !important;
+      border:3px double #879BB1 !important; border-radius:0 !important; background:#fff !important; box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-hadith-card {
+      width:100% !important; margin:0 0 12px !important; padding:11px 10px 9px !important;
+      border:1px solid #879BB1 !important; border-radius:10px !important; background:#f5f7fa !important;
+      color:#263647 !important; text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-hadith-quote {
+      margin:0 !important; color:#263647 !important; font-size:clamp(16px,3.7vw,22px) !important;
+      font-weight:900 !important; line-height:1.65 !important; text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-hadith-source {
+      margin:5px 0 0 !important; color:#536579 !important; font-size:clamp(11px,2.6vw,13px) !important;
+      font-weight:700 !important; line-height:1.5 !important; text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-page-header { width:100% !important; margin:0 0 8px !important; padding:5px 2px 10px !important; }
+    body[data-app-theme="white"] #students-screen .student-list-table-heading,
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+      display:grid !important; grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;
+      direction:rtl !important; align-items:center !important; gap:5px !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-table-heading {
+      width:100% !important; min-height:48px !important; margin:8px 0 0 !important; padding:7px 4px !important;
+      border:0 !important; border-top:1px solid #c9d1da !important; border-bottom:2px solid #879BB1 !important;
+      border-radius:0 !important; background:#fff !important; color:#263647 !important;
+      font-size:clamp(12px,3vw,16px) !important; font-weight:1000 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-number-heading,
+    body[data-app-theme="white"] #students-screen .student-list-student-heading,
+    body[data-app-theme="white"] #students-screen .student-list-read-heading {
+      min-width:0 !important; color:#263647 !important; text-align:center !important;
+      white-space:normal !important; line-height:1.35 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-read-heading {
+      display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important; gap:4px !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-list-read-heading .student-ranking-check {
+      color:#198b43 !important; font-size:18px !important; font-weight:1000 !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-list {
+      display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:0 !important; width:100% !important;
+      max-height:none !important; height:auto !important; overflow:visible !important; overscroll-behavior:auto !important;
+      padding:0 0 20px !important; background:#fff !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-entry {
+      display:block !important; width:100% !important; margin:0 !important; overflow:visible !important;
+      border:0 !important; border-bottom:1px solid #d9e0e7 !important; border-radius:0 !important;
+      background:#fff !important; box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+      width:100% !important; min-height:58px !important; padding:5px 4px !important; border:0 !important;
+      border-radius:0 !important; background:#fff !important; color:#08090b !important; box-shadow:none !important;
+      text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .serial {
+      width:38px !important; height:38px !important; min-width:38px !important; flex:0 0 38px !important;
+      display:grid !important; place-items:center !important; justify-self:center !important;
+      border:1px solid #879BB1 !important; border-radius:50% !important; color:#fff !important;
+      background-color:#2A3E56 !important; background-image:var(--slate-ornament-image) !important;
+      font-size:14px !important; font-weight:1000 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-name {
+      display:block !important; min-width:0 !important; width:100% !important; color:#08090b !important;
+      font-size:clamp(14px,3.6vw,17px) !important; font-weight:900 !important; line-height:1.5 !important;
+      text-align:center !important; overflow-wrap:anywhere !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-pages-cell {
+      min-width:0 !important; min-height:52px !important; display:flex !important; flex-direction:column !important;
+      align-items:center !important; justify-content:center !important; gap:3px !important; padding:2px !important;
+      border:0 !important; background:#fff !important; color:#08090b !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-row-check {
+      display:block !important; min-height:14px !important; line-height:14px !important; font-size:15px !important;
+      font-weight:1000 !important; text-align:center !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-row-check.is-read { color:#198b43 !important; }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-row-check.is-empty { color:#a7b0ba !important; }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-completion-count {
+      display:inline-flex !important; width:42px !important; min-width:42px !important; max-width:42px !important;
+      height:42px !important; min-height:42px !important; align-items:center !important; justify-content:center !important;
+      padding:0 !important; border:1.5px solid #879BB1 !important; border-radius:50% !important; background:#fff !important;
+      color:#08090b !important; box-shadow:none !important; font-size:clamp(12px,3vw,14px) !important;
+      font-weight:1000 !important; line-height:1 !important; white-space:nowrap !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-list .empty-state { width:100% !important; margin:12px 0 !important; }
+    @media (max-width:380px) {
+      body[data-app-theme="white"] #students-screen .student-list-table-heading,
+      body[data-app-theme="white"] #students-screen .student-open.student-open-table { grid-template-columns:54px minmax(0,1fr) 64px !important; gap:3px !important; }
+      body[data-app-theme="white"] #students-screen .student-list-table-heading { font-size:11px !important; }
+      body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-name { font-size:13px !important; }
+      body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-completion-count {
+        width:39px !important; min-width:39px !important; max-width:39px !important; height:39px !important; min-height:39px !important;
+      }
+    }
+</style>
 </head>
 <body>
   <main class="app-shell">
@@ -3853,6 +3952,10 @@
 
     <section id="students-screen" class="screen" aria-labelledby="students-title">
       <div class="panel-card students-screen-content">
+        <aside class="students-hadith-card" aria-label="حديث شريف في فضل تعلم القرآن وتعليمه">
+          <p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p>
+          <p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩؛ وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p>
+        </aside>
         <header class="students-page-header">
           <div class="students-header-actions">
             <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button></div>
@@ -3888,10 +3991,10 @@
           <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div>
           <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
         </form>
-        <div class="student-list-table-heading" role="row" aria-label="التسلسل، الطالب، قرأ">
-          <div class="student-list-number-heading" role="columnheader">تسلسل</div>
-          <div class="student-list-student-heading" role="columnheader">الـطـالــــــــــــب</div>
-          <div class="student-list-read-heading" role="columnheader">
+        <div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ">
+          <div class="student-list-number-heading" role="columnheader">التسلسل</div>
+          <div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>
+          <div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح">
             <span>قــــــــــــرأ</span>
             <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
           </div>
@@ -4716,7 +4819,9 @@
           pagesCell.className = 'student-pages-cell';
           const count = document.createElement('span');
           count.className = 'student-completion-count';
-          count.textContent = arabicDigits(completedCount) + ' صفحة';
+          count.textContent = arabicDigits(completedCount);
+          count.setAttribute('aria-label', arabicDigits(completedCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES));
+          count.title = arabicDigits(completedCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES);
           const readMark = document.createElement('span');
           readMark.className = 'student-row-check ' + (completedCount > 0 ? 'is-read' : 'is-empty');
           readMark.textContent = completedCount > 0 ? '✔' : '—';
