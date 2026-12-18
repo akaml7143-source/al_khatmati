@@ -4035,6 +4035,13 @@
 #students-screen .students-bottom-nav .bottom-nav-btn svg{width:20px!important;height:20px!important;flex:0 0 20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #students-screen .students-bottom-nav .bottom-nav-btn span{color:#fff!important}
 #students-screen .students-bottom-nav .bottom-nav-btn:active{filter:brightness(.94)!important}
+/* Long names wrap; original student-list frame, serial and read-square dimensions stay unchanged. */
+    #students-screen .students-list .student-entry{height:auto!important;align-items:stretch!important}
+    #students-screen .student-open.student-open-table{height:auto!important;align-self:stretch!important;align-items:stretch!important}
+    #students-screen .student-name{height:auto!important;min-height:var(--students-cell-size)!important;max-height:none!important;align-self:stretch!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;padding-top:8px!important;padding-bottom:8px!important}
+    #students-screen .student-row-check{align-self:center!important}
+    .home-settings-button{position:absolute!important;z-index:8!important;top:calc(env(safe-area-inset-top,0px) + 13px)!important;right:14px!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #879BB1!important;border-radius:11px!important;color:#fff!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.08),rgba(42,62,86,.08)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;box-shadow:0 3px 10px rgba(0,0,0,.28)!important}
+    .home-settings-button svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 @media(max-width:420px){#students-screen .students-screen-content{width:calc(100% - 18px)!important;padding:16px 9px 24px!important}#students-screen .student-list-table-heading,#students-screen .students-list .student-entry{column-gap:6px!important}#students-screen .student-open.student-open-table{gap:6px!important}#students-screen .students-add-btn,#students-screen .student-search-toggle{width:52px!important;min-width:52px!important;height:48px!important;min-height:48px!important}#students-screen .students-header-actions{min-height:50px!important}#students-screen .students-bottom-nav .bottom-nav-btn{min-height:48px!important}}
 
 </style>
@@ -4043,6 +4050,9 @@
   <main class="app-shell">
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
+        <button id="home-settings-button" class="home-settings-button" type="button" data-open-settings aria-label="إعدادات التطبيق" title="إعدادات التطبيق">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"></path><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.4l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.4l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7.2 7.2 0 0 1 0 1.8Z"></path></svg>
+        </button>
         <img class="welcome-hero-image" src="assets/Kh.png" alt="الصفحة الرئيسية للختمة القرآنية">
         <div class="home-action-space">
           <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
@@ -4271,6 +4281,7 @@
     const TOTAL_PAGES = 604;
     const ADMIN_PIN = [19, 91].join('');
     let students = [];
+    let studentStorageLoadFailed = false;
     let activeStudentId = null;
     let pendingPinAction = null;
     let adminAccessGranted = false;
@@ -4301,8 +4312,8 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    const DEFAULT_REGISTRATION_DATE = '2026-12-15';
-    function todayLocalIso() { return DEFAULT_REGISTRATION_DATE; }
+    function todayLocalIso() { return localTodayIso(); }
+    const DEFAULT_REGISTRATION_DATE = todayLocalIso();
 
     function normalizeDateInput(value) {
       return window.KhatmaDateUtils ? window.KhatmaDateUtils.normalize(value) : null;
@@ -4355,6 +4366,9 @@
     const ATTENDANCE_FIRST_DAY = '2026-12-15';
     let attendanceSelectedDate = localTodayIso();
     let attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
+    let attendanceStudentIds = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
+    let attendanceDayLoadFailed = false;
+    let attendanceNoteLoadFailed = false;
 
     function localTodayIso() {
       const now = new Date();
@@ -4413,6 +4427,19 @@
     function attendanceStorageKey(date) { return ATTENDANCE_STORAGE_PREFIX + date; }
     function attendanceNoteStorageKey(date) { return ATTENDANCE_NOTE_STORAGE_PREFIX + date; }
 
+    function preserveCorruptStorage(key, raw) {
+      if (typeof raw !== 'string' || raw.length === 0) return false;
+      const safeKey = String(key).replace(/[^A-Za-z0-9_-]/g, '_');
+      const recoveryKey = 'khatma_recovery_' + safeKey;
+      try {
+        if (localStorage.getItem(recoveryKey) === null) localStorage.setItem(recoveryKey, raw);
+        return true;
+      } catch (error) {
+        console.error('تعذر إنشاء نسخة استرداد من البيانات غير المقروءة:', key, error);
+        return false;
+      }
+    }
+
     function setAttendanceNoteStatus(message, isError = false) {
       const status = $('attendance-note-status');
       if (!status) return;
@@ -4424,14 +4451,18 @@
       const input = $('attendance-note-input');
       const saveButton = $('attendance-note-save');
       if (!input || !saveButton) return;
+      attendanceNoteLoadFailed = false;
       try {
         const raw = localStorage.getItem(attendanceNoteStorageKey(attendanceSelectedDate));
-        if (!raw) input.value = '';
-        else {
+        if (!raw) {
+          input.value = '';
+        } else {
           const parsed = JSON.parse(raw);
-          input.value = typeof parsed === 'string'
-            ? parsed.slice(0, 3000)
-            : (parsed && typeof parsed.note === 'string' ? parsed.note.slice(0, 3000) : '');
+          const note = typeof parsed === 'string'
+            ? parsed
+            : (parsed && typeof parsed.note === 'string' ? parsed.note : null);
+          if (note === null) throw new Error('صيغة الملاحظة المحفوظة غير صالحة.');
+          input.value = note.slice(0, 3000);
         }
         const editable = isAttendanceDayEditable();
         input.readOnly = !editable;
@@ -4440,8 +4471,17 @@
           ? 'ملاحظات هذا اليوم — تُحفظ تلقائياً'
           : 'ملاحظات اليوم السابق — للقراءة فقط');
       } catch (error) {
+        attendanceNoteLoadFailed = true;
+        try {
+          const raw = localStorage.getItem(attendanceNoteStorageKey(attendanceSelectedDate));
+          if (raw !== null) preserveCorruptStorage(attendanceNoteStorageKey(attendanceSelectedDate), raw);
+        } catch (readError) {
+          console.error('تعذر الوصول إلى الملاحظة الأصلية:', readError);
+        }
         input.value = '';
-        setAttendanceNoteStatus('تعذّرت قراءة ملاحظات هذا اليوم', true);
+        input.readOnly = true;
+        saveButton.disabled = true;
+        setAttendanceNoteStatus('الملاحظة غير مقروءة؛ حُفظت نسخة استرداد وأُوقفت الكتابة لحماية الأصل.', true);
         console.error('تعذر تحميل ملاحظات الحضور:', error);
       }
     }
@@ -4449,6 +4489,10 @@
     function saveAttendanceNote() {
       const input = $('attendance-note-input');
       if (!input) return false;
+      if (attendanceNoteLoadFailed) {
+        setAttendanceNoteStatus('الكتابة متوقفة لحماية الملاحظة غير المقروءة.', true);
+        return false;
+      }
       if (!isAttendanceDayEditable()) {
         setAttendanceNoteStatus('ملاحظات الأيام السابقة محفوظة للقراءة فقط', true);
         return false;
@@ -4516,29 +4560,44 @@
     }
     function syncAttendanceStudentLink(field, editButton) {
       if (!field || !editButton || !window.KhatmaAttendanceStudentLink) return;
-      const result = window.KhatmaAttendanceStudentLink.matchStudentName(students, field.value);
-      const dayEditable = isAttendanceDayEditable();
+      const fieldIndex = Number(field.dataset.attendanceIndex);
+      const hasIndex = Number.isInteger(fieldIndex) && fieldIndex >= 0 && fieldIndex < ATTENDANCE_ROW_COUNT;
+      const savedStudentId = hasIndex ? String(attendanceStudentIds[fieldIndex] || '') : '';
+      const result = window.KhatmaAttendanceStudentLink.resolveStudentLink(students, savedStudentId, field.value);
+      const dayEditable = isAttendanceDayEditable() && !attendanceDayLoadFailed;
+
       if (result.status === 'matched') {
-        field.dataset.studentId = result.student.id;
+        if (hasIndex && !savedStudentId && dayEditable) attendanceStudentIds[fieldIndex] = String(result.student.id);
+        field.dataset.studentId = String(result.student.id);
         field.readOnly = true;
         field.classList.add('attendance-name-linked');
-        field.title = 'اسم مطابق لطالب مسجل — اضغط لفتح بطاقة القلوب';
+        field.title = result.source === 'id'
+          ? 'مرتبط بمعرّف الطالب الثابت — اضغط لفتح بطاقة القلوب'
+          : 'مطابقة اسم ثلاثي فريدة لسجل قديم — اضغط لفتح بطاقة القلوب';
         field.setAttribute('aria-label', 'فتح بطاقة القلوب للطالب ' + result.student.name);
         editButton.hidden = !dayEditable;
-        editButton.setAttribute('aria-label', dayEditable ? 'تعديل اسم الطالب ' + result.student.name : 'سجل سابق محفوظ للعرض فقط');
+        editButton.setAttribute('aria-label', dayEditable
+          ? 'تعديل ارتباط واسم الطالب ' + result.student.name
+          : 'سجل سابق محفوظ للعرض فقط');
+        return;
+      }
+
+      delete field.dataset.studentId;
+      field.readOnly = !dayEditable;
+      field.classList.remove('attendance-name-linked');
+      if (result.status === 'stale-id') {
+        field.title = 'معرّف الطالب الأصلي لم يعد موجوداً. لن يُربط السجل بطالب آخر لمجرد تشابه الاسم؛ حرّر الاسم في اليوم الحالي لإعادة اختياره.';
       } else {
-        delete field.dataset.studentId;
-        field.readOnly = !dayEditable;
-        field.classList.remove('attendance-name-linked');
         field.title = !dayEditable
-          ? 'سجل هذا اليوم مقفل بعد انتقال التاريخ؛ يمكنك الاطلاع عليه فقط.'
+          ? 'سجل هذا اليوم محفوظ للعرض فقط.'
           : (result.status === 'ambiguous'
             ? 'يوجد أكثر من طالب مسجل بالاسم نفسه؛ لا يمكن تحديد بطاقة واحدة.'
             : '');
-        field.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(Number(field.dataset.attendanceIndex || 0) + 1));
-        editButton.hidden = true;
       }
+      field.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(hasIndex ? fieldIndex + 1 : 0));
+      editButton.hidden = true;
     }
+
     function refreshAttendanceNameLinks() {
       document.querySelectorAll('.attendance-name-input').forEach(field => {
         const cell = field.closest('.attendance-name-cell');
@@ -4547,28 +4606,58 @@
       });
     }
     function renderAttendanceInputs() {
+      let migratedLegacyLinks = false;
       $('attendance-rows').querySelectorAll('.attendance-name-input').forEach((field, index) => {
         field.value = attendanceNames[index] || '';
+        const storedId = String(attendanceStudentIds[index] || '');
+        if (storedId) field.dataset.studentId = storedId;
+        else delete field.dataset.studentId;
         const cell = field.closest('.attendance-name-cell');
         const editButton = cell ? cell.querySelector('.attendance-edit-name') : null;
         syncAttendanceStudentLink(field, editButton);
+        if (!storedId && attendanceStudentIds[index]) migratedLegacyLinks = true;
       });
+      if (migratedLegacyLinks && isAttendanceDayEditable() && !attendanceDayLoadFailed) saveAttendanceDay();
     }
+
     function loadAttendanceDay() {
+      attendanceDayLoadFailed = false;
       attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
+      attendanceStudentIds = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
       try {
         const raw = localStorage.getItem(attendanceStorageKey(attendanceSelectedDate));
         if (raw) {
           const parsed = JSON.parse(raw);
-          const sourceNames = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.names) ? parsed.names : []);
+          let sourceNames;
+          let sourceIds = [];
+          if (Array.isArray(parsed)) {
+            sourceNames = parsed;
+          } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.names)) {
+            sourceNames = parsed.names;
+            sourceIds = Array.isArray(parsed.studentIds) ? parsed.studentIds : [];
+          } else {
+            throw new Error('صيغة سجل الحضور المحفوظ غير صالحة.');
+          }
+          if (sourceNames.some((name) => name !== null && typeof name !== 'string')) {
+            throw new Error('يحتوي سجل الحضور على أسماء غير صالحة.');
+          }
           attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, (_, index) =>
             typeof sourceNames[index] === 'string' ? sourceNames[index].slice(0, 120) : '');
+          attendanceStudentIds = Array.from({ length: ATTENDANCE_ROW_COUNT }, (_, index) =>
+            typeof sourceIds[index] === 'string' ? sourceIds[index].slice(0, 128) : '');
         }
         setAttendanceSaveState(isAttendanceDayEditable()
           ? 'سجل اليوم الحالي مفتوح للتسجيل'
           : 'سجل محفوظ — للعرض فقط');
       } catch (error) {
-        setAttendanceSaveState('تعذّرت قراءة هذا اليوم', true);
+        attendanceDayLoadFailed = true;
+        try {
+          const raw = localStorage.getItem(attendanceStorageKey(attendanceSelectedDate));
+          if (raw !== null) preserveCorruptStorage(attendanceStorageKey(attendanceSelectedDate), raw);
+        } catch (readError) {
+          console.error('تعذر الوصول إلى سجل الحضور الأصلي:', readError);
+        }
+        setAttendanceSaveState('السجل غير مقروء؛ حُفظت نسخة استرداد وأُوقفت الكتابة لحماية الأصل', true);
         console.error('تعذر تحميل سجل الحضور:', error);
       }
       updateAttendanceDateLabels();
@@ -4576,7 +4665,12 @@
       updateAttendanceNavigation();
       if (!$('attendance-note-overlay').hidden) loadAttendanceNote();
     }
+
     function saveAttendanceDay() {
+      if (attendanceDayLoadFailed) {
+        setAttendanceSaveState('الكتابة متوقفة لحماية سجل الحضور غير المقروء', true);
+        return false;
+      }
       if (!isAttendanceDayEditable()) {
         setAttendanceSaveState('هذا اليوم محفوظ ولا يقبل تعديلاً جديداً');
         return false;
@@ -4584,6 +4678,8 @@
       try {
         localStorage.setItem(attendanceStorageKey(attendanceSelectedDate), JSON.stringify({
           names: attendanceNames,
+          studentIds: Array.from({ length: ATTENDANCE_ROW_COUNT }, (_, index) =>
+            String(attendanceStudentIds[index] || '').slice(0, 128)),
           updatedAt: new Date().toISOString()
         }));
         setAttendanceSaveState('حُفظ تلقائياً');
@@ -4594,6 +4690,7 @@
         return false;
       }
     }
+
     function buildAttendanceRows() {
       const container = $('attendance-rows');
       container.replaceChildren();
@@ -4628,20 +4725,27 @@
           }
           name.readOnly = false;
           delete name.dataset.studentId;
+          attendanceStudentIds[index] = '';
           name.classList.remove('attendance-name-linked');
           name.title = '';
           editButton.hidden = true;
+          if (!saveAttendanceDay()) {
+            syncAttendanceStudentLink(name, editButton);
+            return;
+          }
           name.focus();
           name.setSelectionRange(name.value.length, name.value.length);
         });
         name.addEventListener('input', () => {
-          if (!isAttendanceDayEditable()) {
+          if (!isAttendanceDayEditable() || attendanceDayLoadFailed) {
             name.value = attendanceNames[index] || '';
             return;
           }
           attendanceNames[index] = name.value;
-          saveAttendanceDay();
+          attendanceStudentIds[index] = '';
+          delete name.dataset.studentId;
           syncAttendanceStudentLink(name, editButton);
+          saveAttendanceDay();
         });
         name.addEventListener('click', () => {
           const studentId = name.dataset.studentId;
@@ -4665,24 +4769,19 @@
     }
 
     function normalizeAttendanceSearchName(value) {
-      return String(value || '').trim().normalize('NFD')
-        .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
-        .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLocaleLowerCase('ar');
+      return window.KhatmaAttendanceStudentLink
+        ? window.KhatmaAttendanceStudentLink.normalizeName(value)
+        : String(value || '').normalize('NFKC').trim().toLocaleLowerCase('ar');
     }
     function parseAttendanceSearchDate(value) {
-      const latin = String(value || '').trim().replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-      let match = latin.match(/^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})$/);
-      if (match) {
-        const date = [match[1], match[2].padStart(2, '0'), match[3].padStart(2, '0')].join('-');
-        return isValidAttendanceDate(date) ? date : null;
-      }
-      match = latin.match(/^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4})$/);
-      if (match) {
-        const date = [match[3], match[2].padStart(2, '0'), match[1].padStart(2, '0')].join('-');
-        return isValidAttendanceDate(date) ? date : null;
-      }
-      return undefined;
+      const raw = String(value || '').trim();
+      if (!raw) return undefined;
+      const normalized = normalizeDateInput(raw);
+      if (normalized) return isValidAttendanceDate(normalized) ? normalized : null;
+      const looksLikeDate = /[0-9٠-٩۰-۹]/.test(raw) && /[-/.]/.test(raw);
+      return looksLikeDate ? null : undefined;
     }
+
     function showAttendanceSearchMessage(message) {
       const results = $('attendance-search-results');
       results.replaceChildren();
@@ -4710,6 +4809,10 @@
         return;
       }
       const wanted = normalizeAttendanceSearchName(query);
+      if (!wanted) {
+        showAttendanceSearchMessage('اكتب جزءاً واضحاً من اسم الطالب للبحث.');
+        return;
+      }
       const dates = Object.keys(localStorage)
         .filter(key => key.startsWith(ATTENDANCE_STORAGE_PREFIX))
         .map(key => key.slice(ATTENDANCE_STORAGE_PREFIX.length))
@@ -4809,13 +4912,29 @@
     }
 
     function loadStudents() {
+      studentStorageLoadFailed = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        students = Array.isArray(parsed) ? parsed.map(normalizeStudent).filter(Boolean) : [];
+        if (!Array.isArray(parsed)) throw new Error('صيغة سجل الطلاب ليست قائمة صالحة.');
+        const normalized = parsed.map(normalizeStudent);
+        const invalidCount = normalized.filter((item) => item === null).length;
+        students = normalized.filter(Boolean);
+        if (invalidCount > 0) {
+          studentStorageLoadFailed = true;
+          preserveCorruptStorage(STORAGE_KEY, raw);
+          showFeedback('بعض سجلات الطلاب غير قابلة للقراءة. احتُفظ بنسخة استرداد ولم نسمح بالكتابة فوق البيانات.', 'error');
+        }
       } catch (error) {
+        studentStorageLoadFailed = true;
         students = [];
-        showFeedback('تعذّرت قراءة البيانات المحفوظة على هذا الجهاز. لن يتم حذف أي ملف آخر.', 'error');
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) preserveCorruptStorage(STORAGE_KEY, raw);
+        } catch (readError) {
+          console.error('تعذر الوصول إلى سجل الطلاب الأصلي:', readError);
+        }
+        showFeedback('تعذّرت قراءة بيانات الطلاب. حُفظت نسخة استرداد إن أمكن، وأُوقفت الكتابة لحماية البيانات الأصلية.', 'error');
         console.error('تعذر تحميل الطلاب:', error);
       }
     }
@@ -4877,6 +4996,10 @@
     }
 
     function saveStudents() {
+      if (studentStorageLoadFailed) {
+        showFeedback('الكتابة متوقفة لحماية سجل الطلاب غير المقروء. استعد البيانات من نسخة احتياطية أولاً.', 'error');
+        return false;
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
         updateSettingsStatistics(activeScreenId === 'settings-screen');
@@ -4963,6 +5086,10 @@
     }
 
     function addStudent(name, dateOfRegistration, phone, address, education, age) {
+      if (studentStorageLoadFailed) {
+        showFeedback('لا يمكن إضافة طالب قبل استعادة سجل الطلاب غير المقروء.', 'error');
+        return false;
+      }
       const trimmed = String(name || '').trim();
       if (!trimmed) {
         showFeedback('يرجى كتابة اسم الطالب أولاً.');
@@ -5645,8 +5772,9 @@
 
     function resetRegistrationForm() {
       $('add-student-form').reset();
-      $('student-date').value = DEFAULT_REGISTRATION_DATE;
-      $('student-date-trigger').textContent = formatDate(DEFAULT_REGISTRATION_DATE);
+      const registrationDate = todayLocalIso();
+      $('student-date').value = registrationDate;
+      $('student-date-trigger').textContent = formatDate(registrationDate);
       closeStudentCalendar();
       $('add-student-form').hidden = true;
       $('show-add-student').hidden = false;
@@ -5660,7 +5788,8 @@
       return arabicDigits(year) + '/' + arabicDigits(month).padStart(2, '٠') + '/' + arabicDigits(day).padStart(2, '٠');
     }
     const calendarMonthNames = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
-    let calendarCursor = new Date(2026, 11, 1);
+    let calendarCursor = new Date();
+    calendarCursor.setDate(1);
     function dateFromIso(value) {
       const normalized = normalizeDateInput(value) || DEFAULT_REGISTRATION_DATE;
       const [year, month, day] = normalized.split('-').map(Number);
@@ -5897,8 +6026,9 @@
     $('show-add-student').addEventListener('click', () => {
       $('show-add-student').hidden = true;
       $('add-student-form').hidden = false;
-      $('student-date').value = DEFAULT_REGISTRATION_DATE;
-      $('student-date-trigger').textContent = formatDate(DEFAULT_REGISTRATION_DATE);
+      const registrationDate = todayLocalIso();
+      $('student-date').value = registrationDate;
+      $('student-date-trigger').textContent = formatDate(registrationDate);
       $('student-name').focus();
     });
     $('cancel-add-student').addEventListener('click', resetRegistrationForm);

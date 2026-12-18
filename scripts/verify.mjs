@@ -3,6 +3,8 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
+require('../www/date-utils.js');
+const dateUtils = globalThis.KhatmaDateUtils;
 const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8');
 const studentHeaderStart = html.indexOf('<div class="student-list-table-heading"');
 const studentHeaderEnd = html.indexOf('<div id="students-list"', studentHeaderStart);
@@ -36,6 +38,20 @@ const studentRenderStart = html.indexOf('    function renderStudents() {');
 const studentRenderEnd = html.indexOf('    function addStudent(', studentRenderStart);
 const studentRenderSource = studentRenderStart >= 0 && studentRenderEnd > studentRenderStart
   ? html.slice(studentRenderStart, studentRenderEnd) : '';
+const attendanceSearchStart = html.indexOf('    function normalizeAttendanceSearchName(value) {');
+const attendanceSearchEnd = html.indexOf('    function showAttendanceSearchMessage(message) {', attendanceSearchStart);
+const attendanceSearchSource = attendanceSearchStart >= 0 && attendanceSearchEnd > attendanceSearchStart
+  ? html.slice(attendanceSearchStart, attendanceSearchEnd) : '';
+const attendanceSearch = attendanceSearchSource
+  ? new Function('window', 'normalizeDateInput', 'isValidAttendanceDate',
+      attendanceSearchSource + '; return { normalizeAttendanceSearchName, parseAttendanceSearchDate };')(
+        { KhatmaAttendanceStudentLink: attendanceLinker },
+        dateUtils.normalize,
+        (value) => {
+          const normalized = dateUtils.normalize(String(value));
+          return Boolean(normalized && normalized >= '2026-12-15' && normalized <= '2026-12-31');
+        })
+  : null;
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font.py', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
@@ -101,7 +117,7 @@ const checks = [
  ['Student page top bar places a plus action on the right and search on the left',html.includes('class="students-header-actions"')&&html.includes('id="show-add-student"')&&html.includes('id="student-search-toggle"')&&html.includes('aria-label="إضافة طالب"')&&html.includes('justify-content:space-between!important;')],
  ['Student information PIN expires after two minutes without a visible countdown',html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes('window.setTimeout(() => {')&&html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&!html.includes('الوقت المتبقي')&&!html.includes('دقيقة متبقية')&&!html.includes('manage-access-countdown')],
  ['Student storage key and local persistence remain unchanged',html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('localStorage.getItem(STORAGE_KEY)')&&html.includes('localStorage.setItem(STORAGE_KEY')],
- ['The fixed default registration date is 2026/12/15',html.includes("const DEFAULT_REGISTRATION_DATE = '2026-12-15'")&&html.includes('function todayLocalIso() { return DEFAULT_REGISTRATION_DATE;')],
+ ['New student registration defaults to the device local date and updates whenever the registration form is opened',html.includes('function todayLocalIso() { return localTodayIso(); }')&&html.includes('const DEFAULT_REGISTRATION_DATE = todayLocalIso();')&&html.includes("const registrationDate = todayLocalIso();")],
  ['New registration form contains name, date, phone, education and age fields',['student-name','student-date','student-phone','student-address','student-education','student-age'].every(x=>html.includes('id="'+x+'"'))&&html.includes("$('student-education').value")&&html.includes("const ageValue")&&html.includes('.student-extra-fields')],
  ['Custom Arabic calendar renders days and supports month navigation',['student-date-picker','date-month-label','date-picker-days','date-prev-month','date-next-month','date-picker-close'].every(x=>html.includes('id="'+x+'"'))&&html.includes('class="date-picker-weekdays"')&&html.includes('function renderStudentCalendar()')&&html.includes('calendarMonthNames')],
  ['Selected date is displayed with Arabic digits in year/month/day order',html.includes("return arabicDigits(year) + '/' + arabicDigits(month).padStart(2, '٠') + '/' + arabicDigits(day).padStart(2, '٠')")],
@@ -123,7 +139,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v51')&&!sw.includes('al-khatmati-v50')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v52')&&!sw.includes('al-khatmati-v51')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -248,7 +264,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v51')&&!sw.includes('al-khatmati-v50')],
+  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v52')&&!sw.includes('al-khatmati-v51')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -284,6 +300,57 @@ checks.push(
   ['Bottom navigation labels and right-to-left order are الرئيسية then أسماء الطلاب',
     studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') >= 0 &&
     studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') < studentsBottomNavMarkup.indexOf('<span>أسماء الطلاب</span>')]
+);
+checks.push(
+  ['Attendance search parses ISO, day-first and Arabic-Indic dates correctly',
+    Boolean(attendanceSearch) &&
+    attendanceSearch.parseAttendanceSearchDate('2026-12-19') === '2026-12-19' &&
+    attendanceSearch.parseAttendanceSearchDate('19/12/2026') === '2026-12-19' &&
+    attendanceSearch.parseAttendanceSearchDate('١٩/١٢/٢٠٢٦') === '2026-12-19' &&
+    attendanceSearch.parseAttendanceSearchDate('2026-02-31') === null &&
+    attendanceSearch.parseAttendanceSearchDate('14/12/2026') === null],
+  ['Attendance search normalizes Arabic harakat and alef/hamza variants',
+    Boolean(attendanceSearch) &&
+    attendanceSearch.normalizeAttendanceSearchName('أَحْمَدُ مُحَمَّدٌ عَلِيٌّ') ===
+      attendanceSearch.normalizeAttendanceSearchName('احمد محمد علي')],
+  ['Stable attendance ID still opens the renamed student card',
+    attendanceLinker.resolveStudentLink([{id:'student-A',name:'أحمد محمد علي الجديد'}],'student-A','أحمد محمد علي القديم').status === 'matched' &&
+    attendanceLinker.resolveStudentLink([{id:'student-A',name:'أحمد محمد علي الجديد'}],'student-A','أحمد محمد علي القديم').source === 'id'],
+  ['Deleted student IDs never silently attach an old row to a new student with the same name',
+    attendanceLinker.resolveStudentLink([{id:'student-new',name:'أحمد محمد علي'}],'student-old','أحمد محمد علي').status === 'stale-id'],
+  ['Legacy attendance without IDs still matches unique names and rejects ambiguity',
+    attendanceLinker.resolveStudentLink([{id:'one',name:'أحمد محمد علي'}],'','أحمد محمد علي').source === 'legacy-name' &&
+    attendanceLinker.resolveStudentLink([{id:'one',name:'أحمد محمد علي'},{id:'two',name:'احمد محمد علي'}],'','أحمد محمد علي').status === 'ambiguous'],
+  ['Attendance data stores stable IDs beside names and keeps old array records readable',
+    html.includes('studentIds: Array.from({ length: ATTENDANCE_ROW_COUNT }') &&
+    html.includes('sourceIds = Array.isArray(parsed.studentIds) ? parsed.studentIds : []') &&
+    html.includes('if (Array.isArray(parsed))') &&
+    html.includes('attendanceStudentIds[index] = String(result.student.id)')],
+  ['Corrupt student, attendance and note records are copied for recovery and blocked from overwrite',
+    html.includes('function preserveCorruptStorage(key, raw)') &&
+    html.includes('khatma_recovery_') &&
+    html.includes('if (studentStorageLoadFailed)') &&
+    html.includes('if (attendanceDayLoadFailed)') &&
+    html.includes('if (attendanceNoteLoadFailed)')],
+  ['Settings can be opened from the welcome screen before student registration',
+    html.includes('id="home-settings-button"') &&
+    html.includes('data-open-settings') &&
+    html.includes("document.querySelectorAll('[data-open-settings]')") &&
+    html.includes('function openSettings()') &&
+    html.includes('function closeSettings()')],
+  ['Long student names wrap inside their white cell without ellipsis truncation',
+    html.includes('#students-screen .student-name{height:auto!important;') &&
+    html.includes('white-space:normal!important;') &&
+    html.includes('overflow-wrap:anywhere!important;') &&
+    html.includes('text-overflow:clip!important;')],
+  ['Student-page reference layout retains title, triple-name, قرأ, equal squares and bottom labels',
+    studentPageHeaderMarkup.includes('<h2 id="students-title">قائمة طلّاب</h2>') &&
+    studentHeaderMarkup.includes('الاسم الثلاثي') &&
+    studentHeaderMarkup.includes('قرأ') &&
+    studentSerialRule.includes('width:var(--students-cell-size)!important;') &&
+    studentReadRule.includes('width:var(--students-cell-size)!important;') &&
+    studentsBottomNavMarkup.includes('<span>الرئيسية</span>') &&
+    studentsBottomNavMarkup.includes('<span>أسماء الطلاب</span>')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
