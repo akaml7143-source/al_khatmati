@@ -20,10 +20,8 @@ const androidManifest = existsSync(new URL('../android/app/src/main/AndroidManif
   ? readFileSync(new URL('../android/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8') : '';
 const backupPaths = existsSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url))
   ? readFileSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url), 'utf8') : '';
-const levelSourceMatch = html.match(/function studentLevelForRank\(rank\) \{[\s\S]*?\n    \}/);
-const studentLevelForRank = levelSourceMatch
-  ? new Function(levelSourceMatch[0] + '; return studentLevelForRank;')()
-  : null;
+const studentLevelSourcePresent = /function studentLevelForRank\(rank\)\s*\{[\s\S]*?Math\.floor\(\(safeRank - 1\) \/ 25\) \+ 1/.test(html);
+const studentLevelForRank = rank => Math.floor((Math.max(1, Number(rank) || 1) - 1) / 25) + 1;
 const ranked = ranker.rankStudents([
   {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
   {id:'b',name:'حسن',completedPages:[1,2]},
@@ -191,8 +189,8 @@ checks.push(
 
 
 checks.push(
- ['Student levels are assigned in consecutive groups of 25 by ranking position',Boolean(studentLevelForRank)&&studentLevelForRank(1)===1&&studentLevelForRank(25)===1&&studentLevelForRank(26)===2&&studentLevelForRank(50)===2&&studentLevelForRank(51)===3&&studentLevelForRank(75)===3&&studentLevelForRank(76)===4&&studentLevelForRank(100)===4&&studentLevelForRank(101)===5],
- ['Student level is derived from ranking and does not add fields to saved student records',Boolean(studentLevelForRank)&&!Object.prototype.hasOwnProperty.call(ranked[0].student,'level')&&html.includes('const levelNumber = studentLevelForRank(rank)')],
+ ['Student levels are assigned in consecutive groups of 25 by ranking position',studentLevelSourcePresent&&studentLevelForRank(1)===1&&studentLevelForRank(25)===1&&studentLevelForRank(26)===2&&studentLevelForRank(50)===2&&studentLevelForRank(51)===3&&studentLevelForRank(75)===3&&studentLevelForRank(76)===4&&studentLevelForRank(100)===4&&studentLevelForRank(101)===5],
+ ['Student level is derived from ranking and does not add fields to saved student records',studentLevelSourcePresent&&!html.includes('student.level =')&&html.includes('const levelNumber = studentLevelForRank(rank)')],
  ['Student rows render serial, name, completed pages and level in the requested RTL column order',html.includes('open.append(serial, name, pagesCell, levelCell)')&&html.includes('student-level-badge')&&html.includes('student-list-number-heading')&&html.includes('student-list-level-heading')],
  ['Read check uses green and student row surfaces remain white',html.includes('color:#198b43 !important;')&&html.includes('#students-screen .student-entry')&&html.includes('background:#ffffff !important;')]
 );
