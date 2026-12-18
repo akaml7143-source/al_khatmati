@@ -3965,6 +3965,41 @@
       outline:2px solid #879BB1 !important; outline-offset:2px !important;
     }
 
+
+
+    /* Restore the user's previous Slate Blue controls and fields palette. */
+    body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell),
+    body[data-app-theme="white"] #students-screen .bottom-nav button {
+      color:#ffffff !important; background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,128px 128px !important; background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:0 2px 7px rgba(42,62,86,.16),inset 0 1px 0 rgba(255,255,255,.08) !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.28) !important;
+    }
+    body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell) *,
+    body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell) svg {
+      color:#ffffff !important; fill:currentColor; stroke:currentColor;
+    }
+    body[data-app-theme="white"] #students-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #students-screen textarea,
+    body[data-app-theme="white"] #students-screen select {
+      color:#ffffff !important; caret-color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,96px 96px !important; background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important; box-shadow:inset 0 1px 3px rgba(0,0,0,.14) !important;
+    }
+    body[data-app-theme="white"] #students-screen input::placeholder,
+    body[data-app-theme="white"] #students-screen textarea::placeholder {
+      color:rgba(255,255,255,.78) !important; opacity:1 !important;
+    }
+    body[data-app-theme="white"] #students-screen input[type="checkbox"],
+    body[data-app-theme="white"] #students-screen input[type="radio"] { accent-color:#2A3E56 !important; }
+    body[data-app-theme="white"] #students-screen option {
+      color:#ffffff !important; background:#2A3E56 !important;
+    }
+
 </style>
 </head>
 <body>
