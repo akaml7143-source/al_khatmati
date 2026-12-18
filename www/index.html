@@ -4000,6 +4000,43 @@
       color:#ffffff !important; background:#2A3E56 !important;
     }
 
+
+/* Student directory reference v50 */
+#students-screen{width:100%!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;padding:calc(max(env(safe-area-inset-top,0px),24px) + 8px) 0 96px!important}
+#students-screen .students-page-shell{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;padding:0 0 100px!important}
+#students-screen .students-header-actions{width:min(calc(100% - 28px),900px)!important;min-height:54px!important;display:flex!important;direction:rtl!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 auto!important;padding:0 3px!important}
+#students-screen .students-add-slot{display:flex!important;align-items:center!important}
+#students-screen .students-add-btn,#students-screen .student-search-toggle{width:56px!important;min-width:56px!important;height:52px!important;min-height:52px!important;display:grid!important;place-items:center!important;padding:0!important;border-radius:10px!important;color:#fff!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;border:1px solid #879BB1!important;box-shadow:0 2px 7px rgba(42,62,86,.16),inset 0 1px 0 rgba(255,255,255,.08)!important;text-shadow:none!important}
+#students-screen .students-add-btn span{font-size:34px!important;font-weight:500!important;line-height:1!important}
+#students-screen .student-search-toggle svg{width:28px!important;height:28px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+#students-screen .students-screen-content{--students-cell-size:clamp(46px,9vw,64px);width:min(calc(100% - 24px),900px)!important;max-width:900px!important;min-height:calc(100dvh - 220px)!important;margin:0 auto 110px!important;padding:22px 16px 28px!important;overflow:visible!important;border:4px double #879BB1!important;border-radius:10px!important;background:#fff!important;background-image:none!important;color:#08090b!important;box-shadow:0 6px 20px rgba(7,21,38,.06),inset 0 0 0 4px rgba(255,255,255,.86)!important}
+#students-screen .students-hadith-card{display:none!important}
+#students-screen .students-page-header{display:block!important;width:100%!important;margin:0 0 12px!important;padding:3px 2px 14px!important;text-align:center!important;border:0!important;border-bottom:1px solid #d8dde3!important;background:transparent!important;box-shadow:none!important}
+#students-screen .students-page-header h2{margin:0!important;color:#26384c!important;font-size:clamp(27px,5.8vw,36px)!important;font-weight:1000!important;line-height:1.25!important;text-align:center!important;text-shadow:none!important}
+#students-screen .students-institute-name{margin:2px 0 7px!important;color:#26384c!important;font-size:clamp(22px,5.1vw,32px)!important;font-weight:900!important;line-height:1.35!important;text-align:center!important;text-shadow:none!important}
+#students-screen .students-intro{margin:4px 0 2px!important;color:#626b76!important;font-size:clamp(13px,3vw,16px)!important;font-weight:500!important;line-height:1.65!important;text-align:center!important}
+#students-screen .students-count-line[hidden],#students-screen .students-hadith-card[hidden]{display:none!important}
+#students-screen .student-search-panel{margin:10px 0!important}
+#students-screen .student-list-table-heading,#students-screen .students-list .student-entry{display:grid!important;grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;direction:rtl!important;align-items:center!important;column-gap:8px!important;width:100%!important;min-width:0!important}
+#students-screen .student-list-table-heading{margin:5px 0 0!important;padding:8px 2px 12px!important;border:0!important;border-bottom:1.5px solid #d9dfe5!important;border-radius:0!important;background:#fff!important;color:#08090b!important;box-shadow:none!important;font-size:clamp(13px,3.1vw,17px)!important;font-weight:1000!important}
+#students-screen .student-list-number-heading,#students-screen .student-list-student-heading,#students-screen .student-list-read-heading{min-width:0!important;color:#17191c!important;text-align:center!important;white-space:nowrap!important;line-height:1.4!important}
+#students-screen .student-list-read-heading{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+#students-screen .student-ranking-check{color:#198b43!important;font-size:20px!important;font-weight:1000!important}
+#students-screen .students-list{display:grid!important;gap:0!important;max-height:none!important;overflow:visible!important;padding:0 2px 8px!important}
+#students-screen .students-list .student-entry{min-height:calc(var(--students-cell-size) + 14px)!important;margin:0!important;padding:7px 2px!important;border:0!important;border-bottom:1px solid #d9dfe5!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#students-screen .student-open.student-open-table{grid-column:1/3!important;width:100%!important;min-width:0!important;min-height:var(--students-cell-size)!important;display:grid!important;grid-template-columns:var(--students-cell-size) minmax(0,1fr)!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:right!important}
+#students-screen .serial{width:var(--students-cell-size)!important;min-width:var(--students-cell-size)!important;height:var(--students-cell-size)!important;min-height:var(--students-cell-size)!important;display:grid!important;place-items:center!important;margin:0!important;border:1px solid #879BB1!important;border-radius:8px!important;color:#fff!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;font-size:clamp(15px,3.8vw,20px)!important;font-weight:900!important;line-height:1!important}
+#students-screen .student-name{width:100%!important;min-width:0!important;height:var(--students-cell-size)!important;min-height:var(--students-cell-size)!important;display:flex!important;align-items:center!important;margin:0!important;padding:0 12px!important;overflow:hidden!important;border:1px solid #d2d6db!important;border-radius:7px!important;background:#fff!important;color:#111820!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.035),0 1px 2px rgba(0,0,0,.035)!important;font-size:clamp(14px,3.8vw,18px)!important;font-weight:800!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:right!important}
+#students-screen .student-row-check{grid-column:3!important;width:var(--students-cell-size)!important;min-width:var(--students-cell-size)!important;height:var(--students-cell-size)!important;min-height:var(--students-cell-size)!important;display:grid!important;place-items:center!important;appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;margin:0!important;border:1px solid #879BB1!important;border-radius:8px!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;cursor:pointer!important;box-shadow:0 2px 5px rgba(42,62,86,.14),inset 0 1px 0 rgba(255,255,255,.08)!important}
+#students-screen .student-row-check:checked::after{content:"✓"!important;color:#d8f7e3!important;font-size:clamp(22px,5vw,29px)!important;font-weight:1000!important;line-height:1!important}
+#students-screen .student-row-check:focus-visible{outline:2px solid #198b43!important;outline-offset:3px!important}
+#students-screen .students-list .empty-state{width:100%!important;margin:14px 0!important}
+#students-screen .students-bottom-nav .bottom-nav-btn{flex:1!important;min-width:0!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:7px 10px!important;border:1px solid #879BB1!important;border-radius:11px!important;color:#fff!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;font-size:clamp(13px,3vw,16px)!important;font-weight:900!important;text-shadow:none!important}
+#students-screen .students-bottom-nav .bottom-nav-btn svg{width:20px!important;height:20px!important;flex:0 0 20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#students-screen .students-bottom-nav .bottom-nav-btn span{color:#fff!important}
+#students-screen .students-bottom-nav .bottom-nav-btn:active{filter:brightness(.94)!important}
+@media(max-width:420px){#students-screen .students-screen-content{width:calc(100% - 18px)!important;padding:16px 9px 24px!important}#students-screen .student-list-table-heading,#students-screen .students-list .student-entry{column-gap:6px!important}#students-screen .student-open.student-open-table{gap:6px!important}#students-screen .students-add-btn,#students-screen .student-search-toggle{width:52px!important;min-width:52px!important;height:48px!important;min-height:48px!important}#students-screen .students-header-actions{min-height:50px!important}#students-screen .students-bottom-nav .bottom-nav-btn{min-height:48px!important}}
+
 </style>
 </head>
 <body>
@@ -4072,61 +4109,35 @@
     </section>
 
     <section id="students-screen" class="screen" aria-labelledby="students-title">
-      <div class="panel-card students-screen-content">
-        <aside class="students-hadith-card" aria-label="حديث شريف في فضل تعلم القرآن وتعليمه">
-          <p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p>
-          <p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p>
-        </aside>
-        <header class="students-page-header">
-          <div class="students-header-actions">
-            <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button">+إضافة طالب</button></div>
-            <h2 id="students-title">أسماء الطلاب الكرام</h2>
-            <button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-            </button>
-          </div>
-          <p class="subtle">عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
-        </header>
-        <div id="student-search-panel" class="student-search-panel" hidden>
-          <input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب اسم الطالب للبحث..." aria-label="البحث عن اسم الطالب">
-        </div>
-        <form id="add-student-form" class="form-card" hidden>
-          <div class="form-field"><label for="student-name">اسم الطالب</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل اسم الطالب..." required></div>
-          <div class="form-field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="أدخل رقم الهاتف"></div>
-          <div class="form-field"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="أدخل عنوان السكن"></div>
-          <div class="student-extra-fields">
-            <div class="form-field compact-extra-field"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div>
-            <div class="form-field compact-extra-field"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div>
-          </div>
-          <div class="form-field">
-            <label for="student-date-trigger">تاريخ التسجيل</label>
-            <button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button>
-            <input id="student-date" type="hidden" value="2026-12-15" required>
-            <div id="student-date-picker" class="date-picker" hidden>
-              <div class="date-picker-toolbar"><button id="date-prev-month" type="button" aria-label="الشهر السابق">‹</button><strong id="date-month-label"></strong><button id="date-next-month" type="button" aria-label="الشهر التالي">›</button></div>
-              <div class="date-picker-weekdays" aria-hidden="true"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div>
-              <div id="date-picker-days" class="date-picker-days"></div>
-              <button id="date-picker-close" class="date-picker-close" type="button">تم</button>
-            </div>
-          </div>
-          <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div>
-          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-        </form>
-        <div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ">
-          <div class="student-list-number-heading" role="columnheader">التسلسل</div>
-          <div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>
-          <div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح">
-            <span>قرأ</span>
-            <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
-          </div>
-        </div>
-        <div id="students-list" class="students-list" aria-live="polite"></div>
-      </div>
-      <nav class="bottom-nav" aria-label="التنقل">
-        <button id="back-welcome" class="bottom-nav-btn" type="button">سجل الحضور</button>
-        <button class="bottom-nav-btn settings" type="button" data-open-settings>الإعدادات</button>
-      </nav>
-    </section>
+<div class="students-page-shell">
+<div class="students-header-actions" aria-label="أدوات صفحة الطلاب">
+<div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
+<button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+</div>
+<main class="panel-card students-screen-content">
+<aside class="students-hadith-card" hidden aria-label="حديث شريف في فضل تعلم القرآن وتعليمه"><p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p><p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p></aside>
+<header class="students-page-header">
+<h2 id="students-title">قائمة طلاب</h2>
+<h3 class="students-institute-name">معهد القرآن الكريم في الكميت</h3>
+<p class="students-intro">هنيئا لمن سجّل اسمه في سجل تعلم القرآن الكريم، ونسأل الله له التوفيق والقبول.</p>
+<p class="subtle students-count-line" hidden>عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
+</header>
+<div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
+<form id="add-student-form" class="form-card" hidden>
+<div class="form-field"><label for="student-name">الاسم الثلاثي</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل الاسم الثلاثي..." required></div>
+<div class="form-field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="أدخل رقم الهاتف"></div>
+<div class="form-field"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="أدخل عنوان السكن"></div>
+<div class="student-extra-fields"><div class="form-field compact-extra-field"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div><div class="form-field compact-extra-field"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div></div>
+<div class="form-field"><label for="student-date-trigger">تاريخ التسجيل</label><button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button><input id="student-date" type="hidden" value="2026-12-15" required><div id="student-date-picker" class="date-picker" hidden><div class="date-picker-toolbar"><button id="date-prev-month" type="button" aria-label="الشهر السابق">‹</button><strong id="date-month-label"></strong><button id="date-next-month" type="button" aria-label="الشهر التالي">›</button></div><div class="date-picker-weekdays" aria-hidden="true"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div><div id="date-picker-days" class="date-picker-days"></div><button id="date-picker-close" class="date-picker-close" type="button">تم</button></div></div>
+<div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+</form>
+<div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader">التسلسل</div><div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
+<div id="students-list" class="students-list" aria-live="polite"></div>
+</main></div>
+<nav class="bottom-nav students-bottom-nav" aria-label="التنقل">
+<button id="back-welcome" class="bottom-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path></svg><span>الرئيسية</span></button>
+<button id="students-current-tab" class="bottom-nav-btn" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h7M9 13h7M9 17h7"></path></svg><span>أسماء الطلاب</span></button>
+</nav></section>
 
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
       <div class="certificate-scroll">
@@ -4331,6 +4342,7 @@
         address: typeof item.address === 'string' ? item.address : '',
         education: typeof item.education === 'string' ? item.education : '',
         age: typeof item.age === 'string' || typeof item.age === 'number' ? String(item.age) : '',
+        directoryRead: item.directoryRead === true,
         completedPages: [...pages].sort((a, b) => a - b)
       };
     }
@@ -4890,14 +4902,13 @@
     }
 
     function renderStudents() {
-      $('students-count').textContent = arabicDigits(students.length);
+      const countElement = $('students-count');
+      if (countElement) countElement.textContent = arabicDigits(students.length);
       const list = $('students-list');
       list.replaceChildren();
-
       const ranking = window.KhatmaStudentRanking.rankStudents(students);
       const query = $('student-search-input') ? $('student-search-input').value : '';
       const visibleStudents = window.KhatmaStudentRanking.filterRankedStudents(ranking, query);
-
       if (students.length === 0 || visibleStudents.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
@@ -4905,7 +4916,7 @@
         const hint = document.createElement('p');
         if (students.length === 0) {
           title.textContent = 'لا توجد أسماء طلاب مسجلة';
-          hint.textContent = 'اضغط على «تسجيل طالب جديد» لإضافة أول طالب.';
+          hint.textContent = 'اضغط على (+) لإضافة أول طالب.';
         } else {
           title.textContent = 'لم يتم العثور على طالب بهذا الاسم';
           hint.textContent = 'جرّب كتابة جزء آخر من الاسم أو امسح البحث.';
@@ -4913,41 +4924,37 @@
         empty.append(title, hint);
         list.append(empty);
       } else {
-        visibleStudents.forEach(({ student, rank, completedCount }) => {
-          const pageCount = Math.min(TOTAL_PAGES, Math.max(0, Number(completedCount) || 0));
+        visibleStudents.forEach(({ student, rank }) => {
           const row = document.createElement('div');
           row.className = 'student-entry';
-
           const open = document.createElement('button');
           open.className = 'student-open student-open-table';
           open.type = 'button';
-          open.setAttribute(
-            'aria-label',
-            'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name
-              + '، قرأ ' + arabicDigits(pageCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES)
-          );
+          open.setAttribute('aria-label', 'التسلسل ' + arabicDigits(rank) + '، الاسم الثلاثي ' + student.name);
           open.addEventListener('click', () => openStudent(student.id));
-
           const serial = document.createElement('span');
           serial.className = 'serial';
           serial.textContent = arabicDigits(rank);
           serial.setAttribute('aria-label', 'التسلسل ' + arabicDigits(rank));
-
           const name = document.createElement('span');
           name.className = 'student-name';
           name.textContent = student.name;
-
-          const pagesCell = document.createElement('span');
-          pagesCell.className = 'student-pages-cell';
-          const count = document.createElement('span');
-          count.className = 'student-completion-count';
-          count.textContent = arabicDigits(pageCount);
-          count.setAttribute('aria-label', arabicDigits(pageCount) + ' صفحة مقروءة من أصل ' + arabicDigits(TOTAL_PAGES));
-          count.title = arabicDigits(pageCount) + ' صفحة من أصل ' + arabicDigits(TOTAL_PAGES);
-          pagesCell.append(count);
-
-          open.append(serial, name, pagesCell);
-          row.append(open);
+          const check = document.createElement('input');
+          check.type = 'checkbox';
+          check.className = 'student-row-check';
+          check.checked = student.directoryRead === true;
+          check.setAttribute('aria-label', 'قرأ الطالب ' + student.name);
+          check.title = 'قرأ الطالب ' + student.name;
+          check.addEventListener('change', () => {
+            const previousValue = student.directoryRead === true;
+            student.directoryRead = check.checked;
+            if (!saveStudents()) {
+              student.directoryRead = previousValue;
+              check.checked = previousValue;
+            }
+          });
+          open.append(serial, name);
+          row.append(open, check);
           list.append(row);
         });
       }
@@ -4977,6 +4984,7 @@
         address: String(address || '').trim(),
         education: String(education || '').trim(),
         age: String(age || '').trim(),
+        directoryRead: false,
         completedPages: []
       };
       students.push(student);
@@ -5876,7 +5884,8 @@
       window.setTimeout(() => button.classList.remove('app-button-press'), 420);
     });
 
-    $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('attendance-screen'); });
+    $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); });
+    $('students-current-tab').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('back-students').addEventListener('click', () => {
