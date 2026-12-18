@@ -10,6 +10,7 @@ const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
 const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+const iconScript = readFileSync(new URL('../scripts/generate-android-icons.py', import.meta.url), 'utf8');
 const manifestForTests = JSON.parse(readFileSync(new URL('../www/manifest.webmanifest', import.meta.url), 'utf8'));
 const workflowSource = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
 const androidPackagePath = config.appId.split('.').join('/');
