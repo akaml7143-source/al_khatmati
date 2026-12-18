@@ -2740,7 +2740,7 @@
     body[data-app-theme="white"] #students-screen .student-list-table-heading,
     body[data-app-theme="white"] #students-screen .student-open.student-open-table {
       display:grid !important;
-      grid-template-columns:34px minmax(0,1fr) minmax(60px,70px) minmax(88px,96px) !important;
+      grid-template-columns:34px minmax(0,1fr) !important;
       direction:rtl !important;
       align-items:center !important;
       gap:5px !important;
@@ -2755,10 +2755,6 @@
       color:#26313c !important;
     }
     body[data-app-theme="white"] #students-screen .student-list-number-heading,
-    body[data-app-theme="white"] #students-screen .student-list-level-heading {
-      text-align:center !important;
-      white-space:nowrap !important;
-    }
     body[data-app-theme="white"] #students-screen .student-list-student-heading {
       text-align:right !important;
       white-space:nowrap !important;
@@ -2819,35 +2815,6 @@
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
       font-size:13px !important;
       font-weight:900 !important;
-    }
-    body[data-app-theme="white"] #students-screen .student-pages-cell,
-    body[data-app-theme="white"] #students-screen .student-level-cell {
-      min-width:0 !important;
-      display:flex !important;
-      align-items:center !important;
-      justify-content:center !important;
-      padding:3px !important;
-      border:0 !important;
-      background:transparent !important;
-    }
-    body[data-app-theme="white"] #students-screen .student-completion-count,
-    body[data-app-theme="white"] #students-screen .student-level-badge {
-      display:inline-flex !important;
-      min-width:0 !important;
-      max-width:100% !important;
-      min-height:28px !important;
-      align-items:center !important;
-      justify-content:center !important;
-      padding:4px 5px !important;
-      border:1px solid #d9dfe5 !important;
-      border-radius:8px !important;
-      background:#f5f7f9 !important;
-      color:#26313c !important;
-      box-shadow:none !important;
-      text-shadow:none !important;
-      font-size:10.5px !important;
-      font-weight:800 !important;
-      white-space:nowrap !important;
     }
     body[data-app-theme="white"] #students-screen .students-page-header h2,
     body[data-app-theme="white"] #students-screen .students-page-header .subtle,
@@ -2926,7 +2893,7 @@
     @media (max-width:420px) {
       body[data-app-theme="white"] #students-screen .student-list-table-heading,
       body[data-app-theme="white"] #students-screen .student-open.student-open-table {
-        grid-template-columns:32px minmax(0,1fr) minmax(55px,63px) minmax(83px,91px) !important;
+        grid-template-columns:30px minmax(0,1fr) !important;
         gap:4px !important;
       }
       body[data-app-theme="white"] #students-screen .student-list-table-heading {
@@ -2943,28 +2910,69 @@
         font-size:9.5px !important;
         padding-inline:3px !important;
       }
-      body[data-app-theme="white"] #students-screen .student-level-badge {
-        width:100% !important;
-        min-height:32px !important;
-        padding:4px 3px !important;
-        font-size:9px !important;
-        line-height:1.25 !important;
-        white-space:normal !important;
-        overflow-wrap:normal !important;
-        word-break:normal !important;
-        text-align:center !important;
-      }
     }
 
-    body[data-app-theme="white"] #students-screen .student-level-badge {
-      width:100% !important;
-      min-height:34px !important;
-      padding:4px 4px !important;
-      line-height:1.25 !important;
-      white-space:normal !important;
-      overflow-wrap:normal !important;
-      word-break:normal !important;
-      text-align:center !important;
+
+    /* Final settings-page control palette: every button and field is Slate Blue. */
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button:visited {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,128px 128px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:0 2px 7px rgba(42,62,86,.16),inset 0 1px 0 rgba(255,255,255,.08) !important;
+      text-shadow:0 1px 2px rgba(0,0,0,.28) !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button *,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button svg {
+      color:#ffffff !important;
+      fill:currentColor;
+      stroke:currentColor;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card select {
+      color:#ffffff !important;
+      caret-color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
+      background-size:auto,96px 96px !important;
+      background-repeat:no-repeat,repeat !important;
+      border:1px solid #879BB1 !important;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.14) !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="checkbox"],
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="radio"] {
+      accent-color:#2A3E56 !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input::placeholder,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea::placeholder {
+      color:rgba(255,255,255,.76) !important;
+      opacity:1 !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="file"]::file-selector-button {
+      color:#ffffff !important;
+      background:#2A3E56 !important;
+      border:1px solid #879BB1 !important;
+      border-radius:7px !important;
+      padding:6px 10px !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card option {
+      color:#ffffff !important;
+      background:#2A3E56 !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button:focus-visible,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card input:focus-visible,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea:focus-visible,
+    body[data-app-theme="white"] #settings-screen .settings-screen-card select:focus-visible {
+      outline:2px solid #879BB1 !important;
+      outline-offset:2px !important;
+    }
+    body[data-app-theme="white"] #settings-screen .settings-screen-card button:disabled {
+      opacity:.62 !important;
+      cursor:not-allowed !important;
     }
 
   </style>
@@ -3075,14 +3083,9 @@
           <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div>
           <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
         </form>
-        <div class="student-list-table-heading" role="row" aria-label="التسلسل، الطالب، قرأ، المستوى">
+        <div class="student-list-table-heading" role="row" aria-label="التسلسل، اسم الطالب">
           <div class="student-list-number-heading" role="columnheader">ت</div>
           <div class="student-list-student-heading" role="columnheader">الـطـالــــــــــــب</div>
-          <div class="student-list-read-heading" role="columnheader">
-            <span>قــــــــــــرأ</span>
-            <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
-          </div>
-          <div class="student-list-level-heading" role="columnheader">المستوى</div>
         </div>
         <div id="students-list" class="students-list" aria-live="polite"></div>
       </div>
@@ -3853,32 +3856,6 @@
       $('feedback').classList.remove('show');
     }
 
-    // Levels are assigned in ranking bands of 25 students: 1–25, 26–50, and so on.
-    function studentLevelForRank(rank) {
-      const safeRank = Math.max(1, Number(rank) || 1);
-      return Math.floor((safeRank - 1) / 25) + 1;
-    }
-
-    // Names are awarded by the number of completed hearts: 25 students per group.
-    const STUDENT_LEVEL_TITLES = Object.freeze([
-      'النور المتألق',
-      'خطوات النور',
-      'بذور الخير',
-      'روّاد التلاوة',
-      'أنوار الهدى',
-      'مشاعل القرآن',
-      'نجوم الختمة',
-      'أهل القرآن',
-      'ثمار الإيمان',
-      'حملة النور'
-    ]);
-
-    function studentLevelNameForRank(rank) {
-      const levelNumber = studentLevelForRank(rank);
-      return STUDENT_LEVEL_TITLES[levelNumber - 1]
-        || 'أهل القرآن — المجموعة ' + arabicDigits(levelNumber);
-    }
-
     function renderStudents() {
       $('students-count').textContent = arabicDigits(students.length);
       const list = $('students-list');
@@ -3903,11 +3880,9 @@
         empty.append(title, hint);
         list.append(empty);
       } else {
-        visibleStudents.forEach(({ student, rank, completedCount }) => {
+        visibleStudents.forEach(({ student, rank }) => {
           const row = document.createElement('div');
           row.className = 'student-entry';
-
-          const levelName = studentLevelNameForRank(rank);
 
           const open = document.createElement('button');
           open.className = 'student-open student-open-table';
@@ -3915,7 +3890,6 @@
           open.setAttribute(
             'aria-label',
             'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name
-              + '، قرأ ' + arabicDigits(completedCount) + ' صفحة، المستوى ' + levelName
           );
           open.addEventListener('click', () => openStudent(student.id));
 
@@ -3928,23 +3902,7 @@
           name.className = 'student-name';
           name.textContent = student.name;
 
-          const pagesCell = document.createElement('span');
-          pagesCell.className = 'student-pages-cell';
-
-          const count = document.createElement('span');
-          count.className = 'student-completion-count';
-          count.textContent = arabicDigits(completedCount) + ' صفحة';
-
-          const levelCell = document.createElement('span');
-          levelCell.className = 'student-level-cell';
-          const levelBadge = document.createElement('span');
-          levelBadge.className = 'student-level-badge';
-          levelBadge.textContent = levelName;
-          levelBadge.setAttribute('aria-label', 'المستوى ' + levelName);
-
-          pagesCell.append(count);
-          levelCell.append(levelBadge);
-          open.append(serial, name, pagesCell, levelCell);
+          open.append(serial, name);
           row.append(open);
           list.append(row);
         });
