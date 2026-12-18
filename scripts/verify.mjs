@@ -10,6 +10,13 @@ const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
 const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
+const androidPackagePath = config.appId.split('.').join('/');
+const backupBridgePath = new URL('../android/app/src/main/java/' + androidPackagePath + '/KhatmaBackupBridge.java', import.meta.url);
+const backupBridge = existsSync(backupBridgePath) ? readFileSync(backupBridgePath, 'utf8') : '';
+const androidManifest = existsSync(new URL('../android/app/src/main/AndroidManifest.xml', import.meta.url))
+  ? readFileSync(new URL('../android/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8') : '';
+const backupPaths = existsSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url))
+  ? readFileSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url), 'utf8') : '';
 const ranked = ranker.rankStudents([
   {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
   {id:'b',name:'حسن',completedPages:[1,2]},
@@ -144,5 +151,15 @@ const checks = [
  ['Heart-card student name/date strip uses the navy geometric ornament and keeps both labels white',html.includes('body[data-app-theme="white"] .student-meta {')&&html.includes("url('assets/navy-geometric-tile.jpg') !important;")&&html.includes('body[data-app-theme="white"] .student-meta .meta-name')&&html.includes('body[data-app-theme="white"] .student-meta .meta-date')&&html.includes('background:transparent !important;')],
  ['Add-student button shows exactly one visible plus from its text label',html.includes('>+إضافة طالب</button>')&&html.includes('#show-add-student::before {')&&html.includes('content:none !important;')],
 ];
+checks.push(
+ ['Backup settings page contains local-only creation, local history, WhatsApp sharing and file restore controls',html.includes('data-settings-panel="backup"')&&html.includes('id="settings-detail-backup"')&&html.includes('لا تُرسل إلى أي خادم')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('id="backup-restore-file-btn"')],
+ ['Backup encryption uses PBKDF2-SHA256 and AES-256-GCM with fresh random salt and IV',html.includes("const BACKUP_KDF_ITERATIONS = 310000")&&html.includes("name: 'PBKDF2'")&&html.includes("hash: 'SHA-256'")&&html.includes("name: 'AES-GCM'")&&html.includes("length: 256")&&html.includes('crypto.getRandomValues(new Uint8Array(16))')&&html.includes('crypto.getRandomValues(new Uint8Array(12))')],
+ ['Backup includes student records, completed hearts, attendance history, daily notes and app settings while preserving original storage keys',html.includes("key.startsWith('student_daily_log_v1_')")&&html.includes("key.startsWith('student_daily_note_v1_')")&&html.includes("key.startsWith('khatma_')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('function collectBackupPayload()')],
+ ['Restore decrypts and validates the complete backup before explicit confirmation, and attempts rollback on storage errors',html.includes('function validateBackupPayload(payload)')&&html.includes('function replaceBackupStorage(storage)')&&html.includes('function restoreEncryptedBackupText(fileText, password)')&&html.includes('if (!window.confirm(message))')&&html.includes('تعذر إكمال التراجع عن استعادة النسخة')],
+ ['Files received from WhatsApp can be selected and decrypted for restore',html.includes('id="backup-import-file"')&&html.includes('async function importAndRestoreBackupFile()')&&html.includes('await file.text()')],
+ ['Android generates the private backup bridge and registers it in MainActivity',nativeScript.includes('KhatmaBackupBridge')&&nativeScript.includes('new KhatmaBackupBridge(this), "KhatmaBackup"')&&backupBridge.includes('saveBackupFile')&&backupBridge.includes('readBackupFile')],
+ ['Android sharing uses FileProvider grants and exposes only the private backup folder',nativeScript.includes('androidx.core.content.FileProvider')&&nativeScript.includes('khatma_backup_paths.xml')&&androidManifest.includes('com.akaml7143.alkhatmati.fileprovider')&&backupPaths.includes('<files-path name="private_backups" path="backups/"/>')&&backupBridge.includes('Intent.ACTION_SEND')],
+ ['Settings navigation includes the backup page while retaining student management and about pages',html.includes("const allowedPanels = ['home', 'manage', 'about', 'backup']")&&html.includes("if (!['manage', 'about', 'backup'].includes(panel)) return;")&&html.includes("if (panel === 'backup') renderBackupList();')]
+);
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;

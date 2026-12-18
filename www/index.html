@@ -2567,7 +2567,30 @@
       display:none !important;
       margin:0 !important;
     }
-</style>
+
+    .backup-notice { padding:13px 14px; margin:10px 0 15px; border:1px solid rgba(181,138,55,.45); border-radius:14px; background:#f8f5ec; color:#17283a; font-size:14px; line-height:1.8; }
+    .backup-field { display:grid; gap:6px; margin:11px 0; }
+    .backup-field label { color:#17283a; font-weight:900; font-size:14px; }
+    .backup-field input { width:100%; min-height:45px; padding:10px 12px; border:1px solid #b7a77f; border-radius:11px; background:#fff; color:#111; direction:ltr; text-align:left; }
+    .backup-action { min-height:43px; padding:10px 13px; border:1px solid #9e8856; border-radius:12px; background:#17283a; color:#fff; font-weight:900; cursor:pointer; }
+    .backup-action.secondary { background:#f3eddf; color:#17283a; }
+    .backup-action:disabled { opacity:.5; cursor:not-allowed; }
+    .backup-status { display:none; margin:11px 0; padding:10px 12px; border:1px solid #d7c89e; border-radius:11px; background:#fff9e9; color:#34402d; font-size:13px; line-height:1.7; }
+    .backup-status.show { display:block; }
+    .backup-status.error { border-color:#e7b5b1; background:#fff1f0; color:#992a25; }
+    .backup-list { display:grid; gap:9px; margin:10px 0 16px; }
+    .backup-empty { padding:13px; border:1px dashed #b7a77f; border-radius:12px; color:#6b6659; text-align:center; font-size:13px; }
+    .backup-record { display:grid; gap:8px; padding:12px; border:1px solid rgba(23,40,58,.18); border-radius:13px; background:#f8f8f5; }
+    .backup-record strong { color:#17283a; overflow-wrap:anywhere; }
+    .backup-record small { color:#666; line-height:1.7; }
+    .backup-record-actions { display:flex; flex-wrap:wrap; gap:7px; }
+    .backup-record-actions .backup-action { flex:1 1 120px; min-height:38px; padding:8px; font-size:13px; }
+    .backup-file-input { width:100%; padding:10px; border:1px dashed #b7a77f; border-radius:11px; background:#fff; color:#222; }
+    body[data-app-theme="white"] .backup-notice, body[data-app-theme="white"] .backup-record { background:#f8f8f5 !important; color:#17283a !important; }
+    body[data-app-theme="white"] .backup-field label, body[data-app-theme="white"] .backup-record strong { color:#17283a !important; }
+    @media (max-width:420px) { .backup-record-actions { display:grid; grid-template-columns:1fr 1fr; } .backup-record-actions .backup-action { min-width:0; } }
+
+  </style>
 </head>
 <body>
   <main class="app-shell">
@@ -2725,6 +2748,7 @@
           </section>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong>١. معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong>٢. حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong>٣. النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
                   </div>
         <section id="settings-detail-manage" class="settings-detail" hidden>
           <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
@@ -2740,6 +2764,38 @@
           <h3 class="settings-detail-title">٢. حول التطبيق</h3>
           <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
           <p><strong>تصميم: كامل الكميتي</strong></p>
+        </section>
+
+        <section id="settings-detail-backup" class="settings-detail" hidden>
+          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          <h3 class="settings-detail-title">٣. النسخ الاحتياطي والاستعادة</h3>
+          <div class="backup-notice">
+            <strong>حماية بياناتك محلياً</strong><br>
+            تُنشأ النسخة داخل مساحة التطبيق الخاصة على هذا الجهاز فقط، ولا تُرسل إلى أي خادم. الملف مشفّر بكلمة مرور تختارها. عند مشاركته، يمكنك اختيار واتساب من قائمة المشاركة.
+          </div>
+          <div class="backup-field">
+            <label for="backup-create-password">كلمة مرور تشفير النسخة (٨ أحرف على الأقل)</label>
+            <input id="backup-create-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أدخل كلمة مرور قوية">
+          </div>
+          <div class="backup-field">
+            <label for="backup-confirm-password">تأكيد كلمة المرور</label>
+            <input id="backup-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+          </div>
+          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة احتياطية مشفّرة على الجهاز</button>
+          <div id="backup-status" class="backup-status" role="status" aria-live="polite"></div>
+          <h4 class="settings-detail-title">النسخ المحفوظة على هذا الجهاز</h4>
+          <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ المحفوظة…</div></div>
+          <h4 class="settings-detail-title">استعادة نسخة مستلمة عبر واتساب أو من ملف</h4>
+          <div class="backup-field">
+            <label for="backup-import-file">اختيار ملف النسخة الاحتياطية</label>
+            <input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream">
+          </div>
+          <div class="backup-field">
+            <label for="backup-restore-password">كلمة مرور النسخة المراد استعادتها</label>
+            <input id="backup-restore-password" type="password" autocomplete="current-password" maxlength="128" placeholder="أدخل كلمة المرور">
+          </div>
+          <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص الملف واستعادة البيانات</button>
+          <p class="subtle" style="margin-top:10px;line-height:1.8">قبل الاستعادة، سيفحص التطبيق كلمة المرور وسلامة الملف ويعرض ملخص البيانات. لن تُستبدل البيانات الحالية إلا بعد تأكيدك.</p>
         </section>
 
       </div>
@@ -3624,7 +3680,7 @@
     }
     function closeSettings() { showSettingsPanel('home'); showScreen(previousScreenId || 'students-screen'); }
     function showSettingsPanel(panel) {
-      const allowedPanels = ['home', 'manage', 'about'];
+      const allowedPanels = ['home', 'manage', 'about', 'backup'];
       if (!allowedPanels.includes(panel)) panel = 'home';
       const settingsScreen = $('settings-screen');
       settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
@@ -3638,15 +3694,316 @@
       }
     }
     function openSettingsDetail(panel) {
-      if (!['manage', 'about'].includes(panel)) return;
+      if (!['manage', 'about', 'backup'].includes(panel)) return;
       if (panel === 'manage' && Date.now() >= manageAccessUntil) {
         requestPin('manage-students');
         return;
       }
       showSettingsPanel(panel);
       if (panel === 'manage') renderManageStudents();
+      if (panel === 'backup') renderBackupList();
       const detail = $('settings-detail-' + panel);
       if (detail && typeof detail.scrollIntoView === 'function') detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+
+    const BACKUP_FORMAT = 'AL_KHATMATI_ENCRYPTED_BACKUP';
+    const BACKUP_SCHEMA_VERSION = 1;
+    const BACKUP_KDF_ITERATIONS = 310000;
+    const BACKUP_MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+    function isBackupStorageKey(key) {
+      return key === STORAGE_KEY
+        || key.startsWith('student_daily_log_v1_')
+        || key.startsWith('student_daily_note_v1_')
+        || key.startsWith('khatma_');
+    }
+
+    function setBackupStatus(message, isError = false) {
+      const status = $('backup-status');
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('show', Boolean(message));
+      status.classList.toggle('error', Boolean(isError));
+    }
+
+    function requireBackupBridge() {
+      const bridge = window.KhatmaBackup;
+      if (!bridge || typeof bridge.saveBackupFile !== 'function'
+        || typeof bridge.listBackupFiles !== 'function'
+        || typeof bridge.readBackupFile !== 'function'
+        || typeof bridge.shareBackupFile !== 'function') {
+        throw new Error('خدمة حفظ النسخ المحلية غير متاحة. تأكد من تثبيت إصدار التطبيق المحدّث.');
+      }
+      return bridge;
+    }
+
+    function collectBackupPayload() {
+      const storage = {};
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (key && isBackupStorageKey(key)) storage[key] = localStorage.getItem(key);
+      }
+      if (!Object.prototype.hasOwnProperty.call(storage, STORAGE_KEY)) storage[STORAGE_KEY] = JSON.stringify(students);
+      return {
+        format: 'AL_KHATMATI_BACKUP_DATA',
+        schemaVersion: BACKUP_SCHEMA_VERSION,
+        appId: 'com.akaml7143.alkhatmati',
+        createdAt: new Date().toISOString(),
+        storage
+      };
+    }
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length)));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToBytes(value) {
+      const binary = atob(String(value || ''));
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      return bytes;
+    }
+
+    async function deriveBackupKey(password, salt) {
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: BACKUP_KDF_ITERATIONS, hash: 'SHA-256' },
+        material, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptBackupPayload(payload, password) {
+      if (!window.crypto || !crypto.subtle) throw new Error('التشفير الآمن غير مدعوم في هذا الإصدار من النظام.');
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveBackupKey(password, salt);
+      const plaintext = new TextEncoder().encode(JSON.stringify(payload));
+      const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext);
+      return {
+        format: BACKUP_FORMAT, version: BACKUP_SCHEMA_VERSION,
+        kdf: 'PBKDF2-SHA256', iterations: BACKUP_KDF_ITERATIONS,
+        cipher: 'AES-256-GCM', salt: bytesToBase64(salt), iv: bytesToBase64(iv),
+        ciphertext: bytesToBase64(new Uint8Array(encrypted))
+      };
+    }
+
+    function validateBackupPayload(payload) {
+      if (!payload || payload.format !== 'AL_KHATMATI_BACKUP_DATA'
+        || payload.schemaVersion !== BACKUP_SCHEMA_VERSION
+        || payload.appId !== 'com.akaml7143.alkhatmati'
+        || !payload.storage || typeof payload.storage !== 'object' || Array.isArray(payload.storage)) {
+        throw new Error('الملف لا يحتوي على نسخة احتياطية معروفة لهذا التطبيق.');
+      }
+      const entries = Object.entries(payload.storage);
+      if (!entries.length || entries.length > 10000) throw new Error('محتوى النسخة غير صالح.');
+      for (const [key, value] of entries) {
+        if (!isBackupStorageKey(key) || typeof value !== 'string') throw new Error('تحتوي النسخة على بيانات غير معروفة أو غير صالحة.');
+      }
+      if (!Object.prototype.hasOwnProperty.call(payload.storage, STORAGE_KEY)) throw new Error('النسخة لا تحتوي على سجل الطلاب الأساسي.');
+      let importedStudents;
+      try { importedStudents = JSON.parse(payload.storage[STORAGE_KEY]); }
+      catch (_) { throw new Error('بيانات الطلاب داخل النسخة تالفة.'); }
+      if (!Array.isArray(importedStudents)
+        || importedStudents.some((student) => !student || typeof student !== 'object' || typeof student.name !== 'string' || !student.name.trim())) {
+        throw new Error('صيغة سجل الطلاب في النسخة غير سليمة.');
+      }
+      for (const [key, value] of entries) {
+        if (key.startsWith('student_daily_log_v1_') || key.startsWith('student_daily_note_v1_')) {
+          try { JSON.parse(value); }
+          catch (_) { throw new Error('يوجد سجل حضور أو ملاحظة تالف داخل النسخة.'); }
+        }
+      }
+      return { entries, importedStudents };
+    }
+
+    function summarizeBackup(payload, validated) {
+      const keys = validated.entries.map(([key]) => key);
+      let pageCount = 0;
+      for (const student of validated.importedStudents) {
+        const pages = new Set(Array.isArray(student.completedPages) ? student.completedPages.map(Number) : []);
+        if (student.completedColors && typeof student.completedColors === 'object') Object.keys(student.completedColors).forEach((page) => pages.add(Number(page)));
+        pageCount += [...pages].filter((page) => Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES).length;
+      }
+      return {
+        students: validated.importedStudents.length, pages: pageCount,
+        attendanceDays: keys.filter((key) => key.startsWith('student_daily_log_v1_')).length,
+        notesDays: keys.filter((key) => key.startsWith('student_daily_note_v1_')).length
+      };
+    }
+
+    function replaceBackupStorage(storage) {
+      const previous = {};
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (key && isBackupStorageKey(key)) previous[key] = localStorage.getItem(key);
+      }
+      try {
+        Object.keys(previous).forEach((key) => { if (!Object.prototype.hasOwnProperty.call(storage, key)) localStorage.removeItem(key); });
+        Object.entries(storage).forEach(([key, value]) => localStorage.setItem(key, value));
+      } catch (error) {
+        try {
+          const currentKeys = [];
+          for (let index = 0; index < localStorage.length; index += 1) {
+            const key = localStorage.key(index);
+            if (key && isBackupStorageKey(key)) currentKeys.push(key);
+          }
+          currentKeys.forEach((key) => localStorage.removeItem(key));
+          Object.entries(previous).forEach(([key, value]) => localStorage.setItem(key, value));
+        } catch (rollbackError) {
+          console.error('تعذر إكمال التراجع عن استعادة النسخة:', rollbackError);
+        }
+        throw new Error('لم تكتمل الاستعادة بسبب مساحة التخزين. حاول تحرير مساحة ثم أعد المحاولة.');
+      }
+    }
+
+    async function restoreEncryptedBackupText(fileText, password) {
+      if (!password || password.length < 8) throw new Error('أدخل كلمة مرور النسخة (٨ أحرف على الأقل).');
+      let envelope;
+      try { envelope = JSON.parse(fileText); }
+      catch (_) { throw new Error('الملف المحدد ليس ملف نسخة احتياطية صالحاً.'); }
+      if (!envelope || envelope.format !== BACKUP_FORMAT || envelope.version !== BACKUP_SCHEMA_VERSION
+        || envelope.kdf !== 'PBKDF2-SHA256' || envelope.iterations !== BACKUP_KDF_ITERATIONS
+        || envelope.cipher !== 'AES-256-GCM') throw new Error('إصدار النسخة أو خوارزمية التشفير غير مدعومة.');
+      const salt = base64ToBytes(envelope.salt);
+      const iv = base64ToBytes(envelope.iv);
+      const ciphertext = base64ToBytes(envelope.ciphertext);
+      if (salt.length !== 16 || iv.length !== 12 || ciphertext.length < 16 || ciphertext.length > BACKUP_MAX_FILE_BYTES) {
+        throw new Error('حجم أو بنية ملف النسخة غير صالحة.');
+      }
+      let decrypted;
+      try {
+        const key = await deriveBackupKey(password, salt);
+        decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+      } catch (_) { throw new Error('كلمة المرور غير صحيحة أو أن الملف تالف.'); }
+      let payload;
+      try { payload = JSON.parse(new TextDecoder().decode(decrypted)); }
+      catch (_) { throw new Error('تعذر قراءة البيانات بعد فك التشفير.'); }
+      const validated = validateBackupPayload(payload);
+      const summary = summarizeBackup(payload, validated);
+      const date = payload.createdAt ? new Date(payload.createdAt) : null;
+      const dateText = date && !Number.isNaN(date.getTime()) ? date.toLocaleString('ar-IQ') : 'غير محدد';
+      const message = 'تم التحقق من النسخة وفك تشفيرها بنجاح.\\n'
+        + 'تاريخ النسخة: ' + dateText + '\\n'
+        + 'الطلاب: ' + arabicDigits(summary.students) + '\\n'
+        + 'الصفحات المكتملة: ' + arabicDigits(summary.pages) + '\\n'
+        + 'أيام الحضور: ' + arabicDigits(summary.attendanceDays) + '\\n'
+        + 'أيام الملاحظات: ' + arabicDigits(summary.notesDays) + '\\n\\n'
+        + 'ستُستبدل بيانات التطبيق الحالية ببيانات هذه النسخة. هل تريد المتابعة؟';
+      if (!window.confirm(message)) {
+        setBackupStatus('تم إلغاء الاستعادة، ولم تتغير البيانات الحالية.');
+        return false;
+      }
+      replaceBackupStorage(payload.storage);
+      setBackupStatus('تمت الاستعادة والتحقق. سيُعاد تشغيل التطبيق لعرض البيانات المستعادة.');
+      window.setTimeout(() => window.location.reload(), 650);
+      return true;
+    }
+
+    function formatBackupBytes(size) {
+      const bytes = Number(size) || 0;
+      return bytes < 1024 ? arabicDigits(bytes) + ' بايت' : arabicDigits((bytes / 1024).toFixed(1)) + ' كيلوبايت';
+    }
+
+    function renderBackupList() {
+      const list = $('backup-list');
+      if (!list) return;
+      list.replaceChildren();
+      try {
+        const records = JSON.parse(requireBackupBridge().listBackupFiles());
+        if (!Array.isArray(records) || !records.length) {
+          const empty = document.createElement('div');
+          empty.className = 'backup-empty';
+          empty.textContent = 'لا توجد نسخ محفوظة على هذا الجهاز حتى الآن.';
+          list.append(empty);
+          return;
+        }
+        records.forEach((record) => {
+          if (!record || typeof record.name !== 'string') return;
+          const row = document.createElement('div');
+          row.className = 'backup-record';
+          const title = document.createElement('strong');
+          title.textContent = 'نسخة الختمة القرآنية الفردية';
+          const meta = document.createElement('small');
+          meta.textContent = new Date(Number(record.modifiedAt) || 0).toLocaleString('ar-IQ') + ' — ' + formatBackupBytes(record.size);
+          const actions = document.createElement('div');
+          actions.className = 'backup-record-actions';
+          const restore = document.createElement('button');
+          restore.type = 'button'; restore.className = 'backup-action secondary';
+          restore.dataset.backupRestore = record.name; restore.textContent = 'استعادة';
+          const share = document.createElement('button');
+          share.type = 'button'; share.className = 'backup-action';
+          share.dataset.backupShare = record.name; share.textContent = 'مشاركة الملف';
+          actions.append(restore, share);
+          row.append(title, meta, actions);
+          list.append(row);
+        });
+      } catch (error) {
+        const empty = document.createElement('div');
+        empty.className = 'backup-empty';
+        empty.textContent = error.message || 'تعذرت قراءة النسخ المحفوظة.';
+        list.append(empty);
+      }
+    }
+
+    async function createLocalBackup() {
+      const password = $('backup-create-password').value;
+      const confirmation = $('backup-confirm-password').value;
+      if (!password || password.length < 8) throw new Error('اختر كلمة مرور لا تقل عن ٨ أحرف.');
+      if (password !== confirmation) throw new Error('كلمتا المرور غير متطابقتين.');
+      const bridge = requireBackupBridge();
+      setBackupStatus('يجري تشفير بيانات التطبيق وحفظ النسخة على الجهاز…');
+      const envelope = await encryptBackupPayload(collectBackupPayload(), password);
+      const fileBytes = new TextEncoder().encode(JSON.stringify(envelope));
+      if (fileBytes.length > BACKUP_MAX_FILE_BYTES) throw new Error('حجم النسخة أكبر من الحد المسموح.');
+      const stamp = new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14);
+      const suffix = Array.from(crypto.getRandomValues(new Uint8Array(3))).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+      const fileName = 'khatmati_backup_' + stamp + '_' + suffix + '.khatmati';
+      if (bridge.saveBackupFile(fileName, bytesToBase64(fileBytes)) !== 'OK') throw new Error('تعذر حفظ النسخة داخل مساحة التطبيق الخاصة.');
+      $('backup-create-password').value = '';
+      $('backup-confirm-password').value = '';
+      setBackupStatus('تم إنشاء نسخة مشفّرة وحفظها داخل الجهاز بنجاح. لا تُرفع أي بيانات إلى الإنترنت.');
+      renderBackupList();
+    }
+
+    async function restoreLocalBackup(fileName) {
+      const encoded = requireBackupBridge().readBackupFile(fileName);
+      if (!encoded) throw new Error('تعذر قراءة ملف النسخة المحفوظة.');
+      await restoreEncryptedBackupText(new TextDecoder().decode(base64ToBytes(encoded)), $('backup-restore-password').value);
+    }
+
+    async function importAndRestoreBackupFile() {
+      const file = $('backup-import-file').files && $('backup-import-file').files[0];
+      if (!file) throw new Error('اختر ملف النسخة الاحتياطية أولاً.');
+      if (file.size > BACKUP_MAX_FILE_BYTES) throw new Error('حجم الملف أكبر من الحد المسموح.');
+      await restoreEncryptedBackupText(await file.text(), $('backup-restore-password').value);
+    }
+
+    function initializeBackupControls() {
+      $('backup-create-btn').addEventListener('click', async () => {
+        try { await createLocalBackup(); }
+        catch (error) { setBackupStatus(error.message || 'تعذر إنشاء النسخة الاحتياطية.', true); }
+      });
+      $('backup-restore-file-btn').addEventListener('click', async () => {
+        try { await importAndRestoreBackupFile(); }
+        catch (error) { setBackupStatus(error.message || 'تعذرت استعادة الملف.', true); }
+      });
+      $('backup-list').addEventListener('click', async (event) => {
+        const restoreButton = event.target.closest('[data-backup-restore]');
+        const shareButton = event.target.closest('[data-backup-share]');
+        try {
+          if (restoreButton) await restoreLocalBackup(restoreButton.dataset.backupRestore);
+          if (shareButton) {
+            if (requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK') throw new Error('تعذر فتح قائمة مشاركة الملف.');
+            setBackupStatus('اختَر واتساب من قائمة المشاركة لإرسال ملف النسخة المشفّر.');
+          }
+        } catch (error) { setBackupStatus(error.message || 'تعذر تنفيذ العملية المطلوبة.', true); }
+      });
     }
 
     function updateBrowserThemeColor() {
@@ -4040,6 +4397,7 @@
     $('close-settings').addEventListener('click', closeSettings);
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => openSettingsDetail(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
+    initializeBackupControls();
     $('edit-name-form').addEventListener('submit', saveEditedName);
     $('cancel-edit-name').addEventListener('click', closeEditName);
     $('edit-name-modal').addEventListener('click', (event) => { if (event.target === $('edit-name-modal')) closeEditName(); });
