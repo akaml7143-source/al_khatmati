@@ -2740,7 +2740,7 @@
     body[data-app-theme="white"] #students-screen .student-list-table-heading,
     body[data-app-theme="white"] #students-screen .student-open.student-open-table {
       display:grid !important;
-      grid-template-columns:34px minmax(0,1fr) !important;
+      grid-template-columns:34px minmax(0,1fr) minmax(72px,84px) !important;
       direction:rtl !important;
       align-items:center !important;
       gap:5px !important;
@@ -2761,10 +2761,13 @@
       color:#26313c !important;
     }
     body[data-app-theme="white"] #students-screen .student-list-read-heading {
+      display:flex !important;
+      align-items:center !important;
       justify-content:center !important;
       gap:3px !important;
       color:#26313c !important;
       white-space:nowrap !important;
+      text-align:center !important;
     }
     body[data-app-theme="white"] #students-screen .student-ranking-check {
       color:#198b43 !important;
@@ -2815,6 +2818,34 @@
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important;
       font-size:13px !important;
       font-weight:900 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-pages-cell {
+      min-width:0 !important;
+      min-height:42px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      padding:3px 4px !important;
+      border-right:1px solid #e1e6eb !important;
+      background:transparent !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-completion-count {
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      min-width:0 !important;
+      max-width:100% !important;
+      min-height:28px !important;
+      padding:4px 6px !important;
+      border:1px solid #d9dfe5 !important;
+      border-radius:9px !important;
+      color:#26313c !important;
+      background:#f5f7f9 !important;
+      box-shadow:none !important;
+      text-shadow:none !important;
+      font-size:10.5px !important;
+      font-weight:800 !important;
+      white-space:nowrap !important;
     }
     body[data-app-theme="white"] #students-screen .students-page-header h2,
     body[data-app-theme="white"] #students-screen .students-page-header .subtle,
@@ -2893,7 +2924,7 @@
     @media (max-width:420px) {
       body[data-app-theme="white"] #students-screen .student-list-table-heading,
       body[data-app-theme="white"] #students-screen .student-open.student-open-table {
-        grid-template-columns:30px minmax(0,1fr) !important;
+        grid-template-columns:30px minmax(0,1fr) minmax(68px,76px) !important;
         gap:4px !important;
       }
       body[data-app-theme="white"] #students-screen .student-list-table-heading {
@@ -2901,6 +2932,10 @@
         font-size:11px !important;
       }
       body[data-app-theme="white"] #students-screen .student-name { font-size:13px !important; }
+      body[data-app-theme="white"] #students-screen .student-completion-count {
+        font-size:9.5px !important;
+        padding-inline:3px !important;
+      }
       body[data-app-theme="white"] #students-screen .serial {
         width:29px !important;
         height:29px !important;
@@ -2913,9 +2948,10 @@
     }
 
 
-    /* Final settings-page control palette: every button and field is Slate Blue. */
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button:visited {
+    /* Final settings palette: cover every settings button, input and related management dialog. */
+    body[data-app-theme="white"] #settings-screen button,
+    body[data-app-theme="white"] #edit-name-modal button,
+    body[data-app-theme="white"] #pin-modal button {
       color:#ffffff !important;
       background-color:#2A3E56 !important;
       background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg') !important;
@@ -2925,15 +2961,21 @@
       box-shadow:0 2px 7px rgba(42,62,86,.16),inset 0 1px 0 rgba(255,255,255,.08) !important;
       text-shadow:0 1px 2px rgba(0,0,0,.28) !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button *,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button svg {
+    body[data-app-theme="white"] #settings-screen button *,
+    body[data-app-theme="white"] #settings-screen button svg,
+    body[data-app-theme="white"] #edit-name-modal button *,
+    body[data-app-theme="white"] #pin-modal button * {
       color:#ffffff !important;
       fill:currentColor;
       stroke:currentColor;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
-    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card select {
+    body[data-app-theme="white"] #settings-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #settings-screen textarea,
+    body[data-app-theme="white"] #settings-screen select,
+    body[data-app-theme="white"] #edit-name-modal input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    body[data-app-theme="white"] #edit-name-modal textarea,
+    body[data-app-theme="white"] #edit-name-modal select,
+    body[data-app-theme="white"] #pin-modal input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
       color:#ffffff !important;
       caret-color:#ffffff !important;
       background-color:#2A3E56 !important;
@@ -2943,37 +2985,45 @@
       border:1px solid #879BB1 !important;
       box-shadow:inset 0 1px 3px rgba(0,0,0,.14) !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="checkbox"],
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="radio"] {
+    body[data-app-theme="white"] #settings-screen input[type="checkbox"],
+    body[data-app-theme="white"] #settings-screen input[type="radio"] {
       accent-color:#2A3E56 !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input::placeholder,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea::placeholder {
-      color:rgba(255,255,255,.76) !important;
+    body[data-app-theme="white"] #settings-screen input::placeholder,
+    body[data-app-theme="white"] #settings-screen textarea::placeholder,
+    body[data-app-theme="white"] #edit-name-modal input::placeholder,
+    body[data-app-theme="white"] #pin-modal input::placeholder {
+      color:rgba(255,255,255,.78) !important;
       opacity:1 !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input[type="file"]::file-selector-button {
+    body[data-app-theme="white"] #settings-screen input[type="file"]::file-selector-button {
       color:#ffffff !important;
       background:#2A3E56 !important;
       border:1px solid #879BB1 !important;
       border-radius:7px !important;
       padding:6px 10px !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card option {
+    body[data-app-theme="white"] #settings-screen option,
+    body[data-app-theme="white"] #edit-name-modal option {
       color:#ffffff !important;
       background:#2A3E56 !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button:focus-visible,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card input:focus-visible,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card textarea:focus-visible,
-    body[data-app-theme="white"] #settings-screen .settings-screen-card select:focus-visible {
+    body[data-app-theme="white"] #settings-screen button:focus-visible,
+    body[data-app-theme="white"] #settings-screen input:focus-visible,
+    body[data-app-theme="white"] #settings-screen textarea:focus-visible,
+    body[data-app-theme="white"] #settings-screen select:focus-visible,
+    body[data-app-theme="white"] #edit-name-modal button:focus-visible,
+    body[data-app-theme="white"] #edit-name-modal input:focus-visible,
+    body[data-app-theme="white"] #pin-modal button:focus-visible,
+    body[data-app-theme="white"] #pin-modal input:focus-visible {
       outline:2px solid #879BB1 !important;
       outline-offset:2px !important;
     }
-    body[data-app-theme="white"] #settings-screen .settings-screen-card button:disabled {
+    body[data-app-theme="white"] #settings-screen button:disabled {
       opacity:.62 !important;
       cursor:not-allowed !important;
     }
+
 
   </style>
 </head>
@@ -3083,9 +3133,13 @@
           <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div>
           <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
         </form>
-        <div class="student-list-table-heading" role="row" aria-label="التسلسل، اسم الطالب">
+        <div class="student-list-table-heading" role="row" aria-label="التسلسل، الطالب، قرأ">
           <div class="student-list-number-heading" role="columnheader">ت</div>
           <div class="student-list-student-heading" role="columnheader">الـطـالــــــــــــب</div>
+          <div class="student-list-read-heading" role="columnheader">
+            <span>قــــــــــــرأ</span>
+            <span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span>
+          </div>
         </div>
         <div id="students-list" class="students-list" aria-live="polite"></div>
       </div>
@@ -3880,7 +3934,7 @@
         empty.append(title, hint);
         list.append(empty);
       } else {
-        visibleStudents.forEach(({ student, rank }) => {
+        visibleStudents.forEach(({ student, rank, completedCount }) => {
           const row = document.createElement('div');
           row.className = 'student-entry';
 
@@ -3890,6 +3944,7 @@
           open.setAttribute(
             'aria-label',
             'التسلسل ' + arabicDigits(rank) + '، الطالب ' + student.name
+              + '، قرأ ' + arabicDigits(completedCount) + ' صفحة'
           );
           open.addEventListener('click', () => openStudent(student.id));
 
@@ -3902,7 +3957,14 @@
           name.className = 'student-name';
           name.textContent = student.name;
 
-          open.append(serial, name);
+          const pagesCell = document.createElement('span');
+          pagesCell.className = 'student-pages-cell';
+          const count = document.createElement('span');
+          count.className = 'student-completion-count';
+          count.textContent = arabicDigits(completedCount) + ' صفحة';
+          pagesCell.append(count);
+
+          open.append(serial, name, pagesCell);
           row.append(open);
           list.append(row);
         });
