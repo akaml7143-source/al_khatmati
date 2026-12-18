@@ -2782,6 +2782,13 @@
             <input id="backup-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
           </div>
           <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة احتياطية مشفّرة على الجهاز</button>
+          <div class="backup-notice" style="margin-top:16px">
+            <strong>النسخ الاحتياطي الأسبوعي التلقائي</strong><br>
+            بعد التفعيل، ينشئ التطبيق نسخة كاملة ومشفّرة كل يوم جمعة قرابة الساعة ٧:٠٠ مساءً حسب توقيت الجهاز، حتى لو كان التطبيق مغلقاً. تشمل كل البيانات المحفوظة منذ ١٥/١٢/٢٠٢٦ حتى لحظة النسخ، وليست مجرد التغييرات الجديدة. تبقى المشاركة إلى قناة واتساب بيدك.
+          </div>
+          <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">النسخ الأسبوعي غير مفعّل.</div>
+          <button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل النسخ الأسبوعي كل جمعة</button>
+          <button id="backup-weekly-disable-btn" class="backup-action secondary" type="button" style="margin-top:8px">إيقاف النسخ الأسبوعي</button>
           <div id="backup-status" class="backup-status" role="status" aria-live="polite"></div>
           <h4 class="settings-detail-title">النسخ المحفوظة على هذا الجهاز</h4>
           <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ المحفوظة…</div></div>
@@ -3750,6 +3757,8 @@
         schemaVersion: BACKUP_SCHEMA_VERSION,
         appId: 'com.akaml7143.alkhatmati',
         createdAt: new Date().toISOString(),
+        backupStartDate: '2026-12-15',
+        backupMode: 'FULL_CUMULATIVE_SNAPSHOT',
         storage
       };
     }
@@ -3969,6 +3978,134 @@
       $('backup-confirm-password').value = '';
       setBackupStatus('تم إنشاء نسخة مشفّرة وحفظها داخل الجهاز بنجاح. لا تُرفع أي بيانات إلى الإنترنت.');
       renderBackupList();
+    }
+
+    async function deriveWeeklyBackupKey(password, salt) {
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: BACKUP_KDF_ITERATIONS, hash: 'SHA-256' },
+        material, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+      );
+      return new Uint8Array(await crypto.subtle.exportKey('raw', key));
+    }
+
+    function weeklyBackupBridge() {
+      const bridge = requireBackupBridge();
+      if (typeof bridge.updateWeeklyBackupSnapshot !== 'function'
+        || typeof bridge.configureWeeklyBackup !== 'function'
+        || typeof bridge.disableWeeklyBackup !== 'function'
+        || typeof bridge.getWeeklyBackupStatus !== 'function'
+        || typeof bridge.isWeeklyBackupEnabled !== 'function') {
+        throw new Error('ميزة الجدولة الأسبوعية غير متاحة في هذا الإصدار من التطبيق.');
+      }
+      return bridge;
+    }
+
+    function refreshWeeklyBackupStatus() {
+      const status = $('backup-weekly-status');
+      if (!status) return;
+      try {
+        const state = JSON.parse(weeklyBackupBridge().getWeeklyBackupStatus());
+        if (state && state.enabled) {
+          const notificationText = state.notificationsAllowed === false
+            ? ' اسمح بإشعارات التطبيق من إعدادات Android حتى يصلك التنبيه.'
+            : '';
+          status.textContent = 'النسخ الأسبوعي مفعّل: كل جمعة قرابة ٧:٠٠ مساءً. آخر مزامنة للبيانات: '
+            + (state.snapshotUpdatedAt ? new Date(Number(state.snapshotUpdatedAt)).toLocaleString('ar-IQ') : 'بانتظار فتح التطبيق')
+            + '.' + notificationText;
+        } else {
+          status.textContent = 'النسخ الأسبوعي غير مفعّل. أدخل كلمة مرور النسخة أعلاه ثم اضغط تفعيل.';
+        }
+        status.classList.add('show');
+        status.classList.remove('error');
+      } catch (error) {
+        status.textContent = error.message || 'تعذر قراءة حالة النسخ الأسبوعي.';
+        status.classList.add('show', 'error');
+      }
+    }
+
+    function syncWeeklyBackupSnapshot() {
+      try {
+        const bridge = window.KhatmaBackup;
+        if (!bridge || typeof bridge.isWeeklyBackupEnabled !== 'function'
+          || bridge.isWeeklyBackupEnabled() !== 'YES'
+          || typeof bridge.updateWeeklyBackupSnapshot !== 'function') return;
+        const storage = collectBackupPayload().storage;
+        if (bridge.updateWeeklyBackupSnapshot(JSON.stringify(storage)) !== 'OK') {
+          console.warn('تعذر تحديث لقطة النسخ الأسبوعي.');
+        }
+      } catch (error) {
+        console.warn('تعذر تحديث لقطة النسخ الأسبوعي:', error);
+      }
+    }
+
+    function scheduleWeeklyBackupSnapshotSync() {
+      if (window.__khatmaWeeklySnapshotTimer) window.clearTimeout(window.__khatmaWeeklySnapshotTimer);
+      window.__khatmaWeeklySnapshotTimer = window.setTimeout(syncWeeklyBackupSnapshot, 1200);
+    }
+
+    function initializeWeeklyBackupSync() {
+      const originalSetItem = Storage.prototype.setItem;
+      const originalRemoveItem = Storage.prototype.removeItem;
+      const originalClear = Storage.prototype.clear;
+      Storage.prototype.setItem = function(key, value) {
+        const result = originalSetItem.call(this, key, value);
+        if (this === window.localStorage) scheduleWeeklyBackupSnapshotSync();
+        return result;
+      };
+      Storage.prototype.removeItem = function(key) {
+        const result = originalRemoveItem.call(this, key);
+        if (this === window.localStorage) scheduleWeeklyBackupSnapshotSync();
+        return result;
+      };
+      Storage.prototype.clear = function() {
+        const result = originalClear.call(this);
+        if (this === window.localStorage) scheduleWeeklyBackupSnapshotSync();
+        return result;
+      };
+      syncWeeklyBackupSnapshot();
+      refreshWeeklyBackupStatus();
+      $('backup-weekly-enable-btn').addEventListener('click', async () => {
+        const password = $('backup-create-password').value;
+        const confirmation = $('backup-confirm-password').value;
+        try {
+          if (!password || password.length < 8) throw new Error('أدخل كلمة مرور لا تقل عن ٨ أحرف لتشفير النسخ الأسبوعية.');
+          if (password !== confirmation) throw new Error('كلمتا المرور غير متطابقتين.');
+          if (!window.crypto || !crypto.subtle) throw new Error('التشفير الآمن غير مدعوم على هذا الجهاز.');
+          const bridge = weeklyBackupBridge();
+          const storage = collectBackupPayload().storage;
+          if (bridge.updateWeeklyBackupSnapshot(JSON.stringify(storage)) !== 'OK') {
+            throw new Error('تعذر تجهيز بيانات التطبيق للنسخ الأسبوعي.');
+          }
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const key = await deriveWeeklyBackupKey(password, salt);
+          if (bridge.configureWeeklyBackup(bytesToBase64(salt), bytesToBase64(key)) !== 'OK') {
+            throw new Error('تعذر تفعيل الجدولة الأسبوعية. تحقق من أذونات الإشعارات ومساحة الجهاز.');
+          }
+          $('backup-create-password').value = '';
+          $('backup-confirm-password').value = '';
+          setBackupStatus('تم تفعيل النسخ الأسبوعي المشفّر. ستُنشأ نسخة كاملة كل جمعة قرابة الساعة ٧ مساءً.');
+          refreshWeeklyBackupStatus();
+          renderBackupList();
+        } catch (error) {
+          setBackupStatus(error.message || 'تعذر تفعيل النسخ الأسبوعي.', true);
+        }
+      });
+      $('backup-weekly-disable-btn').addEventListener('click', () => {
+        try {
+          if (weeklyBackupBridge().disableWeeklyBackup() !== 'OK') throw new Error('تعذر إيقاف النسخ الأسبوعي.');
+          setBackupStatus('تم إيقاف الجدولة الأسبوعية. النسخ التي أُنشئت سابقاً لم تُحذف.');
+          refreshWeeklyBackupStatus();
+        } catch (error) {
+          setBackupStatus(error.message || 'تعذر إيقاف النسخ الأسبوعي.', true);
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncWeeklyBackupSnapshot();
+          refreshWeeklyBackupStatus();
+        }
+      });
     }
 
     async function restoreLocalBackup(fileName) {
@@ -4398,6 +4535,7 @@
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => openSettingsDetail(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     initializeBackupControls();
+    initializeWeeklyBackupSync();
     $('edit-name-form').addEventListener('submit', saveEditedName);
     $('cancel-edit-name').addEventListener('click', closeEditName);
     $('edit-name-modal').addEventListener('click', (event) => { if (event.target === $('edit-name-modal')) closeEditName(); });
