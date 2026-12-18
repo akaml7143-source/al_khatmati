@@ -22,6 +22,13 @@ const backupPaths = existsSync(new URL('../android/app/src/main/res/xml/khatma_b
   ? readFileSync(new URL('../android/app/src/main/res/xml/khatma_backup_paths.xml', import.meta.url), 'utf8') : '';
 const studentLevelSourcePresent = /function studentLevelForRank\(rank\)\s*\{[\s\S]*?Math\.floor\(\(safeRank - 1\) \/ 25\) \+ 1/.test(html);
 const studentLevelForRank = rank => Math.floor((Math.max(1, Number(rank) || 1) - 1) / 25) + 1;
+const studentLevelTitlesMatch = html.match(/const STUDENT_LEVEL_TITLES = Object\.freeze\((\[[\s\S]*?\])\);/);
+const studentLevelTitles = studentLevelTitlesMatch
+  ? new Function('return (' + studentLevelTitlesMatch[1] + ');')()
+  : [];
+const studentLevelNameSourcePresent = /function studentLevelNameForRank\(rank\)\s*\{\s*const levelNumber = studentLevelForRank\(rank\);\s*return STUDENT_LEVEL_TITLES\[levelNumber - 1\]/.test(html);
+const studentLevelTitleForTest = rank => studentLevelTitles[studentLevelForRank(rank) - 1]
+  || 'أهل القرآن — المجموعة ' + String(studentLevelForRank(rank));
 const ranked = ranker.rankStudents([
   {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
   {id:'b',name:'حسن',completedPages:[1,2]},
@@ -189,9 +196,14 @@ checks.push(
 
 
 checks.push(
- ['Student levels are assigned in consecutive groups of 25 by ranking position',studentLevelSourcePresent&&studentLevelForRank(1)===1&&studentLevelForRank(25)===1&&studentLevelForRank(26)===2&&studentLevelForRank(50)===2&&studentLevelForRank(51)===3&&studentLevelForRank(75)===3&&studentLevelForRank(76)===4&&studentLevelForRank(100)===4&&studentLevelForRank(101)===5],
- ['Student level is derived from ranking and does not add fields to saved student records',studentLevelSourcePresent&&!html.includes('student.level =')&&html.includes('const levelNumber = studentLevelForRank(rank)')],
- ['Student rows render serial, name, completed pages and level in the requested RTL column order',html.includes('open.append(serial, name, pagesCell, levelCell)')&&html.includes('student-level-badge')&&html.includes('student-list-number-heading')&&html.includes('student-list-level-heading')],
+ ['Student ranking is sorted by the number of unique completed hearts, highest first',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[1].student.id==='b'&&ranked[1].completedCount===2&&ranked[2].student.id==='c'&&ranked[2].completedCount===1],
+ ['Students with equal heart counts keep a stable registration order at group boundaries',ranker.rankStudents([{id:'first',completedPages:[1,2]},{id:'second',completedPages:[3,4]},{id:'third',completedPages:[5]}]).map(entry=>entry.student.id).join(',')==='first,second,third'],
+ ['Student levels are allocated in consecutive groups of 25 after sorting by completed hearts',studentLevelSourcePresent&&studentLevelForRank(1)===1&&studentLevelForRank(25)===1&&studentLevelForRank(26)===2&&studentLevelForRank(50)===2&&studentLevelForRank(51)===3&&studentLevelForRank(75)===3&&studentLevelForRank(76)===4&&studentLevelForRank(100)===4&&studentLevelForRank(101)===5],
+ ['First three level groups use the exact requested Arabic titles and start at the correct boundaries',studentLevelNameSourcePresent&&studentLevelTitles.slice(0,3).join('|')==='النور المتألق|خطوات النور|بذور الخير'&&studentLevelTitleForTest(1)==='النور المتألق'&&studentLevelTitleForTest(25)==='النور المتألق'&&studentLevelTitleForTest(26)==='خطوات النور'&&studentLevelTitleForTest(50)==='خطوات النور'&&studentLevelTitleForTest(51)==='بذور الخير'&&studentLevelTitleForTest(75)==='بذور الخير'&&studentLevelTitleForTest(76)==='روّاد التلاوة'],
+ ['Later groups also receive named 25-student levels, with a safe fallback for further groups',studentLevelTitles.length===10&&studentLevelTitleForTest(226)==='حملة النور'&&studentLevelTitleForTest(251).includes('المجموعة')],
+ ['Student level is derived from ranking and does not add fields to saved student records',studentLevelSourcePresent&&!html.includes('student.level =')&&html.includes('const levelName = studentLevelNameForRank(rank)')],
+ ['Student rows render serial, name, completed pages and named level in the requested RTL column order',html.includes('open.append(serial, name, pagesCell, levelCell)')&&html.includes('student-level-badge')&&html.includes('student-list-number-heading')&&html.includes('student-list-level-heading')],
+ ['Named level labels fit the student table on mobile without changing the white row background',html.includes('minmax(88px,96px)')&&html.includes('minmax(83px,91px)')&&html.includes('white-space:normal !important;')&&html.includes('#students-screen .student-entry')&&html.includes('background:#ffffff !important;')],
  ['Read check uses green and student row surfaces remain white',html.includes('color:#198b43 !important;')&&html.includes('#students-screen .student-entry')&&html.includes('background:#ffffff !important;')]
 );
 

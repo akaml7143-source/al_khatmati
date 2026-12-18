@@ -2740,7 +2740,7 @@
     body[data-app-theme="white"] #students-screen .student-list-table-heading,
     body[data-app-theme="white"] #students-screen .student-open.student-open-table {
       display:grid !important;
-      grid-template-columns:34px minmax(0,1fr) minmax(60px,70px) minmax(65px,76px) !important;
+      grid-template-columns:34px minmax(0,1fr) minmax(60px,70px) minmax(88px,96px) !important;
       direction:rtl !important;
       align-items:center !important;
       gap:5px !important;
@@ -2926,7 +2926,7 @@
     @media (max-width:420px) {
       body[data-app-theme="white"] #students-screen .student-list-table-heading,
       body[data-app-theme="white"] #students-screen .student-open.student-open-table {
-        grid-template-columns:32px minmax(0,1fr) minmax(55px,63px) minmax(61px,69px) !important;
+        grid-template-columns:32px minmax(0,1fr) minmax(55px,63px) minmax(83px,91px) !important;
         gap:4px !important;
       }
       body[data-app-theme="white"] #students-screen .student-list-table-heading {
@@ -2939,11 +2939,32 @@
         height:29px !important;
         flex-basis:29px !important;
       }
-      body[data-app-theme="white"] #students-screen .student-completion-count,
-      body[data-app-theme="white"] #students-screen .student-level-badge {
+      body[data-app-theme="white"] #students-screen .student-completion-count {
         font-size:9.5px !important;
         padding-inline:3px !important;
       }
+      body[data-app-theme="white"] #students-screen .student-level-badge {
+        width:100% !important;
+        min-height:32px !important;
+        padding:4px 3px !important;
+        font-size:9px !important;
+        line-height:1.25 !important;
+        white-space:normal !important;
+        overflow-wrap:normal !important;
+        word-break:normal !important;
+        text-align:center !important;
+      }
+    }
+
+    body[data-app-theme="white"] #students-screen .student-level-badge {
+      width:100% !important;
+      min-height:34px !important;
+      padding:4px 4px !important;
+      line-height:1.25 !important;
+      white-space:normal !important;
+      overflow-wrap:normal !important;
+      word-break:normal !important;
+      text-align:center !important;
     }
 
   </style>
@@ -3838,6 +3859,26 @@
       return Math.floor((safeRank - 1) / 25) + 1;
     }
 
+    // Names are awarded by the number of completed hearts: 25 students per group.
+    const STUDENT_LEVEL_TITLES = Object.freeze([
+      'النور المتألق',
+      'خطوات النور',
+      'بذور الخير',
+      'روّاد التلاوة',
+      'أنوار الهدى',
+      'مشاعل القرآن',
+      'نجوم الختمة',
+      'أهل القرآن',
+      'ثمار الإيمان',
+      'حملة النور'
+    ]);
+
+    function studentLevelNameForRank(rank) {
+      const levelNumber = studentLevelForRank(rank);
+      return STUDENT_LEVEL_TITLES[levelNumber - 1]
+        || 'أهل القرآن — المجموعة ' + arabicDigits(levelNumber);
+    }
+
     function renderStudents() {
       $('students-count').textContent = arabicDigits(students.length);
       const list = $('students-list');
@@ -3866,9 +3907,7 @@
           const row = document.createElement('div');
           row.className = 'student-entry';
 
-          const levelNumber = studentLevelForRank(rank);
-          const levelName = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس'][levelNumber - 1]
-            || 'رقم ' + arabicDigits(levelNumber);
+          const levelName = studentLevelNameForRank(rank);
 
           const open = document.createElement('button');
           open.className = 'student-open student-open-table';
