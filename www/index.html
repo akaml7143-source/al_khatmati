@@ -5086,11 +5086,8 @@ body[data-app-theme="white"] #students-screen .students-bottom-nav button#studen
       const name = document.createElement('span');
       name.className = 'student-name';
       name.setAttribute('aria-hidden', 'true');
-      const check = document.createElement('input');
-      check.type = 'checkbox';
-      check.className = 'student-row-check';
-      check.disabled = true;
-      check.tabIndex = -1;
+      const check = document.createElement('div');
+      check.className = 'student-row-check student-row-placeholder-check';
       check.setAttribute('aria-hidden', 'true');
       open.append(serial, name);
       row.append(open, check);
