@@ -221,7 +221,7 @@ checks.push(
   ['Student and settings controls use the attendance black button palette and preserve white text',html.includes('body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell),')&&html.includes('body[data-app-theme="white"] #settings-screen button,')&&html.includes('background:#08090b !important;')&&html.includes('color:#ffffff !important;')],
   ['Student and settings fields match attendance white fields with dark text and blue-grey borders',html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v42 after the visual changes',sw.includes('al-khatmati-v42')&&!sw.includes('al-khatmati-v41')]
+  ['Offline cache is advanced to al-khatmati-v42 after the visual changes',sw.includes('al-khatmati-v43')&&!sw.includes('al-khatmati-v42')]
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')]
