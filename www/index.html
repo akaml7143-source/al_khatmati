@@ -3693,6 +3693,93 @@
       }
     }
 
+
+    /* Final CSS specificity guard v44: override the legacy global inner-screen button rule. */
+    body[data-app-theme="white"] #students-screen button:not(#enter-button):not(.student-open-table):not(.page-cell) {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-color:#08090b !important;
+      background-image:none !important;
+      border:1px solid #08090b !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.12) !important;
+      text-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell) {
+      width:100% !important;
+      min-height:49px !important;
+      display:grid !important;
+      grid-template-columns:48px minmax(0,1fr) minmax(84px,96px) !important;
+      align-items:center !important;
+      gap:8px !important;
+      padding:4px 7px !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:#ffffff !important;
+      background-color:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      box-shadow:none !important;
+      text-shadow:none !important;
+      text-align:right !important;
+      filter:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-entry {
+      background:#ffffff !important;
+      background-color:#ffffff !important;
+      background-image:none !important;
+      border:0 !important;
+      border-bottom:1px solid #d9e0e7 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-name {
+      color:#08090b !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-pages-cell {
+      background:#ffffff !important;
+      background-color:#ffffff !important;
+      color:#08090b !important;
+      border-right:1px solid #e0e5ea !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-completion-count {
+      background:#ffffff !important;
+      background-color:#ffffff !important;
+      background-image:none !important;
+      color:#08090b !important;
+      border:1px solid #c7cfd7 !important;
+      box-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-row-check.is-read {
+      color:#198b43 !important;
+    }
+    body[data-app-theme="white"] #students-screen .student-open.student-open-table .serial {
+      color:#ffffff !important;
+      background-color:#2A3E56 !important;
+      background-image:var(--slate-ornament-image) !important;
+      border:1px solid #879BB1 !important;
+    }
+    body[data-app-theme="white"] #students-screen .bottom-nav button.bottom-nav-btn:not(#enter-button):not(.page-cell) {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-color:#08090b !important;
+      background-image:none !important;
+      border:1px solid #333333 !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.16) !important;
+      text-shadow:none !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-header-actions button:not(#enter-button):not(.student-open-table):not(.page-cell) {
+      color:#ffffff !important;
+      background:#08090b !important;
+      background-color:#08090b !important;
+      background-image:none !important;
+      border:1px solid #08090b !important;
+      box-shadow:0 2px 5px rgba(0,0,0,.12) !important;
+    }
+    body[data-app-theme="white"] #students-screen .students-header-actions button svg {
+      stroke:#ffffff !important;
+      color:#ffffff !important;
+    }
+
   </style>
 </head>
 <body>
