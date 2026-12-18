@@ -28,6 +28,7 @@ def check_image(path: Path, expected_format: str, minimum: int):
 
 check_image(ASSETS / "Qu.png", "PNG", 512)
 check_image(ASSETS / "Kh.png", "PNG", 512)
+check_image(ASSETS / "navy-geometric-tile.jpg", "JPEG", 128)
 
 if not FONT_ARCHIVE.is_file():
     raise SystemExit("Missing scripts/markazi-text.zip")
