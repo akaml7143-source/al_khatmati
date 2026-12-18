@@ -31,7 +31,17 @@
     return { status: 'not-found' };
   }
 
-  const api = Object.freeze({ normalizeName, matchStudentName });
+  function resolveStudentLink(students, studentId, value) {
+    if (typeof studentId === 'string' && studentId.trim()) {
+      const student = (Array.isArray(students) ? students : [])
+        .find((item) => item && String(item.id) === studentId);
+      return student ? { status: 'matched', student, source: 'id' } : { status: 'stale-id' };
+    }
+    const result = matchStudentName(students, value);
+    return result.status === 'matched' ? { ...result, source: 'legacy-name' } : result;
+  }
+
+  const api = Object.freeze({ normalizeName, matchStudentName, resolveStudentLink });
   root.KhatmaAttendanceStudentLink = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
