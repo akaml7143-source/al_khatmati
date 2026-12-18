@@ -655,7 +655,7 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
         NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(context.getApplicationInfo().icon)
             .setContentTitle("اكتمل النسخ الاحتياطي الأسبوعي")
-            .setContentText("تم حفظ نسخة كاملة ومشفّرة. افتح التطبيق لمشاركتها على قناة واتساب.")
+            .setContentText("تم حفظ نسخة كاملة ومشفّرة. افتح التطبيق لمشاركتها مع مسؤول مخوّل عبر وجهة خاصة وآمنة.")
             .setStyle(new NotificationCompat.BigTextStyle().bigText(
                 "تم إنشاء النسخة الأسبوعية الكاملة وحفظها بأمان على الجهاز. افتح الختمة، ثم الإعدادات والنسخ الاحتياطي، واختر مشاركة الملف وحدد قناة واتساب."
             ))
