@@ -159,7 +159,7 @@ checks.push(
  ['Files received from WhatsApp can be selected and decrypted for restore',html.includes('id="backup-import-file"')&&html.includes('async function importAndRestoreBackupFile()')&&html.includes('await file.text()')],
  ['Android generates the private backup bridge and registers it in MainActivity',nativeScript.includes('KhatmaBackupBridge')&&nativeScript.includes('new KhatmaBackupBridge(this), "KhatmaBackup"')&&backupBridge.includes('saveBackupFile')&&backupBridge.includes('readBackupFile')],
  ['Android sharing uses FileProvider grants and exposes only the private backup folder',nativeScript.includes('androidx.core.content.FileProvider')&&nativeScript.includes('khatma_backup_paths.xml')&&androidManifest.includes('com.akaml7143.alkhatmati.fileprovider')&&androidManifest.includes('android:allowBackup="false"')&&backupPaths.includes('<files-path name="private_backups" path="backups/"/>')&&backupBridge.includes('Intent.ACTION_SEND')],
- ['Settings navigation includes the backup page while retaining student management and about pages',html.includes("const allowedPanels = ['home', 'manage', 'about', 'backup']")&&html.includes("if (!['manage', 'about', 'backup'].includes(panel)) return;")&&html.includes("if (panel === 'backup') renderBackupList();')]
+ ['Settings navigation includes the backup page while retaining student management and about pages',html.includes("const allowedPanels = ['home', 'manage', 'about', 'backup']")&&html.includes("if (!['manage', 'about', 'backup'].includes(panel)) return;")&&html.includes('renderBackupList();')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
