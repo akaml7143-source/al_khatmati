@@ -111,7 +111,7 @@ const checks = [
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
  ['The app uses the fixed white palette with black titles and controls while preserving the student storage key',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&!html.includes("document.body.dataset.appTheme = 'green'")],
- ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = result.student.id')&&html.includes("matchStudentName(students, field.value)")&&html.includes('field.readOnly = true')],
+ ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
  ['Student page top bar places a plus action on the right and search on the left',html.includes('class="students-header-actions"')&&html.includes('id="show-add-student"')&&html.includes('id="student-search-toggle"')&&html.includes('aria-label="إضافة طالب"')&&html.includes('justify-content:space-between!important;')],
@@ -164,7 +164,7 @@ const checks = [
  ['Offline Markazi Text font install remains in the workflow',workflow.includes('scripts/install-markazi-text-font.py')&&workflow.includes('Markazi Text')],
  ['Page numbers remain Arabic-Indic',html.includes('number.textContent = arabicDigits(page)')],
  ['Student ranking and name search helper still work',ranked.map(x=>x.student.id).join(',')==='a,b,c'&&filtered.length===1&&filtered[0].student.id==='b'],
- ['Attendance uses exact full-three-part Arabic name matching and opens the matching heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = result.student.id')&&html.includes('field.readOnly = true')&&html.includes('attendance-name-linked')],
+ ['Attendance uses stable ID matching and legacy exact full-three-part matching to open the correct heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')&&html.includes('attendance-name-linked')],
  ['Matched attendance names can be edited again with a dedicated edit control',html.includes('attendance-edit-name')&&html.includes('name.readOnly = false')&&html.includes('name.setSelectionRange(name.value.length, name.value.length)')],
  ['Heart-card back navigation returns to the attendance screen',html.includes('studentCardReturnScreen = returnScreen')&&html.includes('showScreen(destination)')],
  ['Full Arabic triple names match despite diacritics and hamza variants',exactAttendanceMatch.status==='matched'&&exactAttendanceMatch.student.id==='student-1'],
@@ -325,7 +325,7 @@ checks.push(
     html.includes('studentIds: Array.from({ length: ATTENDANCE_ROW_COUNT }') &&
     html.includes('sourceIds = Array.isArray(parsed.studentIds) ? parsed.studentIds : []') &&
     html.includes('if (Array.isArray(parsed))') &&
-    html.includes('attendanceStudentIds[index] = String(result.student.id)')],
+    html.includes('attendanceStudentIds[fieldIndex] = String(result.student.id)')],
   ['Corrupt student, attendance and note records are copied for recovery and blocked from overwrite',
     html.includes('function preserveCorruptStorage(key, raw)') &&
     html.includes('khatma_recovery_') &&
