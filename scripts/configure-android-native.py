@@ -68,6 +68,8 @@ launcher_activity.set(f"{{{ANDROID_NS}}}windowSoftInputMode", "adjustNothing")
 application = next((item for item in list(manifest) if item.tag.endswith("application")), None)
 if application is None:
     raise SystemExit("Android manifest has no application element")
+# Keep the app-private backup files out of Android cloud/device auto-backup.
+application.set(f"{{{ANDROID_NS}}}allowBackup", "false")
 provider_authority = f"{APP_ID}.fileprovider"
 provider = next(
     (item for item in list(application)
