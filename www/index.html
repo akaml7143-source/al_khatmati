@@ -5794,7 +5794,10 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav{gap:8px!i
       const overlay = $('attendance-note-overlay');
       overlay.hidden = false;
       const trigger = eventOrTrigger && eventOrTrigger.currentTarget ? eventOrTrigger.currentTarget : eventOrTrigger;
-      attendanceNoteTrigger = trigger || $('attendance-note-toggle');
+      const triggerElement = trigger && trigger.currentTarget ? trigger.currentTarget : trigger;
+      attendanceNoteTrigger = triggerElement && typeof triggerElement.focus === 'function'
+        ? triggerElement
+        : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
     }
 
