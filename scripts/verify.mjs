@@ -701,12 +701,13 @@ checks.push(
 checks.push(
  ['v76 attendance kicker text is removed while the attendance title and day/save status remain',
   !html.includes('دفتر المتابعة اليومي')&&html.includes('id="attendance-title">سجّل الحضور اليومي</h2>')&&html.includes('id="attendance-day-label"')&&html.includes('id="attendance-save-state"')],
- ['v76 student footer buttons match the 33px attendance bottom-navigation button height',
-  html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav button#back-welcome')&&html.includes('height:33px!important;min-height:33px!important;max-height:33px!important;')],
- ['v76 student row serial and heart tiles match attendance serial height, while names match attendance name-input height on mobile and desktop',
-  html.includes('--students-attendance-serial-height:36px;')&&html.includes('--students-attendance-name-height:38px;')&&
-  html.includes('--students-attendance-serial-height:34px;')&&html.includes('--students-attendance-name-height:36px;')&&
-  html.includes('height:var(--students-attendance-serial-height)!important;')&&html.includes('height:var(--students-attendance-name-height)!important;')],
+ ['v78 student footer buttons exactly match the 48px attendance bottom-navigation controls with final override precedence',
+  html.includes('FINAL attendance-size lock v78')&&html.includes('height:48px!important;min-height:48px!important;max-height:48px!important;')],
+ ['v78 student serial and heart cells match attendance serial height and name cells match attendance name-input height at desktop and mobile breakpoints',
+  html.includes('FINAL attendance-size lock v78')&&html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;')&&
+  html.includes('height:38px!important;min-height:38px!important;max-height:38px!important;')&&
+  html.includes('height:34px!important;min-height:34px!important;max-height:34px!important;')&&
+  html.includes('height:48px!important;min-height:48px!important;max-height:48px!important;')],
  ['v76 student toolbar includes the attendance search symbol and م note shortcut, both wired to the shared daily notes dialog',
   html.includes('class="students-quick-actions"')&&html.includes('id="student-search-toggle"')&&
   html.includes('id="students-note-toggle"')&&html.includes('>م</button>')&&
