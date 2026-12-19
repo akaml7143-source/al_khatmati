@@ -5789,10 +5789,11 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav{gap:8px!i
       if (studentToggle) studentToggle.setAttribute('aria-expanded', String(expanded));
     }
 
-    function openAttendanceNote(trigger) {
+    function openAttendanceNote(eventOrTrigger) {
       loadAttendanceNote();
       const overlay = $('attendance-note-overlay');
       overlay.hidden = false;
+      const trigger = eventOrTrigger && eventOrTrigger.currentTarget ? eventOrTrigger.currentTarget : eventOrTrigger;
       attendanceNoteTrigger = trigger || $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
     }
@@ -5812,7 +5813,7 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav{gap:8px!i
       const input = $('attendance-note-input');
       // Keep one shared daily-note dialog available from both the attendance and student screens.
       document.body.appendChild(overlay);
-      toggle.addEventListener('click', () => openAttendanceNote(toggle));
+      toggle.addEventListener('click', openAttendanceNote);
       if (studentToggle) studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle));
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
