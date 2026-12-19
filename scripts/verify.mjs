@@ -141,7 +141,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v63')&&!sw.includes('al-khatmati-v62')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v64')&&!sw.includes('al-khatmati-v63')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -266,7 +266,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v62 after the heart and UI updates',sw.includes('al-khatmati-v63')&&!sw.includes('al-khatmati-v62')],
+  ['Offline cache is advanced to al-khatmati-v62 after the heart and UI updates',sw.includes('al-khatmati-v64')&&!sw.includes('al-khatmati-v63')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -368,12 +368,12 @@ checks.push(
     studentRenderSource.includes('const targetRows = Math.max(10, visibleStudents.length)') &&
     studentRenderSource.includes('for (let index = visibleStudents.length; index < targetRows; index += 1)') &&
     studentRenderSource.includes('appendStudentPlaceholder(index + 1)')],
-  ['Final student action buttons override the old black CSS guard with Slate Blue and aligned toolbar geometry',
-    html.includes('Final user-reference implementation v53') &&
-    html.lastIndexOf('Final user-reference implementation v53') > html.lastIndexOf('Final CSS specificity guard v44') &&
-    html.includes('body[data-app-theme="white"] #students-screen #show-add-student') &&
-    html.includes('body[data-app-theme="white"] #students-screen #student-search-toggle') &&
-    html.includes('background-color:#2A3E56!important;')],
+  ['Final plus and search buttons use black after the high-specificity Slate Blue legacy override',
+    html.includes('Final requested black action controls v64') &&
+    html.lastIndexOf('Final requested black action controls v64') > html.lastIndexOf('Highest-specificity Slate Blue override') &&
+    html.includes('body[data-app-theme="white"] #students-screen button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
+    html.includes('body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
+    html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;')],
   ['Final page title and institute typography override the legacy undersized heading rules',
     html.lastIndexOf('font-size:clamp(27px,5.8vw,36px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
     html.lastIndexOf('font-size:clamp(22px,5.1vw,32px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
@@ -384,24 +384,28 @@ checks.push(
     html.includes('body[data-app-theme="white"] #students-screen .student-row-check{') &&
     html.includes('width:var(--students-cell-size)!important;') &&
     html.includes('height:var(--students-cell-size)!important;')],
-  ['Final bottom navigation buttons use Slate Blue rather than the legacy black fallback',
-    html.includes('Final user-reference implementation v53') &&
-    html.includes('body[data-app-theme="white"] #students-screen .students-bottom-nav .bottom-nav-btn{') &&
-    html.includes('background-color:#2A3E56!important;') &&
-    html.includes('color:#fff!important;')],
+  ['Student footer buttons are finally black with white text and icons',
+    html.includes('Final requested black action controls v64') &&
+    html.lastIndexOf('Final requested black action controls v64') > html.lastIndexOf('body[data-app-theme="white"] #students-screen .students-bottom-nav .bottom-nav-btn{') &&
+    html.includes('body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
+    html.includes('body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell){') &&
+    html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;')],
   ['Search toolbar is in normal flex flow so the magnifier sits opposite the plus without clipping',
     html.includes('body[data-app-theme="white"] #students-screen .students-header-actions{') &&
     html.includes('position:relative!important;') &&
     html.includes('position:static!important;inset:auto!important;transform:none!important;')]
 );
 checks.push(
-  ['All four student page action buttons beat the legacy black-rule specificity and render Slate Blue',
-    html.lastIndexOf('Highest-specificity Slate Blue override') > html.lastIndexOf('Final CSS specificity guard v44') &&
+  ['All four student action buttons and settings back buttons finish black after every legacy rule',
+    html.includes('Final requested black action controls v64') &&
+    html.lastIndexOf('Final requested black action controls v64') > html.lastIndexOf('Highest-specificity Slate Blue override') &&
     html.includes('button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell)') &&
     html.includes('button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell)') &&
     html.includes('button#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell)') &&
     html.includes('button#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell)') &&
-    html.includes('background-color:#2A3E56!important;')]
+    html.includes('body[data-app-theme="white"] #settings-screen button#close-settings,') &&
+    html.includes('body[data-app-theme="white"] #settings-screen button.settings-back{') &&
+    html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;')]
 );
 checks.push(
   ['Read square uses the exact same patterned-background blend as the sequence square',
