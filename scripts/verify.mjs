@@ -797,7 +797,7 @@ checks.push(
  ['v83 all student elements copy attendance rendered sizes: footer, search, row, serial, full name and heart counter',
   html.includes("studentsScreen.querySelectorAll('.students-bottom-nav .bottom-nav-btn')")&&
   html.includes('setExactBox(button, { width: 0, height: footerSize.height })')&&
-  html.includes('setExactBox(studentSearch, searchSize)')&&
+  html.includes('setExactBox(studentSearch, { width:attendanceSearchRect.width, height:attendanceSearchRect.height })')&&
   html.includes('setImportant(row, \'min-height\', rowSize.height + \'px\')')&&
   html.includes('setExactHeight(serial, serialSize.height)')&&!html.includes('setExactBox(serial, serialSize)')&&html.includes('setExactBox(name, { width: 0, height: nameSize.height })')&&
   html.includes('setExactHeight(heartCount, serialSize.height)')],
