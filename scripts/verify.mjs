@@ -54,6 +54,7 @@ const attendanceSearch = attendanceSearchSource
         })
   : null;
 const workflow = readFileSync(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
+const gradleMirrorScript = readFileSync(new URL('../scripts/configure-gradle-mirror.py', import.meta.url), 'utf8');
 const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font.py', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
@@ -829,7 +830,7 @@ checks.push(
   workflow.indexOf('name: Sync offline web app') >= 0 &&
   workflow.indexOf('name: Prefer Google-hosted Maven Central mirror after Capacitor sync') > workflow.indexOf('name: Sync offline web app') &&
   workflow.indexOf('run: npx cap sync android') < workflow.indexOf('run: python scripts/configure-gradle-mirror.py') &&
-  workflow.includes('maven-central.storage-download.googleapis.com/maven2/')]
+  gradleMirrorScript.includes('https://maven-central.storage-download.googleapis.com/maven2/')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
