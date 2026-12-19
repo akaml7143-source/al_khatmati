@@ -140,7 +140,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v57')&&!sw.includes('al-khatmati-v56')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v58')&&!sw.includes('al-khatmati-v57')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -265,7 +265,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v57')&&!sw.includes('al-khatmati-v56')],
+  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v58')&&!sw.includes('al-khatmati-v57')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -409,6 +409,62 @@ checks.push(
     html.includes('> .student-name{') &&
     html.includes('grid-column:auto!important;') &&
     html.includes('max-width:none!important;')]
+);
+checks.push(
+  ['The word قرأ is black and its adjacent read-check symbol is green in the student column heading',
+    html.includes('body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{') &&
+    html.includes('color:#08090b!important;text-shadow:none!important;') &&
+    html.includes('body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{') &&
+    html.includes('color:#198b43!important;text-shadow:none!important;')],
+  ['Student add and search top buttons match the attendance search control at 40 by 36 pixels',
+    html.includes('body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student') &&
+    html.includes('body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle') &&
+    html.includes('width:40px!important;min-width:40px!important;max-width:40px!important;') &&
+    html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;') &&
+    html.includes('.attendance-search-toggle')],
+  ['Welcome settings button and swipe-entry thumb match the same 40 by 36 pixel control size',
+    html.includes('body[data-app-theme="white"] .welcome-screen .home-settings-button{') &&
+    html.includes('body[data-app-theme="white"] .welcome-screen #enter-button.swipe-thumb{') &&
+    html.includes('margin-top:-18px!important;')],
+  ['Home entry slider navigates to attendance by pointer swipe and keyboard activation',
+    html.includes("swipeHandle.addEventListener('pointerdown'") &&
+    html.includes("swipeHandle.addEventListener('pointermove'") &&
+    html.includes("swipeHandle.addEventListener('pointerup'") &&
+    html.includes("swipeHandle.addEventListener('keydown'") &&
+    html.includes("showScreen('attendance-screen')")],
+  ['Welcome settings buttons open settings and return to the exact previous screen',
+    html.includes("querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings))") &&
+    html.includes('function openSettings()') &&
+    html.includes('previousScreenId = activeScreenId') &&
+    html.includes("function closeSettings() { showSettingsPanel('home'); showScreen(previousScreenId || 'students-screen'); }")],
+  ['Attendance navigation buttons route to welcome and the student directory',
+    html.includes("$('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'))") &&
+    html.includes("$('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); })")],
+  ['Student directory navigation returns home, and its current-tab control keeps the list active',
+    html.includes("$('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); })") &&
+    html.includes("$('students-current-tab').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); })")],
+  ['Student cards preserve their origin: directory opens return to students and attendance matches return to attendance',
+    html.includes("function openStudent(id, returnScreen = 'students-screen')") &&
+    html.includes("openStudent(studentId, 'attendance-screen')") &&
+    html.includes("const destination = studentCardReturnScreen || 'students-screen'")],
+  ['Attendance search, notes, student search, and plus controls all have active event bindings',
+    html.includes("toggle.addEventListener('click', () => {") &&
+    html.includes("$('attendance-search-submit').addEventListener('click', performAttendanceSearch)") &&
+    html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
+    html.includes("searchToggle.addEventListener('click', () => {") &&
+    html.includes("$('show-add-student').addEventListener('click', () => {")],
+  ['Static page IDs are unique and every screen id belongs to the known screen router',
+    (() => {
+      const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+      const unique = new Set(ids);
+      const screens = [...html.matchAll(/<section\b[^>]*id=["']([^"']+)["'][^>]*>/g)].map(m => m[1]);
+      return ids.length === unique.size &&
+        screens.includes('welcome-screen') &&
+        screens.includes('attendance-screen') &&
+        screens.includes('students-screen') &&
+        screens.includes('certificate-screen') &&
+        html.includes("const screens = ['welcome-screen', 'attendance-screen', 'students-screen', 'certificate-screen']");
+    })()]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
