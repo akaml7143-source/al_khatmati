@@ -5409,6 +5409,89 @@ html body[data-app-theme="white"] #students-screen button#student-search-toggle.
   }
 }
 
+
+/* v82 SPECIFICITY RESOLUTION: outrank legacy student rules and copy live attendance dimensions exactly. */
+/* Buttons at the bottom: same 33px rule as attendance, with higher specificity than legacy :not() overrides. */
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell),
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell){
+  box-sizing:border-box!important;width:auto!important;
+  height:33px!important;min-height:33px!important;max-height:33px!important;
+  padding:5px 8px!important;gap:8px!important;font-size:13px!important;line-height:1.25!important;border-radius:8px!important;
+}
+/* Desktop row: attendance .attendance-row is 49px; serial is 36px; name input is 38px. */
+html body[data-app-theme="white"] #students-screen .students-list .student-entry{
+  box-sizing:border-box!important;min-height:49px!important;height:auto!important;padding:3px 7px!important;
+  align-items:center!important;
+}
+html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell){
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+  align-items:center!important;
+}
+html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .serial{
+  box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+  align-self:center!important;
+}
+html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .student-name{
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+  align-self:center!important;padding:4px 10px!important;line-height:1.2!important;
+  white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > input.student-row-check,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-check{
+  box-sizing:border-box!important;width:var(--students-cell-size)!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;align-self:center!important;
+}
+/* Empty placeholders must use the same dimensions as populated rows. */
+html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder{
+  box-sizing:border-box!important;min-height:49px!important;height:auto!important;padding:3px 7px!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder{
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+  align-items:center!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder > .serial,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-row-placeholder-check{
+  box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder > .student-name{
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+}
+/* Search: same actual attendance control class, dimensions and black/white look; outrank legacy Slate Blue selector. */
+html body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell){
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;padding:4px!important;
+  border:1px solid #08090b!important;border-radius:7px!important;color:#ffffff!important;
+  background:#08090b!important;background-color:#08090b!important;background-image:none!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+}
+html body[data-app-theme="white"] #students-screen .students-header-actions button#student-search-toggle svg{
+  display:block!important;width:19px!important;height:19px!important;fill:none!important;
+  stroke:#ffffff!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+/* Mobile: use the exact smaller attendance row dimensions. */
+@media(max-width:520px){
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder{
+    min-height:47px!important;padding:3px 3px!important;
+  }
+  html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell),
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+  html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .serial,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > input.student-row-check,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-check,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder > .serial,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-row-placeholder-check{
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+  html body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .student-name,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry-placeholder > .student-open-placeholder > .student-name{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+}
+
 </style>
 </head>
 <body>
