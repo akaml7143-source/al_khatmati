@@ -142,7 +142,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented to v84 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented to v84 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -267,7 +267,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v84 after the student directory layout update',sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')],
+  ['Offline cache is advanced to al-khatmati-v84 after the student directory layout update',sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -675,7 +675,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v83 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')]
+ ['v83 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
 );
 
 
@@ -695,7 +695,7 @@ checks.push(
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['v79 layout rules remain and offline cache is incremented to v84',
-  sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')]
+  sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
 );
 
 
@@ -780,8 +780,8 @@ checks.push(
   html.lastIndexOf('v82 SPECIFICITY RESOLUTION')>html.lastIndexOf('FINAL attendance-size lock v79')&&
   html.lastIndexOf('v82 SPECIFICITY RESOLUTION')<html.lastIndexOf('</style>')&&
   html.includes('#students-screen .students-list .student-entry-placeholder > .student-open-placeholder')],
- ['v83 service worker cache is advanced to invalidate the prior Android WebView CSS cache',
-  sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')]
+ ['v85 service worker cache is advanced to invalidate the prior Android WebView CSS cache',
+  sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
 );
 
 
@@ -820,8 +820,8 @@ checks.push(
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
   html.includes('applyAppColorTheme();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
- ['v83 offline cache is advanced so the APK cannot reuse old v82 student styles',
-  sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')]
+ ['v85 offline cache is advanced so the APK cannot reuse old v82 student styles',
+  sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
 );
 
 
@@ -831,6 +831,52 @@ checks.push(
   workflow.indexOf('name: Prefer Google-hosted Maven Central mirror after Capacitor sync') > workflow.indexOf('name: Sync offline web app') &&
   workflow.indexOf('run: npx cap sync android') < workflow.indexOf('run: python scripts/configure-gradle-mirror.py') &&
   gradleMirrorScript.includes('https://maven-central.storage-download.googleapis.com/maven2/')]
+);
+
+
+checks.push(
+ ['v85 toolbar copies the real attendance toolbar dimensions and places search at the attendance search button coordinates',
+  html.includes("const attendanceTopline = attendanceScreen.querySelector('.attendance-topline')")&&
+  html.includes("const attendanceSearchRect = rectOf(attendanceSearch)")&&
+  html.includes("setImportant(studentSearch, 'left', (attendanceSearchRect.left - attendanceToplineRect.left) + 'px')")&&
+  html.includes("setImportant(studentSearch, 'top', (attendanceSearchRect.top - attendanceToplineRect.top) + 'px')")&&
+  html.includes("setImportant(studentSearch, 'position', 'absolute')")],
+ ['v85 student paper matches attendance paper width, frame border, padding, paper finish and top/bottom clearances',
+  html.includes("const attendancePaper = attendanceScreen.querySelector('.attendance-paper')")&&
+  html.includes("const studentPaper = studentsScreen.querySelector('.students-screen-content')")&&
+  html.includes("const topClearance = Math.max(0, attendancePaperRect.top - attendanceToplineRect.bottom)")&&
+  html.includes("const bottomClearance = attendanceFooterNavRect")&&
+  html.includes("setExactBox(studentPaper, { width:attendancePaperRect.width, height:paperHeight })")&&
+  html.includes("copyProperties(attendancePaper, studentPaper, frameVisualProperties)")],
+ ['v85 whole student bottom navigation frame is measured from attendance, not just its child buttons',
+  html.includes("const attendanceFooterNav = attendanceScreen.querySelector('.attendance-bottom-nav')")&&
+  html.includes("const studentFooterNav = studentsScreen.querySelector('.students-bottom-nav')")&&
+  html.includes("setExactBox(studentFooterNav, footerNavSize)")&&
+  html.includes("copyProperties(attendanceFooterNav, studentFooterNav")],
+ ['v85 student serial and heart fields copy attendance pattern, border, radius, color and typography while retaining three-column widths',
+  html.includes("copyProperties(attendanceSerial, serial, fieldVisualProperties)")&&
+  html.includes("copyProperties(attendanceSerial, heartCount, fieldVisualProperties)")&&
+  html.includes("setExactHeight(serial, serialSize.height)")&&html.includes("setExactHeight(heartCount, serialSize.height)")],
+ ['v85 student name cells copy attendance field border, background, typography and box radius without changing their column widths',
+  html.includes("copyProperties(attendanceName, name, fieldVisualProperties)")&&
+  html.includes("setExactBox(name, { width:0, height:nameSize.height })")&&
+  html.includes("setImportant(name, 'overflow-wrap', 'anywhere')")],
+ ['v85 student table heading and divider copy attendance heading rhythm while preserving three-column RTL layout',
+  html.includes("copyProperties(attendancePaperHeading, studentPageHeading")&&
+  html.includes("copyProperties(attendanceColumns, studentTableHeading")&&
+  html.includes("studentTableHeading.querySelectorAll('.student-list-number-heading,.student-list-student-heading,.student-list-read-heading')")],
+ ['v85 static fallback widens and raises the student paper to the attendance paper margins',
+  html.includes('v85 final attendance geometry fallback')&&
+  html.includes('width:min(calc(100% - 18px),900px)!important')&&
+  html.includes('margin:6px auto 0!important')&&
+  html.includes('border:4px double #B0BCC8!important;border-radius:3px!important;')],
+ ['v85 source marks successful attendance parity and refreshes it on every student render, screen opening and resize',
+  html.includes("studentsScreen.dataset.attendanceParity = 'v85'")&&
+  html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
+  html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
+  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
+ ['v85 offline cache is advanced to invalidate previous student and attendance styling in Android WebView',
+  sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
