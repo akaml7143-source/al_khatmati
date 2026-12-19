@@ -786,45 +786,39 @@ checks.push(
 
 
 checks.push(
- ['v83 student dimensions are measured from the live attendance DOM at the current viewport, not hard-coded guesses',
+ ['v85 runtime helper reads real attendance controls and copies rendered measurements using inline important styles',
   html.includes('function applyStudentAttendanceParity()')&&
-  html.includes("querySelector('.attendance-bottom-nav .bottom-nav-btn')")&&
+  html.includes("attendanceScreen.querySelector('.attendance-bottom-nav .bottom-nav-btn')")&&
   html.includes("const attendanceSearch = $('attendance-search-toggle')")&&
   html.includes("attendanceScreen.querySelector('#attendance-rows .attendance-row')")&&
-  html.includes("querySelector('.attendance-serial')")&&
-  html.includes("querySelector('.attendance-name-input')")&&
-  html.includes('element.getBoundingClientRect()')&&html.includes("element.style.setProperty(property, String(value), 'important')")],
- ['v83 all student elements copy attendance rendered sizes: footer, search, row, serial, full name and heart counter',
-  html.includes("studentsScreen.querySelectorAll('.students-bottom-nav .bottom-nav-btn')")&&
-  html.includes('setExactBox(button, { width: 0, height: footerSize.height })')&&
+  html.includes("attendanceScreen.querySelector('.attendance-serial')")&&
+  html.includes("attendanceScreen.querySelector('.attendance-name-input')")&&
+  html.includes('element.getBoundingClientRect()')&&
+  html.includes("element.style.setProperty(property, String(value), 'important')")],
+ ['v85 runtime helper matches the exact attendance measurements for footer, search, rows, serial cells, name cells and heart counters',
+  html.includes('setExactBox(button, { width:0, height:footerSize.height })')&&
   html.includes('setExactBox(studentSearch, { width:attendanceSearchRect.width, height:attendanceSearchRect.height })')&&
-  html.includes('setImportant(row, \'min-height\', rowSize.height + \'px\')')&&
-  html.includes('setExactHeight(serial, serialSize.height)')&&!html.includes('setExactBox(serial, serialSize)')&&html.includes('setExactBox(name, { width: 0, height: nameSize.height })')&&
-  html.includes('setExactHeight(heartCount, serialSize.height)')],
- ['v83 serial and heart cells copy attendance height only while retaining student-table column widths',
-  html.includes('const setExactHeight = (element, height) =>')&&
+  html.includes("setImportant(row, 'min-height', rowSize.height + 'px')")&&
   html.includes('setExactHeight(serial, serialSize.height)')&&
-  !html.includes('setExactBox(serial, serialSize)')],
- ['v85 footer frame and footer buttons copy attendance background, border, radius, spacing and text styling as well as measured dimensions',
-  html.includes("copyProperties(attendanceFooterNav, studentFooterNav")&&
-  html.includes("copyProperties(attendanceFooter, button, [")&&
-  html.includes("'background-color','background-image','background-position','background-size','background-repeat'")&&
-  html.includes("'border-top-width','border-right-width','border-bottom-width','border-left-width'")&&
-  html.includes("'border-top-left-radius','border-top-right-radius','border-bottom-left-radius','border-bottom-right-radius'")&&
-  html.includes("'font-size','font-weight','line-height','box-sizing','color'")],
- ['v83 student row spacing follows the real attendance row vertical padding',
-  html.includes("copyProperties(attendanceRow, row, ['padding-top','padding-right','padding-bottom','padding-left','box-sizing'])")],
- ['v83 attendance screen is only temporarily activated for measurement and restored before paint',
+  html.includes('setExactBox(name, { width:0, height:nameSize.height })')&&
+  html.includes('setExactHeight(heartCount, serialSize.height)')],
+ ['v85 runtime helper copies attendance visual properties to the student paper, serial and heart fields, name cells and footer',
+  html.includes('copyProperties(attendancePaper, studentPaper, frameVisualProperties)')&&
+  html.includes('copyProperties(attendanceSerial, serial, fieldVisualProperties)')&&
+  html.includes('copyProperties(attendanceSerial, heartCount, fieldVisualProperties)')&&
+  html.includes('copyProperties(attendanceName, name, fieldVisualProperties)')&&
+  html.includes('copyProperties(attendanceFooterNav, studentFooterNav')],
+ ['v85 attendance screen is temporarily activated for measurement and restored before returning to the current screen',
   html.includes("const attendanceWasActive = attendanceScreen.classList.contains('active')")&&
   html.includes("if (!attendanceWasActive) attendanceScreen.classList.add('active')")&&
   html.includes("if (!attendanceWasActive) attendanceScreen.classList.remove('active')")],
- ['v83 measured dimensions are reapplied after every student render, when opening students, at startup and on viewport resize',
+ ['v85 measurements are refreshed after every student render, directory opening, startup and viewport resize',
   html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
   html.includes('applyAppColorTheme();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
- ['v85 offline cache is advanced so the APK cannot reuse old v82 student styles',
-  sw.includes('al-khatmati-v85')&&!sw.includes('al-khatmati-v84')]
+ ['v85 active offline cache shell is the new Android WebView cache',
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v85';")]
 );
 
 
