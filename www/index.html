@@ -5306,6 +5306,44 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav{gap:8px!i
   }
 }
 
+
+/* FINAL attendance-size lock v78: last-in-file override prevents earlier student CSS from shrinking controls. */
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > button.student-open.student-open-table,
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table{
+  height:38px!important;min-height:38px!important;max-height:38px!important;box-sizing:border-box!important;
+}
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table > .serial,
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-row-check,
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .serial,
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-row-placeholder-check{
+  height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;
+}
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table > .student-name,
+html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .student-name{
+  height:38px!important;min-height:38px!important;max-height:38px!important;box-sizing:border-box!important;
+}
+html body[data-app-theme="white"] #students-screen.active .students-bottom-nav button#back-welcome,
+html body[data-app-theme="white"] #students-screen.active .students-bottom-nav button#students-settings-button{
+  height:48px!important;min-height:48px!important;max-height:48px!important;box-sizing:border-box!important;
+}
+@media(max-width:520px){
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > button.student-open.student-open-table,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table > .serial,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-row-check,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .serial,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-row-placeholder-check{
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry > .student-open.student-open-table > .student-name,
+  html body[data-app-theme="white"] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .student-name{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+}
+
 </style>
 </head>
 <body>
