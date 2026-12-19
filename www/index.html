@@ -5760,6 +5760,7 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
       if (extraScreen) extraScreen.classList.toggle('active', id === 'settings-screen');
       activeScreenId = id;
       if (id === 'attendance-screen') refreshAttendanceNameLinks();
+      if (id === 'students-screen') applyStudentAttendanceParity();
       if (id === 'settings-screen') updateSettingsStatistics(true);
       const savedScrollTop = Math.max(0, Number(screenScrollPositions[id]) || 0);
       window.scrollTo({ top: savedScrollTop, behavior: 'auto' });
@@ -6491,6 +6492,121 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
       $('feedback').classList.remove('show');
     }
 
+    function applyStudentAttendanceParity() {
+      const attendanceScreen = $('attendance-screen');
+      const studentsScreen = $('students-screen');
+      if (!attendanceScreen || !studentsScreen) return false;
+
+      // Measure the real attendance controls at the current device width.
+      // The attendance screen is shown only synchronously for measurement; it is restored before paint.
+      const attendanceWasActive = attendanceScreen.classList.contains('active');
+      if (!attendanceWasActive) attendanceScreen.classList.add('active');
+
+      try {
+        const attendanceFooter = attendanceScreen.querySelector('.attendance-bottom-nav .bottom-nav-btn');
+        const attendanceSearch = $('attendance-search-toggle');
+        const attendanceRow = $('attendance-rows .attendance-row');
+        const attendanceSerial = attendanceScreen.querySelector('.attendance-serial');
+        const attendanceName = attendanceScreen.querySelector('.attendance-name-input');
+        const studentFooter = studentsScreen.querySelectorAll('.students-bottom-nav .bottom-nav-btn');
+        const studentSearch = $('student-search-toggle');
+
+        const sizeOf = element => {
+          if (!element) return null;
+          const rect = element.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 ? { width: rect.width, height: rect.height } : null;
+        };
+        const setImportant = (element, property, value) => {
+          if (element && value !== null && value !== undefined && value !== '') {
+            element.style.setProperty(property, String(value), 'important');
+          }
+        };
+        const setExactBox = (element, size) => {
+          if (!element || !size) return;
+          setImportant(element, 'box-sizing', 'border-box');
+          setImportant(element, 'height', size.height + 'px');
+          setImportant(element, 'min-height', size.height + 'px');
+          setImportant(element, 'max-height', size.height + 'px');
+          if (size.width > 0) {
+            setImportant(element, 'width', size.width + 'px');
+            setImportant(element, 'min-width', size.width + 'px');
+            setImportant(element, 'max-width', size.width + 'px');
+          }
+        };
+        const copyProperties = (source, target, properties) => {
+          if (!source || !target) return;
+          const computed = window.getComputedStyle(source);
+          properties.forEach(property => {
+            const value = computed.getPropertyValue(property);
+            if (value) setImportant(target, property, value);
+          });
+        };
+
+        // 1) Bottom buttons: exact rendered height, padding and typography from attendance.
+        const footerSize = sizeOf(attendanceFooter);
+        studentFooter.forEach(button => {
+          if (!footerSize) return;
+          setExactBox(button, { width: 0, height: footerSize.height });
+          copyProperties(attendanceFooter, button, [
+            'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+            'font-size', 'font-weight', 'line-height', 'border-radius', 'box-sizing'
+          ]);
+        });
+
+        // 2) Top search button and its magnifier: copy the real attendance button, not guessed CSS values.
+        const searchSize = sizeOf(attendanceSearch);
+        if (studentSearch && searchSize) {
+          setExactBox(studentSearch, searchSize);
+          copyProperties(attendanceSearch, studentSearch, [
+            'display', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+            'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width',
+            'border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style',
+            'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
+            'border-radius', 'background-color', 'background-image', 'background-position',
+            'background-size', 'box-shadow', 'color', 'align-items', 'justify-content'
+          ]);
+          const sourceIcon = attendanceSearch.querySelector('svg');
+          const targetIcon = studentSearch.querySelector('svg');
+          const iconSize = sizeOf(sourceIcon);
+          if (targetIcon && iconSize) {
+            setExactBox(targetIcon, iconSize);
+            copyProperties(sourceIcon, targetIcon, [
+              'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'
+            ]);
+          }
+        }
+
+        // 3) Student rows and all three cells: dimensions come from the live attendance row.
+        const rowSize = sizeOf(attendanceRow);
+        const serialSize = sizeOf(attendanceSerial);
+        const nameSize = sizeOf(attendanceName);
+        const entries = studentsScreen.querySelectorAll('.students-list .student-entry');
+
+        entries.forEach(row => {
+          if (rowSize) setImportant(row, 'min-height', rowSize.height + 'px');
+          const open = row.querySelector('.student-open.student-open-table');
+          const serial = open && open.querySelector('.serial');
+          const name = open && open.querySelector('.student-name');
+          const heartCount = row.querySelector('.student-row-check');
+
+          if (nameSize && open) setExactBox(open, { width: 0, height: nameSize.height });
+          if (serialSize) setExactBox(serial, serialSize);
+          if (nameSize) {
+            setExactBox(name, { width: 0, height: nameSize.height });
+            setImportant(name, 'white-space', 'normal');
+            setImportant(name, 'overflow-wrap', 'anywhere');
+            setImportant(name, 'word-break', 'break-word');
+            setImportant(name, 'overflow', 'hidden');
+          }
+          if (serialSize) setExactBox(heartCount, { width: 0, height: serialSize.height });
+        });
+
+        return Boolean(footerSize && searchSize && serialSize && nameSize);
+      } finally {
+        if (!attendanceWasActive) attendanceScreen.classList.remove('active');
+      }
+    }
+
     function appendStudentPlaceholder(sequence) {
       const row = document.createElement('div');
       row.className = 'student-entry student-entry-placeholder';
@@ -6576,6 +6692,7 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
       }
       if (hasManageAccess()) renderManageStudents();
       refreshAttendanceNameLinks();
+      applyStudentAttendanceParity();
     }
 
     function addStudent(name, dateOfRegistration, phone, address, education, age) {
@@ -7651,9 +7768,11 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
     });
     loadStudents();
     initializeAttendance();
+    applyAppColorTheme();
     renderStudents();
     buildPageGrid();
-    applyAppColorTheme();
+    applyStudentAttendanceParity();
+    window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((error) => console.warn('تعذر تفعيل العمل دون اتصال:', error)));
     }

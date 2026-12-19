@@ -783,5 +783,35 @@ checks.push(
   sw.includes('al-khatmati-v82')&&!sw.includes('al-khatmati-v81')]
 );
 
+
+checks.push(
+ ['v83 student dimensions are measured from the live attendance DOM at the current viewport, not hard-coded guesses',
+  html.includes('function applyStudentAttendanceParity()')&&
+  html.includes("querySelector('.attendance-bottom-nav .bottom-nav-btn')")&&
+  html.includes("const attendanceSearch = $('attendance-search-toggle')")&&
+  html.includes("querySelector('.attendance-rows .attendance-row')")===false&&
+  html.includes("querySelector('.attendance-serial')")&&
+  html.includes("querySelector('.attendance-name-input')")&&
+  html.includes('element.getBoundingClientRect()')&&html.includes("element.style.setProperty(property, String(value), 'important')")],
+ ['v83 all student elements copy attendance rendered sizes: footer, search, row, serial, full name and heart counter',
+  html.includes("studentsScreen.querySelectorAll('.students-bottom-nav .bottom-nav-btn')")&&
+  html.includes('setExactBox(button, { width: 0, height: footerSize.height })')&&
+  html.includes('setExactBox(studentSearch, searchSize)')&&
+  html.includes('setImportant(row, \'min-height\', rowSize.height + \'px\')')&&
+  html.includes('setExactBox(serial, serialSize)')&&html.includes('setExactBox(name, { width: 0, height: nameSize.height })')&&
+  html.includes('setExactBox(heartCount, { width: 0, height: serialSize.height })')],
+ ['v83 attendance screen is only temporarily activated for measurement and restored before paint',
+  html.includes("const attendanceWasActive = attendanceScreen.classList.contains('active')")&&
+  html.includes("if (!attendanceWasActive) attendanceScreen.classList.add('active')")&&
+  html.includes("if (!attendanceWasActive) attendanceScreen.classList.remove('active')")],
+ ['v83 measured dimensions are reapplied after every student render, when opening students, at startup and on viewport resize',
+  html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
+  html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
+  html.includes('applyAppColorTheme();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
+  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
+ ['v83 offline cache is advanced so the APK cannot reuse old v82 student styles',
+  sw.includes('al-khatmati-v83')&&!sw.includes('al-khatmati-v82')]
+);
+
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
