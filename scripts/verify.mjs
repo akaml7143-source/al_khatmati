@@ -141,7 +141,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented to v80 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented to v81 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v81')&&!sw.includes('al-khatmati-v80')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -266,7 +266,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v80 after the student directory layout update',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')],
+  ['Offline cache is advanced to al-khatmati-v81 after the student directory layout update',sw.includes('al-khatmati-v81')&&!sw.includes('al-khatmati-v80')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -674,7 +674,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v80 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')]
+ ['v80 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v81')&&!sw.includes('al-khatmati-v80')]
 );
 
 
@@ -693,30 +693,41 @@ checks.push(
  ['v75 real and placeholder rows preserve the same RTL grid and fixed footer destinations',
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
- ['v79 layout rules remain and offline cache is incremented to v80',
-  sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')]
+ ['v79 layout rules remain and offline cache is incremented to v81',
+  sw.includes('al-khatmati-v81')&&!sw.includes('al-khatmati-v80')]
 );
 
 
 checks.push(
  ['v76 attendance kicker text is removed while the attendance title and day/save status remain',
   !html.includes('دفتر المتابعة اليومي')&&html.includes('id="attendance-title">سجّل الحضور اليومي</h2>')&&html.includes('id="attendance-day-label"')&&html.includes('id="attendance-save-state"')],
- ['v79 student footer buttons exactly match the 48px attendance bottom-navigation controls with final override precedence',
-  html.includes('FINAL attendance-size lock v79')&&html.includes('height:48px!important;min-height:48px!important;max-height:48px!important;')],
- ['v79 student serial and heart cells match attendance serial height and name cells match attendance name-input height at desktop and mobile breakpoints',
-  html.includes('FINAL attendance-size lock v79')&&html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;')&&
+ ['v81 student footer buttons use the exact 33px attendance bottom-nav height, padding, font and corners',
+  html.includes('v81: derive student control dimensions')&&html.includes('height:33px!important;min-height:33px!important;max-height:33px!important;')&&
+  html.includes('padding:5px 8px!important;font-size:13px!important;line-height:1.25!important;border-radius:8px!important;')&&
+  html.includes('.screen:not(.welcome-screen) .bottom-nav-btn')],
+ ['v81 actual and placeholder student rows copy attendance serial/name heights and attendance row density at desktop and mobile',
+  html.includes('v81: derive student control dimensions')&&
+  html.includes('.attendance-serial {\n      display:grid; place-items:center; width:100%; height:36px;')&&
+  html.includes('.attendance-name-input {\n      width:100%; height:38px;')&&
+  html.includes('.attendance-serial { height:34px; font-size:14px; }')&&
+  html.includes('.attendance-name-input { height:36px; font-size:16px; }')&&
+  html.includes('.attendance-row { min-height:49px; padding:3px 7px;')&&
+  html.includes('.attendance-row { min-height:47px; padding-inline:3px;')&&
+  html.includes('min-height:49px!important;height:auto!important;padding:3px 7px!important;')&&
+  html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;')&&
   html.includes('height:38px!important;min-height:38px!important;max-height:38px!important;')&&
   html.includes('height:34px!important;min-height:34px!important;max-height:34px!important;')&&
-  html.includes('height:48px!important;min-height:48px!important;max-height:48px!important;')],
+  html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;')],
  ['v79 student page has no م note control or notes-only wrapper; it retains one active search control and the add button',
   !html.includes('id="students-note-toggle"')&&!html.includes('students-note-toggle')&&!html.includes('students-quick-actions')&&
   html.includes('id="student-search-toggle"')&&html.includes('id="show-add-student"')&&
   html.includes("searchToggle.addEventListener('click', () => {")&&html.includes("toggle.addEventListener('click', openAttendanceNote)")],
- ['v79 search button matches the uploaded black rounded-square reference with a crisp white magnifier',
-  html.includes('Student search button: match uploaded reference icon')&&html.includes('width:42px!important;min-width:42px!important;max-width:42px!important;')&&
-  html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')&&
-  html.includes('border-radius:12px!important;')&&html.includes('background:#050607!important;background-color:#050607!important;background-image:none!important;')&&
-  html.includes('stroke:#FFFFFF!important;')&&html.includes('stroke-width:2.5!important;')],
+ ['v81 student search uses the same attendance-search-toggle class and exact attendance 34x30 button and 19px icon metrics',
+  html.includes('class="student-search-toggle attendance-search-toggle"')&&html.includes('width:34px!important;min-width:34px!important;max-width:34px!important;')&&
+  html.includes('height:30px!important;min-height:30px!important;max-height:30px!important;padding:4px!important;')&&
+  html.includes('border:1px solid #08090b!important;border-radius:7px!important;')&&
+  html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;')&&
+  html.includes('width:19px!important;height:19px!important;fill:none!important;')&&html.includes('stroke-width:2!important;')],
  ['v79 daily notes remain available in the attendance page only and preserve save, dismiss and Escape handling',
   html.includes('id="attendance-note-toggle"')&&!html.includes('id="students-note-toggle"')&&
   html.includes('document.body.appendChild(overlay);')&&html.includes("toggle.addEventListener('click', openAttendanceNote)")&&
@@ -726,6 +737,19 @@ checks.push(
  ['v76 original search behavior, add-student action and student storage key remain present',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes("const searchToggle = $('student-search-toggle')")&&
   html.includes('id="show-add-student"')&&html.includes('id="attendance-search-toggle"')]
+);
+
+
+checks.push(
+ ['v81 final attendance-parity rules appear after every legacy students CSS rule, with no screen-active dependency',
+  html.lastIndexOf('v81: derive student control dimensions')>html.lastIndexOf('FINAL attendance-size lock v79')&&
+  html.lastIndexOf('v81: derive student control dimensions')<html.lastIndexOf('</style>')&&
+  html.includes('html body[data-app-theme="white"] #students-screen .students-list .student-entry')&&
+  html.includes('html body[data-app-theme="white"] #students-screen button#student-search-toggle.attendance-search-toggle')],
+ ['v81 search button remains wired to the existing student search panel and student data remains untouched',
+  html.includes("const searchToggle = $('student-search-toggle')")&&html.includes("searchToggle.addEventListener('click', () => {")&&
+  html.includes('id="student-search-panel"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&
+  !html.includes('id="students-note-toggle"')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);

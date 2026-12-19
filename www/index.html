@@ -5345,6 +5345,70 @@ html body[data-app-theme] #students-screen.active .students-header-actions butto
   outline:2px solid #2C4968!important;outline-offset:2px!important;
 }
 
+
+/* v81: derive student control dimensions from the live attendance control rules; final lock after all legacy selectors. */
+/* Same bottom-button box model as .screen:not(.welcome-screen) .bottom-nav-btn on attendance. */
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button{
+  box-sizing:border-box!important;
+  width:auto!important;height:33px!important;min-height:33px!important;max-height:33px!important;
+  padding:5px 8px!important;font-size:13px!important;line-height:1.25!important;border-radius:8px!important;
+}
+/* Desktop attendance fields: serial 36px; name input 38px; row 49px. */
+html body[data-app-theme="white"] #students-screen .students-list .student-entry{
+  box-sizing:border-box!important;min-height:49px!important;height:auto!important;padding:3px 7px!important;
+  align-items:center!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder{
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;align-items:center!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table > .serial,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-check,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder > .serial,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-placeholder-check{
+  box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+}
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table > .student-name,
+html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder > .student-name{
+  box-sizing:border-box!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+  padding:4px 10px!important;line-height:1.2!important;white-space:normal!important;overflow:hidden!important;
+  overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+/* Exact attendance search control: .attendance-search-toggle (34 x 30, 7px corners, 19px magnifier). */
+html body[data-app-theme="white"] #students-screen button#student-search-toggle.attendance-search-toggle{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;padding:4px!important;
+  border:1px solid #08090b!important;border-radius:7px!important;color:#ffffff!important;
+  background:#08090b!important;background-color:#08090b!important;background-image:none!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+}
+html body[data-app-theme="white"] #students-screen button#student-search-toggle.attendance-search-toggle svg{
+  display:block!important;width:19px!important;height:19px!important;fill:none!important;
+  stroke:#ffffff!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+/* Mobile attendance fields: serial 34px; name input 36px; row 47px. */
+@media(max-width:520px){
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry{
+    min-height:47px!important;padding:3px 3px!important;
+  }
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table > .serial,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-check,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder > .serial,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-row-placeholder-check{
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-table > .student-name,
+  html body[data-app-theme="white"] #students-screen .students-list .student-entry > .student-open.student-open-placeholder > .student-name{
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5419,7 +5483,7 @@ html body[data-app-theme] #students-screen.active .students-header-actions butto
 <div class="students-page-shell">
 <div class="students-header-actions" aria-label="أدوات صفحة الطلاب">
 <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
-<button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel" title="بحث عن طالب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+<button id="student-search-toggle" class="student-search-toggle attendance-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel" title="بحث عن طالب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 </div>
 <main class="panel-card students-screen-content">
 <aside class="students-hadith-card" hidden aria-label="حديث شريف في فضل تعلم القرآن وتعليمه"><p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p><p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p></aside>
