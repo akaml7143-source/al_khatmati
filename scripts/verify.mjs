@@ -789,7 +789,7 @@ checks.push(
   html.includes('function applyStudentAttendanceParity()')&&
   html.includes("querySelector('.attendance-bottom-nav .bottom-nav-btn')")&&
   html.includes("const attendanceSearch = $('attendance-search-toggle')")&&
-  html.includes("querySelector('.attendance-rows .attendance-row')")===false&&
+  html.includes("attendanceScreen.querySelector('#attendance-rows .attendance-row')")&&
   html.includes("querySelector('.attendance-serial')")&&
   html.includes("querySelector('.attendance-name-input')")&&
   html.includes('element.getBoundingClientRect()')&&html.includes("element.style.setProperty(property, String(value), 'important')")],

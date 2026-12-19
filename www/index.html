@@ -6505,7 +6505,7 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
       try {
         const attendanceFooter = attendanceScreen.querySelector('.attendance-bottom-nav .bottom-nav-btn');
         const attendanceSearch = $('attendance-search-toggle');
-        const attendanceRow = $('attendance-rows .attendance-row');
+        const attendanceRow = attendanceScreen.querySelector('#attendance-rows .attendance-row');
         const attendanceSerial = attendanceScreen.querySelector('.attendance-serial');
         const attendanceName = attendanceScreen.querySelector('.attendance-name-input');
         const studentFooter = studentsScreen.querySelectorAll('.students-bottom-nav .bottom-nav-btn');
