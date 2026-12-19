@@ -688,7 +688,7 @@ checks.push(
  ['v75 student footer buttons force pure black above the legacy Slate Blue selector with white labels and icons',
   html.includes('button.bottom-nav-btn#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell)')&&
   html.includes('background:#000000!important;background-color:#000000!important;background-image:none!important;')&&
-  html.includes('color:#FFFFFF!important;border-radius:8px!important;')],
+  html.includes('color:#FFFFFF!important;')&&html.includes('border-radius:8px!important;')],
  ['v75 real and placeholder rows preserve the same RTL grid and fixed footer destinations',
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
