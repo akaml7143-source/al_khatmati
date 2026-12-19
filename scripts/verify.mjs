@@ -141,7 +141,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented to v76 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v79')&&!sw.includes('al-khatmati-v79')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented to v80 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -266,7 +266,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v76 after the student directory layout update',sw.includes('al-khatmati-v79')&&!sw.includes('al-khatmati-v79')],
+  ['Offline cache is advanced to al-khatmati-v80 after the student directory layout update',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -472,7 +472,7 @@ checks.push(
     html.includes("toggle.addEventListener('click', () => {") &&
     html.includes("$('attendance-search-submit').addEventListener('click', performAttendanceSearch)") &&
     html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
-    html.includes("if (studentToggle) studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle))") &&
+    !html.includes("studentToggle.addEventListener") &&
     html.includes("searchToggle.addEventListener('click', () => {") &&
     html.includes("$('show-add-student').addEventListener('click', () => {")],
   ['Static page IDs are unique and every screen id belongs to the known screen router',
@@ -674,7 +674,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v74 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v79')&&!sw.includes('al-khatmati-v79')]
+ ['v80 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')]
 );
 
 
@@ -693,8 +693,8 @@ checks.push(
  ['v75 real and placeholder rows preserve the same RTL grid and fixed footer destinations',
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
- ['v79 layout rules remain and offline cache is incremented to v79',
-  sw.includes('al-khatmati-v79')&&!sw.includes('al-khatmati-v79')]
+ ['v79 layout rules remain and offline cache is incremented to v80',
+  sw.includes('al-khatmati-v80')&&!sw.includes('al-khatmati-v79')]
 );
 
 
