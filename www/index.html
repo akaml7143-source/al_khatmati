@@ -5242,27 +5242,7 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
 html body[data-app-theme] #students-screen.active .students-header-actions{
   display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
 }
-html body[data-app-theme] #students-screen.active .students-quick-actions{
-  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;direction:ltr!important;gap:6px!important;
-  min-width:0!important;height:38px!important;margin:0!important;padding:0!important;
-}
-html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle,
-html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle{
-  box-sizing:border-box!important;position:relative!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;
-  width:34px!important;min-width:34px!important;max-width:34px!important;height:30px!important;min-height:30px!important;max-height:30px!important;
-  margin:0!important;padding:2px!important;border:1px solid #08090B!important;border-radius:7px!important;
-  color:#FFFFFF!important;background:#08090B!important;background-color:#08090B!important;background-image:none!important;
-  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;font-size:16px!important;font-weight:900!important;line-height:1!important;
-}
-html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle svg{
-  display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:#FFFFFF!important;stroke-width:2.2!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle{font-family:inherit!important}
-html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle:focus-visible,
-html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle:focus-visible{
-  outline:2px solid #2C4968!important;outline-offset:2px!important;
-}
+
 html body[data-app-theme] #students-screen.active{
   --students-attendance-serial-height:36px;
   --students-attendance-name-height:38px;
@@ -5344,6 +5324,27 @@ html body[data-app-theme="white"] #students-screen.active .students-bottom-nav b
   }
 }
 
+
+/* Student search button: match uploaded reference icon — solid black rounded square with a crisp white magnifier. v79. */
+html body[data-app-theme="white"] #students-screen.active .students-header-actions button#student-search-toggle,
+html body[data-app-theme] #students-screen.active .students-header-actions button#student-search-toggle{
+  box-sizing:border-box!important;position:relative!important;display:grid!important;place-items:center!important;
+  flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:0!important;
+  border:1px solid #17191C!important;border-radius:12px!important;color:#FFFFFF!important;
+  background:#050607!important;background-color:#050607!important;background-image:none!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.10)!important;
+}
+html body[data-app-theme="white"] #students-screen.active .students-header-actions button#student-search-toggle svg,
+html body[data-app-theme] #students-screen.active .students-header-actions button#student-search-toggle svg{
+  display:block!important;width:24px!important;height:24px!important;fill:none!important;stroke:#FFFFFF!important;
+  stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body[data-app-theme="white"] #students-screen.active .students-header-actions button#student-search-toggle:focus-visible,
+html body[data-app-theme] #students-screen.active .students-header-actions button#student-search-toggle:focus-visible{
+  outline:2px solid #2C4968!important;outline-offset:2px!important;
+}
+
 </style>
 </head>
 <body>
@@ -5418,10 +5419,7 @@ html body[data-app-theme="white"] #students-screen.active .students-bottom-nav b
 <div class="students-page-shell">
 <div class="students-header-actions" aria-label="أدوات صفحة الطلاب">
 <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
-<div class="students-quick-actions" aria-label="البحث والملاحظات">
-<button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
-<button id="students-note-toggle" class="attendance-search-toggle attendance-note-toggle students-note-toggle" type="button" aria-label="فتح ملاحظات اليوم" aria-expanded="false" aria-controls="attendance-note-overlay" title="ملاحظات">م</button>
-</div>
+<button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel" title="بحث عن طالب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 </div>
 <main class="panel-card students-screen-content">
 <aside class="students-hadith-card" hidden aria-label="حديث شريف في فضل تعلم القرآن وتعليمه"><p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p><p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p></aside>
@@ -5823,18 +5821,15 @@ html body[data-app-theme="white"] #students-screen.active .students-bottom-nav b
 
     function setAttendanceNoteExpanded(expanded) {
       $('attendance-note-toggle').setAttribute('aria-expanded', String(expanded));
-      const studentToggle = $('students-note-toggle');
-      if (studentToggle) studentToggle.setAttribute('aria-expanded', String(expanded));
     }
 
-    function openAttendanceNote(eventOrTrigger) {
+    function openAttendanceNote(event) {
       loadAttendanceNote();
       const overlay = $('attendance-note-overlay');
       overlay.hidden = false;
-      const trigger = eventOrTrigger && eventOrTrigger.currentTarget ? eventOrTrigger.currentTarget : eventOrTrigger;
-      const triggerElement = trigger && trigger.currentTarget ? trigger.currentTarget : trigger;
-      attendanceNoteTrigger = triggerElement && typeof triggerElement.focus === 'function'
-        ? triggerElement
+      const trigger = event && event.currentTarget ? event.currentTarget : $('attendance-note-toggle');
+      attendanceNoteTrigger = trigger && typeof trigger.focus === 'function'
+        ? trigger
         : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
     }
@@ -5849,13 +5844,11 @@ html body[data-app-theme="white"] #students-screen.active .students-bottom-nav b
 
     function initializeAttendanceNotes() {
       const toggle = $('attendance-note-toggle');
-      const studentToggle = $('students-note-toggle');
       const overlay = $('attendance-note-overlay');
       const input = $('attendance-note-input');
-      // Keep one shared daily-note dialog available from both the attendance and student screens.
+      // Daily notes remain available from the attendance screen only.
       document.body.appendChild(overlay);
       toggle.addEventListener('click', openAttendanceNote);
-      if (studentToggle) studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle));
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
       input.addEventListener('input', saveAttendanceNote);
