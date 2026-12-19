@@ -471,7 +471,8 @@ checks.push(
   ['Attendance search, notes, student search, and plus controls all have active event bindings',
     html.includes("toggle.addEventListener('click', () => {") &&
     html.includes("$('attendance-search-submit').addEventListener('click', performAttendanceSearch)") &&
-    html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
+    html.includes("toggle.addEventListener('click', () => openAttendanceNote(toggle))") &&
+    html.includes("if (studentToggle) studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle))") &&
     html.includes("searchToggle.addEventListener('click', () => {") &&
     html.includes("$('show-add-student').addEventListener('click', () => {")],
   ['Static page IDs are unique and every screen id belongs to the known screen router',
