@@ -4618,6 +4618,207 @@ body[data-app-theme="white"] #students-screen nav.students-bottom-nav{
   position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;
 }
 
+
+/* Kumait student directory refined white-and-slate design v71: refined student directory visual system from approved reference specification. */
+body[data-app-theme="white"] #students-screen.active{
+  display:flex!important;flex-direction:column!important;
+  height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;
+  overflow:hidden!important;
+  padding:calc(max(env(safe-area-inset-top,0px),24px) + 6px) 0 calc(48px + max(9px,env(safe-area-inset-bottom,0px)) + 8px)!important;
+  background:#ffffff!important;
+}
+body[data-app-theme="white"] #students-screen .students-page-shell{
+  flex:1 1 auto!important;min-height:0!important;height:100%!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:5px!important;padding:0!important;overflow:hidden!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions{
+  flex:0 0 42px!important;min-height:42px!important;width:calc(100% - 22px)!important;
+  max-width:900px!important;margin:0 auto!important;padding:0 2px!important;
+  display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions button#show-add-student,
+body[data-app-theme="white"] #students-screen .students-header-actions button#student-search-toggle{
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;
+  width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  flex:0 0 42px!important;padding:0!important;border:1px solid #171a1d!important;border-radius:9px!important;
+  color:#ffffff!important;background:#171a1d!important;background-color:#171a1d!important;background-image:none!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions button#show-add-student span{
+  margin:0!important;color:#ffffff!important;font-size:25px!important;line-height:1!important;font-weight:600!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions button#student-search-toggle svg{
+  width:21px!important;height:21px!important;fill:none!important;stroke:#ffffff!important;stroke-width:2.2!important;
+}
+body[data-app-theme="white"] #students-screen .students-screen-content{
+  --students-row-height:40px!important;
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  width:min(calc(100% - 20px),900px)!important;max-width:900px!important;
+  margin:0 auto!important;padding:13px clamp(8px,2.5vw,16px) 7px!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  border:4px double #91a1b0!important;border-radius:12px!important;
+  background:#ffffff!important;background-image:none!important;color:#202428!important;
+  box-shadow:0 4px 16px rgba(24,39,54,.055),inset 0 0 0 2px rgba(255,255,255,.92)!important;
+}
+body[data-app-theme="white"] #students-screen .students-page-header{
+  flex:0 0 auto!important;width:100%!important;margin:0 0 8px!important;padding:1px 3px 10px!important;
+  display:block!important;text-align:center!important;border:0!important;border-bottom:1px solid #e0e4e8!important;
+  background:transparent!important;box-shadow:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-page-header h2{
+  margin:0!important;color:#202428!important;font-size:clamp(26px,5.8vw,34px)!important;
+  font-weight:950!important;line-height:1.2!important;text-align:center!important;text-shadow:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-institute-name{
+  margin:4px 0 5px!important;color:#68717b!important;font-size:clamp(18px,4.4vw,22px)!important;
+  font-weight:800!important;line-height:1.35!important;text-align:center!important;text-shadow:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-intro{
+  margin:3px 0 0!important;color:#7b838b!important;font-size:clamp(12px,2.9vw,14px)!important;
+  font-weight:500!important;line-height:1.55!important;text-align:center!important;
+}
+body[data-app-theme="white"] #students-screen #student-search-panel,
+body[data-app-theme="white"] #students-screen #add-student-form{
+  flex:0 0 auto!important;width:100%!important;min-width:0!important;
+}
+body[data-app-theme="white"] #students-screen #student-search-panel input,
+body[data-app-theme="white"] #students-screen #add-student-form input:not([type="hidden"]),
+body[data-app-theme="white"] #students-screen #add-student-form select,
+body[data-app-theme="white"] #students-screen #add-student-form textarea{
+  background:#f5f6f7!important;background-color:#f5f6f7!important;
+  color:#252a2f!important;border:1px solid #d9dfe4!important;border-radius:8px!important;
+}
+body[data-app-theme="white"] #students-screen #add-student-form{
+  max-height:min(34dvh,320px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+body[data-app-theme="white"] #students-screen .student-list-table-heading{
+  flex:0 0 auto!important;width:100%!important;min-width:0!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;
+  gap:5px!important;margin:2px 0 5px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;color:#ffffff!important;
+}
+body[data-app-theme="white"] #students-screen .student-list-number-heading,
+body[data-app-theme="white"] #students-screen .student-list-student-heading,
+body[data-app-theme="white"] #students-screen .student-list-read-heading{
+  box-sizing:border-box!important;min-width:0!important;min-height:40px!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  padding:5px 4px!important;border:1px solid #343a40!important;border-radius:7px!important;
+  background:#252a2f!important;background-color:#252a2f!important;background-image:none!important;
+  color:#ffffff!important;font-size:clamp(10px,2.7vw,13px)!important;
+  font-weight:850!important;line-height:1.2!important;text-align:center!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+}
+body[data-app-theme="white"] #students-screen .students-heading-icon{
+  flex:0 0 15px!important;width:15px!important;height:15px!important;
+  fill:none!important;stroke:#ffffff!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+body[data-app-theme="white"] #students-screen .student-list-read-heading .student-ranking-check{
+  display:inline-grid!important;place-items:center!important;
+  width:15px!important;height:15px!important;flex:0 0 15px!important;
+  color:#ffffff!important;font-size:14px!important;font-weight:1000!important;line-height:1!important;
+}
+body[data-app-theme="white"] #students-screen .students-list{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  display:grid!important;grid-auto-rows:min-content!important;align-content:start!important;gap:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  padding:0 1px 3px!important;scrollbar-width:thin!important;
+}
+body[data-app-theme="white"] #students-screen .students-list .student-entry{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:48px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;
+  align-items:center!important;column-gap:5px!important;margin:0!important;padding:4px 0!important;
+  border:0!important;border-bottom:1px solid #e1e5e9!important;border-radius:0!important;
+  background:#ffffff!important;background-color:#ffffff!important;box-shadow:none!important;overflow:visible!important;
+}
+body[data-app-theme="white"] #students-screen .student-open.student-open-table{
+  box-sizing:border-box!important;grid-column:1/3!important;width:100%!important;min-width:0!important;
+  min-height:40px!important;height:auto!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;align-items:stretch!important;
+  gap:5px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  color:#202428!important;background:transparent!important;background-image:none!important;
+  box-shadow:none!important;text-align:right!important;
+}
+body[data-app-theme="white"] #students-screen .serial,
+body[data-app-theme="white"] #students-screen .student-row-check{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:var(--students-row-height)!important;min-height:var(--students-row-height)!important;max-height:var(--students-row-height)!important;
+  margin:0!important;border:1px solid #8799aa!important;border-radius:7px!important;
+  color:#ffffff!important;background-color:#2A3E56!important;
+  background-image:linear-gradient(rgba(42,62,86,.05),rgba(42,62,86,.05)),url('assets/navy-geometric-tile.jpg')!important;
+  background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;background-blend-mode:screen!important;
+  box-shadow:0 2px 4px rgba(42,62,86,.13),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+body[data-app-theme="white"] #students-screen .serial{
+  display:grid!important;place-items:center!important;align-self:center!important;padding:0!important;
+  font-size:clamp(14px,3.4vw,17px)!important;font-weight:900!important;line-height:1!important;
+}
+body[data-app-theme="white"] #students-screen .student-name{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-width:0!important;max-width:100%!important;min-height:var(--students-row-height)!important;height:auto!important;
+  margin:0!important;padding:6px 9px!important;border:1px solid #d9dee3!important;border-radius:8px!important;
+  color:#202428!important;background:#ffffff!important;background-color:#ffffff!important;
+  box-shadow:0 1px 2px rgba(20,30,40,.04)!important;text-align:right!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;font-weight:750!important;
+}
+body[data-app-theme="white"] #students-screen .student-row-check{
+  position:relative!important;display:grid!important;place-items:center!important;justify-self:stretch!important;align-self:center!important;
+  appearance:none!important;-webkit-appearance:none!important;cursor:pointer!important;
+}
+body[data-app-theme="white"] #students-screen .student-row-check::before{
+  content:attr(data-heart-count)!important;display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;padding:0!important;color:#ffffff!important;
+  font-size:clamp(13px,3.2vw,16px)!important;font-weight:1000!important;line-height:1!important;
+  text-shadow:none!important;pointer-events:none!important;
+}
+body[data-app-theme="white"] #students-screen .student-row-check:checked::after{
+  content:none!important;display:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;
+  box-sizing:border-box!important;width:100%!important;max-width:1004px!important;min-height:52px!important;
+  display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;margin:0 auto!important;padding:5px 12px max(7px,env(safe-area-inset-bottom))!important;
+  background:#f2f4f6!important;background-color:#f2f4f6!important;background-image:none!important;
+  border-top:1px solid #e2e6ea!important;border-left:0!important;border-right:0!important;border-bottom:0!important;
+  border-radius:0!important;box-shadow:0 -2px 8px rgba(20,30,40,.035)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button{
+  box-sizing:border-box!important;position:relative!important;flex:1 1 0!important;min-width:0!important;width:auto!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  margin:0!important;padding:5px 8px!important;border:1px solid #e0e4e8!important;border-radius:8px!important;
+  color:#69727b!important;background:#e9edf0!important;background-color:#e9edf0!important;background-image:none!important;
+  box-shadow:none!important;font-size:clamp(12px,3vw,14px)!important;font-weight:800!important;
+  line-height:1.2!important;text-shadow:none!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome::before{
+  content:"▤"!important;display:inline-grid!important;place-items:center!important;
+  color:#7a838c!important;font-size:15px!important;font-weight:900!important;line-height:1!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button::before{
+  content:"⚙"!important;display:inline-grid!important;place-items:center!important;
+  color:#7a838c!important;font-size:16px!important;font-weight:800!important;line-height:1!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav button span{color:#69727b!important}
+@media(max-width:390px){
+  body[data-app-theme="white"] #students-screen .students-screen-content{padding:11px 7px 5px!important}
+  body[data-app-theme="white"] #students-screen .student-list-table-heading,
+  body[data-app-theme="white"] #students-screen .students-list .student-entry{column-gap:4px!important}
+  body[data-app-theme="white"] #students-screen .student-open.student-open-table{gap:4px!important}
+  body[data-app-theme="white"] #students-screen .student-list-number-heading,
+  body[data-app-theme="white"] #students-screen .student-list-student-heading,
+  body[data-app-theme="white"] #students-screen .student-list-read-heading{gap:3px!important;font-size:10px!important;padding:4px 2px!important}
+  body[data-app-theme="white"] #students-screen .students-heading-icon{width:13px!important;height:13px!important;flex-basis:13px!important}
+}
+
 </style>
 </head>
 <body>
@@ -4712,7 +4913,7 @@ body[data-app-theme="white"] #students-screen nav.students-bottom-nav{
 <div class="form-field"><label for="student-date-trigger">تاريخ التسجيل</label><button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button><input id="student-date" type="hidden" value="2026-12-15" required><div id="student-date-picker" class="date-picker" hidden><div class="date-picker-toolbar"><button id="date-prev-month" type="button" aria-label="الشهر السابق">‹</button><strong id="date-month-label"></strong><button id="date-next-month" type="button" aria-label="الشهر التالي">›</button></div><div class="date-picker-weekdays" aria-hidden="true"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div><div id="date-picker-days" class="date-picker-days"></div><button id="date-picker-close" class="date-picker-close" type="button">تم</button></div></div>
 <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 </form>
-<div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader">التسلسل</div><div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
+<div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>التسلسل</span></div><div class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg><span>الاسم الثلاثي</span></div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
 <div id="students-list" class="students-list" aria-live="polite"></div>
 </main></div>
 <nav class="bottom-nav attendance-bottom-nav students-bottom-nav" aria-label="التنقل من قائمة الطلاب">
