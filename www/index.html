@@ -6533,6 +6533,14 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
             setImportant(element, 'max-width', size.width + 'px');
           }
         };
+        // Cells in the student table retain their own column widths; only their heights mirror attendance.
+        const setExactHeight = (element, height) => {
+          if (!element || !Number.isFinite(height) || height <= 0) return;
+          setImportant(element, 'box-sizing', 'border-box');
+          setImportant(element, 'height', height + 'px');
+          setImportant(element, 'min-height', height + 'px');
+          setImportant(element, 'max-height', height + 'px');
+        };
         const copyProperties = (source, target, properties) => {
           if (!source || !target) return;
           const computed = window.getComputedStyle(source);
@@ -6548,8 +6556,13 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
           if (!footerSize) return;
           setExactBox(button, { width: 0, height: footerSize.height });
           copyProperties(attendanceFooter, button, [
-            'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
-            'font-size', 'font-weight', 'line-height', 'border-radius', 'box-sizing'
+            'display', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+            'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width',
+            'border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style',
+            'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
+            'font-size', 'font-weight', 'line-height', 'border-radius', 'box-sizing',
+            'color', 'background-color', 'background-image', 'background-position',
+            'background-size', 'background-repeat', 'box-shadow', 'align-items', 'justify-content', 'gap'
           ]);
         });
 
@@ -6583,14 +6596,17 @@ html body[data-app-theme="white"] #students-screen .students-header-actions butt
         const entries = studentsScreen.querySelectorAll('.students-list .student-entry');
 
         entries.forEach(row => {
-          if (rowSize) setImportant(row, 'min-height', rowSize.height + 'px');
+          if (rowSize) {
+            setImportant(row, 'min-height', rowSize.height + 'px');
+            copyProperties(attendanceRow, row, ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'box-sizing']);
+          }
           const open = row.querySelector('.student-open.student-open-table');
           const serial = open && open.querySelector('.serial');
           const name = open && open.querySelector('.student-name');
           const heartCount = row.querySelector('.student-row-check');
 
           if (nameSize && open) setExactBox(open, { width: 0, height: nameSize.height });
-          if (serialSize) setExactBox(serial, serialSize);
+          if (serialSize) setExactHeight(serial, serialSize.height);
           if (nameSize) {
             setExactBox(name, { width: 0, height: nameSize.height });
             setImportant(name, 'white-space', 'normal');
