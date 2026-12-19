@@ -160,7 +160,7 @@ const checks = [
  ['Attendance has 40 numbered blank name fields and no attendance status controls',html.includes('const ATTENDANCE_ROW_COUNT = 40')&&html.includes('attendance-serial')&&html.includes('attendance-name-input')&&html.includes('arabicDigits(index + 1)')&&!html.includes('حاضر')&&!html.includes('غائب')],
  ['Attendance uses separate daily storage and preserves student-card storage key',html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'")&&html.includes('localStorage.setItem(attendanceStorageKey(attendanceSelectedDate)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
   ['Attendance header contains search, notes, previous and next buttons without legacy controls',html.includes('class="attendance-topline"')&&html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-note-toggle"')&&html.includes('>م</button>')&&html.includes('id="attendance-prev-day"')&&html.includes('id="attendance-next-day"')&&html.includes('.attendance-topline > #attendance-note-toggle { grid-column:3;')&&!html.includes('id="attendance-date-input"')&&!html.includes('id="attendance-today"')&&!html.includes('id="attendance-copy-names"')&&!html.includes('id="attendance-clear-day"')&&!html.includes('class="attendance-toolbar"')],
- ['Home and student-directory buttons navigate correctly; the student footer settings button opens settings',html.includes("$('attendance-open-students').addEventListener('click'")&&html.includes("$('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); })")&&html.includes('id="students-settings-button"')&&html.includes('data-open-settings')&&html.includes("showScreen('attendance-screen')")],
+ ['Attendance and student navigation route between the daily register, student list and welcome screen',html.includes("$('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); })")&&html.includes("$('back-welcome').addEventListener('click', () => {\n      refreshAttendanceDayBoundary();\n      renderAttendanceInputs();\n      showScreen('attendance-screen');\n    });")&&html.includes("$('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'))")&&html.includes('id="students-settings-button"')&&html.includes('data-open-settings')&&html.includes("showScreen('attendance-screen')")],
  ['Persistent release signing secrets and expected certificate remain configured',workflow.includes('ANDROID_KEYSTORE_BASE64')&&workflow.includes('ANDROID_KEYSTORE_PASSWORD')&&workflow.includes('ANDROID_KEY_ALIAS')&&workflow.includes('ANDROID_KEY_PASSWORD')&&workflow.includes('c1966683f639c7f4f7d1aa7c3c89037101801c6608067bee610a4bbbf31b72d3')],
  ['Android versionCode is incremented using the GitHub run number',workflow.includes('Set increasing Android app version')&&workflow.includes('versionCode ' + String.fromCharCode(36) + '{GITHUB_RUN_NUMBER}')&&workflow.includes('versionName')],
  ['Offline Markazi Text font install remains in the workflow',workflow.includes('scripts/install-markazi-text-font.py')&&workflow.includes('Markazi Text')],
@@ -299,9 +299,10 @@ checks.push(
     studentSerialRule.includes('height:var(--students-cell-size)!important;') &&
     studentReadRule.includes('width:var(--students-cell-size)!important;') &&
     studentReadRule.includes('height:var(--students-cell-size)!important;')],
-  ['Bottom navigation labels and right-to-left order are الرئيسية then الإعدادات',
-    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') >= 0 &&
-    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') < studentsBottomNavMarkup.indexOf('<span>الإعدادات</span>') &&
+  ['Student bottom navigation shows سجل الحضور first and الإعدادات second in RTL order',
+    studentsBottomNavMarkup.indexOf('<span>سجل الحضور</span>') >= 0 &&
+    studentsBottomNavMarkup.indexOf('<span>سجل الحضور</span>') < studentsBottomNavMarkup.indexOf('<span>الإعدادات</span>') &&
+    studentsBottomNavMarkup.includes('attendance-bottom-nav') &&
     studentsBottomNavMarkup.includes('data-open-settings')]
 );
 checks.push(
@@ -355,8 +356,9 @@ checks.push(
     studentHeaderMarkup.includes('قرأ') &&
     studentSerialRule.includes('width:var(--students-cell-size)!important;') &&
     studentReadRule.includes('width:var(--students-cell-size)!important;') &&
-    studentsBottomNavMarkup.includes('<span>الرئيسية</span>') &&
+    studentsBottomNavMarkup.includes('<span>سجل الحضور</span>') &&
     studentsBottomNavMarkup.includes('<span>الإعدادات</span>') &&
+    studentsBottomNavMarkup.includes('attendance-bottom-nav') &&
     studentsBottomNavMarkup.includes('data-open-settings')]
 );
 checks.push(
