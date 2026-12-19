@@ -244,7 +244,7 @@ checks.push(
  ['Student ranking is sorted by the number of unique completed hearts, highest first',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[1].student.id==='b'&&ranked[1].completedCount===2&&ranked[2].student.id==='c'&&ranked[2].completedCount===1],
  ['Students with equal heart counts keep a stable registration order at group boundaries',ranker.rankStudents([{id:'first',completedPages:[1,2]},{id:'second',completedPages:[3,4]},{id:'third',completedPages:[5]}]).map(entry=>entry.student.id).join(',')==='first,second,third'],
  ['Student ordering remains based on completed hearts while rows show serial, triple name and read checkbox',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[0].rank===1&&ranked[1].rank===2&&ranked[2].rank===3&&studentRenderSource.includes('visibleStudents.forEach(({ student, rank }) => {')&&studentRenderSource.includes('open.append(serial, name)')&&studentRenderSource.includes('row.append(open, check)')],
- ['Student list has no level column and retains the قرأ heading and square check controls',!html.includes('studentLevelForRank')&&!html.includes('STUDENT_LEVEL_TITLES')&&!html.includes('studentLevelNameForRank')&&!studentRenderSource.includes('student-level-badge')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('student-ranking-check')],
+ ['Student list has no level column and retains the قرأ heading and rectangular read controls',!html.includes('studentLevelForRank')&&!html.includes('STUDENT_LEVEL_TITLES')&&!html.includes('studentLevelNameForRank')&&!studentRenderSource.includes('student-level-badge')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('student-ranking-check')],
  ['Student row accessibility label reports sequence and triple name while read state is saved with each student',studentRenderSource.includes("'التسلسل ' + arabicDigits(rank) + '، الاسم الثلاثي ' + student.name")&&studentRenderSource.includes('check.checked = student.directoryRead === true')&&studentRenderSource.includes('student.directoryRead = check.checked')&&html.includes('directoryRead: item.directoryRead === true')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
 );
 
@@ -266,7 +266,7 @@ checks.push(
   ['Student list scrolls inside the attendance-style paper and reserves space above the fixed footer',html.includes('Student register viewport-safe layout v67')&&html.includes('body[data-app-theme] #students-screen.active')&&html.includes('display:flex!important;flex-direction:column!important;')&&html.includes('overflow:hidden!important;')&&html.includes('flex:1 1 auto!important;min-height:0!important;')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v67 after the student viewport fix',sw.includes('al-khatmati-v67')&&!sw.includes('al-khatmati-v66')],
+  ['Offline cache is advanced to al-khatmati-v68 after the rectangular student-count update',sw.includes('al-khatmati-v68')&&!sw.includes('al-khatmati-v67')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -276,7 +276,7 @@ checks.push(
   ['Student page uses attendance-style white paper with a double blue-grey frame',html.includes('Attendance-matched student directory v43')&&html.includes('border:4px double #879BB1 !important;')],
   ['Student list uses ruled white rows with separate serial, name and read-checkbox columns',html.includes('#students-screen .students-list .student-entry')&&html.includes('border-bottom:1px solid #d9dfe5!important;')&&html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;')],
   ['Student plus, search and bottom navigation keep the Slate Blue palette',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .student-search-toggle')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
-  ['Student sequence badge and read checkbox use the same Slate Blue square dimensions',html.includes('#students-screen .serial')&&html.includes('#students-screen .student-row-check')&&html.includes('width:var(--students-cell-size)!important;')&&html.includes('height:var(--students-cell-size)!important;')&&html.includes('background-color:#2A3E56!important;')&&html.includes('.student-ranking-check')],
+  ['Student sequence and read controls are compact horizontal rectangles, not squares',html.includes('Student sequence and heart counter rectangles v68')&&html.includes('--students-cell-width:clamp(38px,8.5vw,46px)!important;')&&html.includes('--students-cell-height:32px!important;')&&html.includes('width:var(--students-cell-width)!important;min-width:var(--students-cell-width)!important;')&&html.includes('height:var(--students-cell-height)!important;min-height:var(--students-cell-height)!important;')&&html.includes('grid-template-columns:var(--students-cell-width) minmax(0,1fr) var(--students-cell-width)!important;')],
 );
 checks.push(
   ['Final student CSS explicitly outranks the legacy global button selector',html.includes('Final CSS specificity guard v44')&&html.includes('#students-screen button:not(#enter-button):not(.student-open-table):not(.page-cell)')&&html.includes('.student-open.student-open-table:not(#enter-button):not(.page-cell)')],
@@ -294,11 +294,11 @@ checks.push(
     html.includes('content:none !important;')],
   ['Student name column is explicitly labelled الاسم الثلاثي',
     studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>')],
-  ['Read checkbox exactly matches serial badge width and height',
-    studentSerialRule.includes('width:var(--students-cell-size)!important;') &&
-    studentSerialRule.includes('height:var(--students-cell-size)!important;') &&
-    studentReadRule.includes('width:var(--students-cell-size)!important;') &&
-    studentReadRule.includes('height:var(--students-cell-size)!important;')],
+  ['Arabic sequence and heart totals render inside separate compact rectangular cells',
+    html.includes('Student sequence and heart counter rectangles v68') &&
+    studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
+    html.includes('color:#08090b!important;text-shadow:none!important;')],
   ['Student bottom navigation shows سجل الحضور first and الإعدادات second in RTL order',
     studentsBottomNavMarkup.indexOf('<span>سجل الحضور</span>') >= 0 &&
     studentsBottomNavMarkup.indexOf('<span>سجل الحضور</span>') < studentsBottomNavMarkup.indexOf('<span>الإعدادات</span>') &&
@@ -606,6 +606,18 @@ checks.push(
     html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
     studentRenderSource.includes('check.checked = student.directoryRead === true;')]
+);
+
+checks.push(
+  ['Heart-count digits are black on a white read rectangle and the checked status stays visible',
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check{') &&
+    html.includes('background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;') &&
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check::before{') &&
+    html.includes('color:#08090b!important;text-shadow:none!important;') &&
+    html.includes('student-row-check:checked::after')],
+  ['Arabic-Indic serial numbers and completed-heart counts are generated by the shared Arabic digit formatter',
+    studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')],
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
