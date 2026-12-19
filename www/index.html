@@ -4143,6 +4143,50 @@ body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn
 body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#students-settings-button svg{
   width:16px!important;height:16px!important;min-width:16px!important;flex:0 0 16px!important;
 }
+
+/* Request updates v62: black student/settings actions, larger headings, stable pages and pulsing completed hearts. */
+body[data-app-theme] #students-screen button#show-add-student,
+body[data-app-theme] #students-screen button#student-search-toggle,
+body[data-app-theme] #students-screen .students-bottom-nav button#back-welcome,
+body[data-app-theme] #students-screen .students-bottom-nav button#students-settings-button{
+  color:#ffffff!important;background:#08090b!important;background-color:#08090b!important;
+  background-image:none!important;border-color:#08090b!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+}
+body[data-app-theme] #students-screen button#show-add-student span{color:#ffffff!important}
+body[data-app-theme] #students-screen button#student-search-toggle svg{color:#ffffff!important;stroke:#ffffff!important}
+body[data-app-theme] #settings-screen button#close-settings,
+body[data-app-theme] #settings-screen button.settings-back{
+  color:#ffffff!important;background:#08090b!important;background-color:#08090b!important;
+  background-image:none!important;border-color:#08090b!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+}
+body[data-app-theme] #students-screen .student-list-table-heading .student-list-number-heading,
+body[data-app-theme] #students-screen .student-list-table-heading .student-list-student-heading,
+body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{
+  font-size:clamp(14px,3.8vw,16px)!important;font-weight:1000!important;letter-spacing:-.25px!important;
+  color:#08090b!important;
+}
+body[data-app-theme] #students-screen .student-list-table-heading .student-ranking-check{
+  color:#198b43!important;font-size:clamp(22px,5.5vw,25px)!important;
+}
+/* Empty pages remain white; completed pages show the exact requested ❤️‍🩹 mark. */
+.page-status-emoji{display:none;position:absolute;z-index:1;inset:0;place-items:center;font-size:clamp(26px,4.2vw,36px);line-height:1;pointer-events:none}
+.page-cell.completed .heart-shape{display:none!important}
+.page-cell.completed .page-status-emoji{display:grid!important}
+.page-cell.completed .page-number{z-index:2;color:#ffffff!important;text-shadow:0 1px 3px rgba(0,0,0,.78)!important}
+.page-cell.heart-pulse .heart-shape,
+.page-cell.heart-pulse .page-status-emoji{
+  transform-box:fill-box;transform-origin:center;animation:page-heart-pulse .5s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes page-heart-pulse{0%{transform:scale(1)}34%{transform:scale(1.22)}62%{transform:scale(.96)}82%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* Reduce screen movement and retain the previous scroll position of each page. */
+html{overflow-x:hidden;scroll-behavior:auto;scrollbar-gutter:stable}
+body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
+.screen{width:100%;min-width:0;overflow-x:clip}
+.screen.active{animation:stable-screen-appear .16s ease-out!important}
+@keyframes stable-screen-appear{from{opacity:.72}to{opacity:1}}
+.certificate-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -4397,15 +4441,24 @@ body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn
     let activeScreenId = 'welcome-screen';
     let previousScreenId = 'students-screen';
     let studentCardReturnScreen = 'students-screen';
+    const screenScrollPositions = Object.create(null);
 
     function showScreen(id) {
+      if (!screens.includes(id) && id !== 'settings-screen') {
+        console.warn('تم تجاهل طلب فتح صفحة غير معروفة:', id);
+        return;
+      }
+      if (activeScreenId && activeScreenId !== id) {
+        screenScrollPositions[activeScreenId] = Math.max(0, window.scrollY || 0);
+      }
       for (const screenId of screens) $(screenId).classList.toggle('active', screenId === id);
       const extraScreen = $('settings-screen');
       if (extraScreen) extraScreen.classList.toggle('active', id === 'settings-screen');
       activeScreenId = id;
       if (id === 'attendance-screen') refreshAttendanceNameLinks();
       if (id === 'settings-screen') updateSettingsStatistics(true);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const savedScrollTop = Math.max(0, Number(screenScrollPositions[id]) || 0);
+      window.scrollTo({ top: savedScrollTop, behavior: 'auto' });
     }
 
     function todayLocalIso() { return localTodayIso(); }
@@ -5952,7 +6005,9 @@ body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn
 
     function buildPageGrid() {
       const grid = $('pages-grid');
+      if (!grid) return;
       grid.replaceChildren();
+      const fragment = document.createDocumentFragment();
       for (let page = 1; page <= TOTAL_PAGES; page += 1) {
         const cell = document.createElement('button');
         cell.type = 'button';
@@ -5969,13 +6024,19 @@ body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn
         path.setAttribute('d', 'M50 88 C43 81 7 53 7 29 C7 13 18 5 31 5 C41 5 47 11 50 21 C54 11 60 5 70 5 C83 5 94 13 94 29 C94 53 57 81 50 88 Z');
         heart.append(path);
 
+        const emoji = document.createElement('span');
+        emoji.className = 'page-status-emoji';
+        emoji.textContent = '❤️‍🩹';
+        emoji.setAttribute('aria-hidden', 'true');
+
         const number = document.createElement('span');
         number.className = 'page-number';
         number.textContent = arabicDigits(page);
-        cell.append(heart, number);
+        cell.append(heart, emoji, number);
         cell.addEventListener('click', () => togglePage(page));
-        grid.append(cell);
+        fragment.append(cell);
       }
+      grid.append(fragment);
     }
 
         function openStudent(id, returnScreen = 'students-screen') {
@@ -5996,14 +6057,28 @@ body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn
         cell.classList.toggle('completed', isDone);
         cell.setAttribute('aria-pressed', String(isDone));
         const pageLabel = arabicDigits(Number(cell.dataset.page));
-        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة' : ' - غير منجزة'));
-        cell.title = isDone ? 'الصفحة منجزة - اضغط لإرجاع القلب إلى الأبيض' : 'اضغط لتحويل القلب إلى الأحمر';
+        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة، ❤️‍🩹' : ' - غير منجزة'));
+        cell.title = isDone ? 'الصفحة منجزة - اضغط لإرجاع القلب إلى الأبيض الفارغ' : 'اضغط لتحويل القلب إلى ❤️‍🩹';
       });
+    }
+
+    function pulsePageCell(page) {
+      const cell = document.querySelector('.page-cell[data-page="' + String(page) + '"]');
+      if (!cell) return;
+      if (cell._pulseTimer) window.clearTimeout(cell._pulseTimer);
+      cell.classList.remove('heart-pulse');
+      void cell.offsetWidth;
+      cell.classList.add('heart-pulse');
+      cell._pulseTimer = window.setTimeout(() => {
+        cell.classList.remove('heart-pulse');
+        cell._pulseTimer = null;
+      }, 560);
     }
 
     function togglePage(page) {
       const student = students.find((item) => item.id === activeStudentId);
-      if (!student) return;
+      if (!student || !Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
+      pulsePageCell(page);
       if (!adminAccessGranted) { requestPin('heart', { page }); return; }
       completePageToggle(page);
     }

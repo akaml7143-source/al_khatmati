@@ -58,6 +58,7 @@ const fontInstaller = readFileSync(new URL('../scripts/install-markazi-text-font
 const sw = readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8');
 const nativeScript = readFileSync(new URL('../scripts/configure-android-native.py', import.meta.url), 'utf8');
 const audit = readFileSync(new URL('../scripts/audit-assets.py', import.meta.url), 'utf8');
+const imageOptimizer = readFileSync(new URL('../scripts/optimize-app-images.py', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../capacitor.config.json', import.meta.url), 'utf8'));
 const iconScript = readFileSync(new URL('../scripts/generate-android-icons.py', import.meta.url), 'utf8');
 const manifestForTests = JSON.parse(readFileSync(new URL('../www/manifest.webmanifest', import.meta.url), 'utf8'));
@@ -496,6 +497,55 @@ checks.push(
     html.includes('width:52px; height:52px;') &&
     html.includes('width:48px !important;') &&
     html.includes('height:48px !important;')]
+);
+checks.push(
+  ['Student and settings action buttons use black backgrounds with visible white labels and icons',
+    html.includes('body[data-app-theme] #students-screen button#show-add-student,') &&
+    html.includes('body[data-app-theme] #students-screen button#student-search-toggle,') &&
+    html.includes('body[data-app-theme] #students-screen .students-bottom-nav button#back-welcome,') &&
+    html.includes('body[data-app-theme] #students-screen .students-bottom-nav button#students-settings-button{') &&
+    html.includes('background:#08090b!important;') &&
+    html.includes('stroke:#ffffff!important;') &&
+    html.includes('body[data-app-theme] #settings-screen button#close-settings,') &&
+    html.includes('body[data-app-theme] #settings-screen button.settings-back{')],
+  ['Student headings are larger while keeping black text and a green completion tick',
+    html.includes('font-size:clamp(14px,3.8vw,16px)!important;') &&
+    html.includes('color:#08090b!important;') &&
+    html.includes('color:#198b43!important;font-size:clamp(22px,5.5vw,25px)!important;')],
+  ['Page hearts stay empty when incomplete and display ❤️‍🩹 when completed',
+    html.includes("emoji.textContent = '❤️‍🩹';") &&
+    html.includes('cell.append(heart, emoji, number);') &&
+    html.includes('.page-cell.completed .heart-shape{display:none!important}') &&
+    html.includes('.page-cell.completed .page-status-emoji{display:grid!important}') &&
+    html.includes('.page-cell.completed .page-number{z-index:2;color:#ffffff!important;')],
+  ['Tapping a page heart pulses it before PIN or completion handling',
+    html.includes('function pulsePageCell(page) {') &&
+    html.includes("cell.classList.add('heart-pulse')") &&
+    html.includes("pulsePageCell(page);\n      if (!adminAccessGranted)") &&
+    html.includes('@keyframes page-heart-pulse') &&
+    html.includes('window.clearTimeout(cell._pulseTimer)')],
+  ['Completed pages continue to be persisted and restored using the existing completedPages field',
+    html.includes('student.completedPages = [...next].sort((a, b) => a - b);') &&
+    html.includes('const completed = new Set(student.completedPages || [])') &&
+    html.includes('function updatePageStates(student)') &&
+    html.includes('if (!saveStudents())')],
+  ['Screen navigation restores independent scroll positions and avoids vertical entrance movement',
+    html.includes('const screenScrollPositions = Object.create(null);') &&
+    html.includes('screenScrollPositions[activeScreenId] = Math.max(0, window.scrollY || 0);') &&
+    html.includes("window.scrollTo({ top: savedScrollTop, behavior: 'auto' });") &&
+    html.includes("if (!screens.includes(id) && id !== 'settings-screen')") &&
+    html.includes('@keyframes stable-screen-appear{from{opacity:.72}to{opacity:1}}') &&
+    !html.includes('window.scrollTo({ top: 0, behavior: \'auto\' });')],
+  ['PNG optimizer verifies decoded pixels and replaces only strictly smaller, lossless images',
+    imageOptimizer.includes('candidate.tobytes() != original_pixels') &&
+    imageOptimizer.includes('if after < before:') &&
+    imageOptimizer.includes('os.replace(temporary, path)') &&
+    workflow.includes('python scripts/optimize-app-images.py')],
+  ['Common Arabic spelling mistakes are absent from the interface copy',
+    !/(القرأن|القرءان|قرءان|الصفحه|الملاحضات|الشخصيه)/.test(html) &&
+    html.includes('القرآن الكريم') &&
+    html.includes('الملاحظات') &&
+    html.includes('الصفحة')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
