@@ -536,7 +536,7 @@ checks.push(
   ['Tapping a page heart pulses it before PIN or completion handling',
     html.includes('function pulsePageCell(page) {') &&
     html.includes("cell.classList.add('heart-pulse')") &&
-    html.includes("pulsePageCell(page);\n      if (!adminAccessGranted)") &&
+    html.includes("pulsePageCell(page);\n      // A completed heart is permanent: tapping it only gives visual feedback.\n      if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;\n      if (!adminAccessGranted)") &&
     html.includes('@keyframes page-heart-pulse') &&
     html.includes('window.clearTimeout(cell._pulseTimer)')],
   ['Completed pages continue to be persisted and restored using the existing completedPages field',
