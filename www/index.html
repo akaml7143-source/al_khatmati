@@ -4180,6 +4180,38 @@ body[data-app-theme] #students-screen .student-list-table-heading .student-ranki
   transform-box:fill-box;transform-origin:center;animation:page-heart-pulse .5s cubic-bezier(.2,.8,.25,1);
 }
 @keyframes page-heart-pulse{0%{transform:scale(1)}34%{transform:scale(1.22)}62%{transform:scale(.96)}82%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* Completed hearts remain visibly alive with a gentle pulse after being saved. */
+.page-cell.completed .page-status-emoji{
+  transform-box:fill-box;transform-origin:center;
+  animation:completed-heart-beat 1.25s ease-in-out infinite!important;
+  will-change:transform;
+}
+@keyframes completed-heart-beat{
+  0%,100%{transform:scale(1)}
+  18%{transform:scale(1.13)}
+  36%{transform:scale(1)}
+  54%{transform:scale(1.08)}
+  72%{transform:scale(1)}
+}
+/* Number of completed hearts sits inside each existing read square; its read checkbox remains active. */
+#students-screen .student-row-check{position:relative!important;}
+#students-screen .student-row-check::before{
+  content:attr(data-heart-count)!important;
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;
+  color:#ffffff!important;font-size:clamp(12px,3.1vw,16px)!important;
+  font-weight:1000!important;line-height:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.38)!important;
+  pointer-events:none!important;
+}
+body[data-app-theme="white"] #students-screen .student-row-check:checked::after{
+  content:"✓"!important;position:absolute!important;top:-6px!important;right:-6px!important;
+  z-index:3!important;width:15px!important;height:15px!important;
+  display:grid!important;place-items:center!important;
+  border:1px solid #ffffff!important;border-radius:50%!important;
+  color:#ffffff!important;background:#198b43!important;
+  font-size:10px!important;line-height:1!important;
+}
 /* Reduce screen movement and retain the previous scroll position of each page. */
 html{overflow-x:hidden;scroll-behavior:auto;scrollbar-gutter:stable}
 body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
@@ -5187,6 +5219,7 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
       name.setAttribute('aria-hidden', 'true');
       const check = document.createElement('div');
       check.className = 'student-row-check student-row-placeholder-check';
+      check.dataset.heartCount = arabicDigits(0);
       check.setAttribute('aria-hidden', 'true');
       open.append(serial, name);
       row.append(open, check);
@@ -5231,9 +5264,10 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
           const check = document.createElement('input');
           check.type = 'checkbox';
           check.className = 'student-row-check';
+          check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));
           check.checked = student.directoryRead === true;
-          check.setAttribute('aria-label', 'قرأ الطالب ' + student.name);
-          check.title = 'قرأ الطالب ' + student.name;
+          check.setAttribute('aria-label', 'عدد القلوب المكتملة: ' + check.dataset.heartCount + '، قرأ الطالب ' + student.name);
+          check.title = 'عدد القلوب المكتملة: ' + check.dataset.heartCount + '؛ قرأ الطالب ' + student.name;
           check.addEventListener('change', () => {
             const previousValue = student.directoryRead === true;
             student.directoryRead = check.checked;
@@ -6058,7 +6092,7 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
         cell.setAttribute('aria-pressed', String(isDone));
         const pageLabel = arabicDigits(Number(cell.dataset.page));
         cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة، ❤️‍🩹' : ' - غير منجزة'));
-        cell.title = isDone ? 'الصفحة منجزة - اضغط لإرجاع القلب إلى الأبيض الفارغ' : 'اضغط لتحويل القلب إلى ❤️‍🩹';
+        cell.title = isDone ? 'الصفحة منجزة - يبقى القلب ❤️‍🩹' : 'اضغط لتحويل القلب إلى ❤️‍🩹';
       });
     }
 
@@ -6079,6 +6113,8 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
       const student = students.find((item) => item.id === activeStudentId);
       if (!student || !Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
       pulsePageCell(page);
+      // A completed heart is permanent: tapping it only gives visual feedback.
+      if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;
       if (!adminAccessGranted) { requestPin('heart', { page }); return; }
       completePageToggle(page);
     }
@@ -6087,7 +6123,12 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
       if (!student || !adminAccessGranted) return;
       const before = [...(student.completedPages || [])];
       const next = new Set(before);
-      if (next.has(page)) next.delete(page); else next.add(page);
+      // Never remove an already completed heart, even if this function is called twice.
+      if (next.has(page)) {
+        updatePageStates(student);
+        return;
+      }
+      next.add(page);
       student.completedPages = [...next].sort((a, b) => a - b);
       if (!saveStudents()) {
         student.completedPages = before;
