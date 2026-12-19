@@ -4332,6 +4332,50 @@ body[data-app-theme] #students-screen nav.students-bottom-nav button#students-se
   color:#ffffff!important;
 }
 
+
+/* Student register viewport-safe layout v67: scroll rows inside the paper, not behind fixed navigation. */
+body[data-app-theme] #students-screen.active{
+  display:flex!important;flex-direction:column!important;
+  height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;
+  overflow:hidden!important;
+  padding:calc(max(env(safe-area-inset-top,0px),24px) + 8px) 0 calc(48px + max(9px,env(safe-area-inset-bottom,0px)) + 8px)!important;
+}
+#students-screen .students-page-shell{
+  flex:1 1 auto!important;min-height:0!important;height:100%!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:8px!important;padding:0!important;overflow:hidden!important;
+}
+#students-screen .students-header-actions{
+  flex:0 0 38px!important;min-height:38px!important;width:min(calc(100% - 28px),900px)!important;
+  margin:0 auto!important;
+}
+#students-screen .students-screen-content{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  width:min(calc(100% - 24px),900px)!important;max-width:900px!important;
+  margin:0 auto!important;padding:18px clamp(10px,2.8vw,18px) 10px!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+#students-screen .students-page-header,
+#students-screen #student-search-panel,
+#students-screen #add-student-form,
+#students-screen .student-list-table-heading{flex:0 0 auto!important;min-width:0!important}
+#students-screen #add-student-form{
+  max-height:min(38dvh,360px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+#students-screen .students-list{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  padding:0 2px calc(12px + env(safe-area-inset-bottom,0px))!important;
+  scrollbar-width:thin!important;
+}
+#students-screen .student-open.student-open-table,
+#students-screen .student-name{font-family:inherit!important}
+#students-screen .student-name{
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important;
+}
+
 </style>
 </head>
 <body>
