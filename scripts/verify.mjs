@@ -659,5 +659,22 @@ checks.push(
   html.includes('background:#08090B!important;')&&html.includes('background:#111111!important;')&&html.includes('#students-screen')&&!html.includes('#welcome-screen .swipe-control{background:#08090B!important;')]
 );
 
+
+checks.push(
+ ['v74 student page final CSS is independent of theme value and forces a white full-width squared sheet',
+  html.includes('Kumait student directory final attendance-parity override v74')&&html.includes('html body[data-app-theme] #students-screen.active .students-screen-content')&&html.includes('border:4px double #B0BCC8!important;border-radius:2px!important;')&&html.includes('width:calc(100% - 24px)!important;')],
+ ['v74 top actions are black, aligned 38px controls with no inherited texture',
+  html.includes('html body[data-app-theme] #students-screen.active .students-header-actions button#show-add-student')&&html.includes('background:#08090B!important;background-color:#08090B!important;background-image:none!important;')],
+ ['v74 headings and description use black and #1F2937 with the double divider',
+  html.includes('color:#000000!important;font-size:clamp(22px,4.7vw,29px)!important;')&&html.includes('color:#1F2937!important;font-size:13px!important;')&&html.includes('border-bottom:2px double #B0BCC8!important;')],
+ ['v74 compact student rows use 36px sharp navy serial and count cells with a fixed clipped name field',
+  html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;')&&html.includes('border:1px solid #2C4968!important;border-radius:3px!important;')&&html.includes('border:1px solid #D1D5DB!important;border-radius:3px!important;')&&html.includes('overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:break-word!important;')],
+ ['v74 bottom actions are fixed, equal-width black buttons with white icons and no patterned background',
+  html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
+ ['v74 keeps student navigation targets, independent read-state and original student storage key',
+  studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
+ ['v74 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v74')&&!sw.includes('al-khatmati-v73')]
+);
+
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
