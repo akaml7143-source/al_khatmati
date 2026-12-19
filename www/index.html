@@ -4219,6 +4219,37 @@ body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:contain}
 .screen.active{animation:stable-screen-appear .16s ease-out!important}
 @keyframes stable-screen-appear{from{opacity:.72}to{opacity:1}}
 .certificate-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* Final requested black action controls v64: intentionally outrank legacy Slate Blue button selectors. */
+body[data-app-theme="white"] #students-screen button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),
+body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell),
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell),
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell){
+  color:#ffffff!important;
+  background:#08090b!important;background-color:#08090b!important;background-image:none!important;
+  border:1px solid #08090b!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+  text-shadow:none!important;
+}
+body[data-app-theme="white"] #students-screen button#show-add-student span,
+body[data-app-theme="white"] #students-screen button#student-search-toggle,
+body[data-app-theme="white"] #students-screen button#student-search-toggle svg,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome svg,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button svg,
+body[data-app-theme="white"] #settings-screen button#close-settings,
+body[data-app-theme="white"] #settings-screen button#close-settings svg,
+body[data-app-theme="white"] #settings-screen button.settings-back{
+  color:#ffffff!important;stroke:#ffffff!important;
+}
+body[data-app-theme="white"] #settings-screen button#close-settings,
+body[data-app-theme="white"] #settings-screen button.settings-back{
+  color:#ffffff!important;background:#08090b!important;background-color:#08090b!important;
+  background-image:none!important;border:1px solid #08090b!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;text-shadow:none!important;
+}
+
 </style>
 </head>
 <body>
