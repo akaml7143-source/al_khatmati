@@ -15,7 +15,7 @@ const studentPageHeaderEnd = html.indexOf('</header>', studentPageHeaderStart);
 const studentPageHeaderMarkup = studentPageHeaderStart >= 0 && studentPageHeaderEnd > studentPageHeaderStart
   ? html.slice(studentPageHeaderStart, studentPageHeaderEnd) : '';
 const studentPageHeaderText = studentPageHeaderMarkup.replace(/<[^>]*>/g, '');
-const studentsBottomNavStart = html.indexOf('<nav class="bottom-nav students-bottom-nav"');
+const studentsBottomNavStart = html.indexOf('<nav class="bottom-nav attendance-bottom-nav students-bottom-nav"');
 const studentsBottomNavEnd = html.indexOf('</nav>', studentsBottomNavStart);
 const studentsBottomNavMarkup = studentsBottomNavStart >= 0 && studentsBottomNavEnd > studentsBottomNavStart
   ? html.slice(studentsBottomNavStart, studentsBottomNavEnd) : '';
