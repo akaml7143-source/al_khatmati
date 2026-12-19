@@ -693,8 +693,8 @@ checks.push(
  ['v75 real and placeholder rows preserve the same RTL grid and fixed footer destinations',
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
- ['v75 layout rules remain and offline cache is incremented to v76',
-  sw.includes('al-khatmati-v77')&&!sw.includes('al-khatmati-v76')]
+ ['v78 layout rules remain and offline cache is incremented to v78',
+  sw.includes('al-khatmati-v78')&&!sw.includes('al-khatmati-v77')]
 );
 
 
