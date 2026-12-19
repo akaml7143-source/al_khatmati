@@ -4250,6 +4250,47 @@ body[data-app-theme="white"] #settings-screen button.settings-back{
   box-shadow:0 2px 5px rgba(0,0,0,.12)!important;text-shadow:none!important;
 }
 
+
+/* Final student navigation update v65: compact top actions and an attendance-matched footer. */
+body[data-app-theme="white"] #students-screen .students-header-actions button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),
+body[data-app-theme="white"] #students-screen .students-header-actions button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell){
+  width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  flex:0 0 32px!important;flex-basis:32px!important;padding:0!important;
+  border-radius:7px!important;display:grid!important;place-items:center!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions button#show-add-student span{
+  display:block!important;margin:0!important;font-size:19px!important;line-height:1!important;font-weight:600!important;
+}
+body[data-app-theme="white"] #students-screen .students-header-actions button#student-search-toggle svg{
+  width:15px!important;height:15px!important;
+}
+/* Match the attendance footer: 33px controls, same patterned Slate Blue, spacing, border and typography. */
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell),
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell){
+  flex:1 1 0!important;min-width:0!important;
+  width:auto!important;height:33px!important;min-height:33px!important;max-height:33px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  margin:0!important;padding:5px 8px!important;
+  border:1px solid #879BB1!important;border-radius:7px!important;
+  color:#ffffff!important;background-color:#2A3E56!important;
+  background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;
+  background-size:auto,128px 128px!important;background-repeat:no-repeat,repeat!important;
+  background-blend-mode:screen!important;
+  box-shadow:0 2px 7px rgba(42,62,86,.16),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
+  font-size:13px!important;font-weight:850!important;line-height:1.2!important;
+}
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome span,
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button span{
+  color:#ffffff!important;
+}
+/* The left footer action opens the attendance register, so use its book/list symbol instead of the old home glyph. */
+#students-screen #back-welcome::before{
+  content:"▤"!important;display:inline-block!important;margin-left:5px!important;
+  font-size:15px!important;font-weight:900!important;line-height:1!important;
+}
+
 </style>
 </head>
 <body>
@@ -4347,9 +4388,9 @@ body[data-app-theme="white"] #settings-screen button.settings-back{
 <div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader">التسلسل</div><div class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
 <div id="students-list" class="students-list" aria-live="polite"></div>
 </main></div>
-<nav class="bottom-nav students-bottom-nav" aria-label="التنقل">
-<button id="back-welcome" class="bottom-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path></svg><span>الرئيسية</span></button>
-<button id="students-settings-button" class="bottom-nav-btn settings" type="button" data-open-settings aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"></path><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.4l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.4l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7.2 7.2 0 0 1 0 1.8Z"></path></svg><span>الإعدادات</span></button>
+<nav class="bottom-nav attendance-bottom-nav students-bottom-nav" aria-label="التنقل من قائمة الطلاب">
+<button id="back-welcome" class="bottom-nav-btn" type="button" aria-label="العودة إلى سجل الحضور"><span>سجل الحضور</span></button>
+<button id="students-settings-button" class="bottom-nav-btn" type="button" data-open-settings aria-label="الإعدادات"><span>الإعدادات</span></button>
 </nav></section>
 
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
@@ -6280,7 +6321,11 @@ body[data-app-theme="white"] #settings-screen button.settings-back{
       window.setTimeout(() => button.classList.remove('app-button-press'), 420);
     });
 
-    $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); });
+    $('back-welcome').addEventListener('click', () => {
+      refreshAttendanceDayBoundary();
+      renderAttendanceInputs();
+      showScreen('attendance-screen');
+    });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('back-students').addEventListener('click', () => {
