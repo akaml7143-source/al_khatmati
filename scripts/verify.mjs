@@ -229,7 +229,7 @@ checks.push(
 checks.push(
  ['The serial and read squares retain the shared navy tile texture',html.includes('#students-screen .serial')&&html.includes('#students-screen .student-row-check')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&sw.includes('./assets/navy-geometric-tile.jpg')],
  ['Student and settings page surfaces remain white, and the home screen is excluded',html.includes('body[data-app-theme="white"] #students-screen > .students-screen-content')&&html.includes('body[data-app-theme="white"] #settings-screen > .settings-screen-card')&&html.includes('background:#ffffff !important;')&&html.includes('The home image')],
- ['Student list uses matching Slate Blue rectangles for sequence and heart totals',html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69')&&html.includes('#students-screen .serial,\n#students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
+ ['Student list uses matching Slate Blue rectangles for sequence and heart totals',html.includes('Student directory frame above fixed buttons; scroll names inside paper v70')&&html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
  ['Text-entry fields on the student and settings pages use Slate Blue with white text; attendance paper remains white',html.includes('body[data-app-theme="white"] #students-screen input')&&html.includes('body[data-app-theme="white"] #settings-screen input')&&html.includes('body[data-app-theme="white"] .attendance-paper')&&html.includes('background-color:#2A3E56 !important;')],
  ['Android installed label is الختمة الفردية and release filename is Al-Khatmati.apk',iconScript.includes('app_name.text = "الختمة الفردية"')&&workflowSource.includes('Al-Khatmati.apk')],
  ['PWA name and theme match الختمة الفردية on a white canvas',manifestForTests.name==='الختمة الفردية'&&manifestForTests.short_name==='الختمة الفردية'&&manifestForTests.background_color==='#ffffff'&&manifestForTests.theme_color==='#ffffff'],
@@ -244,7 +244,7 @@ checks.push(
  ['Student ranking is sorted by the number of unique completed hearts, highest first',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[1].student.id==='b'&&ranked[1].completedCount===2&&ranked[2].student.id==='c'&&ranked[2].completedCount===1],
  ['Students with equal heart counts keep a stable registration order at group boundaries',ranker.rankStudents([{id:'first',completedPages:[1,2]},{id:'second',completedPages:[3,4]},{id:'third',completedPages:[5]}]).map(entry=>entry.student.id).join(',')==='first,second,third'],
  ['Student ordering remains based on completed hearts while rows show serial, triple name and read checkbox',ranked[0].student.id==='a'&&ranked[0].completedCount===3&&ranked[0].rank===1&&ranked[1].rank===2&&ranked[2].rank===3&&studentRenderSource.includes('visibleStudents.forEach(({ student, rank }) => {')&&studentRenderSource.includes('open.append(serial, name)')&&studentRenderSource.includes('row.append(open, check)')],
- ['Student list has no level column and retains the قرأ heading and rectangular read controls',!html.includes('studentLevelForRank')&&!html.includes('STUDENT_LEVEL_TITLES')&&!html.includes('studentLevelNameForRank')&&!studentRenderSource.includes('student-level-badge')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('student-ranking-check')],
+ ['Student list has no level column and retains the قرأ heading and digits-only heart rectangles',!html.includes('studentLevelForRank')&&!html.includes('STUDENT_LEVEL_TITLES')&&!html.includes('studentLevelNameForRank')&&!studentRenderSource.includes('student-level-badge')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('student-ranking-check')],
  ['Student row accessibility label reports sequence and triple name while read state is saved with each student',studentRenderSource.includes("'التسلسل ' + arabicDigits(rank) + '، الاسم الثلاثي ' + student.name")&&studentRenderSource.includes('check.checked = student.directoryRead === true')&&studentRenderSource.includes('student.directoryRead = check.checked')&&html.includes('directoryRead: item.directoryRead === true')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
 );
 
@@ -258,12 +258,12 @@ checks.push(
 checks.push(
   ['Student directory uses the white sheet with the double blue-grey frame',html.includes('#students-screen .students-screen-content')&&html.includes('border:4px double #879BB1!important;')&&html.includes('background:#fff!important;')],
   ['Student rows and settings cards are white with black text like the attendance page',html.includes('body[data-app-theme="white"] #students-screen .student-entry')&&html.includes('body[data-app-theme="white"] #settings-screen .settings-section')&&html.includes('color:#08090b !important;')&&html.includes('background:#ffffff !important;')],
-  ['Student table retains RTL sequence, triple-name and green read heading with equal rectangular number fields',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69')&&html.includes('color:#198b43!important;')],
-  ['Student sequence and heart-count rectangles share the same Slate Blue fill and ornament',html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69')&&html.includes('#students-screen .serial,\n#students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&html.includes('border-radius:7px!important;')],
+  ['Student table retains RTL sequence, triple-name and green read heading with equal rectangular number fields',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('Student directory frame above fixed buttons; scroll names inside paper v70')&&html.includes('color:#198b43!important;')],
+  ['Student sequence and heart-count rectangles share the same Slate Blue fill and ornament',html.includes('Student directory frame above fixed buttons; scroll names inside paper v70')&&html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&html.includes('border-radius:7px!important;')],
   ['Student page controls preserve white labels on Slate Blue buttons',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
   ['Student and settings fields match attendance white fields with dark text and blue-grey borders',html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
   ['The hadith and its sources remain stored but hidden from the reference page layout',html.includes('قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ')&&html.includes('خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ')&&html.includes('الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧')&&html.includes('وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١')&&html.includes('students-hadith-card" hidden')],
-  ['Student directory uses full-page vertical scrolling while the bottom navigation remains fixed',html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69')&&html.includes('#students-screen.active{\n  display:block!important;')&&html.includes('height:auto!important;min-height:100dvh!important;max-height:none!important;')&&html.includes('#students-screen .students-list{\n  flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;')&&html.includes('overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;')&&html.includes('nav.students-bottom-nav{\n  position:fixed!important;')],
+  ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
   ['Offline cache is advanced to al-khatmati-v69 after the student directory layout update',sw.includes('al-khatmati-v69')&&!sw.includes('al-khatmati-v68')],
@@ -276,7 +276,7 @@ checks.push(
   ['Student page uses attendance-style white paper with a double blue-grey frame',html.includes('Attendance-matched student directory v43')&&html.includes('border:4px double #879BB1 !important;')],
   ['Student list uses ruled white rows with separate serial, name and read-checkbox columns',html.includes('#students-screen .students-list .student-entry')&&html.includes('border-bottom:1px solid #d9dfe5!important;')&&html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;')],
   ['Student plus, search and bottom navigation keep the Slate Blue palette',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .student-search-toggle')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
-  ['Student sequence and heart-count fields are matching horizontal rectangles, wider than their height',html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69')&&html.includes('--students-cell-width:clamp(50px,15vw,60px)!important;')&&html.includes('--students-cell-height:38px!important;')&&html.includes('width:var(--students-cell-width)!important;min-width:var(--students-cell-width)!important;max-width:var(--students-cell-width)!important;')&&html.includes('height:var(--students-cell-height)!important;min-height:var(--students-cell-height)!important;max-height:var(--students-cell-height)!important;')&&html.includes('grid-template-columns:var(--students-cell-width) minmax(0,1fr) var(--students-cell-width)!important;')],
+  ['Sequence and heart count use equal Slate Blue 54–60px by 38px rectangles; التسلسل stays on one line',html.includes('Student directory frame above fixed buttons; scroll names inside paper v70')&&html.includes('--students-cell-width:clamp(54px,14.5vw,60px)!important;')&&html.includes('--students-cell-height:38px!important;')&&html.includes('width:var(--students-cell-width)!important;min-width:var(--students-cell-width)!important;max-width:var(--students-cell-width)!important;')&&html.includes('height:var(--students-cell-height)!important;min-height:var(--students-cell-height)!important;max-height:var(--students-cell-height)!important;')&&html.includes('white-space:nowrap!important;overflow:visible!important;')&&html.includes('background-color:#2A3E56!important;')],
 );
 checks.push(
   ['Final student CSS explicitly outranks the legacy global button selector',html.includes('Final CSS specificity guard v44')&&html.includes('#students-screen button:not(#enter-button):not(.student-open-table):not(.page-cell)')&&html.includes('.student-open.student-open-table:not(#enter-button):not(.page-cell)')],
@@ -295,7 +295,7 @@ checks.push(
   ['Student name column is explicitly labelled الاسم الثلاثي',
     studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader">الاسم الثلاثي</div>')],
   ['Arabic sequence and heart totals render inside matching Slate Blue rectangles with white digits',
-    html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69') &&
+    html.includes('Student directory frame above fixed buttons; scroll names inside paper v70') &&
     studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
     html.includes('color:#ffffff!important;font-size:clamp(13px,3.2vw,16px)!important;')],
@@ -538,12 +538,12 @@ checks.push(
     html.includes('if (next.has(page)) {') &&
     html.includes('next.add(page);') &&
     !html.includes('if (next.has(page)) next.delete(page); else next.add(page);')],
-  ['The read squares display each student’s completed-heart total while retaining the independent read checkbox',
+  ['The heart-count rectangle shows digits only while its existing read-state value remains saved separately',
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
     studentRenderSource.includes("check.type = 'checkbox';") &&
     studentRenderSource.includes('student.directoryRead = check.checked') &&
     html.includes('content:attr(data-heart-count)!important;') &&
-    html.includes('student-row-check:checked::after')],
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check:checked::after{\n  content:none!important;display:none!important;')],
   ['Tapping a page heart pulses it before PIN or completion handling',
     html.includes('function pulsePageCell(page) {') &&
     html.includes("cell.classList.add('heart-pulse')") &&
@@ -593,12 +593,13 @@ checks.push(
     html.includes('backdrop-filter:none!important;')]
 );
 checks.push(
-  ['Student page scrolls through the full directory and keeps the footer fixed above the system navigation',
-    html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69') &&
-    html.includes('#students-screen.active{\n  display:block!important;') &&
-    html.includes('#students-screen .students-list{\n  flex:0 0 auto!important;') &&
-    html.includes('overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;') &&
-    html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
+  ['Student register has a bounded paper frame above the footer, with vertical scrolling inside the names area',
+    html.includes('Student directory frame above fixed buttons; scroll names inside paper v70') &&
+    html.includes('body[data-app-theme="white"] #students-screen.active{') &&
+    html.includes('display:flex!important;flex-direction:column!important;') &&
+    html.includes('body[data-app-theme="white"] #students-screen .students-list{') &&
+    html.includes('overflow-y:auto!important;overflow-x:hidden!important;') &&
+    html.includes('body[data-app-theme="white"] #students-screen nav.students-bottom-nav{')],
   ['Student name cells inherit the app font and wrap long names without clipping',
     html.includes('#students-screen .student-open.student-open-table,') &&
     html.includes('#students-screen .student-name{font-family:inherit!important}') &&
@@ -611,11 +612,11 @@ checks.push(
 
 checks.push(
   ['Heart-count rectangles match the serial Slate Blue and contain digits only',
-    html.includes('Student directory full-page scrolling and matching Slate Blue number rectangles v69') &&
-    html.includes('#students-screen .student-row-check::before{') &&
+    html.includes('Student directory frame above fixed buttons; scroll names inside paper v70') &&
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check::before{') &&
     html.includes('content:attr(data-heart-count)!important;') &&
     html.includes('color:#ffffff!important;font-size:clamp(13px,3.2vw,16px)!important;') &&
-    html.includes('#students-screen .student-row-check:checked::after{\n  content:none!important;display:none!important;')],
+    html.includes('body[data-app-theme="white"] #students-screen .student-row-check:checked::after{\n  content:none!important;display:none!important;')],
   ['Arabic-Indic serial numbers and completed-heart counts are generated by the shared Arabic digit formatter',
     studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')],
