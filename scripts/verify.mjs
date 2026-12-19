@@ -140,7 +140,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v59')&&!sw.includes('al-khatmati-v58')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v60')&&!sw.includes('al-khatmati-v59')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -265,7 +265,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v59')&&!sw.includes('al-khatmati-v58')],
+  ['Offline cache is advanced to al-khatmati-v51 after the student-list update',sw.includes('al-khatmati-v60')&&!sw.includes('al-khatmati-v59')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -298,9 +298,10 @@ checks.push(
     studentSerialRule.includes('height:var(--students-cell-size)!important;') &&
     studentReadRule.includes('width:var(--students-cell-size)!important;') &&
     studentReadRule.includes('height:var(--students-cell-size)!important;')],
-  ['Bottom navigation labels and right-to-left order are الرئيسية then أسماء الطلاب',
+  ['Bottom navigation labels and right-to-left order are الرئيسية then الإعدادات',
     studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') >= 0 &&
-    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') < studentsBottomNavMarkup.indexOf('<span>أسماء الطلاب</span>')]
+    studentsBottomNavMarkup.indexOf('<span>الرئيسية</span>') < studentsBottomNavMarkup.indexOf('<span>الإعدادات</span>') &&
+    studentsBottomNavMarkup.includes('data-open-settings')]
 );
 checks.push(
   ['Attendance search parses ISO, day-first and Arabic-Indic dates correctly',
@@ -415,18 +416,18 @@ checks.push(
     html.includes('max-width:none!important;')]
 );
 checks.push(
-  ['The word قرأ is black and its adjacent read-check symbol is green in the student column heading',
-    html.includes('body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{') &&
+  ['The word قرأ is black and its adjacent read-check symbol is green in every app theme',
+    html.includes('body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{') &&
     html.includes('color:#08090b!important;text-shadow:none!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{') &&
+    html.includes('body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{') &&
     html.includes('color:#198b43!important;text-shadow:none!important;')],
-  ['Student plus and search buttons match the attendance search control at 34 by 30 pixels with a single plus glyph',
-    html.includes('#students-screen .students-header-actions #show-add-student') &&
-    html.includes('#students-screen .students-header-actions #student-search-toggle') &&
+  ['Student plus and search buttons outrank theme guards and match attendance search at 34 by 30 with a single plus glyph',
+    html.includes('body[data-app-theme] #students-screen .students-header-actions button#show-add-student,') &&
+    html.includes('body[data-app-theme] #students-screen .students-header-actions button#student-search-toggle{') &&
     html.includes('width:34px!important;min-width:34px!important;max-width:34px!important;') &&
     html.includes('height:30px!important;min-height:30px!important;max-height:30px!important;') &&
     html.includes('font-size:21px!important;') &&
-    html.includes('#students-screen #show-add-student::before{content:none!important;display:none!important}') &&
+    html.includes('body[data-app-theme] #students-screen button#show-add-student::before{content:none!important;display:none!important}') &&
     html.includes('.attendance-search-toggle')],
   ['Welcome keeps the original responsive swipe-thumb; no extra settings button or forced arrow size exists',
     !html.includes('home-settings-button') &&
@@ -478,11 +479,12 @@ checks.push(
     })()]
 );
 checks.push(
-  ['Student footer buttons match the attendance footer at 33px height and compact 16px icons',
-    html.includes('#students-screen .students-bottom-nav .bottom-nav-btn{') &&
+  ['Student footer buttons outrank theme and mobile rules and match attendance footer at 33px with 16px icons',
+    html.includes('body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#back-welcome,') &&
+    html.includes('body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#students-settings-button{') &&
     html.includes('min-height:33px!important;height:33px!important;max-height:33px!important;') &&
     html.includes('padding:5px 8px!important;gap:6px!important;') &&
-    html.includes('width:16px!important;height:16px!important;flex:0 0 16px!important;')],
+    html.includes('width:16px!important;height:16px!important;min-width:16px!important;flex:0 0 16px!important;')],
   ['Student settings footer button opens Settings and preserves the student screen as the return destination',
     html.includes('id="students-settings-button"') &&
     html.includes('class="bottom-nav-btn settings"') &&

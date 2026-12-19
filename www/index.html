@@ -4112,33 +4112,36 @@ body[data-app-theme="white"] #students-screen button.student-open.student-open-t
 }
 
 
-/* Final control sizing v59: match the daily attendance controls; preserve original home swipe design. */
-#students-screen .students-header-actions #show-add-student,
-#students-screen .students-header-actions #student-search-toggle{
+
+/* Final high-specificity control sizing v60; overrides previous white-theme and mobile rules. */
+body[data-app-theme] #students-screen .students-header-actions button#show-add-student,
+body[data-app-theme] #students-screen .students-header-actions button#student-search-toggle{
   width:34px!important;min-width:34px!important;max-width:34px!important;
   height:30px!important;min-height:30px!important;max-height:30px!important;
   flex:0 0 34px!important;flex-basis:34px!important;padding:0!important;
   border-radius:6px!important;display:grid!important;place-items:center!important;
 }
-#students-screen #show-add-student::before{content:none!important;display:none!important}
-#students-screen .students-header-actions #show-add-student span{
+body[data-app-theme] #students-screen button#show-add-student::before{content:none!important;display:none!important}
+body[data-app-theme] #students-screen .students-header-actions button#show-add-student span{
   display:block!important;margin:0!important;font-size:21px!important;line-height:1!important;font-weight:600!important;
 }
-#students-screen .students-header-actions #student-search-toggle svg{width:17px!important;height:17px!important}
-#students-screen .student-list-table-heading .student-list-read-heading > span:first-child{color:#08090b!important;text-shadow:none!important}
-#students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{color:#198b43!important;text-shadow:none!important}
-/* Match attendance footer controls: 33px high, compact labels and icons. */
-#students-screen .students-bottom-nav .bottom-nav-btn{
+body[data-app-theme] #students-screen .students-header-actions button#student-search-toggle svg{width:17px!important;height:17px!important}
+body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{color:#08090b!important;text-shadow:none!important}
+body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{color:#198b43!important;text-shadow:none!important}
+/* Exact attendance footer size: 33px buttons and 16px icons, above older 48/50px theme rules. */
+body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#back-welcome,
+body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#students-settings-button{
   min-height:33px!important;height:33px!important;max-height:33px!important;
-  padding:5px 8px!important;gap:6px!important;border-radius:7px!important;font-size:13px!important;line-height:1.2!important;
-}
-#students-screen .students-bottom-nav .bottom-nav-btn svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
-#students-screen .students-bottom-nav button#back-welcome,
-#students-screen .students-bottom-nav button#students-settings-button{
+  padding:5px 8px!important;gap:6px!important;border-radius:7px!important;
+  font-size:13px!important;line-height:1.2!important;
   color:#fff!important;background-color:#2A3E56!important;
   background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;
   background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;
   border:1px solid #879BB1!important;text-shadow:none!important;
+}
+body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#back-welcome svg,
+body[data-app-theme] #students-screen .students-bottom-nav button.bottom-nav-btn#students-settings-button svg{
+  width:16px!important;height:16px!important;min-width:16px!important;flex:0 0 16px!important;
 }
 </style>
 </head>
