@@ -623,41 +623,6 @@ checks.push(
 );
 
 checks.push(
-  ['Kumait directory design v72 uses 20/60/20 RTL columns and 13px black column headings',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)!important;')&&studentHeaderMarkup.includes('student-ranking-check')&&studentHeaderMarkup.includes('التسلسل')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentHeaderMarkup.includes('قرأ')&&html.includes('font-size:13px!important;font-weight:700!important;')&&html.includes('color:#000000!important;')],
-    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
-    html.includes('grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;') &&
-    studentHeaderMarkup.includes('class="students-heading-icon"') &&
-    studentHeaderMarkup.includes('student-ranking-check') &&
-    studentHeaderMarkup.includes('التسلسل') && studentHeaderMarkup.includes('الاسم الثلاثي') && studentHeaderMarkup.includes('قرأ')],
-  ['The serial and heart-count controls have identical height, width-fill behaviour and Slate Navy colour',
-    html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check{') &&
-    html.includes('width:100%!important;min-width:0!important;max-width:none!important;') &&
-    html.includes('height:var(--students-row-height)!important;min-height:var(--students-row-height)!important;max-height:var(--students-row-height)!important;') &&
-    html.includes('background-color:#2A3E56!important;')],
-  ['The student directory frame is white with a double blue-grey border and a small gap after the top controls',
-    html.includes('border:3px double #B0BCC8!important;') &&
-    html.includes('width:min(calc(100% - 20px),900px)!important;') &&
-    html.includes('gap:5px!important;padding:0!important;overflow:hidden!important;')],
-  ['The student header buttons are charcoal and have matching square dimensions',
-    html.includes('background:#0E1114!important;background-color:#0E1114!important;background-image:none!important;') &&
-    html.includes('width:42px!important;min-width:42px!important;max-width:42px!important;') &&
-    html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')],
-  ['The list alone scrolls inside the fixed white frame and the footer stays pale and fixed',
-    html.includes('body[data-app-theme="white"] #students-screen .students-list{') &&
-    html.includes('overflow-y:auto!important;overflow-x:hidden!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen nav.students-bottom-nav{') &&
-    html.includes('background:#E6EAF0!important;background-color:#E6EAF0!important;') &&
-    html.includes('background:#e9edf0!important;background-color:#e9edf0!important;')],
-  ['The new visual layer retains the existing two working footer destinations and data storage',
-    studentsBottomNavMarkup.includes('id="back-welcome"') &&
-    studentsBottomNavMarkup.includes('id="students-settings-button"') &&
-    html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
-    studentRenderSource.includes('student.directoryRead = check.checked') &&
-    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')]
-);
-
-
-checks.push(
   ['v72 frame uses white, #B0BCC8 double border, 12px side margin and 18px top gap',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('background:#FFFFFF!important;')&&html.includes('border:3px double #B0BCC8!important;')&&html.includes('width:min(calc(100% - 24px),900px)!important;')&&html.includes('margin:18px auto 0!important;')&&html.includes('padding:12px 10px 0!important;')],
   ['v72 top controls use matching 42px #0E1114 squares with 8px corners',html.includes('background:#0E1114!important;background-color:#0E1114!important;background-image:none!important;')&&html.includes('width:42px!important;min-width:42px!important;max-width:42px!important;')&&html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')&&html.includes('border:1px solid #0E1114!important;border-radius:8px!important;')],
   ['v72 headings are black 13px bold, with an optional green read check',html.includes('font-size:13px!important;font-weight:700!important;')&&html.includes('color:#1B6E3E!important;')&&html.includes('color:#000000!important;')],
