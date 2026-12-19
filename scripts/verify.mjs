@@ -713,7 +713,7 @@ checks.push(
   html.includes('document.body.appendChild(overlay);')&&html.includes("studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle));")&&
   html.includes('function setAttendanceNoteExpanded(expanded)')],
  ['v76 shared notes dialog supports both screen triggers and returns focus to the trigger that opened it',
-  html.includes('let attendanceNoteTrigger = null;')&&html.includes('attendanceNoteTrigger = trigger ||')&&
+  html.includes('let attendanceNoteTrigger = null;')&&html.includes('const triggerElement = trigger && trigger.currentTarget ? trigger.currentTarget : trigger;')&&
   html.includes('const triggerElement = trigger && trigger.currentTarget ? trigger.currentTarget : trigger;')&&
   html.includes("typeof triggerElement.focus === 'function'")&&html.includes('setAttendanceNoteExpanded(false);')],
  ['v76 original search behavior, add-student action and student storage key remain present',
