@@ -263,10 +263,10 @@ checks.push(
   ['Student page controls preserve white labels on Slate Blue buttons',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
   ['Student and settings fields match attendance white fields with dark text and blue-grey borders',html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
   ['The hadith and its sources remain stored but hidden from the reference page layout',html.includes('قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ')&&html.includes('خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ')&&html.includes('الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧')&&html.includes('وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١')&&html.includes('students-hadith-card" hidden')],
-  ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
+  ['Student list scrolls inside the attendance-style paper and reserves space above the fixed footer',html.includes('Student register viewport-safe layout v67')&&html.includes('body[data-app-theme] #students-screen.active')&&html.includes('display:flex!important;flex-direction:column!important;')&&html.includes('overflow:hidden!important;')&&html.includes('flex:1 1 auto!important;min-height:0!important;')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v62 after the heart and UI updates',sw.includes('al-khatmati-v66')&&!sw.includes('al-khatmati-v65')],
+  ['Offline cache is advanced to al-khatmati-v67 after the student viewport fix',sw.includes('al-khatmati-v67')&&!sw.includes('al-khatmati-v66')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -591,6 +591,21 @@ checks.push(
     html.includes('border:0!important;') &&
     html.includes('box-shadow:none!important;') &&
     html.includes('backdrop-filter:none!important;')]
+);
+checks.push(
+  ['Student page keeps the directory list independently scrollable instead of moving under the fixed footer',
+    html.includes('Student register viewport-safe layout v67') &&
+    html.includes('#students-screen .students-list{') &&
+    html.includes('flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;') &&
+    html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')],
+  ['Student name cells inherit the app font and wrap long names without clipping',
+    html.includes('#students-screen .student-open.student-open-table,') &&
+    html.includes('#students-screen .student-name{font-family:inherit!important}') &&
+    html.includes('overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important;')],
+  ['Student data storage key and heart-count/read state remain unchanged',
+    html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
+    studentRenderSource.includes('check.checked = student.directoryRead === true;')]
 );
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
