@@ -5237,6 +5237,75 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
 html body[data-app-theme] #students-screen.active .students-bottom-nav button.bottom-nav-btn#back-welcome span,
 html body[data-app-theme] #students-screen.active .students-bottom-nav button.bottom-nav-btn#students-settings-button span{color:#FFFFFF!important}
 
+
+/* Kumait student directory v76: match attendance control heights, share search and notes actions, and remove the attendance kicker. */
+html body[data-app-theme] #students-screen.active .students-header-actions{
+  display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+}
+html body[data-app-theme] #students-screen.active .students-quick-actions{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;direction:ltr!important;gap:6px!important;
+  min-width:0!important;height:38px!important;margin:0!important;padding:0!important;
+}
+html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle,
+html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle{
+  box-sizing:border-box!important;position:relative!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;height:30px!important;min-height:30px!important;max-height:30px!important;
+  margin:0!important;padding:2px!important;border:1px solid #08090B!important;border-radius:7px!important;
+  color:#FFFFFF!important;background:#08090B!important;background-color:#08090B!important;background-image:none!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12)!important;font-size:16px!important;font-weight:900!important;line-height:1!important;
+}
+html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle svg{
+  display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:#FFFFFF!important;stroke-width:2.2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle{font-family:inherit!important}
+html body[data-app-theme] #students-screen.active .students-quick-actions button#student-search-toggle:focus-visible,
+html body[data-app-theme] #students-screen.active .students-quick-actions button#students-note-toggle:focus-visible{
+  outline:2px solid #2C4968!important;outline-offset:2px!important;
+}
+html body[data-app-theme] #students-screen.active{
+  --students-attendance-serial-height:36px;
+  --students-attendance-name-height:38px;
+}
+html body[data-app-theme] #students-screen.active .students-list .student-entry{
+  min-height:calc(var(--students-attendance-name-height) + 6px)!important;height:auto!important;padding:3px 3px!important;
+}
+html body[data-app-theme] #students-screen.active button.student-open.student-open-table:not(#enter-button):not(.page-cell){
+  min-height:var(--students-attendance-name-height)!important;height:var(--students-attendance-name-height)!important;max-height:none!important;
+  align-items:center!important;
+}
+html body[data-app-theme] #students-screen.active button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .serial,
+html body[data-app-theme] #students-screen.active .students-list .student-entry > .student-row-check{
+  height:var(--students-attendance-serial-height)!important;min-height:var(--students-attendance-serial-height)!important;max-height:var(--students-attendance-serial-height)!important;
+}
+html body[data-app-theme] #students-screen.active button.student-open.student-open-table:not(#enter-button):not(.page-cell) > .student-name{
+  height:var(--students-attendance-name-height)!important;min-height:var(--students-attendance-name-height)!important;max-height:var(--students-attendance-name-height)!important;
+}
+html body[data-app-theme] #students-screen.active .students-list .student-entry-placeholder{
+  min-height:calc(var(--students-attendance-name-height) + 6px)!important;height:auto!important;padding:3px 3px!important;
+}
+html body[data-app-theme] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder{
+  min-height:var(--students-attendance-name-height)!important;height:var(--students-attendance-name-height)!important;max-height:none!important;
+}
+html body[data-app-theme] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .serial,
+html body[data-app-theme] #students-screen.active .students-list .student-entry-placeholder > .student-row-placeholder-check{
+  height:var(--students-attendance-serial-height)!important;min-height:var(--students-attendance-serial-height)!important;max-height:var(--students-attendance-serial-height)!important;
+}
+html body[data-app-theme] #students-screen.active .students-list .student-entry-placeholder > .student-open-placeholder > .student-name{
+  height:var(--students-attendance-name-height)!important;min-height:var(--students-attendance-name-height)!important;max-height:var(--students-attendance-name-height)!important;
+}
+html body[data-app-theme] #students-screen.active .students-bottom-nav button#back-welcome,
+html body[data-app-theme] #students-screen.active .students-bottom-nav button#students-settings-button{
+  height:33px!important;min-height:33px!important;max-height:33px!important;padding:5px 8px!important;border-radius:8px!important;
+}
+html body[data-app-theme] #students-screen.active .students-bottom-nav{gap:8px!important;padding-top:6px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:520px){
+  html body[data-app-theme] #students-screen.active{
+    --students-attendance-serial-height:34px;
+    --students-attendance-name-height:36px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5291,8 +5360,7 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
         </div>
         <article class="attendance-paper">
           <header class="attendance-paper-heading">
-            <p class="attendance-paper-kicker">دفتر المتابعة اليومي</p>
-            <h2 id="attendance-title">سجّل الحضور اليومي</h2>
+                        <h2 id="attendance-title">سجّل الحضور اليومي</h2>
             <p id="attendance-day-label" class="attendance-day-label"></p>
             <p id="attendance-save-state" class="attendance-save-state" role="status" aria-live="polite">جاهز</p>
           </header>
@@ -5312,7 +5380,10 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
 <div class="students-page-shell">
 <div class="students-header-actions" aria-label="أدوات صفحة الطلاب">
 <div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
+<div class="students-quick-actions" aria-label="البحث والملاحظات">
 <button id="student-search-toggle" class="student-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+<button id="students-note-toggle" class="attendance-search-toggle attendance-note-toggle students-note-toggle" type="button" aria-label="فتح ملاحظات اليوم" aria-expanded="false" aria-controls="attendance-note-overlay" title="ملاحظات">م</button>
+</div>
 </div>
 <main class="panel-card students-screen-content">
 <aside class="students-hadith-card" hidden aria-label="حديث شريف في فضل تعلم القرآن وتعليمه"><p class="students-hadith-quote">قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ: «خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ».</p><p class="students-hadith-source">المصدر: الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧؛ ووسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١.</p></aside>
@@ -5710,10 +5781,20 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
       }
     }
 
-    function openAttendanceNote() {
+    let attendanceNoteTrigger = null;
+
+    function setAttendanceNoteExpanded(expanded) {
+      $('attendance-note-toggle').setAttribute('aria-expanded', String(expanded));
+      const studentToggle = $('students-note-toggle');
+      if (studentToggle) studentToggle.setAttribute('aria-expanded', String(expanded));
+    }
+
+    function openAttendanceNote(trigger) {
       loadAttendanceNote();
-      $('attendance-note-overlay').hidden = false;
-      $('attendance-note-toggle').setAttribute('aria-expanded', 'true');
+      const overlay = $('attendance-note-overlay');
+      overlay.hidden = false;
+      attendanceNoteTrigger = trigger || $('attendance-note-toggle');
+      setAttendanceNoteExpanded(true);
     }
 
     function closeAttendanceNote(save = true) {
@@ -5721,14 +5802,18 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
       if (!overlay || overlay.hidden) return;
       if (save) saveAttendanceNote();
       overlay.hidden = true;
-      $('attendance-note-toggle').setAttribute('aria-expanded', 'false');
+      setAttendanceNoteExpanded(false);
     }
 
     function initializeAttendanceNotes() {
       const toggle = $('attendance-note-toggle');
+      const studentToggle = $('students-note-toggle');
       const overlay = $('attendance-note-overlay');
       const input = $('attendance-note-input');
-      toggle.addEventListener('click', openAttendanceNote);
+      // Keep one shared daily-note dialog available from both the attendance and student screens.
+      document.body.appendChild(overlay);
+      toggle.addEventListener('click', () => openAttendanceNote(toggle));
+      if (studentToggle) studentToggle.addEventListener('click', () => openAttendanceNote(studentToggle));
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
       input.addEventListener('input', saveAttendanceNote);
@@ -5738,7 +5823,8 @@ html body[data-app-theme] #students-screen.active .students-bottom-nav button.bo
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !overlay.hidden) {
           closeAttendanceNote(true);
-          toggle.focus({ preventScroll:true });
+          const returnTarget = attendanceNoteTrigger || toggle;
+          returnTarget.focus({ preventScroll:true });
         }
       });
     }
