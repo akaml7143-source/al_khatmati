@@ -805,10 +805,13 @@ checks.push(
   html.includes('const setExactHeight = (element, height) =>')&&
   html.includes('setExactHeight(serial, serialSize.height)')&&
   !html.includes('setExactBox(serial, serialSize)')],
- ['v83 footer buttons clone attendance background, border and text styling as well as its measured height',
-  html.includes("'background-color', 'background-image', 'background-position'")&&
-  html.includes("'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width'")&&
-  html.includes("'color', 'background-color', 'background-image', 'background-position'")],
+ ['v85 footer frame and footer buttons copy attendance background, border, radius, spacing and text styling as well as measured dimensions',
+  html.includes("copyProperties(attendanceFooterNav, studentFooterNav")&&
+  html.includes("copyProperties(attendanceFooter, button, [")&&
+  html.includes("'background-color','background-image','background-position','background-size','background-repeat'")&&
+  html.includes("'border-top-width','border-right-width','border-bottom-width','border-left-width'")&&
+  html.includes("'border-top-left-radius','border-top-right-radius','border-bottom-left-radius','border-bottom-right-radius'")&&
+  html.includes("'font-size','font-weight','line-height','box-sizing','color'")],
  ['v83 student row spacing follows the real attendance row vertical padding',
   html.includes("copyProperties(attendanceRow, row, ['padding-top','padding-right','padding-bottom','padding-left','box-sizing'])")],
  ['v83 attendance screen is only temporarily activated for measurement and restored before paint',
