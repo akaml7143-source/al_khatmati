@@ -141,7 +141,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v71')&&!sw.includes('al-khatmati-v70')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v72')&&!sw.includes('al-khatmati-v71')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -229,7 +229,7 @@ checks.push(
 checks.push(
  ['The serial and read squares retain the shared navy tile texture',html.includes('#students-screen .serial')&&html.includes('#students-screen .student-row-check')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&sw.includes('./assets/navy-geometric-tile.jpg')],
  ['Student and settings page surfaces remain white, and the home screen is excluded',html.includes('body[data-app-theme="white"] #students-screen > .students-screen-content')&&html.includes('body[data-app-theme="white"] #settings-screen > .settings-screen-card')&&html.includes('background:#ffffff !important;')&&html.includes('The home image')],
- ['Student list uses matching Slate Blue rectangles for sequence and heart totals',html.includes('Kumait student directory refined white-and-slate design v71')&&html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
+ ['Student list uses the #2B4C6F palette for sequence and heart-count cells',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check')&&html.includes('background-color:#2B4C6F!important;')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
  ['Text-entry fields on the student and settings pages use Slate Blue with white text; attendance paper remains white',html.includes('body[data-app-theme="white"] #students-screen input')&&html.includes('body[data-app-theme="white"] #settings-screen input')&&html.includes('body[data-app-theme="white"] .attendance-paper')&&html.includes('background-color:#2A3E56 !important;')],
  ['Android installed label is الختمة الفردية and release filename is Al-Khatmati.apk',iconScript.includes('app_name.text = "الختمة الفردية"')&&workflowSource.includes('Al-Khatmati.apk')],
  ['PWA name and theme match الختمة الفردية on a white canvas',manifestForTests.name==='الختمة الفردية'&&manifestForTests.short_name==='الختمة الفردية'&&manifestForTests.background_color==='#ffffff'&&manifestForTests.theme_color==='#ffffff'],
@@ -258,15 +258,15 @@ checks.push(
 checks.push(
   ['Student directory uses the white sheet with the double blue-grey frame',html.includes('#students-screen .students-screen-content')&&html.includes('border:4px double #879BB1!important;')&&html.includes('background:#fff!important;')],
   ['Student rows and settings cards are white with black text like the attendance page',html.includes('body[data-app-theme="white"] #students-screen .student-entry')&&html.includes('body[data-app-theme="white"] #settings-screen .settings-section')&&html.includes('color:#08090b !important;')&&html.includes('background:#ffffff !important;')],
-  ['Student table retains RTL sequence, triple-name and green read heading with equal rectangular number fields',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('Kumait student directory refined white-and-slate design v71')&&html.includes('color:#198b43!important;')],
-  ['Student sequence and heart-count rectangles share the same Slate Blue fill and ornament',html.includes('Kumait student directory refined white-and-slate design v71')&&html.includes('body[data-app-theme="white"] #students-screen .serial,\nbody[data-app-theme="white"] #students-screen .student-row-check')&&html.includes('background-color:#2A3E56!important;')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&html.includes('border-radius:7px!important;')],
+  ['Student table retains RTL sequence, triple-name and green read heading with equal rectangular number fields',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('color:#1B6E3E!important;')],
+  ['Student serial and heart-count cells use flat #2B4C6F, white digits and matching 8px corners',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('background:#2B4C6F!important;background-color:#2B4C6F!important;background-image:none!important;')&&html.includes('color:#FFFFFF!important;')&&html.includes('border:1px solid #2B4C6F!important;border-radius:8px!important;')],
   ['Student page controls preserve white labels on Slate Blue buttons',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
   ['Student and settings fields match attendance white fields with dark text and blue-grey borders',html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
   ['The hadith and its sources remain stored but hidden from the reference page layout',html.includes('قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ')&&html.includes('خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ')&&html.includes('الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧')&&html.includes('وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١')&&html.includes('students-hadith-card" hidden')],
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v69 after the student directory layout update',sw.includes('al-khatmati-v71')&&!sw.includes('al-khatmati-v70')],
+  ['Offline cache is advanced to al-khatmati-v69 after the student directory layout update',sw.includes('al-khatmati-v72')&&!sw.includes('al-khatmati-v71')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -276,7 +276,7 @@ checks.push(
   ['Student page uses attendance-style white paper with a double blue-grey frame',html.includes('Attendance-matched student directory v43')&&html.includes('border:4px double #879BB1 !important;')],
   ['Student list uses ruled white rows with separate serial, name and read-checkbox columns',html.includes('#students-screen .students-list .student-entry')&&html.includes('border-bottom:1px solid #d9dfe5!important;')&&html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;')],
   ['Student plus, search and bottom navigation keep the Slate Blue palette',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .student-search-toggle')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
-  ['Sequence and heart count use equal Slate Blue 54–60px by 38px rectangles; التسلسل stays on one line',html.includes('Kumait student directory refined white-and-slate design v71')&&html.includes('--students-cell-width:clamp(54px,14.5vw,60px)!important;')&&html.includes('--students-cell-height:38px!important;')&&html.includes('width:var(--students-cell-width)!important;min-width:var(--students-cell-width)!important;max-width:var(--students-cell-width)!important;')&&html.includes('height:var(--students-cell-height)!important;min-height:var(--students-cell-height)!important;max-height:var(--students-cell-height)!important;')&&html.includes('white-space:nowrap!important;overflow:visible!important;')&&html.includes('background-color:#2A3E56!important;')],
+  ['Student table follows 20/60/20 RTL proportions, 9px column gap, 7px row gap and 48px minimum rows',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)!important;')&&html.includes('column-gap:9px!important;row-gap:7px!important;')&&html.includes('min-height:48px!important;')&&html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')&&html.includes('background:#2B4C6F!important;')],
 );
 checks.push(
   ['Final student CSS explicitly outranks the legacy global button selector',html.includes('Final CSS specificity guard v44')&&html.includes('#students-screen button:not(#enter-button):not(.student-open-table):not(.page-cell)')&&html.includes('.student-open.student-open-table:not(#enter-button):not(.page-cell)')],
@@ -295,7 +295,7 @@ checks.push(
   ['Student name column is explicitly labelled الاسم الثلاثي',
     studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')],
   ['Arabic sequence and heart totals render inside matching Slate Blue rectangles with white digits',
-    html.includes('Kumait student directory refined white-and-slate design v71') &&
+    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
     studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
     html.includes('color:#ffffff!important;font-size:clamp(13px,3.2vw,16px)!important;')],
@@ -594,7 +594,7 @@ checks.push(
 );
 checks.push(
   ['Student register has a bounded paper frame above the footer, with vertical scrolling inside the names area',
-    html.includes('Kumait student directory refined white-and-slate design v71') &&
+    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
     html.includes('body[data-app-theme="white"] #students-screen.active{') &&
     html.includes('display:flex!important;flex-direction:column!important;') &&
     html.includes('body[data-app-theme="white"] #students-screen .students-list{') &&
@@ -612,7 +612,7 @@ checks.push(
 
 checks.push(
   ['Heart-count rectangles match the serial Slate Blue and contain digits only',
-    html.includes('Kumait student directory refined white-and-slate design v71') &&
+    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
     html.includes('body[data-app-theme="white"] #students-screen .student-row-check::before{') &&
     html.includes('content:attr(data-heart-count)!important;') &&
     html.includes('color:#ffffff!important;font-size:clamp(13px,3.2vw,16px)!important;') &&
@@ -623,8 +623,8 @@ checks.push(
 );
 
 checks.push(
-  ['Kumait directory design v71 places the three column areas in 25/50/25 proportions with icons',
-    html.includes('Kumait student directory refined white-and-slate design v71') &&
+  ['Kumait directory design v72 uses 20/60/20 RTL columns and 13px black column headings',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)!important;')&&studentHeaderMarkup.includes('student-ranking-check')&&studentHeaderMarkup.includes('التسلسل')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentHeaderMarkup.includes('قرأ')&&html.includes('font-size:13px!important;font-weight:700!important;')&&html.includes('color:#000000!important;')],
+    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
     html.includes('grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;') &&
     studentHeaderMarkup.includes('class="students-heading-icon"') &&
     studentHeaderMarkup.includes('student-ranking-check') &&
@@ -635,18 +635,18 @@ checks.push(
     html.includes('height:var(--students-row-height)!important;min-height:var(--students-row-height)!important;max-height:var(--students-row-height)!important;') &&
     html.includes('background-color:#2A3E56!important;')],
   ['The student directory frame is white with a double blue-grey border and a small gap after the top controls',
-    html.includes('border:4px double #91a1b0!important;') &&
+    html.includes('border:3px double #B0BCC8!important;') &&
     html.includes('width:min(calc(100% - 20px),900px)!important;') &&
     html.includes('gap:5px!important;padding:0!important;overflow:hidden!important;')],
   ['The student header buttons are charcoal and have matching square dimensions',
-    html.includes('background:#171a1d!important;background-color:#171a1d!important;background-image:none!important;') &&
+    html.includes('background:#0E1114!important;background-color:#0E1114!important;background-image:none!important;') &&
     html.includes('width:42px!important;min-width:42px!important;max-width:42px!important;') &&
     html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')],
   ['The list alone scrolls inside the fixed white frame and the footer stays pale and fixed',
     html.includes('body[data-app-theme="white"] #students-screen .students-list{') &&
     html.includes('overflow-y:auto!important;overflow-x:hidden!important;') &&
     html.includes('body[data-app-theme="white"] #students-screen nav.students-bottom-nav{') &&
-    html.includes('background:#f2f4f6!important;background-color:#f2f4f6!important;') &&
+    html.includes('background:#E6EAF0!important;background-color:#E6EAF0!important;') &&
     html.includes('background:#e9edf0!important;background-color:#e9edf0!important;')],
   ['The new visual layer retains the existing two working footer destinations and data storage',
     studentsBottomNavMarkup.includes('id="back-welcome"') &&
@@ -654,6 +654,20 @@ checks.push(
     html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
     studentRenderSource.includes('student.directoryRead = check.checked') &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')]
+);
+
+
+checks.push(
+  ['v72 frame uses white, #B0BCC8 double border, 12px side margin and 18px top gap',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('background:#FFFFFF!important;')&&html.includes('border:3px double #B0BCC8!important;')&&html.includes('width:min(calc(100% - 24px),900px)!important;')&&html.includes('margin:18px auto 0!important;')&&html.includes('padding:12px 10px 0!important;')],
+  ['v72 top controls use matching 42px #0E1114 squares with 8px corners',html.includes('background:#0E1114!important;background-color:#0E1114!important;background-image:none!important;')&&html.includes('width:42px!important;min-width:42px!important;max-width:42px!important;')&&html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')&&html.includes('border:1px solid #0E1114!important;border-radius:8px!important;')],
+  ['v72 headings are black 13px bold, with an optional green read check',html.includes('font-size:13px!important;font-weight:700!important;')&&html.includes('color:#1B6E3E!important;')&&html.includes('color:#000000!important;')],
+  ['v72 columns use 20/60/20 RTL tracks, 9px horizontal gaps and 7px row gaps',html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)!important;')&&html.includes('column-gap:9px!important;row-gap:7px!important;')&&html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr)!important;')],
+  ['v72 sequence and heart-count cells are 42px #2B4C6F with 14px white centred digits and 8px corners',html.includes('border:1px solid #2B4C6F!important;border-radius:8px!important;')&&html.includes('background:#2B4C6F!important;background-color:#2B4C6F!important;background-image:none!important;')&&html.includes('font-size:14px!important;font-weight:700!important;line-height:1!important;text-align:center!important;')&&html.includes('place-items:center!important;')],
+  ['v72 name cells use 14px black text, #B0BCC8 border and wrap unbroken names',html.includes('border:1px solid #B0BCC8!important;border-radius:8px!important;')&&html.includes('font-size:14px!important;font-weight:400!important;')&&html.includes('overflow-wrap:anywhere!important;word-break:break-word!important;')],
+  ['v72 typography sets title 18px, institute subtitle 16px and description 13px #555555',html.includes('font-size:18px!important;font-weight:700!important;')&&html.includes('font-size:16px!important;font-weight:700!important;')&&html.includes('font-size:13px!important;font-weight:400!important;line-height:1.5!important;')&&html.includes('color:#555555!important;')],
+  ['v72 list keeps 18px after the last row, rows at least 48px high and row gap 7px',html.includes('padding:0 0 18px!important;')&&html.includes('min-height:48px!important;')&&html.includes('row-gap:7px!important;')],
+  ['v72 footer buttons are equal-width #111418 with white text, 10px gap and 14px bottom clearance',html.includes('gap:10px!important;margin:0 auto!important;padding:8px 12px calc(14px + env(safe-area-inset-bottom,0px))!important;')&&html.includes('background:#111418!important;background-color:#111418!important;background-image:none!important;')&&html.includes('color:#FFFFFF!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
+  ['v72 preserves both footer destinations, student data key and independent read-state persistence',studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
