@@ -141,7 +141,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v62')&&!sw.includes('al-khatmati-v61')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v63')&&!sw.includes('al-khatmati-v62')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -266,7 +266,7 @@ checks.push(
   ['Student list uses full page scrolling and aligned full-width sequence/name/read columns',html.includes('max-height:none !important;')&&html.includes('overflow:visible !important;')&&html.includes('grid-template-columns:clamp(58px,16vw,82px) minmax(0,1fr) clamp(66px,18vw,88px) !important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v62 after the heart and UI updates',sw.includes('al-khatmati-v62')&&!sw.includes('al-khatmati-v61')],
+  ['Offline cache is advanced to al-khatmati-v62 after the heart and UI updates',sw.includes('al-khatmati-v63')&&!sw.includes('al-khatmati-v62')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -518,6 +518,21 @@ checks.push(
     html.includes('.page-cell.completed .heart-shape{display:none!important}') &&
     html.includes('.page-cell.completed .page-status-emoji{display:grid!important}') &&
     html.includes('.page-cell.completed .page-number{z-index:2;color:#ffffff!important;')],
+  ['Completed hearts keep pulsing continuously after the one-time tap animation ends',
+    html.includes('.page-cell.completed .page-status-emoji{') &&
+    html.includes('animation:completed-heart-beat 1.25s ease-in-out infinite!important;') &&
+    html.includes('@keyframes completed-heart-beat')],
+  ['Tapping an already completed heart never restores its empty state or removes its saved page',
+    html.includes('if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;') &&
+    html.includes('if (next.has(page)) {') &&
+    html.includes('next.add(page);') &&
+    !html.includes('if (next.has(page)) next.delete(page); else next.add(page);')],
+  ['The read squares display each student’s completed-heart total while retaining the independent read checkbox',
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
+    studentRenderSource.includes("check.type = 'checkbox';") &&
+    studentRenderSource.includes('student.directoryRead = check.checked') &&
+    html.includes('content:attr(data-heart-count)!important;') &&
+    html.includes('student-row-check:checked::after')],
   ['Tapping a page heart pulses it before PIN or completion handling',
     html.includes('function pulsePageCell(page) {') &&
     html.includes("cell.classList.add('heart-pulse')") &&
