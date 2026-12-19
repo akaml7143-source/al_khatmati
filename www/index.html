@@ -4040,8 +4040,6 @@
     #students-screen .student-open.student-open-table{height:auto!important;align-self:stretch!important;align-items:stretch!important}
     #students-screen .student-name{height:auto!important;min-height:var(--students-cell-size)!important;max-height:none!important;align-self:stretch!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.35!important;padding-top:8px!important;padding-bottom:8px!important}
     #students-screen .student-row-check{align-self:center!important}
-    .home-settings-button{position:absolute!important;z-index:8!important;top:calc(env(safe-area-inset-top,0px) + 13px)!important;right:14px!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #879BB1!important;border-radius:11px!important;color:#fff!important;background-color:#2A3E56!important;background-image:linear-gradient(rgba(42,62,86,.08),rgba(42,62,86,.08)),url('assets/navy-geometric-tile.jpg')!important;background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;box-shadow:0 3px 10px rgba(0,0,0,.28)!important}
-    .home-settings-button svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 @media(max-width:420px){#students-screen .students-screen-content{width:calc(100% - 18px)!important;padding:16px 9px 24px!important}#students-screen .student-list-table-heading,#students-screen .students-list .student-entry{column-gap:6px!important}#students-screen .student-open.student-open-table{gap:6px!important}#students-screen .students-add-btn,#students-screen .student-search-toggle{width:52px!important;min-width:52px!important;height:48px!important;min-height:48px!important}#students-screen .students-header-actions{min-height:50px!important}#students-screen .students-bottom-nav .bottom-nav-btn{min-height:48px!important}}
 
 
@@ -4087,7 +4085,7 @@ body[data-app-theme="white"] #students-screen .students-bottom-nav .bottom-nav-b
 body[data-app-theme="white"] #students-screen button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),
 body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell),
 body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell),
-body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-current-tab:not(#enter-button):not(.student-open-table):not(.page-cell){
+body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button:not(#enter-button):not(.student-open-table):not(.page-cell){
   color:#ffffff!important;background:#2A3E56!important;background-color:#2A3E56!important;
   background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;
   background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;
@@ -4113,41 +4111,34 @@ body[data-app-theme="white"] #students-screen button.student-open.student-open-t
   padding:8px 12px!important;line-height:1.35!important;text-align:right!important;
 }
 
-/* Final control alignment v58: match the 40x36 attendance toolbar control dimensions. */
-body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student,
-body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle{
-  width:40px!important;min-width:40px!important;max-width:40px!important;
-  height:36px!important;min-height:36px!important;max-height:36px!important;
-  flex:0 0 40px!important;flex-basis:40px!important;padding:0!important;
-  border-radius:7px!important;display:grid!important;place-items:center!important;
+
+/* Final control sizing v59: match the daily attendance controls; preserve original home swipe design. */
+#students-screen .students-header-actions #show-add-student,
+#students-screen .students-header-actions #student-search-toggle{
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  flex:0 0 34px!important;flex-basis:34px!important;padding:0!important;
+  border-radius:6px!important;display:grid!important;place-items:center!important;
 }
-body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student span{
-  font-size:27px!important;line-height:1!important;font-weight:600!important;
+#students-screen #show-add-student::before{content:none!important;display:none!important}
+#students-screen .students-header-actions #show-add-student span{
+  display:block!important;margin:0!important;font-size:21px!important;line-height:1!important;font-weight:600!important;
 }
-body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle svg{
-  width:20px!important;height:20px!important;
+#students-screen .students-header-actions #student-search-toggle svg{width:17px!important;height:17px!important}
+#students-screen .student-list-table-heading .student-list-read-heading > span:first-child{color:#08090b!important;text-shadow:none!important}
+#students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{color:#198b43!important;text-shadow:none!important}
+/* Match attendance footer controls: 33px high, compact labels and icons. */
+#students-screen .students-bottom-nav .bottom-nav-btn{
+  min-height:33px!important;height:33px!important;max-height:33px!important;
+  padding:5px 8px!important;gap:6px!important;border-radius:7px!important;font-size:13px!important;line-height:1.2!important;
 }
-body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{
-  color:#08090b!important;text-shadow:none!important;
-}
-body[data-app-theme="white"] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{
-  color:#198b43!important;text-shadow:none!important;
-}
-.welcome-screen .home-settings-button{
-  width:40px!important;min-width:40px!important;max-width:40px!important;
-  height:36px!important;min-height:36px!important;max-height:36px!important;
-  padding:0!important;display:grid!important;place-items:center!important;
-  border-radius:7px!important;
-}
-.welcome-screen .home-settings-button svg{
-  width:20px!important;height:20px!important;
-}
-.welcome-screen .home-settings-button::before{content:none!important;display:none!important;}
-.welcome-screen #enter-button.swipe-thumb{
-  width:40px!important;min-width:40px!important;max-width:40px!important;
-  height:36px!important;min-height:36px!important;max-height:36px!important;
-  top:50%!important;margin-top:-18px!important;border-radius:50%!important;
-  display:grid!important;place-items:center!important;padding:0!important;
+#students-screen .students-bottom-nav .bottom-nav-btn svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+#students-screen .students-bottom-nav button#back-welcome,
+#students-screen .students-bottom-nav button#students-settings-button{
+  color:#fff!important;background-color:#2A3E56!important;
+  background-image:linear-gradient(rgba(42,62,86,.06),rgba(42,62,86,.06)),url('assets/navy-geometric-tile.jpg')!important;
+  background-size:auto,96px 96px!important;background-repeat:no-repeat,repeat!important;
+  border:1px solid #879BB1!important;text-shadow:none!important;
 }
 </style>
 </head>
@@ -4155,9 +4146,6 @@ body[data-app-theme="white"] #students-screen .student-list-table-heading .stude
   <main class="app-shell">
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
-        <button id="home-settings-button" class="home-settings-button" type="button" data-open-settings aria-label="إعدادات التطبيق" title="إعدادات التطبيق">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"></path><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.4l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.4l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7.2 7.2 0 0 1 0 1.8Z"></path></svg>
-        </button>
         <img class="welcome-hero-image" src="assets/Kh.png" alt="الصفحة الرئيسية للختمة القرآنية">
         <div class="home-action-space">
           <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
@@ -4251,7 +4239,7 @@ body[data-app-theme="white"] #students-screen .student-list-table-heading .stude
 </main></div>
 <nav class="bottom-nav students-bottom-nav" aria-label="التنقل">
 <button id="back-welcome" class="bottom-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"></path><path d="M5 9v12h14V9"></path></svg><span>الرئيسية</span></button>
-<button id="students-current-tab" class="bottom-nav-btn" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h7M9 13h7M9 17h7"></path></svg><span>أسماء الطلاب</span></button>
+<button id="students-settings-button" class="bottom-nav-btn settings" type="button" data-open-settings aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"></path><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.4l-.3-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.2-2.1 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.4.5a7.8 7.8 0 0 1 1.5-.9l.3-1.5h2.4l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.2 2.1-1.1.9a7.2 7.2 0 0 1 0 1.8Z"></path></svg><span>الإعدادات</span></button>
 </nav></section>
 
     <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
@@ -6143,7 +6131,6 @@ body[data-app-theme="white"] #students-screen .student-list-table-heading .stude
     });
 
     $('back-welcome').addEventListener('click', () => { resetRegistrationForm(); showScreen('welcome-screen'); });
-    $('students-current-tab').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('back-students').addEventListener('click', () => {
