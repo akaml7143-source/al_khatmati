@@ -84,10 +84,10 @@ jobs:
             exit 1
           fi
           echo "ANDROID_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
-      - name: Prefer Google-hosted Maven Central mirror
-        run: python scripts/configure-gradle-mirror.py
       - name: Sync offline web app
         run: npx cap sync android
+      - name: Prefer Google-hosted Maven Central mirror after Capacitor sync
+        run: python scripts/configure-gradle-mirror.py
       - name: Apply supplied Qu.png directly to Android manifest and launcher resources
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission

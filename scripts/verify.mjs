@@ -823,5 +823,14 @@ checks.push(
   sw.includes('al-khatmati-v84')&&!sw.includes('al-khatmati-v83')]
 );
 
+
+checks.push(
+ ['Gradle mirror is applied after Capacitor sync so generated Android plugin repositories cannot overwrite the mirror',
+  workflow.indexOf('name: Sync offline web app') >= 0 &&
+  workflow.indexOf('name: Prefer Google-hosted Maven Central mirror after Capacitor sync') > workflow.indexOf('name: Sync offline web app') &&
+  workflow.indexOf('run: npx cap sync android') < workflow.indexOf('run: python scripts/configure-gradle-mirror.py') &&
+  workflow.includes('maven-central.storage-download.googleapis.com/maven2/')]
+);
+
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
