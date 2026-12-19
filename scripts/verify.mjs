@@ -800,7 +800,7 @@ checks.push(
   html.includes('setExactBox(studentSearch, searchSize)')&&
   html.includes('setImportant(row, \'min-height\', rowSize.height + \'px\')')&&
   html.includes('setExactHeight(serial, serialSize.height)')&&!html.includes('setExactBox(serial, serialSize)')&&html.includes('setExactBox(name, { width: 0, height: nameSize.height })')&&
-  html.includes('setExactBox(heartCount, { width: 0, height: serialSize.height })')],
+  html.includes('setExactHeight(heartCount, serialSize.height)')],
  ['v83 serial and heart cells copy attendance height only while retaining student-table column widths',
   html.includes('const setExactHeight = (element, height) =>')&&
   html.includes('setExactHeight(serial, serialSize.height)')&&
@@ -810,7 +810,7 @@ checks.push(
   html.includes("'border-top-width', 'border-right-width', 'border-bottom-width', 'border-left-width'")&&
   html.includes("'color', 'background-color', 'background-image', 'background-position'")],
  ['v83 student row spacing follows the real attendance row vertical padding',
-  html.includes("copyProperties(attendanceRow, row, ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'box-sizing'])")],
+  html.includes("copyProperties(attendanceRow, row, ['padding-top','padding-right','padding-bottom','padding-left','box-sizing'])")],
  ['v83 attendance screen is only temporarily activated for measurement and restored before paint',
   html.includes("const attendanceWasActive = attendanceScreen.classList.contains('active')")&&
   html.includes("if (!attendanceWasActive) attendanceScreen.classList.add('active')")&&
