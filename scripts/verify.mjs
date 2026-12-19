@@ -423,8 +423,10 @@ checks.push(
     html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;') &&
     html.includes('.attendance-search-toggle')],
   ['Welcome settings button and swipe-entry thumb match the same 40 by 36 pixel control size',
-    html.includes('body[data-app-theme="white"] .welcome-screen .home-settings-button{') &&
-    html.includes('body[data-app-theme="white"] .welcome-screen #enter-button.swipe-thumb{') &&
+    html.includes('.welcome-screen .home-settings-button{') &&
+    html.includes('.welcome-screen #enter-button.swipe-thumb{') &&
+    html.includes('width:40px!important;min-width:40px!important;max-width:40px!important;') &&
+    html.includes('height:36px!important;min-height:36px!important;max-height:36px!important;') &&
     html.includes('margin-top:-18px!important;')],
   ['Home entry slider navigates to attendance by pointer swipe and keyboard activation',
     html.includes("swipeHandle.addEventListener('pointerdown'") &&
