@@ -145,15 +145,15 @@ for path in sorted(text_sources):
         source_text = path.read_text(encoding="utf-8", errors="strict")
     except UnicodeDecodeError as error:
         raise SystemExit(f"Invalid UTF-8 text source: {path.relative_to(ROOT)}: {error}")
-    if "\\ufffd" in source_text:
+    if "\ufffd" in source_text:
         raise SystemExit(f"Replacement character found in {path.relative_to(ROOT)}")
-    if re.search(r"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]", source_text):
+    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", source_text):
         raise SystemExit(f"Hidden control character found in {path.relative_to(ROOT)}")
-    if re.search(r"(?:Ã[\\x80-\\xbf]|Â[\\x80-\\xbf]|â€[™“”‘—–]|ï»¿|ðŸ)", source_text):
+    if re.search(r"(?:Ã[\x80-\xbf]|Â[\x80-\xbf]|â€[™“”‘—–]|ï»¿|ðŸ)", source_text):
         raise SystemExit(f"Likely UTF-8 mojibake found in {path.relative_to(ROOT)}")
 
 # Static HTML IDs must be unique; duplicates break labels, navigation and scripts unpredictably.
-html_ids = re.findall(r'\\bid=["\\\']([^"\\\']+)["\\\']', html, re.I)
+html_ids = re.findall(r'\bid="([^"]+)"', html, re.I)
 duplicate_ids = sorted({item for item in html_ids if html_ids.count(item) > 1})
 if duplicate_ids:
     raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicate_ids))
