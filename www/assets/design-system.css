@@ -527,12 +527,11 @@ html body[data-app-theme="white"] #attendance-note-overlay button {
   border-radius: 7px !important;
 }
 html body[data-app-theme="white"] #pin-modal .pin-error,
-html body[data-app-theme="white"] #edit-name-modal .error,
-html body[data-app-theme="white"] .form-error {
+html body[data-app-theme="white"] #edit-name-modal .error {
   color: var(--brand-danger) !important;
 }
 
-/* Date-picker is neutral white; selected day is navy. */
+/* Date-picker uses neutral white; the selected day uses the primary brand color. */
 html body[data-app-theme="white"] #students-screen .date-picker-days button:not(.selected) {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
@@ -716,7 +715,6 @@ html body[data-app-theme="white"] #students-screen .student-open.student-open-ta
 html body[data-app-theme="white"] #certificate-screen .student-meta,html body[data-app-theme="white"] #students-screen .student-meta {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border:1px solid var(--brand-border)!important;box-shadow:0 3px 12px rgba(32,45,50,.06)!important;}
 html body[data-app-theme="white"] #attendance-screen .attendance-note-diamond {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .error,
-html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .form-error,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .pin-error {color:var(--brand-danger)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) a {color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) :focus-visible {outline:2px solid var(--brand-secondary)!important;outline-offset:2px!important;}

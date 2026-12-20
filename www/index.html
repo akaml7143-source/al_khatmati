@@ -236,9 +236,6 @@
     }
     .panel-actions { display:flex; align-items:center; gap:7px; flex-shrink:0; }
     .settings-btn { padding:9px 12px; border:1px solid rgba(6,78,59,.22); border-radius:12px; background:#eef6ef; color:var(--emerald-dark); font-weight:800; cursor:pointer; white-space:nowrap; }
-    .settings-modal { position:fixed; inset:0; z-index:900; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(15,23,42,.48); }
-    .settings-modal.show { display:flex; }
-    .settings-card { width:min(100%,520px); max-height:min(90dvh,760px); overflow:auto; padding:20px; border-radius:22px; border:1px solid rgba(202,138,4,.4); background:#fffdf8; color:#20231f; box-shadow:0 20px 55px rgba(0,0,0,.2); }
     .settings-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
     .settings-heading h3 { margin:0; color:var(--emerald-dark); font-size:21px; }
     .settings-close { width:36px; height:36px; border:1px solid #ddd2bd; border-radius:11px; background:#f5efe3; color:#333; font-size:22px; cursor:pointer; }
@@ -251,7 +248,7 @@
     .settings-status { margin:8px 0 0 !important; color:#9a5b10 !important; font-weight:800; }
     .settings-status.unlocked { color:#047857 !important; }
     body.dark-mode { color:#edf2ee; background-color:#151c19; background-image:radial-gradient(circle at 12% 10%,rgba(5,150,105,.12),transparent 42%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px); }
-    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-card, body.dark-mode .settings-section, body.dark-mode .settings-menu-card, body.dark-mode .edit-name-card, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
+    body.dark-mode .panel-card, body.dark-mode .form-card, body.dark-mode .student-entry, body.dark-mode .student-open, body.dark-mode .empty-state, body.dark-mode .settings-section, body.dark-mode .settings-menu-card, body.dark-mode .edit-name-card, body.dark-mode .pin-card { background:#202a25; color:#edf2ee; border-color:#42574b; }
     body.dark-mode .student-meta { background:linear-gradient(135deg,#263a30,#1b2b23 50%,#263a30); color:#f6e5b5; border-color:#b58a37; }
     body.dark-mode .student-meta::before, body.dark-mode .student-meta::after { background:#263a30; color:#e0bd73; }
     body.dark-mode .panel-heading h2, body.dark-mode .form-card label, body.dark-mode .list-toolbar strong, body.dark-mode .settings-heading h3, body.dark-mode .settings-section h4 { color:#c8ead5; }
@@ -293,7 +290,6 @@
       .bottom-nav { position:fixed; bottom:0; margin:0 auto; }
       .students-screen-content { padding-bottom:94px; }
       .certificate-scroll { padding-bottom:94px; }
-      .settings-card { max-height:calc(100dvh - 24px); padding:16px; }
       .settings-screen-card { padding:16px; }
       .student-meta { padding:12px 10px; }
     }
@@ -398,7 +394,6 @@
     body[data-app-theme] .swipe-thumb { color: var(--ui-accent-strong); }
     body[data-app-theme] .panel-card,
     body[data-app-theme] .welcome-card,
-    body[data-app-theme] .settings-card,
     body[data-app-theme] .settings-section,
     body[data-app-theme] .form-card,
     body[data-app-theme] .empty-state,
@@ -5509,10 +5504,6 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 
     function normalizeDateInput(value) {
       return window.KhatmaDateUtils ? window.KhatmaDateUtils.normalize(value) : null;
-    }
-
-    function validIsoDate(value) {
-      return normalizeDateInput(value) !== null;
     }
 
     function normalizeStudent(item) {

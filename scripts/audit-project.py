@@ -125,3 +125,45 @@ if manifest.get("name") != "الختمة الفردية" or manifest.get("backgr
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student data storage key changed.")
 print(f"PASS local references, CSS integrity, and {len(palette)} palette tokens; package={package.get('name')}")
+
+
+# Scan every tracked text source for broken UTF-8, replacement glyphs, mojibake and hidden control bytes.
+TEXT_SUFFIXES = {".html", ".css", ".js", ".mjs", ".py", ".md", ".json", ".yml", ".yaml", ".webmanifest"}
+TEXT_ROOTS = (ROOT / "scripts", WWW)
+text_sources = [ROOT / "README.md", ROOT / "package.json", ROOT / "capacitor.config.json",
+                ROOT / ".github" / "workflows" / "build-apk.yml"]
+for base in TEXT_ROOTS:
+    if base.exists():
+        text_sources.extend(path for path in base.rglob("*")
+                            if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES)
+seen_sources = set()
+for path in sorted(text_sources):
+    if path in seen_sources or not path.is_file():
+        continue
+    seen_sources.add(path)
+    try:
+        source_text = path.read_text(encoding="utf-8", errors="strict")
+    except UnicodeDecodeError as error:
+        raise SystemExit(f"Invalid UTF-8 text source: {path.relative_to(ROOT)}: {error}")
+    if "\\ufffd" in source_text:
+        raise SystemExit(f"Replacement character found in {path.relative_to(ROOT)}")
+    if re.search(r"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]", source_text):
+        raise SystemExit(f"Hidden control character found in {path.relative_to(ROOT)}")
+    if re.search(r"(?:Ã[\\x80-\\xbf]|Â[\\x80-\\xbf]|â€[™“”‘—–]|ï»¿|ðŸ)", source_text):
+        raise SystemExit(f"Likely UTF-8 mojibake found in {path.relative_to(ROOT)}")
+
+# Static HTML IDs must be unique; duplicates break labels, navigation and scripts unpredictably.
+html_ids = re.findall(r'\\bid=["\\\']([^"\\\']+)["\\\']', html, re.I)
+duplicate_ids = sorted({item for item in html_ids if html_ids.count(item) > 1})
+if duplicate_ids:
+    raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicate_ids))
+
+# Retired code and styles must not be reintroduced accidentally.
+if "function validIsoDate(" in html:
+    raise SystemExit("Unused validIsoDate helper was reintroduced.")
+if any(token in html for token in ("settings-modal", "settings-card")):
+    raise SystemExit("Retired modal-based settings styles were reintroduced.")
+if ".form-error" in css:
+    raise SystemExit("Unused generic .form-error selector was reintroduced.")
+
+print(f"PASS UTF-8, damaged-character, duplicate-ID and retired-selector checks across {len(seen_sources)} text sources")

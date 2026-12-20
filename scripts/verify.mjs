@@ -990,6 +990,14 @@ checks.push(
     designCss.includes('color:#5D696D!important;')]
 );
 
+checks.push(
+  ['Unused legacy settings modal, obsolete generic form-error styles and uncalled date helper are removed',
+    !html.includes('function validIsoDate(') &&
+    !html.includes('settings-modal') &&
+    !html.includes('settings-card') &&
+    !designCss.includes('.form-error')]
+);
+
 const legacyVisualTerms = ["petrol ornament texture","Navy geometric tile","legacy patterned controls","legacy geometric asset","serial and read squares retain","Slate Blue","blue-grey","#2B4C6F","#2A3E56","#879BB1","#8799AA","black background","black text","black accent","black attendance-style","white labels on the black","white rows and only the sequence badge","white sheet with the double","white paper with a double","student list uses the #2B4C6F","Student form and bottom navigation actions preserve","Student and settings inputs use attendance-style","Settings checkboxes and radio controls use the attendance black","Attendance page button palette is consistently applied","Student directory uses the white sheet","Student serial and heart-count cells use flat","Student page controls preserve white labels","Student and settings fields match attendance white fields","Student plus, search and bottom navigation keep","Student table follows 20/60/20 RTL proportions","Student register controls keep Slate Blue","Student page uses attendance-style white paper","central palette does not select the home screen","official eight-colour","complete eight-colour","Primary, secondary and destructive actions"];
 for (let i=checks.length-1;i>=0;i-=1) {
   if (legacyVisualTerms.some(term=>checks[i][0].toLowerCase().includes(term.toLowerCase()))) checks.splice(i,1);
