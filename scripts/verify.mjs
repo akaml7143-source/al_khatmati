@@ -114,7 +114,7 @@ const checks = [
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
- ['The official petrol/sand palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=95"')&&designCss.includes('--brand-primary: #245B62;')&&designCss.includes('--brand-page: #F3F2EC;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
+ ['The official petrol/sand palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=96"')&&designCss.includes('--brand-primary: #245B62;')&&designCss.includes('--brand-page: #F3F2EC;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
  ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
@@ -192,14 +192,21 @@ const checks = [
  ['Buttons on inner pages are smaller while the home swipe slider is excluded',html.includes('.screen:not(.welcome-screen) button:not(#enter-button)')&&html.includes('min-height:30px !important;')&&html.includes('.screen:not(.welcome-screen) .bottom-nav-btn')&&html.includes('min-height:33px !important;')&&html.includes('.screen:not(.welcome-screen) .attendance-search-toggle')&&html.includes('height:30px !important;')&&html.includes('.swipe-control')],
  ['White is the single persisted app theme, with the welcome screen kept separate',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("meta.setAttribute('content', '#ffffff')")&&html.includes('body[data-app-theme="white"] {')&&html.includes('body[data-app-theme="white"] .welcome-screen')===false&&!html.includes("document.body.dataset.appTheme = 'black'")],
  ['App pages, cards and navigation have white surfaces with black text and controls',html.includes('body[data-app-theme="white"] .panel-card')&&html.includes('body[data-app-theme="white"] .bottom-nav {')&&html.includes('body[data-app-theme="white"] .attendance-paper')&&html.includes('body[data-app-theme="white"] .attendance-note-diamond')&&html.includes('body[data-app-theme="white"] .settings-statistics-card')&&html.includes('background:#ffffff !important;')&&html.includes('background:#08090b !important;')],
- ['Inner-page controls use the official geometry tokens while the welcome swipe and Quran page hearts remain outside the shared stylesheet',designCss.includes('--brand-control-height: 42px;')&&designCss.includes('--brand-footer-height: 48px;')&&designCss.includes('#attendance-screen button:not(.student-open-table):not(.page-cell)')&&designCss.includes('#students-screen button:not(.student-open-table):not(.page-cell)')&&!designCss.includes('.page-cell.active')&&!designCss.includes('.heart-shape')&&!designCss.includes('#welcome-screen')&&!designCss.includes('.swipe-control')&&html.includes('Home artwork and entry slider remain unchanged.')],
+ ['Inner-page controls use the official geometry tokens while final cascade excludes home and heart surfaces',
+  designCss.includes('--brand-control-height: 42px;')&&designCss.includes('--brand-footer-height: 48px;')&&
+  designCss.includes('FINAL APP-WIDE PETROL/SAND CASCADE v2')&&designCss.includes(':not(#welcome-screen)')&&
+  designCss.includes(':not(.page-cell *)')&&!designCss.includes('#pages-grid .page-cell')&&
+  !designCss.includes('.page-cell.active')&&html.includes('Home artwork and entry slider remain unchanged.')],
  ['Attendance note writing follows reverse slip direction with a larger input area and smaller action buttons',html.includes('body[data-app-theme="white"] .attendance-note-diamond')&&html.includes('transform:rotate(-45deg) !important;')&&html.includes('body[data-app-theme="white"] .attendance-note-content')&&html.includes('width:80% !important;')&&html.includes('height:80% !important;')&&html.includes('min-height:20px !important;')&&html.includes('font-size:10px !important;')&&html.includes('direction:rtl !important;')&&html.includes('transform:none !important;')&&!html.includes('id="attendance-note-close"')],
  ['Students-page header labels the centered student-name column as الاسم الثلاثي',studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')],
 
  ['Settings cards open dedicated full-screen subpages and return through the in-page back control',html.includes("settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home')")&&html.includes('.settings-screen.settings-subpage-open .settings-detail:not([hidden])')&&html.includes('position:fixed;')&&html.includes('data-settings-home')&&html.includes("function openSettingsDetail(panel)")],
- ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=95"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #245B62;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
+ ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=96"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #245B62;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
  ['Attendance previous and next buttons show text only without added arrow marks',html.includes('id="attendance-prev-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم السابق">اليوم السابق</button>')&&html.includes('id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم التالي">اليوم التالي</button>')&&html.includes('#attendance-prev-day::before,#attendance-next-day::before')&&html.includes('content:none !important;')],
- ['Quran heart cards retain their existing completion visuals and are excluded from direct palette targeting',html.includes('.page-cell:not(.completed)')&&html.includes('.page-cell.completed')&&!designCss.includes('.page-cell.active')&&!designCss.includes('.heart-shape')&&!designCss.includes('#pages-grid .page-cell')&&!designCss.includes('button.page-cell{')],
+ ['Quran heart card completion selectors remain intact and every heart subtree is excluded from the final palette',
+  html.includes('.page-cell:not(.completed)')&&html.includes('.page-cell.completed')&&
+  designCss.includes(':not(.page-cell)')&&designCss.includes(':not(.page-cell *)')&&
+  !designCss.includes('#pages-grid .page-cell')&&!designCss.includes('.page-cell.active')],
  ['The add-student action is a plus-only icon with an accessible Arabic label',html.includes('aria-label="إضافة طالب"')&&html.includes('title="إضافة طالب"')&&html.includes('aria-hidden="true">+</span>')],
  ['Font installer preserves both the official design stylesheet and the legacy geometric asset when rebuilding the offline app shell',fontInstaller.includes('"./assets/design-system.css"')&&fontInstaller.includes('"./assets/navy-geometric-tile.jpg"')&&fontInstaller.includes('shell_js = "["')&&fontInstaller.includes('SW.write_text(sw, encoding="utf-8")')],
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()],
@@ -401,15 +408,12 @@ checks.push(
     html.includes('position:static!important;inset:auto!important;transform:none!important;')]
 );
 checks.push(
-  ['Student header controls and settings back buttons remain black; footer follows attendance style',
-    html.includes('Final student navigation update v65') &&
-    html.lastIndexOf('Final student navigation update v65') > html.lastIndexOf('Final requested black action controls v64') &&
-    html.includes('body[data-app-theme="white"] #students-screen button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
-    html.includes('body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
-    html.includes('body[data-app-theme="white"] #settings-screen button#close-settings,') &&
-    html.includes('body[data-app-theme="white"] #settings-screen button.settings-back{') &&
-    html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;') &&
-    html.includes('background-color:#2A3E56!important;')]
+  ['Student header actions and settings back buttons use the petrol/sand palette instead of legacy black/navy',
+    designCss.includes('FINAL APP-WIDE PETROL/SAND CASCADE v2')&&
+    designCss.includes('button:not(#enter-button):not(.page-cell)')&&
+    designCss.includes('background:var(--brand-primary)!important')&&
+    designCss.includes('background:var(--brand-card)!important')&&
+    html.includes('id="show-add-student"')&&html.includes('id="student-search-toggle"')&&html.includes('id="close-settings"')]
 );
 checks.push(
   ['Read square uses the exact same patterned-background blend as the sequence square',
@@ -514,14 +518,12 @@ checks.push(
     html.includes('height:48px !important;')]
 );
 checks.push(
-  ['Student top actions and settings back buttons remain black while footer buttons match attendance styling',
-    html.includes('body[data-app-theme] #students-screen button#show-add-student,') &&
-    html.includes('body[data-app-theme] #students-screen button#student-search-toggle,') &&
-    html.includes('background:#08090b!important;') &&
-    html.includes('body[data-app-theme] #settings-screen button#close-settings,') &&
-    html.includes('body[data-app-theme] #settings-screen button.settings-back{') &&
-    html.includes('Final student navigation update v65') &&
-    html.includes('background-color:#2A3E56!important;')],
+  ['Student toolbar and settings return controls are covered by the unified petrol/sand cascade',
+    designCss.includes('FINAL APP-WIDE PETROL/SAND CASCADE v2')&&
+    designCss.includes(':not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d)')&&
+    designCss.includes('button:not(#enter-button):not(.page-cell)')&&
+    html.includes('id="show-add-student"')&&html.includes('id="student-search-toggle"')&&
+    html.includes('class="settings-back"')],
   ['Student headings are larger while keeping black text and a green completion tick',
     html.includes('font-size:clamp(14px,3.8vw,16px)!important;') &&
     html.includes('color:#08090b!important;') &&
@@ -882,16 +884,14 @@ checks.push(
  ['Official eight-colour palette exactly matches the supplied reference image',
   ['--brand-primary: #245B62;','--brand-secondary: #6C9290;','--brand-page: #F3F2EC;','--brand-card: #FFFFFF;','--brand-text: #202D32;','--brand-muted: #778387;','--brand-border: #D9E0DC;','--brand-danger: #B64B50;'].every(token => designCss.includes(token))],
  ['The central design system is linked after the legacy inline stylesheet so it remains the final colour authority',
-  html.includes('</style>\n  <link rel="stylesheet" href="assets/design-system.css?v=95">\n</head>') &&
-  html.indexOf('href="assets/design-system.css?v=95"') > html.lastIndexOf('</style>')],
- ['All inner application screens receive local palette tokens without changing body, app shell or Quran page cards',
-  ['#attendance-screen','#students-screen','#settings-screen','#certificate-screen'].every(id=>designCss.includes('html body[data-app-theme="white"] '+id)) &&
-  designCss.includes('--cream: var(--brand-page);') &&
-  designCss.includes('--emerald: var(--brand-primary);') &&
-  designCss.includes('--paper: var(--brand-card);') &&
-  !designCss.includes('html body[data-app-theme="white"] {') &&
-  !designCss.includes('.app-shell') && !designCss.includes('#pages-grid') &&
-  !designCss.includes('.heart-shape') && !designCss.includes('.welcome-screen')],
+  html.includes('</style>\n  <link rel="stylesheet" href="assets/design-system.css?v=96">\n</head>') &&
+  html.indexOf('href="assets/design-system.css?v=96"') > html.lastIndexOf('</style>')],
+ ['All inner application screens receive the final palette without styling the home or Quran heart tree',
+  ['attendance-screen','students-screen','settings-screen','certificate-screen'].every(id=>html.includes('id="'+id+'"'))&&
+  designCss.includes('FINAL APP-WIDE PETROL/SAND CASCADE v2')&&
+  designCss.includes(':not(#welcome-screen)')&&designCss.includes(':not(.page-cell *)')&&
+  !designCss.includes('html body[data-app-theme="white"] {')&&
+  !designCss.includes('#pages-grid .page-cell')&&!designCss.includes('.page-cell.active')],
  ['Primary, secondary and destructive buttons, white fields, silver borders and ice-grey canvases use only official palette tokens',
   designCss.includes('background: var(--brand-primary) !important;') &&
   designCss.includes('background: var(--brand-secondary) !important;') &&
@@ -930,10 +930,11 @@ checks.push(
   html.includes('<body data-app-theme="white">') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('initializeAttendance();')],
- ['The official palette is scoped only to the four inner application screens',
-  ['#attendance-screen','#students-screen','#settings-screen','#certificate-screen'].every(id=>designCss.includes('html body[data-app-theme="white"] '+id)) &&
-  !designCss.includes('.app-shell') && !designCss.includes('#pages-grid') &&
-  !designCss.includes('.heart-shape') && !designCss.includes('.page-cell.active')],
+ ['The final cascade explicitly excludes home artwork and every Quran heart subtree',
+  designCss.includes('FINAL APP-WIDE PETROL/SAND CASCADE v2')&&
+  designCss.includes(':not(#welcome-screen)')&&designCss.includes(':not(.page-cell)')&&
+  designCss.includes(':not(.page-cell *)')&&!designCss.includes('#pages-grid .page-cell')&&
+  !designCss.includes('.page-cell.active')],
  ['The prior student toolbar overrides are superseded by final token-based plus and search rules',
   designCss.includes('#students-screen button#show-add-student') &&
   designCss.includes('#students-screen button#student-search-toggle') &&
@@ -951,16 +952,16 @@ checks.push(
 
 checks.push(
  ['v94 hard-lock marker is activated before application data and navigation initialize',
-  html.includes('document.documentElement.dataset.designSystem = \'petrol-sand-v95\'') &&
-  html.includes('href="assets/design-system.css?v=95"') &&
+  html.includes('document.documentElement.dataset.designSystem = \'petrol-sand-v96\'') &&
+  html.includes('href="assets/design-system.css?v=96"') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();')],
  ['v94 final high-specificity palette layer enforces petrol and sand on all inner screens',
-  designCss.includes('html[data-design-system="petrol-sand-v95"] body[data-app-theme="white"] #attendance-screen#attendance-screen') &&
+  designCss.includes('html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen') &&
   designCss.includes('#245B62 !important') && designCss.includes('#F3F2EC !important')],
  ['v94 hard-lock explicitly excludes home art, swipe entry and Quran page hearts',
-  !designCss.includes('html[data-design-system="petrol-sand-v95"] body[data-app-theme="white"] #welcome-screen') &&
-  !designCss.includes('html[data-design-system="petrol-sand-v95"] body[data-app-theme="white"] #pages-grid') &&
-  !designCss.includes('html[data-design-system="petrol-sand-v95"] body[data-app-theme="white"] .page-cell')]
+  !designCss.includes('html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #welcome-screen') &&
+  !designCss.includes('html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #pages-grid') &&
+  !designCss.includes('html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .page-cell')]
 );
 
 const legacyVisualTerms = ["petrol ornament texture","Navy geometric tile","legacy patterned controls","legacy geometric asset","serial and read squares retain","Slate Blue","blue-grey","#2B4C6F","#2A3E56","#879BB1","#8799AA","black background","black text","black accent","black attendance-style","white labels on the black","white rows and only the sequence badge","white sheet with the double","white paper with a double","student list uses the #2B4C6F","Student form and bottom navigation actions preserve","Student and settings inputs use attendance-style","Settings checkboxes and radio controls use the attendance black","Attendance page button palette is consistently applied","Student directory uses the white sheet","Student serial and heart-count cells use flat","Student page controls preserve white labels","Student and settings fields match attendance white fields","Student plus, search and bottom navigation keep","Student table follows 20/60/20 RTL proportions","Student register controls keep Slate Blue","Student page uses attendance-style white paper","central palette does not select the home screen","official eight-colour","complete eight-colour","Primary, secondary and destructive actions"];

@@ -36,11 +36,11 @@ for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
         raise SystemExit(f"Incorrect or missing official design token: {token}={value}")
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=95">' not in html:
+if '<link rel="stylesheet" href="assets/design-system.css?v=96">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
-if 'document.documentElement.dataset.designSystem = \'petrol-sand-v95\'' not in html:
+if 'document.documentElement.dataset.designSystem = \'petrol-sand-v96\'' not in html:
     raise SystemExit("The v94 forced palette marker is not activated.")
-if 'html[data-design-system="petrol-sand-v95"]' not in css:
+if 'html[data-design-system="petrol-sand-v96"]' not in css:
     raise SystemExit("The v94 high-specificity palette lock is missing.")
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
