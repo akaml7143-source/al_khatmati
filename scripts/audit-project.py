@@ -117,7 +117,7 @@ for char in css:
             raise SystemExit("Unexpected closing CSS brace.")
 if depth != 0:
     raise SystemExit("Unbalanced CSS braces.")
-if "\\ufffd" in html or "\\ufffd" in css:
+if "\ufffd" in html or "\ufffd" in css:
     raise SystemExit("Replacement character found in app source.")
 
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F2EC":
@@ -149,7 +149,7 @@ for path in sorted(text_sources):
         raise SystemExit(f"Replacement character found in {path.relative_to(ROOT)}")
     if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", source_text):
         raise SystemExit(f"Hidden control character found in {path.relative_to(ROOT)}")
-    if re.search(r"(?:Ã[\x80-\xbf]|Â[\x80-\xbf]|â€[™“”‘—–]|ï»¿|ðŸ)", source_text):
+    if re.search(r"(?:\u00c3[\x80-\xbf]|\u00c2[\x80-\xbf]|\u00e2\u20ac[\u2122\u201c\u201d\u2018\u2014\u2013]|\u00ef\u00bb\u00bf|\u00f0\u0178)", source_text):
         raise SystemExit(f"Likely UTF-8 mojibake found in {path.relative_to(ROOT)}")
 
 # Static HTML IDs must be unique; duplicates break labels, navigation and scripts unpredictably.
