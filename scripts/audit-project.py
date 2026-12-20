@@ -36,11 +36,11 @@ for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
         raise SystemExit(f"Incorrect or missing official design token: {token}={value}")
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=94">' not in html:
+if '<link rel="stylesheet" href="assets/design-system.css?v=95">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
-if 'document.documentElement.dataset.designSystem = \'petrol-sand-v94\'' not in html:
+if 'document.documentElement.dataset.designSystem = \'petrol-sand-v95\'' not in html:
     raise SystemExit("The v94 forced palette marker is not activated.")
-if 'html[data-design-system="petrol-sand-v94"]' not in css:
+if 'html[data-design-system="petrol-sand-v95"]' not in css:
     raise SystemExit("The v94 high-specificity palette lock is missing.")
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
@@ -52,10 +52,25 @@ attendance_call = html.find("initializeAttendance();")
 if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
     raise SystemExit("Fixed palette activation must precede data initialization.")
 
-for protected in ("#welcome-screen", ".welcome-screen", ".swipe-control", ".swipe-thumb",
-                  "#enter-button", ".heart-shape", ".page-cell.active", ".app-shell", "#pages-grid"):
+for protected in ("#welcome-screen {", ".welcome-screen {", ".swipe-control {", ".swipe-thumb {",
+                  "#enter-button {", ".heart-shape {", ".page-cell.active {", ".app-shell {", "#pages-grid {"):
     if protected in css:
-        raise SystemExit(f"Shared palette unexpectedly targets protected UI: {protected}")
+        raise SystemExit(f"Shared palette directly styles protected UI: {protected}")
+final_marker = "FINAL APP-WIDE PETROL/SAND CASCADE v2"
+if final_marker not in css:
+    raise SystemExit("Missing final runtime-tested petrol/sand cascade.")
+final_theme = css[css.index(final_marker):]
+for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *)",
+                 "background:var(--brand-primary)!important", "background:var(--brand-card)!important",
+                 "var(--brand-secondary)", "var(--brand-danger)"):
+    if required not in final_theme:
+        raise SystemExit(f"Final theme is incomplete: {required}")
+installer_source = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
+for source_name, source_text in (("index.html", html), ("sw.js", sw), ("font installer", installer_source)):
+    if "navy-geometric-tile.jpg" in source_text:
+        raise SystemExit(f"Obsolete navy texture referenced in {source_name}.")
+if (WWW / "assets" / "navy-geometric-tile.jpg").exists():
+    raise SystemExit("Obsolete navy texture asset was not removed.")
 
 obsolete_themes = ("turquoise", "green", "gold", "midnight", "black", "sky",
                    "lavender", "rose", "sage", "navy")
