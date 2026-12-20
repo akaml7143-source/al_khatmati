@@ -143,7 +143,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented to v87 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented to v87 and both offline setup steps preserve the navy ornament texture',sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -268,7 +268,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v90 after the student directory layout update',sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')],
+  ['Offline cache is advanced to al-khatmati-v91 after the student directory layout update',sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -676,7 +676,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')]
+ ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -696,7 +696,7 @@ checks.push(
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   html.includes('appendStudentPlaceholder(index + 1)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['v79 layout rules remain and offline cache is incremented to v86',
-  sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -782,7 +782,7 @@ checks.push(
   html.lastIndexOf('v82 SPECIFICITY RESOLUTION')<html.lastIndexOf('</style>')&&
   html.includes('#students-screen .students-list .student-entry-placeholder > .student-open-placeholder')],
  ['v85 service worker cache is advanced to invalidate the prior Android WebView CSS cache',
-  sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -819,7 +819,7 @@ checks.push(
   html.includes('applyAppColorTheme();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 active offline cache shell is the new Android WebView cache',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v90';")]
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v91';")]
 );
 
 
@@ -874,7 +874,7 @@ checks.push(
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 offline cache is advanced to invalidate previous student and attendance styling in Android WebView',
-  sw.includes('al-khatmati-v90')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v91')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -900,7 +900,7 @@ checks.push(
   designCss.includes('border-color: var(--brand-border) !important;') &&
   designCss.includes('background: var(--brand-page) !important;')],
  ['The offline service-worker shell preloads the official stylesheet and invalidates the old cache',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v90';") && sw.includes("'./assets/design-system.css'") && fontInstaller.includes('"./assets/design-system.css"')],
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v91';") && sw.includes("'./assets/design-system.css'") && fontInstaller.includes('"./assets/design-system.css"')],
  ['The Android launch background matches the official #F6F7F9 page surface',
   manifestForTests.background_color === '#F6F7F9']
 );
@@ -918,7 +918,7 @@ checks.push(
  ['The central palette does not select the home screen or Quran heart cards',
   !designCss.includes('#welcome-screen')&&!designCss.includes('.welcome-screen')&&!designCss.includes('.swipe-control')&&!designCss.includes('.swipe-thumb')&&!designCss.includes('#enter-button')&&!designCss.includes('.heart-shape')&&!designCss.includes('.page-cell.active')],
  ['The service worker caches the current brand stylesheet and invalidates the previous app shell',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v90';")&&sw.includes("'./assets/design-system.css'")],
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v91';")&&sw.includes("'./assets/design-system.css'")],
  ['PWA app launch surface uses ice grey while the student storage key remains unchanged',
   manifestForTests.background_color==='#F6F7F9'&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")]
 );
@@ -927,7 +927,7 @@ checks.push(
 
 checks.push(
  ['The fixed white compatibility theme is present before JavaScript startup and theme setup runs before data loading',
-  /<body\\s+data-app-theme="white">/.test(html) &&
+  html.includes('<body data-app-theme="white">') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('initializeAttendance();')],
  ['The official palette is scoped only to the four inner application screens',
@@ -942,7 +942,7 @@ checks.push(
  ['All eight colors and the common sizing tokens match the reference palette',
   ['#1B365D','#A67C52','#F6F7F9','#FFFFFF','#161E29','#5E6B7C','#DFE4EC','#B03A48'].every(color=>designCss.includes(color)) &&
   designCss.includes('--brand-action-height: 42px;') &&
-  designCss.includes('--brand-icon-size: 40px;') &&
+  designCss.includes('--brand-icon-size: 42px;') &&
   designCss.includes('--brand-footer-height: 48px;') &&
   designCss.includes('--brand-data-height: 42px;')]
 );
