@@ -735,3 +735,73 @@ html body[data-app-theme="white"] #students-screen .date-picker-days button:not(
 html body[data-app-theme="white"] #students-screen .date-picker-days button.selected {color:#FFFFFF!important;background:var(--brand-primary)!important;border-color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] #students-screen #students-count {color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) {--navy-ornament:var(--brand-primary)!important;--navy-ornament-border:var(--brand-border)!important;--slate-ornament-image:none!important;}
+
+
+/* Build 303 accessibility and layout corrections; home artwork and Quran hearts are intentionally out of scope. */
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen.attendance-screen {
+  box-sizing:border-box!important;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen .attendance-paper { overflow:visible!important; }
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
+  padding-bottom:20px!important;scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions {
+  display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:100%!important;min-height:48px!important;margin:0 auto 8px!important;padding:0 2px!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-add-slot {
+  display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle {
+  box-sizing:border-box!important;position:static!important;inset:auto!important;transform:none!important;float:none!important;
+  display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:0!important;
+  border:1px solid var(--brand-border)!important;border-radius:9px!important;background:var(--brand-primary)!important;
+  background-image:none!important;color:#FFFFFF!important;box-shadow:0 2px 5px rgba(32,45,50,.12)!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-add-btn span {
+  color:#FFFFFF!important;font-size:28px!important;line-height:1!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle svg {
+  width:22px!important;height:22px!important;stroke:#FFFFFF!important;fill:none!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-headings,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-row {
+  grid-template-columns:minmax(68px,.78fr) minmax(0,1.82fr) 44px 44px!important;align-items:start!important;gap:6px!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-info {
+  min-width:0!important;color:#34444A!important;font-size:13px!important;line-height:1.65!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-info > div {
+  color:#34444A!important;font-size:13px!important;line-height:1.65!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-name {
+  color:var(--brand-text)!important;font-size:13px!important;line-height:1.6!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-actions button {
+  box-sizing:border-box!important;width:44px!important;min-width:44px!important;min-height:38px!important;font-size:12px!important;line-height:1.2!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
+  padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
+  position:fixed!important;top:auto!important;bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  box-sizing:border-box!important;width:min(calc(100vw - 24px),980px)!important;height:48px!important;min-height:48px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:8px 14px!important;
+  border:1px solid var(--brand-primary)!important;border-radius:9px!important;background:var(--brand-primary)!important;
+  color:#FFFFFF!important;font-size:14px!important;font-weight:800!important;box-shadow:0 2px 8px rgba(32,45,50,.18)!important;
+}
+/* The previous muted token is too light for small text on both white and sand surfaces. */
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) p,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) small,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .subtle,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .muted,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-intro,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-institute-name,
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-statistics-label { color:#5D696D!important; }
+html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) :focus-visible {
+  outline:2px solid var(--brand-secondary)!important;outline-offset:3px!important;
+}

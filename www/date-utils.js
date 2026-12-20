@@ -9,6 +9,17 @@
       .replace(/[۰-۹]/g, (digit) => String(persianDigits.indexOf(digit)));
   }
 
+  function toArabicDigits(value) {
+    return String(value).replace(/[0-9]/g, (digit) => arabicDigits[Number(digit)]);
+  }
+
+  function formatArabic(value) {
+    const normalized = normalize(value);
+    if (!normalized) return '';
+    const parts = normalized.split('-');
+    return parts.map((part, index) => toArabicDigits(index === 0 ? part : part.padStart(2, '0'))).join('/');
+  }
+
   function normalize(value) {
     if (typeof value !== 'string') return null;
     const input = toLatinDigits(value).trim();
@@ -36,5 +47,5 @@
     return String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
   }
 
-  root.KhatmaDateUtils = Object.freeze({ normalize });
+  root.KhatmaDateUtils = Object.freeze({ normalize, formatArabic });
 })(globalThis);

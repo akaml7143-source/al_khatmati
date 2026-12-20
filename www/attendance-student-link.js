@@ -15,6 +15,17 @@
       .toLocaleLowerCase('ar');
   }
 
+  function validateFullName(value) {
+    const normalized = normalizeName(value);
+    if (!normalized) return { valid: false, status: 'empty' };
+    const parts = normalized.split(' ').filter(Boolean);
+    if (parts.length < 3) return { valid: false, status: 'incomplete', parts };
+    const validPart = /^\p{L}{2,}(?:[-'’]\p{L}{2,})*$/u;
+    if (!parts.every((part) => validPart.test(part))) return { valid: false, status: 'invalid-part', parts };
+    if (new Set(parts).size < 2) return { valid: false, status: 'repeated', parts };
+    return { valid: true, status: 'valid', parts };
+  }
+
   function matchStudentName(students, value) {
     const normalized = normalizeName(value);
     if (!normalized) return { status: 'empty' };
@@ -41,7 +52,7 @@
     return result.status === 'matched' ? { ...result, source: 'legacy-name' } : result;
   }
 
-  const api = Object.freeze({ normalizeName, matchStudentName, resolveStudentLink });
+  const api = Object.freeze({ normalizeName, validateFullName, matchStudentName, resolveStudentLink });
   root.KhatmaAttendanceStudentLink = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

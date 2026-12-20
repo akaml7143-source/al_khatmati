@@ -5230,7 +5230,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 }
 
 </style>
-  <link rel="stylesheet" href="assets/design-system.css?v=96">
+  <link rel="stylesheet" href="assets/design-system.css?v=97">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -5316,7 +5316,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 </header>
 <div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
 <form id="add-student-form" class="form-card" hidden>
-<div class="form-field"><label for="student-name">الاسم الثلاثي</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل الاسم الثلاثي..." required></div>
+<div class="form-field"><label for="student-name">الاسم الثلاثي</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل الاسم الثلاثي..." aria-describedby="feedback" aria-invalid="false" required></div>
 <div class="form-field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="أدخل رقم الهاتف"></div>
 <div class="form-field"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="أدخل عنوان السكن"></div>
 <div class="student-extra-fields"><div class="form-field compact-extra-field"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div><div class="form-field compact-extra-field"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div></div>
@@ -5433,7 +5433,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
   <div id="edit-name-modal" class="edit-name-modal" role="dialog" aria-modal="true" aria-labelledby="edit-name-title">
     <form id="edit-name-form" class="edit-name-card">
       <h3 id="edit-name-title">تعديل معلومات الطالب</h3>
-      <label for="edit-student-name">اسم الطالب</label><input id="edit-student-name" type="text" maxlength="120" autocomplete="off" required>
+      <label for="edit-student-name">اسم الطالب</label><input id="edit-student-name" type="text" maxlength="120" autocomplete="off" aria-invalid="false" required>
       <label for="edit-student-phone">رقم الهاتف</label><input id="edit-student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel">
       <label for="edit-student-address">عنوان السكن</label><input id="edit-student-address" type="text" maxlength="240" autocomplete="street-address">
       <div class="student-extra-fields edit-extra-fields">
@@ -5750,8 +5750,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       });
     }
     function formatAttendanceDate(value) {
-      const [year, month, day] = value.split('-').map(Number);
-      return arabicDigits(year) + '/' + String(arabicDigits(month)).padStart(2, '٠') + '/' + String(arabicDigits(day)).padStart(2, '٠');
+      return window.KhatmaDateUtils.formatArabic(value) || '—';
     }
     function setAttendanceSaveState(message, isError = false) {
       const state = $('attendance-save-state');
@@ -5759,6 +5758,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       state.style.color = isError ? '#ffc3b8' : '#f3e5c3';
     }
     function updateAttendanceDateLabels() {
+      if (!normalizeDateInput(attendanceSelectedDate)) attendanceSelectedDate = attendanceCurrentDay();
       const [year, month, day] = attendanceSelectedDate.split('-').map(Number);
       const date = new Date(year, month - 1, day);
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
@@ -6499,27 +6499,6 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       }
     }
 
-    function appendStudentPlaceholder(sequence) {
-      const row = document.createElement('div');
-      row.className = 'student-entry student-entry-placeholder';
-      const open = document.createElement('div');
-      open.className = 'student-open student-open-table student-open-placeholder';
-      open.setAttribute('aria-hidden', 'true');
-      const serial = document.createElement('span');
-      serial.className = 'serial';
-      serial.textContent = arabicDigits(sequence);
-      const name = document.createElement('span');
-      name.className = 'student-name';
-      name.setAttribute('aria-hidden', 'true');
-      const check = document.createElement('div');
-      check.className = 'student-row-check student-row-placeholder-check';
-      check.dataset.heartCount = arabicDigits(0);
-      check.setAttribute('aria-hidden', 'true');
-      open.append(serial, name);
-      row.append(open, check);
-      $('students-list').append(row);
-    }
-
     function renderStudents() {
       const countElement = $('students-count');
       if (countElement) countElement.textContent = arabicDigits(students.length);
@@ -6530,13 +6509,13 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       const hasQuery = Boolean(String(query || '').trim());
       const visibleStudents = window.KhatmaStudentRanking.filterRankedStudents(ranking, query);
 
-      if (hasQuery && visibleStudents.length === 0) {
+      if (visibleStudents.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
         const title = document.createElement('strong');
         const hint = document.createElement('p');
-        title.textContent = 'لم يتم العثور على طالب بهذا الاسم';
-        hint.textContent = 'جرّب كتابة جزء آخر من الاسم أو امسح البحث.';
+        title.textContent = hasQuery ? 'لم يتم العثور على طالب بهذا الاسم' : 'لا توجد أسماء طلاب مسجلة حالياً';
+        hint.textContent = hasQuery ? 'جرّب كتابة جزء آخر من الاسم أو امسح البحث.' : 'يمكنك إضافة أول طالب من زر الإضافة أعلى الصفحة.';
         empty.append(title, hint);
         list.append(empty);
       } else {
@@ -6575,16 +6554,19 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
           list.append(row);
         });
 
-        if (!hasQuery) {
-          const targetRows = Math.max(10, visibleStudents.length);
-          for (let index = visibleStudents.length; index < targetRows; index += 1) {
-            appendStudentPlaceholder(index + 1);
-          }
-        }
       }
       if (hasManageAccess()) renderManageStudents();
       refreshAttendanceNameLinks();
       applyStudentAttendanceParity();
+    }
+
+    function studentFullNameError(value) {
+      const result = window.KhatmaAttendanceStudentLink.validateFullName(value);
+      if (result.valid) return '';
+      if (result.status === 'empty') return 'يرجى كتابة الاسم الثلاثي.';
+      if (result.status === 'incomplete') return 'يرجى إدخال الاسم الثلاثي كاملاً (ثلاثة أسماء على الأقل).';
+      if (result.status === 'repeated') return 'يرجى إدخال أسماء مختلفة في الاسم الثلاثي.';
+      return 'استخدم الحروف في أجزاء الاسم، وتجنب الأرقام والرموز.';
     }
 
     function addStudent(name, dateOfRegistration, phone, address, education, age) {
@@ -6593,10 +6575,18 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         return false;
       }
       const trimmed = String(name || '').trim();
-      if (!trimmed) {
-        showFeedback('يرجى كتابة اسم الطالب أولاً.');
+      const nameError = studentFullNameError(trimmed);
+      if (nameError) {
+        const field = $('student-name');
+        field.setAttribute('aria-invalid', 'true');
+        field.setCustomValidity(nameError);
+        showFeedback(nameError, 'error');
+        field.focus();
         return false;
       }
+      const nameField = $('student-name');
+      nameField.setAttribute('aria-invalid', 'false');
+      nameField.setCustomValidity('');
       const normalizedDate = normalizeDateInput(dateOfRegistration);
       if (!normalizedDate) {
         showFeedback('يرجى اختيار اليوم والشهر والسنة.');
@@ -6716,7 +6706,18 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       if (!hasManageAccess() || !editingStudentId) return;
       const student = students.find((item) => item.id === editingStudentId);
       const nextName = $('edit-student-name').value.trim();
-      if (!student || !nextName) return;
+      if (!student) return;
+      const editNameField = $('edit-student-name');
+      const nameError = studentFullNameError(nextName);
+      if (nameError) {
+        editNameField.setAttribute('aria-invalid', 'true');
+        editNameField.setCustomValidity(nameError);
+        editNameField.reportValidity();
+        editNameField.focus();
+        return;
+      }
+      editNameField.setAttribute('aria-invalid', 'false');
+      editNameField.setCustomValidity('');
       const nextAge = $('edit-student-age').value.trim();
       if (nextAge && (!Number.isInteger(Number(nextAge)) || Number(nextAge) < 1 || Number(nextAge) > 120)) return;
       const previous = { name:student.name, phone:student.phone || '', address:student.address || '', education:student.education || '', age:student.age || '' };
@@ -7287,9 +7288,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 
     function formatDate(dateValue) {
       const normalized = normalizeDateInput(dateValue);
-      if (!normalized) return '';
-      const [year, month, day] = normalized.split('-').map(Number);
-      return arabicDigits(year) + '/' + arabicDigits(month).padStart(2, '٠') + '/' + arabicDigits(day).padStart(2, '٠');
+      return normalized ? window.KhatmaDateUtils.formatArabic(normalized) : '';
     }
     const calendarMonthNames = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
     let calendarCursor = new Date();
@@ -7593,7 +7592,15 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
     $('date-prev-month').addEventListener('click', () => { calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1); renderStudentCalendar(); });
     $('date-next-month').addEventListener('click', () => { calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1); renderStudentCalendar(); });
     $('date-picker-close').addEventListener('click', closeStudentCalendar);
-    $('student-name').addEventListener('input', hideFeedback);
+    $('student-name').addEventListener('input', () => {
+      $('student-name').setCustomValidity('');
+      $('student-name').setAttribute('aria-invalid', 'false');
+      hideFeedback();
+    });
+    $('edit-student-name').addEventListener('input', () => {
+      $('edit-student-name').setCustomValidity('');
+      $('edit-student-name').setAttribute('aria-invalid', 'false');
+    });
     $('student-phone').addEventListener('input', hideFeedback);
     $('student-address').addEventListener('input', hideFeedback);
 
