@@ -816,7 +816,7 @@ checks.push(
  ['v85 measurements are refreshed after every student render, directory opening, startup and viewport resize',
   html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
-  html.includes('applyAppColorTheme();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
+  html.includes('applyAppColorTheme();\n    loadStudents();\n    initializeAttendance();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 active offline cache shell is the new Android WebView cache',
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v91';")]
