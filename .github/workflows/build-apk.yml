@@ -168,3 +168,5 @@ jobs:
           retention-days: 30
 
 # Build 292: enforced petrol-and-sand palette v93 validation.
+
+# Rebuild after correcting the legacy offline-cache regression assertions.
