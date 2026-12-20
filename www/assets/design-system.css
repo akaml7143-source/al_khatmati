@@ -16,6 +16,7 @@
   --brand-focus: rgba(27, 54, 93, .20);
   --brand-shadow: 0 4px 14px rgba(22, 30, 41, .07);
   --brand-action-height: 42px;
+  --brand-control-height: 42px;
   --brand-field-height: 42px;
   --brand-icon-size: 40px;
   --brand-footer-height: 48px;
@@ -291,6 +292,7 @@ html body[data-app-theme="white"] #attendance-screen button#attendance-note-togg
 html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
 html body[data-app-theme="white"] #students-screen .students-bottom-nav,
 html body[data-app-theme="white"] #settings-screen .settings-bottom-nav {
+html body[data-app-theme="white"] #certificate-screen .bottom-nav {
   box-sizing: border-box !important;
   background: var(--brand-page) !important;
   background-color: var(--brand-page) !important;
@@ -567,6 +569,7 @@ html body[data-app-theme="white"] #certificate-screen ::selection {
 @media (max-width: 520px) {
   :root {
     --brand-action-height: 40px;
+    --brand-control-height: 40px;
     --brand-field-height: 40px;
     --brand-icon-size: 38px;
     --brand-footer-height: 48px;
