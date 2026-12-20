@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F3F2EC",
-  "theme_color": "#ffffff",
+  "background_color": "#E1B382",
+  "theme_color": "#E1B382",
   "icons": [
     {
       "src": "./assets/Qu.png",

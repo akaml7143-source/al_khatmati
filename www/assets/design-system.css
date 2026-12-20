@@ -1,20 +1,20 @@
 /*
- * Al-Khatmati — Enforced Design System v94 — hard lock
- * Petrol and sand palette; forced on inner screens only.
+ * Al-Khatmati — Enforced Design System v97 — hard lock
+ * Night blue and sand palette; forced on inner screens only.
  * Scoped only to attendance, students, settings, certificate and their dialogs.
  * The home surface and Quran page-heart grid are deliberately not selected.
  */
 :root {
-  --brand-primary: #245B62;
-  --brand-secondary: #6C9290;
-  --brand-page: #F3F2EC;
-  --brand-card: #FFFFFF;
-  --brand-text: #202D32;
-  --brand-muted: #778387;
-  --brand-border: #D9E0DC;
-  --brand-danger: #B64B50;
-  --brand-focus: rgba(36, 91, 98, .20);
-  --brand-shadow: 0 4px 14px rgba(32, 45, 50, .07);
+  --brand-primary: #12343B;
+  --brand-secondary: #2D545E;
+  --brand-page: #C89666;
+  --brand-card: #E1B382;
+  --brand-text: #12343B;
+  --brand-muted: #2D545E;
+  --brand-border: rgba(18, 52, 59, .28);
+  --brand-danger: #12343B;
+  --brand-focus: rgba(45, 84, 94, .22);
+  --brand-shadow: 0 4px 14px rgba(18, 52, 59, .14);
   --brand-action-height: 42px;
   --brand-control-height: 42px;
   --brand-field-height: 42px;
@@ -168,7 +168,7 @@ html body[data-app-theme="white"] #attendance-screen .attendance-row {
   border-bottom-color: var(--brand-border) !important;
 }
 
-/* One petrol primary action style. Rows and Quran page-heart buttons are excluded. */
+/* One night-blue primary action style. Rows and Quran page-heart buttons are excluded. */
 html body[data-app-theme="white"] #attendance-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
 html body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
 html body[data-app-theme="white"] #settings-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
@@ -186,7 +186,7 @@ html body[data-app-theme="white"] #certificate-screen button:not(.student-open-t
   background-image: none !important;
   border: 1px solid var(--brand-primary) !important;
   border-radius: var(--brand-action-radius) !important;
-  box-shadow: 0 2px 7px rgba(36, 91, 98, .13) !important;
+  box-shadow: 0 2px 7px rgba(18, 52, 59, .16) !important;
   text-shadow: none !important;
   font-family: inherit !important;
   font-size: 14px !important;
@@ -196,7 +196,7 @@ html body[data-app-theme="white"] #certificate-screen button:not(.student-open-t
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Muted petrol is reserved for secondary actions. */
+/* The secondary night-blue shade is reserved for secondary actions. */
 html body[data-app-theme="white"] #attendance-screen button.secondary-btn,
 html body[data-app-theme="white"] #attendance-screen button.settings-back,
 html body[data-app-theme="white"] #attendance-screen button.settings-action.secondary,
@@ -214,7 +214,7 @@ html body[data-app-theme="white"] #certificate-screen button.settings-back {
   border-color: var(--brand-secondary) !important;
 }
 
-/* Red is reserved for destructive actions. */
+/* The darkest night-blue shade is reserved for destructive actions. */
 html body[data-app-theme="white"] #attendance-screen button.delete,
 html body[data-app-theme="white"] #attendance-screen button.danger-btn,
 html body[data-app-theme="white"] #students-screen button.delete,
@@ -289,7 +289,7 @@ html body[data-app-theme="white"] #attendance-screen button#attendance-note-togg
   border-color: var(--brand-primary) !important;
 }
 
-/* Bottom bars are sand-grey; their equal-width buttons are 48px petrol. */
+/* Bottom bars use sand surfaces; their equal-width buttons are 48px night-blue. */
 html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
 html body[data-app-theme="white"] #students-screen .students-bottom-nav,
 html body[data-app-theme="white"] #settings-screen .settings-bottom-nav,
@@ -315,7 +315,7 @@ html body[data-app-theme="white"] #certificate-screen .bottom-nav-btn {
   background-image: none !important;
   border: 1px solid var(--brand-primary) !important;
   border-radius: var(--brand-action-radius) !important;
-  box-shadow: 0 2px 7px rgba(36, 91, 98, .13) !important;
+  box-shadow: 0 2px 7px rgba(18, 52, 59, .16) !important;
 }
 html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#back-welcome,
 html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#students-settings-button {
@@ -490,14 +490,14 @@ html body[data-app-theme="white"] #pin-modal,
 html body[data-app-theme="white"] #edit-name-modal,
 html body[data-app-theme="white"] .settings-modal,
 html body[data-app-theme="white"] #attendance-note-overlay {
-  --brand-primary: #245B62;
-  --brand-secondary: #6C9290;
-  --brand-page: #F3F2EC;
-  --brand-card: #FFFFFF;
-  --brand-text: #202D32;
-  --brand-muted: #778387;
-  --brand-border: #D9E0DC;
-  --brand-danger: #B64B50;
+  --brand-primary: #12343B;
+  --brand-secondary: #2D545E;
+  --brand-page: #C89666;
+  --brand-card: #E1B382;
+  --brand-text: #12343B;
+  --brand-muted: #2D545E;
+  --brand-border: rgba(18, 52, 59, .28);
+  --brand-danger: #12343B;
 }
 html body[data-app-theme="white"] #pin-modal .pin-card,
 html body[data-app-theme="white"] #edit-name-modal .edit-name-card,
@@ -578,79 +578,79 @@ html body[data-app-theme="white"] #certificate-screen ::selection {
 }
 
 
-/* v94 HARD LOCK: a unique root marker proves that the new theme booted.
+/* v97 HARD LOCK: a unique root marker proves that the new theme booted.
    This final layer outranks legacy selectors and is scoped away from home and Quran hearts. */
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #certificate-screen#certificate-screen {
-  --cream:#F3F2EC !important; --paper:#FFFFFF !important;
-  --emerald:#245B62 !important; --emerald-dark:#202D32 !important;
-  --gold:#6C9290 !important; --gold-light:#D9E0DC !important;
-  --ink:#202D32 !important; --line:#D9E0DC !important;
-  --ui-bg:#F3F2EC !important; --ui-panel:#FFFFFF !important;
-  --ui-panel-soft:#F3F2EC !important; --ui-field:#FFFFFF !important;
-  --ui-text:#202D32 !important; --ui-muted:#778387 !important;
-  --ui-border:#D9E0DC !important; --ui-accent:#245B62 !important;
-  --ui-accent-strong:#6C9290 !important; --ui-nav:#245B62 !important;
-  color:#202D32 !important; background:#F3F2EC !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #certificate-screen#certificate-screen {
+  --cream:#C89666 !important; --paper:#E1B382 !important;
+  --emerald:#12343B !important; --emerald-dark:#12343B !important;
+  --gold:#2D545E !important; --gold-light:rgba(18, 52, 59, .28) !important;
+  --ink:#12343B !important; --line:rgba(18, 52, 59, .28) !important;
+  --ui-bg:#C89666 !important; --ui-panel:#E1B382 !important;
+  --ui-panel-soft:#C89666 !important; --ui-field:#E1B382 !important;
+  --ui-text:#12343B !important; --ui-muted:#2D545E !important;
+  --ui-border:rgba(18, 52, 59, .28) !important; --ui-accent:#12343B !important;
+  --ui-accent-strong:#2D545E !important; --ui-nav:#12343B !important;
+  color:#12343B !important; background:#C89666 !important;
   background-image:none !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen .panel-card,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-paper,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen .students-screen-content,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen .student-entry,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-screen-card,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-card,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #certificate-screen#certificate-screen .certificate {
-  color:#202D32 !important; background:#FFFFFF !important;
-  background-color:#FFFFFF !important; background-image:none !important;
-  border-color:#D9E0DC !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen .panel-card,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-paper,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen .students-screen-content,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen .student-entry,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-screen-card,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-card,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #certificate-screen#certificate-screen .certificate {
+  color:#12343B !important; background:#E1B382 !important;
+  background-color:#E1B382 !important; background-image:none !important;
+  border-color:rgba(18, 52, 59, .28) !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen h1,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen h2,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen h3,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen h1,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen h2,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen h3,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen h1,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen h2,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen h3 {
-  color:#202D32 !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen h1,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen h2,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen h3,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen h1,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen h2,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen h3,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen h1,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen h2,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen h3 {
+  color:#12343B !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen button:not(.page-cell),
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen button:not(.page-cell),
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen button:not(.page-cell),
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #certificate-screen#certificate-screen button:not(.page-cell) {
-  color:#FFFFFF !important; background:#245B62 !important;
-  background-color:#245B62 !important; background-image:none !important;
-  border-color:#245B62 !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen button:not(.page-cell),
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen button:not(.page-cell),
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen button:not(.page-cell),
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #certificate-screen#certificate-screen button:not(.page-cell) {
+  color:#E1B382 !important; background:#12343B !important;
+  background-color:#12343B !important; background-image:none !important;
+  border-color:#12343B !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen input,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen input,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen input,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen textarea {
-  color:#202D32 !important; background:#FFFFFF !important;
-  background-color:#FFFFFF !important; border-color:#D9E0DC !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen input,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen input,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen input,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen textarea {
+  color:#12343B !important; background:#E1B382 !important;
+  background-color:#E1B382 !important; border-color:rgba(18, 52, 59, .28) !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav {
-  background:#F3F2EC !important; background-color:#F3F2EC !important;
-  border-color:#D9E0DC !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav {
+  background:#C89666 !important; background-color:#C89666 !important;
+  border-color:rgba(18, 52, 59, .28) !important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav .bottom-nav-btn,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav .bottom-nav-btn,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav .bottom-nav-btn,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav .bottom-nav-btn {
-  color:#FFFFFF !important; background:#245B62 !important;
-  background-color:#245B62 !important; border-color:#245B62 !important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav .bottom-nav-btn {
+  color:#E1B382 !important; background:#12343B !important;
+  background-color:#12343B !important; border-color:#12343B !important;
 }
 /* The Quran heart grid, each heart state, and the home screen are deliberately untouched. */
 
 
-/* FINAL APP-WIDE PETROL/SAND CASCADE v2 — browser-tested on all inner screens.
+/* FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3 — browser-tested on all inner screens.
    Welcome artwork, swipe control and Quran page-heart cells are deliberately excluded. */
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) {
  color:var(--brand-text)!important;background:var(--brand-page)!important;background-image:none!important;
@@ -680,7 +680,7 @@ html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .empty-state,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-statistics-card,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-card {
- color:var(--brand-text)!important;background:var(--brand-card)!important;background-color:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;box-shadow:0 3px 12px rgba(32,45,50,.06)!important;
+ color:var(--brand-text)!important;background:var(--brand-card)!important;background-color:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;box-shadow:0 3px 12px rgba(18,52,59,.12)!important;
 }
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .attendance-paper-heading,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .attendance-columns,
@@ -692,27 +692,27 @@ html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .student-entry,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .student-manage-row {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button:not(#enter-button):not(.page-cell):not(.student-open-table):not(.student-open-placeholder):not(.settings-menu-card):not(.danger):not(.delete):not(#guard-e):not(#guard-f) {
- color:#FFFFFF!important;background:var(--brand-primary)!important;background-color:var(--brand-primary)!important;background-image:none!important;border-color:var(--brand-border)!important;text-shadow:none!important;box-shadow:0 2px 6px rgba(36,91,98,.14)!important;
+ color:#E1B382!important;background:var(--brand-primary)!important;background-color:var(--brand-primary)!important;background-image:none!important;border-color:var(--brand-border)!important;text-shadow:none!important;box-shadow:0 2px 6px rgba(18,52,59,.16)!important;
 }
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.settings-menu-card:not(#guard-e):not(#guard-f) {
- color:var(--brand-text)!important;background:var(--brand-card)!important;background-color:var(--brand-card)!important;background-image:none!important;border:1px solid var(--brand-border)!important;box-shadow:0 2px 7px rgba(32,45,50,.06)!important;
+ color:var(--brand-text)!important;background:var(--brand-card)!important;background-color:var(--brand-card)!important;background-image:none!important;border:1px solid var(--brand-border)!important;box-shadow:0 2px 7px rgba(18,52,59,.12)!important;
 }
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.danger,
-html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.delete {color:#FFFFFF!important;background:var(--brand-danger)!important;background-image:none!important;border-color:var(--brand-danger)!important;}
+html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.delete {color:#E1B382!important;background:var(--brand-danger)!important;background-image:none!important;border-color:var(--brand-danger)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) input:not([type="hidden"]):not([type="checkbox"]),
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) textarea,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) select {color:var(--brand-text)!important;background:var(--brand-card)!important;background-color:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) input:focus,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) textarea:focus,
-html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) select:focus {border-color:var(--brand-primary)!important;box-shadow:0 0 0 2px rgba(36,91,98,.13)!important;}
+html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) select:focus {border-color:var(--brand-primary)!important;box-shadow:0 0 0 2px rgba(45,84,94,.18)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) input[type="checkbox"] {accent-color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] input::placeholder,html body[data-app-theme="white"] textarea::placeholder {color:var(--brand-muted)!important;opacity:1!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .bottom-nav {color:var(--brand-text)!important;background:var(--brand-page)!important;background-image:none!important;border-color:var(--brand-border)!important;box-shadow:none!important;}
-html body[data-app-theme="white"] #students-screen .serial,html body[data-app-theme="white"] #students-screen .student-row-check {color:#FFFFFF!important;background:var(--brand-primary)!important;background-color:var(--brand-primary)!important;background-image:none!important;border-color:var(--brand-secondary)!important;}
+html body[data-app-theme="white"] #students-screen .serial,html body[data-app-theme="white"] #students-screen .student-row-check {color:#E1B382!important;background:var(--brand-primary)!important;background-color:var(--brand-primary)!important;background-image:none!important;border-color:var(--brand-secondary)!important;}
 html body[data-app-theme="white"] #students-screen .student-name,html body[data-app-theme="white"] #students-screen .student-pages-cell,html body[data-app-theme="white"] #students-screen .student-completion-count {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;}
 html body[data-app-theme="white"] #students-screen .student-ranking-check,html body[data-app-theme="white"] #students-screen .student-open .student-completion-count {color:var(--brand-secondary)!important;}
 html body[data-app-theme="white"] #students-screen .student-open.student-open-table {color:var(--brand-text)!important;background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;}
-html body[data-app-theme="white"] #certificate-screen .student-meta,html body[data-app-theme="white"] #students-screen .student-meta {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border:1px solid var(--brand-border)!important;box-shadow:0 3px 12px rgba(32,45,50,.06)!important;}
+html body[data-app-theme="white"] #certificate-screen .student-meta,html body[data-app-theme="white"] #students-screen .student-meta {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border:1px solid var(--brand-border)!important;box-shadow:0 3px 12px rgba(18,52,59,.12)!important;}
 html body[data-app-theme="white"] #attendance-screen .attendance-note-diamond {color:var(--brand-text)!important;background:var(--brand-card)!important;background-image:none!important;border-color:var(--brand-border)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .error,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .pin-error {color:var(--brand-danger)!important;}
@@ -728,78 +728,78 @@ html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-statistics-label {color:var(--brand-muted)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.secondary-btn,
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.secondary,
-html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.settings-back {color:#FFFFFF!important;background:var(--brand-secondary)!important;border-color:var(--brand-secondary)!important;}
+html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) button.settings-back {color:#E1B382!important;background:var(--brand-secondary)!important;border-color:var(--brand-secondary)!important;}
 html body[data-app-theme="white"] #students-screen .date-picker-days button:not(.selected) {color:var(--brand-text)!important;background:var(--brand-card)!important;border-color:var(--brand-border)!important;box-shadow:none!important;}
-html body[data-app-theme="white"] #students-screen .date-picker-days button.selected {color:#FFFFFF!important;background:var(--brand-primary)!important;border-color:var(--brand-primary)!important;}
+html body[data-app-theme="white"] #students-screen .date-picker-days button.selected {color:#E1B382!important;background:var(--brand-primary)!important;border-color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] #students-screen #students-count {color:var(--brand-primary)!important;}
 html body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) {--navy-ornament:var(--brand-primary)!important;--navy-ornament-border:var(--brand-border)!important;--slate-ornament-image:none!important;}
 
 
 /* Build 303 accessibility and layout corrections; home artwork and Quran hearts are intentionally out of scope. */
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen.attendance-screen {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen.attendance-screen {
   box-sizing:border-box!important;
   padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen .attendance-paper { overflow:visible!important; }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen .attendance-paper { overflow:visible!important; }
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
   padding-bottom:20px!important;scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-header-actions {
   display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
   gap:12px!important;width:100%!important;min-height:48px!important;margin:0 auto 8px!important;padding:0 2px!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-add-slot {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-add-slot {
   display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-header-actions #show-add-student,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle {
   box-sizing:border-box!important;position:static!important;inset:auto!important;transform:none!important;float:none!important;
   display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
   height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:0!important;
   border:1px solid var(--brand-border)!important;border-radius:9px!important;background:var(--brand-primary)!important;
-  background-image:none!important;color:#FFFFFF!important;box-shadow:0 2px 5px rgba(32,45,50,.12)!important;
+  background-image:none!important;color:#E1B382!important;box-shadow:0 2px 5px rgba(18,52,59,.16)!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-add-btn span {
-  color:#FFFFFF!important;font-size:28px!important;line-height:1!important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-add-btn span {
+  color:#E1B382!important;font-size:28px!important;line-height:1!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle svg {
-  width:22px!important;height:22px!important;stroke:#FFFFFF!important;fill:none!important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #students-screen .students-header-actions #student-search-toggle svg {
+  width:22px!important;height:22px!important;stroke:#E1B382!important;fill:none!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-headings,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-row {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-headings,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-row {
   grid-template-columns:minmax(68px,.78fr) minmax(0,1.82fr) 44px 44px!important;align-items:start!important;gap:6px!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-info {
-  min-width:0!important;color:#34444A!important;font-size:13px!important;line-height:1.65!important;overflow-wrap:anywhere!important;word-break:normal!important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-info {
+  min-width:0!important;color:#12343B!important;font-size:13px!important;line-height:1.65!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-info > div {
-  color:#34444A!important;font-size:13px!important;line-height:1.65!important;
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-info > div {
+  color:#12343B!important;font-size:13px!important;line-height:1.65!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-name {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-name {
   color:var(--brand-text)!important;font-size:13px!important;line-height:1.6!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen .student-manage-actions button {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen .student-manage-actions button {
   box-sizing:border-box!important;width:44px!important;min-width:44px!important;min-height:38px!important;font-size:12px!important;line-height:1.2!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
   padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
 }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
   position:fixed!important;top:auto!important;bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;
   left:50%!important;right:auto!important;transform:translateX(-50%)!important;
   box-sizing:border-box!important;width:min(calc(100vw - 24px),980px)!important;height:48px!important;min-height:48px!important;
   display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:8px 14px!important;
   border:1px solid var(--brand-primary)!important;border-radius:9px!important;background:var(--brand-primary)!important;
-  color:#FFFFFF!important;font-size:14px!important;font-weight:800!important;box-shadow:0 2px 8px rgba(32,45,50,.18)!important;
+  color:#E1B382!important;font-size:14px!important;font-weight:800!important;box-shadow:0 2px 8px rgba(18,52,59,.18)!important;
 }
 /* The previous muted token is too light for small text on both white and sand surfaces. */
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) p,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) small,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .subtle,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .muted,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-intro,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-institute-name,
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-statistics-label { color:#5D696D!important; }
-html[data-design-system="petrol-sand-v96"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) :focus-visible {
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) p,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) small,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .subtle,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .muted,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-intro,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .students-institute-name,
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) .settings-statistics-label { color:#2D545E!important; }
+html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .screen:not(#welcome-screen):not(#guard-a):not(#guard-b):not(#guard-c):not(#guard-d) :focus-visible {
   outline:2px solid var(--brand-secondary)!important;outline-offset:3px!important;
 }
