@@ -92,7 +92,7 @@ jobs:
           import os, re
           path = Path('www/sw.js')
           source = path.read_text(encoding='utf-8')
-          updated, count = re.subn(r"const CACHE_NAME = ['\"]al-khatmati-v\\d+['\"];",
+          updated, count = re.subn(r"const CACHE_NAME = ['\"]al-khatmati-v[0-9]+['\"];",
               f"const CACHE_NAME = 'al-khatmati-v{os.environ['GITHUB_RUN_NUMBER']}';", source, count=1)
           if count != 1:
               raise SystemExit('Could not safely rotate the offline cache version.')
