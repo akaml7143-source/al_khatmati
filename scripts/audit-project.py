@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Whole-project static audit before building Al-Khatmati."""
+from pathlib import Path
+import ast
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+WWW = ROOT / "www"
+HTML = WWW / "index.html"
+CSS = WWW / "assets" / "design-system.css"
+SW = WWW / "sw.js"
+MANIFEST = WWW / "manifest.webmanifest"
+
+for path in (HTML, CSS, SW, MANIFEST, ROOT / "package.json"):
+    if not path.is_file() or path.stat().st_size == 0:
+        raise SystemExit(f"Missing or empty required source: {path.relative_to(ROOT)}")
+
+html = HTML.read_text(encoding="utf-8")
+css = CSS.read_text(encoding="utf-8")
+sw = SW.read_text(encoding="utf-8")
+manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+
+palette = {
+    "--brand-primary": "#1B365D",
+    "--brand-secondary": "#A67C52",
+    "--brand-page": "#F6F7F9",
+    "--brand-card": "#FFFFFF",
+    "--brand-text": "#161E29",
+    "--brand-muted": "#5E6B7C",
+    "--brand-border": "#DFE4EC",
+    "--brand-danger": "#B03A48",
+}
+for token, value in palette.items():
+    if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
+        raise SystemExit(f"Incorrect or missing official design token: {token}={value}")
+
+if '<link rel="stylesheet" href="assets/design-system.css">' not in html:
+    raise SystemExit("Official design stylesheet is not linked.")
+if "'./assets/design-system.css'" not in sw or "al-khatmati-v87" not in sw:
+    raise SystemExit("Offline app shell does not cache the current design stylesheet.")
+for protected in ("#welcome-screen", ".welcome-screen", ".swipe-control", ".swipe-thumb",
+                  "#enter-button", ".heart-shape", ".page-cell.active"):
+    if protected in css:
+        raise SystemExit(f"Shared palette unexpectedly targets protected UI: {protected}")
+
+obsolete_themes = ("turquoise", "green", "gold", "midnight", "black", "sky",
+                   "lavender", "rose", "sage", "navy")
+for name in obsolete_themes:
+    if f'body[data-app-theme="{name}"]' in html:
+        raise SystemExit(f"Obsolete palette selector remains in app source: {name}")
+
+# Parse every repository Python script to catch syntax/encoding damage.
+for path in sorted((ROOT / "scripts").glob("*.py")):
+    ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    print(f"PASS Python source: {path.relative_to(ROOT)}")
+
+def local_ref(raw: str, source: str) -> None:
+    raw = raw.strip()
+    if not raw or raw.startswith(("#", "data:", "http:", "https:", "mailto:", "tel:", "javascript:")):
+        return
+    target = raw.split("?", 1)[0].split("#", 1)[0]
+    if not target or target in ("./", "."):
+        return
+    candidate = (WWW / target.lstrip("./")).resolve()
+    if WWW.resolve() not in candidate.parents and candidate != WWW.resolve():
+        raise SystemExit(f"Reference escapes app directory: {raw} ({source})")
+    if not candidate.exists():
+        raise SystemExit(f"Broken local app reference: {raw} ({source})")
+
+for attribute, raw in re.findall(r'\b(src|href)\s*=\s*["\']([^"\']+)["\']', html, re.I):
+    local_ref(raw, f"index.html {attribute}")
+for raw in re.findall(r'url\(\s*["\']?([^"\')]+)', html + "\n" + css, re.I):
+    local_ref(raw, "CSS url()")
+
+shell = re.search(r"const APP_SHELL\s*=\s*\[(.*?)\];", sw, re.S)
+if not shell:
+    raise SystemExit("Could not parse APP_SHELL from the service worker.")
+for raw in re.findall(r"['\"]([^'\"]+)['\"]", shell.group(1)):
+    local_ref(raw, "service-worker APP_SHELL")
+
+depth = 0
+for char in css:
+    if char == "{":
+        depth += 1
+    elif char == "}":
+        depth -= 1
+        if depth < 0:
+            raise SystemExit("Unexpected closing CSS brace.")
+if depth != 0:
+    raise SystemExit("Unbalanced CSS braces.")
+if "\\ufffd" in html or "\\ufffd" in css:
+    raise SystemExit("Replacement character found in app source.")
+
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F6F7F9":
+    raise SystemExit("PWA name/background no longer match the approved app identity.")
+if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
+    raise SystemExit("Student data storage key changed.")
+print(f"PASS local references, CSS integrity, and {len(palette)} palette tokens; package={package.get('name')}")

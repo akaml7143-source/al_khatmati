@@ -11,14 +11,14 @@
   <style>
     :root {
       color-scheme: light;
-      --cream: #eaf7f7;
-      --paper: #fffefe;
-      --emerald: #087f86;
-      --emerald-dark: #07565f;
-      --gold: #c2a05e;
-      --gold-light: #e5d09b;
-      --ink: #20231f;
-      --line: rgba(7, 86, 95, .2);
+      --cream: #F6F7F9;
+      --paper: #FFFFFF;
+      --emerald: #1B365D;
+      --emerald-dark: #161E29;
+      --gold: #A67C52;
+      --gold-light: #DFE4EC;
+      --ink: #161E29;
+      --line: #DFE4EC;
       --page-gap: 7px;
     }
     * { box-sizing: border-box; }
@@ -297,10 +297,6 @@
       .settings-screen-card { padding:16px; }
       .student-meta { padding:12px 10px; }
     }
-
-    body[data-app-theme="turquoise"] { --cream:#eaf7f7; --paper:#fffefe; --emerald:#087f86; --emerald-dark:#07565f; --gold:#c2a05e; --gold-light:#e5d09b; --ink:#20231f; --line:rgba(7,86,95,.2); }
-    body[data-app-theme="green"] { --cream:#edf6ef; --paper:#fffefa; --emerald:#187348; --emerald-dark:#0b4d33; --gold:#bd9853; --gold-light:#e4ce96; --ink:#20231f; --line:rgba(11,77,51,.2); }
-    body[data-app-theme="gold"] { --cream:#f7f0e2; --paper:#fffaf0; --emerald:#b38a43; --emerald-dark:#705221; --gold:#c49c59; --gold-light:#e9d5a7; --ink:#2a251b; --line:rgba(112,82,33,.22); }
     body[data-app-theme] { background-color:var(--cream); }
     body[data-app-theme] .primary-btn, body[data-app-theme] .serial { background:var(--emerald); }
     body[data-app-theme] .students-page-header h2, body[data-app-theme] .settings-page-heading h2, body[data-app-theme] .settings-detail-title, body[data-app-theme] .settings-menu-card { color:var(--emerald-dark); }
@@ -311,35 +307,6 @@
     body[data-app-theme] .student-meta::before, body[data-app-theme] .student-meta::after { color:var(--gold); }
     body[data-app-theme] .bottom-nav { border-color:var(--gold); }
     body[data-app-theme] .bottom-nav-btn { border-color:var(--gold); }
-
-    /* Midnight theme sampled from the user's reference image: #0C141B */
-    body[data-app-theme="midnight"] { --cream:#0c141b; --paper:#111c25; --emerald:#263d4b; --emerald-dark:#d7e3ea; --gold:#b9a16a; --gold-light:#d5c18d; --ink:#e7edf1; --line:rgba(185,161,106,.30); color:var(--ink); }
-    body[data-app-theme="midnight"] .panel-card,
-    body[data-app-theme="midnight"] .settings-card,
-    body[data-app-theme="midnight"] .settings-screen-card,
-    body[data-app-theme="midnight"] .student-entry,
-    body[data-app-theme="midnight"] .student-search-panel,
-    body[data-app-theme="midnight"] .empty-state,
-    body[data-app-theme="midnight"] .bottom-nav,
-    body[data-app-theme="midnight"] .settings-menu-card { background:#111c25; color:#e7edf1; border-color:#344653; }
-    body[data-app-theme="midnight"] .student-name,
-    body[data-app-theme="midnight"] .students-page-header h2,
-    body[data-app-theme="midnight"] .settings-page-heading h2,
-    body[data-app-theme="midnight"] .settings-detail-title,
-    body[data-app-theme="midnight"] .settings-menu-card { color:#e7edf1; }
-    body[data-app-theme="midnight"] input,
-    body[data-app-theme="midnight"] textarea,
-    body[data-app-theme="midnight"] select { background:#0c141b; color:#e7edf1; border-color:#405564; }
-    body[data-app-theme="midnight"] .student-pages-cell { background:#172630; border-color:#344653; }
-    body[data-app-theme="midnight"] .student-completion-count { background:#26313a; color:#e7d7ae; border-color:#756746; }
-    body[data-app-theme="midnight"] .theme-choice { background:#111c25; color:#e7edf1; border-color:#344653; }
-    body[data-app-theme="midnight"] .theme-choice[aria-pressed="true"] { border-color:#b9a16a; }
-    body[data-app-theme="midnight"] .student-search-toggle { background:#111c25; color:#e7edf1; border-color:#405564; }
-    body[data-app-theme="midnight"] .bottom-nav-btn { color:#e7edf1; border-color:#756746; }
-    body[data-app-theme="midnight"] .welcome-screen,
-    body[data-app-theme="midnight"] .settings-screen,
-    body[data-app-theme="midnight"] .students-screen,
-    body[data-app-theme="midnight"] .certificate-screen { background:#0c141b; color:#e7edf1; }
 
     .theme-palette { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
     .theme-choice { display:flex; align-items:center; gap:10px; min-height:56px; padding:10px 12px; border:2px solid rgba(6,78,59,.15); border-radius:14px; background:#fff; color:#24342c; font-weight:900; cursor:pointer; text-align:right; }
@@ -551,47 +518,6 @@
     body[data-app-theme] .student-list-table-heading,
     body[data-app-theme] .student-ranking-heading { border-color: var(--gold); }
 
-
-
-    body[data-app-theme="black"] {
-      --cream:#08090b; --paper:#17191d; --emerald:#b99a5f; --emerald-dark:#e2c98e;
-      --gold:#c7a765; --gold-light:#f0dba8; --ink:#f1eee6; --line:rgba(207,177,111,.26);
-      --ui-bg:#08090b; --ui-panel:#17191d; --ui-panel-soft:#22252a; --ui-field:#101215;
-      --ui-text:#f1eee6; --ui-muted:#b9b3a6; --ui-border:#514735;
-      --ui-accent:#a8894f; --ui-accent-strong:#ead7a8; --ui-nav:#050607; --ui-nav-text:#f5e8c7;
-      --ui-danger-bg:#392324; --ui-danger-text:#f4c7c3; --ui-gold-bg:#30291d;
-      --ui-shadow:0 8px 24px rgba(0,0,0,.38);
-      background-image:radial-gradient(circle at 50% 0%,rgba(189,153,84,.06),transparent 46%);
-    }
-    body[data-app-theme="black"] .attendance-paper {
-      background-color:#141619;
-      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,rgba(193,164,104,.14) 48px,transparent 49px);
-      border-color:#a9894f; color:#f0eadb;
-      box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 0 0 5px rgba(255,255,255,.015);
-    }
-    body[data-app-theme="black"] .attendance-paper-heading h2,
-    body[data-app-theme="black"] .attendance-paper-kicker,
-    body[data-app-theme="black"] .attendance-day-label,
-    body[data-app-theme="black"] .attendance-columns { color:#e2c98e; }
-    body[data-app-theme="black"] .attendance-day-nav-btn { color:#e2c98e; border-color:rgba(199,167,101,.58); }
-    body[data-app-theme="black"] .attendance-search-toggle {
-      color:#f2dfb6; background:#17191d; border-color:#8f7442; box-shadow:0 3px 12px rgba(0,0,0,.32);
-    }
-    body[data-app-theme="black"] .attendance-search-panel { background:#17191d; color:#f1eee6; border-color:#927744; }
-    body[data-app-theme="black"] .attendance-search-input { background:#0c0e11; color:#f1eee6; border-color:#554a35; }
-    body[data-app-theme="black"] .attendance-search-hint,
-    body[data-app-theme="black"] .attendance-search-empty { color:#b9b3a6; }
-    body[data-app-theme="black"] .attendance-search-result { background:#23262b; color:#f1e4c5; border-color:#77613b; }
-    body[data-app-theme="black"] .attendance-serial { background:linear-gradient(145deg,#29251d,#17191d); border-color:#8c7447; color:#f0dba8; }
-    body[data-app-theme="black"] .attendance-name-input { background:rgba(7,9,11,.7); color:#f1eee6; border-color:#555b61; }
-    body[data-app-theme="black"] .attendance-name-input:focus { border-color:#c7a765; box-shadow:0 0 0 2px rgba(199,167,101,.16); background:#0c0e11; }
-    body[data-app-theme="black"] .attendance-row { border-color:rgba(199,167,101,.18); }
-    body[data-app-theme="black"] .attendance-save-state { color:#c9b487; }
-    body[data-app-theme="black"] .swipe-control {
-      border-color:#c7a765; background:linear-gradient(135deg,#1c1e22,#050607);
-      box-shadow:0 6px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.035);
-    }
-
     /* Daily attendance notebook */
     .attendance-screen { min-height:100dvh; padding:0 0 28px; }
     .attendance-shell { width:min(100%,900px); margin:0 auto; }
@@ -700,38 +626,11 @@
       .attendance-search-wrap { width:auto; }
       .attendance-search-panel { inset-inline-start:auto; inset-inline-end:0; }
     }
-
-  
-    /* Fixed palette requested: green throughout the app; black only on the home cover. */
-    body[data-app-theme="green"] {
-      --cream:#eaf5ec;
-      --paper:#f4fbf5;
-      --emerald:#21804e;
-      --emerald-dark:#105c37;
-      --gold:#438f60;
-      --gold-light:#b7ddc2;
-      --ink:#1e3025;
-      --line:rgba(33,128,78,.25);
-      background-color:var(--cream);
-    }
     .welcome-screen,.welcome-hero { background:#08090b !important; }
     .panel-card,.settings-screen-card,.settings-menu-card,.student-entry,.form-card,
     .attendance-paper,.student-search-panel,.empty-state,.student-manage-row {
       background:linear-gradient(180deg,#f2faf3 0%,#e8f4eb 100%);
       border-color:rgba(33,128,78,.34);
-    }
-    body[data-app-theme="green"] .bottom-nav {
-      background:rgba(21,103,60,.98);
-      border-color:rgba(138,202,156,.62);
-    }
-    body[data-app-theme="green"] .bottom-nav-btn {
-      background:linear-gradient(135deg,#2c8b55,#17663d);
-      color:#fff;
-      border-color:#a5d9b4;
-    }
-    body[data-app-theme="green"] .bottom-nav-btn.settings {
-      background:linear-gradient(135deg,#247c4a,#145d37);
-      color:#fff;
     }
     .attendance-topline {
       display:grid;
@@ -936,28 +835,17 @@
       white-space:nowrap;
     }
 
-    /* The green accent is constant; only the page and card surfaces change. */
+    /* Compatibility aliases now resolve to the approved design tokens. */
     body[data-app-theme] {
-      --emerald:#21804e;
-      --emerald-dark:#105c37;
-      --gold:#438f60;
-      --gold-light:#b7ddc2;
-      --line:rgba(33,128,78,.25);
+      --cream:#F6F7F9;
+      --paper:#FFFFFF;
+      --emerald:#1B365D;
+      --emerald-dark:#161E29;
+      --gold:#A67C52;
+      --gold-light:#DFE4EC;
+      --ink:#161E29;
+      --line:#DFE4EC;
     }
-    body[data-app-theme="green"] { --cream:#eaf5ec; --paper:#f4fbf5; --ink:#1e3025; }
-    body[data-app-theme="sky"] { --cream:#e9f4fb; --paper:#f8fcff; --ink:#203548; }
-    body[data-app-theme="lavender"] { --cream:#f0ecf8; --paper:#fbf9ff; --ink:#382f49; }
-    body[data-app-theme="rose"] { --cream:#f9edf0; --paper:#fff9fb; --ink:#4a303b; }
-    body[data-app-theme="sage"] { --cream:#edf2e7; --paper:#f9fcf4; --ink:#33422f; }
-    body[data-app-theme="navy"] {
-      --cream:#182d3b;
-      --paper:#213b4d;
-      --ink:#edf5fa;
-      --line:rgba(126,174,199,.28);
-      background-image:radial-gradient(circle at 50% 0%,rgba(111,168,201,.10),transparent 48%);
-    }
-    body[data-app-theme="navy"] .student-meta .meta-name,
-    body[data-app-theme="navy"] .student-meta .meta-date { color:#105c37 !important; }
     .theme-palette { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
     .theme-choice { border-color:rgba(33,128,78,.28) !important; }
     .theme-choice[aria-pressed="true"] {
@@ -1987,199 +1875,36 @@
       .attendance-note-status { font-size:9px; }
       .attendance-note-actions button { min-height:22px !important; padding:2px 7px !important; }
     }
-
-
-    /* One black theme across all app pages; keep text readable and gold detailing. */
-    body[data-app-theme="black"] {
-      color-scheme:dark;
-      --cream:#08090b; --paper:#15171a; --emerald:#090a0c; --emerald-dark:#090a0c;
-      --gold:#b99a5f; --gold-light:#e2c98e; --ink:#f1eee6; --line:rgba(199,167,101,.24);
-      --ui-bg:#08090b; --ui-panel:#17191d; --ui-panel-soft:#22252a; --ui-field:#101215;
-      --ui-text:#f1eee6; --ui-muted:#b9b3a6; --ui-border:#514735;
-      --ui-accent:#b99a5f; --ui-accent-strong:#ead7a8; --ui-nav:#050607; --ui-nav-text:#f5e8c7;
-      background:#08090b !important; background-image:none !important; color:#f1eee6 !important;
-    }
-    body[data-app-theme="black"] .screen:not(.welcome-screen) { color:#f1eee6; }
-    body[data-app-theme="black"] .panel-card,
-    body[data-app-theme="black"] .settings-screen-card,
-    body[data-app-theme="black"] .settings-menu-card,
-    body[data-app-theme="black"] .student-entry,
-    body[data-app-theme="black"] .form-card,
-    body[data-app-theme="black"] .attendance-paper,
-    body[data-app-theme="black"] .student-search-panel,
-    body[data-app-theme="black"] .empty-state,
-    body[data-app-theme="black"] .student-manage-row,
-    body[data-app-theme="black"] .edit-name-card,
-    body[data-app-theme="black"] .pin-card {
-      background:linear-gradient(150deg,#1a1c20,#101215) !important;
-      border-color:#554a36 !important; color:#f1eee6 !important;
-      box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.018) !important;
-    }
-    body[data-app-theme="black"] .bottom-nav {
-      background:#050607 !important; border-color:#4a4030 !important;
-      box-shadow:0 -5px 20px rgba(0,0,0,.48) !important;
-    }
-    body[data-app-theme="black"] .bottom-nav-btn,
-    body[data-app-theme="black"] .bottom-nav-btn.settings,
-    body[data-app-theme="black"] .primary-btn,
-    body[data-app-theme="black"] .secondary-btn,
-    body[data-app-theme="black"] .settings-btn,
-    body[data-app-theme="black"] .settings-back,
-    body[data-app-theme="black"] .settings-action,
-    body[data-app-theme="black"] .form-date-trigger,
-    body[data-app-theme="black"] .date-picker-close {
-      background:linear-gradient(145deg,#25272b,#101215) !important;
-      color:#f2e8d1 !important; border:1px solid #857047 !important;
-      box-shadow:0 2px 6px rgba(0,0,0,.26) !important;
-    }
-    body[data-app-theme="black"] .settings-menu-card strong,
-    body[data-app-theme="black"] .students-page-header h2,
-    body[data-app-theme="black"] .settings-page-heading h2,
-    body[data-app-theme="black"] .settings-detail-title,
-    body[data-app-theme="black"] .settings-statistics-title,
-    body[data-app-theme="black"] .attendance-paper-heading h2,
-    body[data-app-theme="black"] .attendance-paper-kicker,
-    body[data-app-theme="black"] .attendance-day-label,
-    body[data-app-theme="black"] .attendance-columns,
-    body[data-app-theme="black"] .attendance-save-state,
-    body[data-app-theme="black"] .student-list-student-heading,
-    body[data-app-theme="black"] .student-list-read-heading {
-      color:#e2c98e !important;
-    }
-    body[data-app-theme="black"] .student-list-table-heading {
-      background:#111316 !important; border-color:#806a43 !important; color:#e2c98e !important;
-    }
-    body[data-app-theme="black"] .student-ranking-check,
-    body[data-app-theme="black"] #students-count { color:#e2c98e !important; text-shadow:none !important; }
-    body[data-app-theme="black"] .settings-statistics-card {
-      background:linear-gradient(145deg,#1c1e22,#101215) !important;
-      border-color:#77613e !important; box-shadow:0 6px 18px rgba(0,0,0,.32) !important;
-    }
-    body[data-app-theme="black"] .settings-statistics-item {
-      background:#101215 !important; border-color:#5b4d36 !important;
-    }
-    body[data-app-theme="black"] .settings-statistics-value { color:#f1e2bd !important; }
-    body[data-app-theme="black"] .settings-statistics-label,
-    body[data-app-theme="black"] .subtle,
-    body[data-app-theme="black"] .settings-menu-card small { color:#c3bdaf !important; }
-    body[data-app-theme="black"] .student-meta {
-      background:linear-gradient(120deg,#17191d,#08090b 54%,#17191d) !important;
-      border-color:#a98a52 !important; outline-color:rgba(199,167,101,.28) !important;
-      color:#f1eee6 !important; box-shadow:inset 0 0 0 3px rgba(199,167,101,.06),0 6px 18px rgba(0,0,0,.32) !important;
-    }
-    body[data-app-theme="black"] .student-meta .meta-name,
-    body[data-app-theme="black"] .student-meta .meta-date {
-      background:#101215 !important; border-color:#665337 !important; color:#f1e8d5 !important;
-    }
-    body[data-app-theme="black"] .attendance-paper {
-      background-color:#141619 !important;
-      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,rgba(193,164,104,.14) 48px,transparent 49px) !important;
-      border-color:#a9894f !important; color:#f0eadb !important;
-    }
-    body[data-app-theme="black"] .attendance-serial {
-      background:linear-gradient(145deg,#24262a,#101215) !important;
-      border-color:#81704d !important; color:#f0dba8 !important;
-    }
-    body[data-app-theme="black"] .attendance-name-input,
-    body[data-app-theme="black"] input:not([type="checkbox"]):not([type="radio"]),
-    body[data-app-theme="black"] textarea,
-    body[data-app-theme="black"] select {
-      background:#101215 !important; color:#f1eee6 !important; border-color:#5a503e !important;
-    }
-    body[data-app-theme="black"] .attendance-name-input:focus,
-    body[data-app-theme="black"] input:focus,
-    body[data-app-theme="black"] textarea:focus {
-      border-color:#b99a5f !important; box-shadow:0 0 0 2px rgba(185,154,95,.18) !important;
-    }
-    body[data-app-theme="black"] .attendance-row { border-color:rgba(199,167,101,.20) !important; }
-    body[data-app-theme="black"] .attendance-day-nav-btn,
-    body[data-app-theme="black"] .attendance-search-toggle,
-    body[data-app-theme="black"] .attendance-note-toggle {
-      color:#f1e4c5 !important; background:linear-gradient(145deg,#24262b,#101215) !important;
-      border-color:#927744 !important;
-    }
-    body[data-app-theme="black"] .attendance-search-panel {
-      background:#17191d !important; border-color:#80683e !important; color:#f1eee6 !important;
-    }
-    body[data-app-theme="black"] .attendance-search-result {
-      background:#22252a !important; color:#f1e4c5 !important; border-color:#77613b !important;
-    }
-    body[data-app-theme="black"] .attendance-note-overlay {
-      background:rgba(0,0,0,.68) !important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
-    }
-    body[data-app-theme="black"] .attendance-note-diamond {
-      border-color:#b99a5f !important;
-      background:linear-gradient(145deg,#282a2e 0%,#17191d 54%,#08090b 100%) !important;
-      box-shadow:0 18px 42px rgba(0,0,0,.62),inset 0 0 0 4px rgba(231,211,168,.05),inset 0 0 24px rgba(0,0,0,.34) !important;
-    }
-    body[data-app-theme="black"] .attendance-note-content,
-    body[data-app-theme="black"] .attendance-note-heading h3 { color:#f0dfb8 !important; }
-    body[data-app-theme="black"] .attendance-note-input {
-      color:#f3ead8 !important;
-      background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(199,167,101,.28) 26px,transparent 27px) !important;
-      border-top-color:rgba(199,167,101,.38) !important; border-bottom-color:rgba(199,167,101,.38) !important;
-      font-style:normal; transform:none !important;
-    }
-    body[data-app-theme="black"] .attendance-note-input::placeholder { color:rgba(240,223,184,.58) !important; }
-    body[data-app-theme="black"] .attendance-note-status { color:#d6c18f !important; }
-    body[data-app-theme="black"] .attendance-note-actions button {
-      background:linear-gradient(145deg,#27292d,#101215) !important;
-      color:#f1e4c5 !important; border-color:#927744 !important;
-    }
-    body[data-app-theme="black"] .student-manage-headings,
-    body[data-app-theme="black"] .student-manage-info,
-    body[data-app-theme="black"] .student-manage-name,
-    body[data-app-theme="black"] .student-manage-headings span { color:#ead9b4 !important; }
-    body[data-app-theme="black"] .student-manage-row {
-      background:#17191d !important; border-color:#504632 !important;
-    }
-
-    /* Sharper, uniform controls on inner pages; leave the home swipe design untouched. */
-    body[data-app-theme="black"] .screen:not(.welcome-screen) button:not(#enter-button) {
-      display:inline-flex; align-items:center; justify-content:center; gap:5px;
-      min-height:34px; padding:5px 10px; border:1px solid #716043; border-radius:7px;
-      font-size:13px; font-weight:800; line-height:1.2; letter-spacing:0;
-      box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035);
-      transition:transform .13s ease,box-shadow .13s ease,background .13s ease;
-      -webkit-tap-highlight-color:transparent;
-    }
-    body[data-app-theme="black"] .screen:not(.welcome-screen) button:not(#enter-button):active {
-      transform:translateY(1px) scale(.985); box-shadow:inset 0 2px 5px rgba(0,0,0,.32) !important;
-    }
-    body[data-app-theme="black"] .screen:not(.welcome-screen) button:not(#enter-button):focus-visible {
-      outline:2px solid #c5a86d; outline-offset:2px;
-    }
-    body[data-app-theme="black"] .screen:not(.welcome-screen) .bottom-nav-btn {
-      min-height:34px !important; padding:5px 9px !important;
-    }
     /* Home artwork and entry slider remain unchanged. */
 
 
     /* White application theme: black headings, student names and controls. */
     body[data-app-theme="white"] {
       color-scheme:light;
-      --cream:#ffffff;
-      --paper:#ffffff;
-      --emerald:#08090b;
-      --emerald-dark:#08090b;
-      --gold:#08090b;
-      --gold-light:#333333;
-      --ink:#111111;
-      --line:#d9d9d9;
-      --ui-bg:#ffffff;
-      --ui-panel:#ffffff;
-      --ui-panel-soft:#f7f7f7;
-      --ui-field:#ffffff;
-      --ui-text:#111111;
-      --ui-muted:#595959;
-      --ui-border:#bdbdbd;
-      --ui-accent:#08090b;
-      --ui-accent-strong:#08090b;
-      --ui-nav:#08090b;
-      --ui-nav-text:#ffffff;
-      background:#ffffff !important;
+      --cream:#F6F7F9;
+      --paper:#FFFFFF;
+      --emerald:#1B365D;
+      --emerald-dark:#161E29;
+      --gold:#A67C52;
+      --gold-light:#DFE4EC;
+      --ink:#161E29;
+      --line:#DFE4EC;
+      --ui-bg:#F6F7F9;
+      --ui-panel:#FFFFFF;
+      --ui-panel-soft:#F6F7F9;
+      --ui-field:#FFFFFF;
+      --ui-text:#161E29;
+      --ui-muted:#5E6B7C;
+      --ui-border:#DFE4EC;
+      --ui-accent:#1B365D;
+      --ui-accent-strong:#A67C52;
+      --ui-nav:#1B365D;
+      --ui-nav-text:#FFFFFF;
+      --ui-danger-bg:#F6F7F9;
+      --ui-danger-text:#B03A48;
+      background:#F6F7F9 !important;
       background-image:none !important;
-      color:#242424 !important;
+      color:#161E29 !important;
     }
     body[data-app-theme="white"] .screen:not(.welcome-screen),
     body[data-app-theme="white"] .app-shell {

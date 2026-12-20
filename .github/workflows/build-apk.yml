@@ -96,6 +96,12 @@ jobs:
           python scripts/configure-android-native.py
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
+      - name: Audit whole project, source syntax and local references
+        run: |
+          set -euo pipefail
+          python scripts/audit-project.py
+          for source in www/*.js; do node --check "$source"; done
+          python -m py_compile scripts/*.py
       - name: Verify app source, launcher icon and native haptics
         run: npm test
       - name: Build signed release APK
