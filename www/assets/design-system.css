@@ -1,5 +1,5 @@
 /*
- * Al-Khatmati — Enforced Design System v93
+ * Al-Khatmati — Enforced Design System v94 — hard lock
  * Petrol and sand palette; forced on inner screens only.
  * Scoped only to attendance, students, settings, certificate and their dialogs.
  * The home surface and Quran page-heart grid are deliberately not selected.
@@ -577,3 +577,75 @@ html body[data-app-theme="white"] #certificate-screen ::selection {
     --brand-data-height: 38px;
   }
 }
+
+
+/* v94 HARD LOCK: a unique root marker proves that the new theme booted.
+   This final layer outranks legacy selectors and is scoped away from home and Quran hearts. */
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #certificate-screen#certificate-screen {
+  --cream:#F3F2EC !important; --paper:#FFFFFF !important;
+  --emerald:#245B62 !important; --emerald-dark:#202D32 !important;
+  --gold:#6C9290 !important; --gold-light:#D9E0DC !important;
+  --ink:#202D32 !important; --line:#D9E0DC !important;
+  --ui-bg:#F3F2EC !important; --ui-panel:#FFFFFF !important;
+  --ui-panel-soft:#F3F2EC !important; --ui-field:#FFFFFF !important;
+  --ui-text:#202D32 !important; --ui-muted:#778387 !important;
+  --ui-border:#D9E0DC !important; --ui-accent:#245B62 !important;
+  --ui-accent-strong:#6C9290 !important; --ui-nav:#245B62 !important;
+  color:#202D32 !important; background:#F3F2EC !important;
+  background-image:none !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen .panel-card,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-paper,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen .students-screen-content,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen .student-entry,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-screen-card,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-card,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #certificate-screen#certificate-screen .certificate {
+  color:#202D32 !important; background:#FFFFFF !important;
+  background-color:#FFFFFF !important; background-image:none !important;
+  border-color:#D9E0DC !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen h1,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen h2,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen h3,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen h1,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen h2,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen h3,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen h1,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen h2,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen h3 {
+  color:#202D32 !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen button:not(.page-cell),
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen button:not(.page-cell),
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen button:not(.page-cell),
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #certificate-screen#certificate-screen button:not(.page-cell) {
+  color:#FFFFFF !important; background:#245B62 !important;
+  background-color:#245B62 !important; background-image:none !important;
+  border-color:#245B62 !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen input,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen input,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen input,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen textarea {
+  color:#202D32 !important; background:#FFFFFF !important;
+  background-color:#FFFFFF !important; border-color:#D9E0DC !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav {
+  background:#F3F2EC !important; background-color:#F3F2EC !important;
+  border-color:#D9E0DC !important;
+}
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #attendance-screen#attendance-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #students-screen#students-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #settings-screen#settings-screen .bottom-nav .bottom-nav-btn,
+html[data-design-system="petrol-sand-v94"] body[data-app-theme="white"] #certificate-screen#certificate-screen .bottom-nav .bottom-nav-btn {
+  color:#FFFFFF !important; background:#245B62 !important;
+  background-color:#245B62 !important; border-color:#245B62 !important;
+}
+/* The Quran heart grid, each heart state, and the home screen are deliberately untouched. */
