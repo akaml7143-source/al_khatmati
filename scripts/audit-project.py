@@ -36,7 +36,7 @@ for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
         raise SystemExit(f"Incorrect or missing approved night-blue/sand design token: {token}={value}")
 
-css_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}\\b", css)}
+css_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", css)}
 expected_hexes = {"#12343B", "#2D545E", "#C89666", "#E1B382"}
 if css_hexes != expected_hexes:
     raise SystemExit("Active design stylesheet contains colors outside the approved four-color palette.")
@@ -44,9 +44,9 @@ if css_hexes != expected_hexes:
 if '<link rel="stylesheet" href="assets/design-system.css?v=98">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
 if 'document.documentElement.dataset.designSystem = \'night-sand-v97\'' not in html:
-    raise SystemExit("The v94 forced palette marker is not activated.")
+    raise SystemExit("The night-sand v97 forced palette marker is not activated.")
 if 'html[data-design-system="night-sand-v97"]' not in css:
-    raise SystemExit("The v94 high-specificity palette lock is missing.")
+    raise SystemExit("The night-sand v97 high-specificity palette lock is missing.")
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
 if '<body data-app-theme="white">' not in html:
