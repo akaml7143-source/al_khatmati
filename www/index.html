@@ -5232,7 +5232,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 </style>
   <link rel="stylesheet" href="assets/design-system.css">
 </head>
-<body>
+<body data-app-theme="white">
   <main class="app-shell">
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
@@ -7658,9 +7658,10 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       resetSwipe();
       showScreen('welcome-screen');
     });
+    // Activate the fixed inner-page theme before storage or page initialization can fail.
+    applyAppColorTheme();
     loadStudents();
     initializeAttendance();
-    applyAppColorTheme();
     renderStudents();
     buildPageGrid();
     applyStudentAttendanceParity();

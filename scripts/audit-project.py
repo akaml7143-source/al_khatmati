@@ -38,10 +38,18 @@ for token, value in palette.items():
 
 if '<link rel="stylesheet" href="assets/design-system.css">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
-if "'./assets/design-system.css'" not in sw or "al-khatmati-v87" not in sw:
+if "'./assets/design-system.css'" not in sw or "al-khatmati-v88" not in sw:
     raise SystemExit("Offline app shell does not cache the current design stylesheet.")
+if not re.search(r'<body\\s+data-app-theme="white">', html):
+    raise SystemExit("Fixed app theme is not present in HTML before JavaScript startup.")
+theme_call = html.find("applyAppColorTheme();")
+load_call = html.find("loadStudents();")
+attendance_call = html.find("initializeAttendance();")
+if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
+    raise SystemExit("Fixed palette activation must precede data initialization.")
+
 for protected in ("#welcome-screen", ".welcome-screen", ".swipe-control", ".swipe-thumb",
-                  "#enter-button", ".heart-shape", ".page-cell.active"):
+                  "#enter-button", ".heart-shape", ".page-cell.active", ".app-shell", "#pages-grid"):
     if protected in css:
         raise SystemExit(f"Shared palette unexpectedly targets protected UI: {protected}")
 

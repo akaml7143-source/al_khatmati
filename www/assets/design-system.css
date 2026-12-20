@@ -1,7 +1,8 @@
 /*
- * Al-Khatmati — Official Application Design System
- * Palette transcribed exactly from the supplied reference image.
- * Only inner application pages are styled here. The home cover and Quran heart cards are excluded.
+ * Al-Khatmati — Enforced Design System v88
+ * Palette copied exactly from the supplied reference image.
+ * Scoped only to attendance, students, settings, certificate and their dialogs.
+ * The home surface and Quran page-heart grid are deliberately not selected.
  */
 :root {
   --brand-primary: #1B365D;
@@ -14,19 +15,27 @@
   --brand-danger: #B03A48;
   --brand-focus: rgba(27, 54, 93, .20);
   --brand-shadow: 0 4px 14px rgba(22, 30, 41, .07);
-  --brand-control-height: 42px;
+  --brand-action-height: 42px;
   --brand-field-height: 42px;
-  --brand-icon-size: 42px;
+  --brand-icon-size: 40px;
   --brand-footer-height: 48px;
-  --brand-row-height: 49px;
-  --brand-data-height: 36px;
-  --brand-control-radius: 8px;
+  --brand-row-height: 50px;
+  --brand-data-height: 42px;
+  --brand-action-radius: 8px;
   --brand-card-radius: 12px;
+  --brand-cell-radius: 6px;
   --brand-gap: 8px;
 }
 
-/* One compatibility layer; old variable names point to the new tokens only. */
-html body[data-app-theme] {
+/*
+ * Tokens live on inner screens, never on body or the app shell.
+ * Therefore the original home artwork, swipe track, arrow and background inherit
+ * their original white-theme variables and are not recoloured by this file.
+ */
+html body[data-app-theme="white"] #attendance-screen,
+html body[data-app-theme="white"] #students-screen,
+html body[data-app-theme="white"] #settings-screen,
+html body[data-app-theme="white"] #certificate-screen {
   --cream: var(--brand-page);
   --paper: var(--brand-card);
   --emerald: var(--brand-primary);
@@ -50,137 +59,135 @@ html body[data-app-theme] {
   --ui-danger-text: var(--brand-danger);
   --ui-gold-bg: var(--brand-page);
   --ui-shadow: var(--brand-shadow);
+  box-sizing: border-box !important;
   color: var(--brand-text) !important;
   background-color: var(--brand-page) !important;
   background-image: none !important;
 }
 
-html body[data-app-theme] .app-shell {
+/* White cards, sheets and panels across all inner pages. */
+html body[data-app-theme="white"] #attendance-screen .panel-card,
+html body[data-app-theme="white"] #attendance-screen .attendance-paper,
+html body[data-app-theme="white"] #attendance-screen .attendance-note-diamond,
+html body[data-app-theme="white"] #students-screen .students-screen-content,
+html body[data-app-theme="white"] #students-screen .student-entry,
+html body[data-app-theme="white"] #students-screen .student-ranking-heading,
+html body[data-app-theme="white"] #students-screen .student-search-panel,
+html body[data-app-theme="white"] #students-screen .student-meta,
+html body[data-app-theme="white"] #students-screen .form-card,
+html body[data-app-theme="white"] #settings-screen .settings-screen-card,
+html body[data-app-theme="white"] #settings-screen .settings-card,
+html body[data-app-theme="white"] #settings-screen .settings-section,
+html body[data-app-theme="white"] #settings-screen .settings-statistics-card,
+html body[data-app-theme="white"] #settings-screen .settings-menu-card,
+html body[data-app-theme="white"] #settings-screen .settings-detail,
+html body[data-app-theme="white"] #certificate-screen .certificate,
+html body[data-app-theme="white"] #certificate-screen .student-meta {
   color: var(--brand-text) !important;
-  background: var(--brand-page) !important;
-  background-image: none !important;
-}
-
-/* Page canvases; no home/heart element is selected in this file. */
-html body[data-app-theme] #attendance-screen,
-html body[data-app-theme] #students-screen,
-html body[data-app-theme] #settings-screen,
-html body[data-app-theme] #certificate-screen,
-html body[data-app-theme] #pages-grid {
-  color: var(--brand-text) !important;
-  background: var(--brand-page) !important;
-  background-image: none !important;
-}
-
-/* White cards and sheets with a consistent light-silver outline. */
-html body[data-app-theme] #attendance-screen .panel-card,
-html body[data-app-theme] #attendance-screen .attendance-paper,
-html body[data-app-theme] #students-screen .students-screen-content,
-html body[data-app-theme] #students-screen .student-entry,
-html body[data-app-theme] #students-screen .student-ranking-heading,
-html body[data-app-theme] #students-screen .student-search-panel,
-html body[data-app-theme] #students-screen .student-meta,
-html body[data-app-theme] #settings-screen .settings-screen-card,
-html body[data-app-theme] #settings-screen .settings-card,
-html body[data-app-theme] #settings-screen .settings-section,
-html body[data-app-theme] #settings-screen .settings-statistics-card,
-html body[data-app-theme] #settings-screen .settings-menu-card,
-html body[data-app-theme] #certificate-screen .certificate,
-html body[data-app-theme] #certificate-screen .student-meta {
-  color: var(--brand-text) !important;
-  background: var(--brand-card) !important;
+  background-color: var(--brand-card) !important;
   background-image: none !important;
   border-color: var(--brand-border) !important;
   box-shadow: var(--brand-shadow) !important;
 }
-
-/* Keep notebook frame geometry and white sheet surfaces. */
-html body[data-app-theme] #attendance-screen .attendance-paper,
-html body[data-app-theme] #students-screen .students-screen-content {
-  background-color: var(--brand-card) !important;
+html body[data-app-theme="white"] #attendance-screen .attendance-paper,
+html body[data-app-theme="white"] #students-screen .students-screen-content {
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+  border-radius: var(--brand-card-radius) !important;
+}
+html body[data-app-theme="white"] #attendance-screen .attendance-paper::before,
+html body[data-app-theme="white"] #attendance-screen .attendance-paper::after {
   border-color: var(--brand-border) !important;
 }
-html body[data-app-theme] #attendance-screen .attendance-paper::before,
-html body[data-app-theme] #attendance-screen .attendance-paper::after {
-  border-color: var(--brand-border) !important;
-}
 
-/* Main headings and labels use the primary ink; descriptions use muted slate. */
-html body[data-app-theme] #attendance-screen h1,
-html body[data-app-theme] #attendance-screen h2,
-html body[data-app-theme] #attendance-screen h3,
-html body[data-app-theme] #students-screen h1,
-html body[data-app-theme] #students-screen h2,
-html body[data-app-theme] #students-screen h3,
-html body[data-app-theme] #settings-screen h1,
-html body[data-app-theme] #settings-screen h2,
-html body[data-app-theme] #settings-screen h3,
-html body[data-app-theme] #certificate-screen h1,
-html body[data-app-theme] #certificate-screen h2,
-html body[data-app-theme] #certificate-screen h3,
-html body[data-app-theme] #attendance-screen label,
-html body[data-app-theme] #students-screen label,
-html body[data-app-theme] #settings-screen label,
-html body[data-app-theme] #certificate-screen label,
-html body[data-app-theme] #students-screen .student-name,
-html body[data-app-theme] #attendance-screen .attendance-name-input {
+/* Main headings, names and labels use the exact ink token. */
+html body[data-app-theme="white"] #attendance-screen h1,
+html body[data-app-theme="white"] #attendance-screen h2,
+html body[data-app-theme="white"] #attendance-screen h3,
+html body[data-app-theme="white"] #attendance-screen h4,
+html body[data-app-theme="white"] #students-screen h1,
+html body[data-app-theme="white"] #students-screen h2,
+html body[data-app-theme="white"] #students-screen h3,
+html body[data-app-theme="white"] #students-screen h4,
+html body[data-app-theme="white"] #settings-screen h1,
+html body[data-app-theme="white"] #settings-screen h2,
+html body[data-app-theme="white"] #settings-screen h3,
+html body[data-app-theme="white"] #settings-screen h4,
+html body[data-app-theme="white"] #certificate-screen h1,
+html body[data-app-theme="white"] #certificate-screen h2,
+html body[data-app-theme="white"] #certificate-screen h3,
+html body[data-app-theme="white"] #certificate-screen h4,
+html body[data-app-theme="white"] #attendance-screen label,
+html body[data-app-theme="white"] #students-screen label,
+html body[data-app-theme="white"] #settings-screen label,
+html body[data-app-theme="white"] #certificate-screen label,
+html body[data-app-theme="white"] #students-screen .student-name,
+html body[data-app-theme="white"] #attendance-screen .attendance-name-input,
+html body[data-app-theme="white"] #students-screen .student-manage-name {
   color: var(--brand-text) !important;
 }
-html body[data-app-theme] #attendance-screen p,
-html body[data-app-theme] #attendance-screen small,
-html body[data-app-theme] #attendance-screen .subtle,
-html body[data-app-theme] #students-screen p,
-html body[data-app-theme] #students-screen small,
-html body[data-app-theme] #students-screen .subtle,
-html body[data-app-theme] #settings-screen p,
-html body[data-app-theme] #settings-screen small,
-html body[data-app-theme] #settings-screen .subtle,
-html body[data-app-theme] #certificate-screen p,
-html body[data-app-theme] #certificate-screen small,
-html body[data-app-theme] #certificate-screen .subtle {
+html body[data-app-theme="white"] #attendance-screen p,
+html body[data-app-theme="white"] #attendance-screen small,
+html body[data-app-theme="white"] #attendance-screen .subtle,
+html body[data-app-theme="white"] #attendance-screen .muted,
+html body[data-app-theme="white"] #students-screen p,
+html body[data-app-theme="white"] #students-screen small,
+html body[data-app-theme="white"] #students-screen .subtle,
+html body[data-app-theme="white"] #students-screen .muted,
+html body[data-app-theme="white"] #settings-screen p,
+html body[data-app-theme="white"] #settings-screen small,
+html body[data-app-theme="white"] #settings-screen .subtle,
+html body[data-app-theme="white"] #settings-screen .muted,
+html body[data-app-theme="white"] #certificate-screen p,
+html body[data-app-theme="white"] #certificate-screen small,
+html body[data-app-theme="white"] #certificate-screen .subtle {
   color: var(--brand-muted) !important;
 }
 
-/* Table headings and dividers sit on the ice-grey surface. */
-html body[data-app-theme] #attendance-screen .attendance-paper-heading,
-html body[data-app-theme] #attendance-screen .attendance-columns,
-html body[data-app-theme] #students-screen .student-list-table-heading,
-html body[data-app-theme] #students-screen .student-manage-headings {
+/* Table headers, separators and row surfaces. */
+html body[data-app-theme="white"] #attendance-screen .attendance-paper-heading,
+html body[data-app-theme="white"] #attendance-screen .attendance-columns,
+html body[data-app-theme="white"] #students-screen .student-list-table-heading,
+html body[data-app-theme="white"] #students-screen .student-manage-headings {
   color: var(--brand-text) !important;
   background: var(--brand-page) !important;
   border-color: var(--brand-border) !important;
   box-shadow: none !important;
 }
-html body[data-app-theme] #attendance-screen .attendance-row,
-html body[data-app-theme] #students-screen .student-entry,
-html body[data-app-theme] #students-screen .student-manage-row {
+html body[data-app-theme="white"] #attendance-screen .attendance-row,
+html body[data-app-theme="white"] #students-screen .student-entry,
+html body[data-app-theme="white"] #students-screen .student-manage-row {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
+  background-image: none !important;
   border-color: var(--brand-border) !important;
 }
-html body[data-app-theme] #attendance-screen .attendance-row {
+html body[data-app-theme="white"] #attendance-screen .attendance-row {
+  min-height: var(--brand-row-height) !important;
   border-bottom-color: var(--brand-border) !important;
 }
 
-/* Shared button dimensions and alignment across all inner pages. */
-html body[data-app-theme] #attendance-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
-html body[data-app-theme] #students-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
-html body[data-app-theme] #settings-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
-html body[data-app-theme] #certificate-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card) {
+/* One navy action style. Rows and Quran page-heart buttons are excluded. */
+html body[data-app-theme="white"] #attendance-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
+html body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
+html body[data-app-theme="white"] #settings-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
+html body[data-app-theme="white"] #certificate-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card) {
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: var(--brand-gap) !important;
-  min-height: var(--brand-control-height) !important;
+  min-height: var(--brand-action-height) !important;
   padding: 8px 12px !important;
-  border: 1px solid var(--brand-primary) !important;
-  border-radius: var(--brand-control-radius) !important;
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
   background-image: none !important;
-  box-shadow: 0 2px 6px rgba(27, 54, 93, .12) !important;
+  border: 1px solid var(--brand-primary) !important;
+  border-radius: var(--brand-action-radius) !important;
+  box-shadow: 0 2px 7px rgba(27, 54, 93, .13) !important;
   text-shadow: none !important;
+  font-family: inherit !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
@@ -188,71 +195,59 @@ html body[data-app-theme] #certificate-screen button:not(.student-open-table):no
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Menu cards remain white information surfaces rather than filled action buttons. */
-html body[data-app-theme] #settings-screen button.settings-menu-card,
-html body[data-app-theme] #settings-screen .settings-menu-card {
-  box-sizing: border-box !important;
-  min-height: 64px !important;
-  padding: 12px 14px !important;
-  color: var(--brand-text) !important;
-  background: var(--brand-card) !important;
-  background-image: none !important;
-  border: 1px solid var(--brand-border) !important;
-  border-radius: var(--brand-card-radius) !important;
-  box-shadow: var(--brand-shadow) !important;
-}
-html body[data-app-theme] #settings-screen .settings-menu-card .arrow {
-  color: var(--brand-secondary) !important;
-}
-
-/* Secondary and destructive actions use their dedicated colours. */
-html body[data-app-theme] #attendance-screen button.secondary-btn,
-html body[data-app-theme] #attendance-screen button.settings-back,
-html body[data-app-theme] #students-screen button.secondary-btn,
-html body[data-app-theme] #students-screen button.settings-back,
-html body[data-app-theme] #settings-screen button.secondary-btn,
-html body[data-app-theme] #settings-screen button.settings-back,
-html body[data-app-theme] #certificate-screen button.secondary-btn,
-html body[data-app-theme] #certificate-screen button.settings-back {
+/* Bronze is reserved for secondary actions. */
+html body[data-app-theme="white"] #attendance-screen button.secondary-btn,
+html body[data-app-theme="white"] #attendance-screen button.settings-back,
+html body[data-app-theme="white"] #attendance-screen button.settings-action.secondary,
+html body[data-app-theme="white"] #students-screen button.secondary-btn,
+html body[data-app-theme="white"] #students-screen button.settings-back,
+html body[data-app-theme="white"] #students-screen button.settings-action.secondary,
+html body[data-app-theme="white"] #settings-screen button.secondary-btn,
+html body[data-app-theme="white"] #settings-screen button.settings-back,
+html body[data-app-theme="white"] #settings-screen button.settings-action.secondary,
+html body[data-app-theme="white"] #certificate-screen button.secondary-btn,
+html body[data-app-theme="white"] #certificate-screen button.settings-back {
   color: var(--brand-card) !important;
   background: var(--brand-secondary) !important;
+  background-color: var(--brand-secondary) !important;
   border-color: var(--brand-secondary) !important;
 }
-html body[data-app-theme] #attendance-screen button.delete,
-html body[data-app-theme] #attendance-screen button.danger-btn,
-html body[data-app-theme] #students-screen button.delete,
-html body[data-app-theme] #students-screen button.danger-btn,
-html body[data-app-theme] #students-screen .student-manage-actions .delete,
-html body[data-app-theme] #settings-screen button.delete,
-html body[data-app-theme] #settings-screen button.danger-btn,
-html body[data-app-theme] #certificate-screen button.delete,
-html body[data-app-theme] #certificate-screen button.danger-btn,
-html body[data-app-theme] #pin-modal button.delete,
-html body[data-app-theme] #edit-name-modal button.delete {
+
+/* Red is reserved for destructive actions. */
+html body[data-app-theme="white"] #attendance-screen button.delete,
+html body[data-app-theme="white"] #attendance-screen button.danger-btn,
+html body[data-app-theme="white"] #students-screen button.delete,
+html body[data-app-theme="white"] #students-screen button.danger-btn,
+html body[data-app-theme="white"] #students-screen .student-manage-actions .delete,
+html body[data-app-theme="white"] #settings-screen button.delete,
+html body[data-app-theme="white"] #settings-screen button.danger-btn,
+html body[data-app-theme="white"] #certificate-screen button.delete,
+html body[data-app-theme="white"] #certificate-screen button.danger-btn {
   color: var(--brand-card) !important;
   background: var(--brand-danger) !important;
+  background-color: var(--brand-danger) !important;
   border-color: var(--brand-danger) !important;
 }
-html body[data-app-theme] #attendance-screen button:disabled,
-html body[data-app-theme] #students-screen button:disabled,
-html body[data-app-theme] #settings-screen button:disabled,
-html body[data-app-theme] #certificate-screen button:disabled {
+html body[data-app-theme="white"] #attendance-screen button:disabled,
+html body[data-app-theme="white"] #students-screen button:disabled,
+html body[data-app-theme="white"] #settings-screen button:disabled,
+html body[data-app-theme="white"] #certificate-screen button:disabled {
   color: var(--brand-card) !important;
   background: var(--brand-muted) !important;
   border-color: var(--brand-muted) !important;
   box-shadow: none !important;
-  opacity: .68;
+  opacity: .7;
 }
 
-/* Icon-only actions share one square touch target. */
-html body[data-app-theme] #attendance-screen #attendance-search-toggle,
-html body[data-app-theme] #attendance-screen #attendance-note-toggle,
-html body[data-app-theme] #students-screen #show-add-student,
-html body[data-app-theme] #students-screen #student-search-toggle,
-html body[data-app-theme] #settings-screen #close-settings,
-html body[data-app-theme] #settings-screen button.icon-only,
-html body[data-app-theme] #certificate-screen button.icon-only {
+/* Icon-only actions have equal dimensions. */
+html body[data-app-theme="white"] #attendance-screen button#attendance-search-toggle,
+html body[data-app-theme="white"] #attendance-screen button#attendance-note-toggle,
+html body[data-app-theme="white"] #students-screen button#show-add-student,
+html body[data-app-theme="white"] #students-screen button#student-search-toggle,
+html body[data-app-theme="white"] #settings-screen button#close-settings {
   box-sizing: border-box !important;
+  display: inline-grid !important;
+  place-items: center !important;
   flex: 0 0 var(--brand-icon-size) !important;
   width: var(--brand-icon-size) !important;
   min-width: var(--brand-icon-size) !important;
@@ -262,10 +257,11 @@ html body[data-app-theme] #certificate-screen button.icon-only {
   max-height: var(--brand-icon-size) !important;
   padding: 0 !important;
 }
-html body[data-app-theme] #attendance-screen .attendance-search-toggle svg,
-html body[data-app-theme] #students-screen #student-search-toggle svg,
-html body[data-app-theme] #students-screen #show-add-student svg,
-html body[data-app-theme] #settings-screen #close-settings svg {
+html body[data-app-theme="white"] #attendance-screen button#attendance-search-toggle svg,
+html body[data-app-theme="white"] #attendance-screen button#attendance-note-toggle svg,
+html body[data-app-theme="white"] #students-screen button#show-add-student svg,
+html body[data-app-theme="white"] #students-screen button#student-search-toggle svg,
+html body[data-app-theme="white"] #settings-screen button#close-settings svg {
   width: 20px !important;
   height: 20px !important;
   max-width: 20px !important;
@@ -273,220 +269,307 @@ html body[data-app-theme] #settings-screen #close-settings svg {
   stroke: currentColor !important;
 }
 
-/* Input fields: 42px standard height, white fill, dark type, light border. */
-html body[data-app-theme] #attendance-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
-html body[data-app-theme] #attendance-screen textarea,
-html body[data-app-theme] #attendance-screen select,
-html body[data-app-theme] #students-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
-html body[data-app-theme] #students-screen textarea,
-html body[data-app-theme] #students-screen select,
-html body[data-app-theme] #settings-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
-html body[data-app-theme] #settings-screen textarea,
-html body[data-app-theme] #settings-screen select,
-html body[data-app-theme] #certificate-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
-html body[data-app-theme] #certificate-screen textarea,
-html body[data-app-theme] #certificate-screen select {
-  box-sizing: border-box !important;
-  min-height: var(--brand-field-height) !important;
-  padding: 8px 12px !important;
-  color: var(--brand-text) !important;
-  caret-color: var(--brand-primary) !important;
-  background: var(--brand-card) !important;
-  background-image: none !important;
-  border: 1px solid var(--brand-border) !important;
-  border-radius: var(--brand-control-radius) !important;
-  box-shadow: none !important;
-  font-size: 15px !important;
-}
-html body[data-app-theme] #attendance-screen textarea,
-html body[data-app-theme] #students-screen textarea,
-html body[data-app-theme] #settings-screen textarea,
-html body[data-app-theme] #certificate-screen textarea {
-  min-height: 88px !important;
-}
-html body[data-app-theme] #attendance-screen input::placeholder,
-html body[data-app-theme] #attendance-screen textarea::placeholder,
-html body[data-app-theme] #students-screen input::placeholder,
-html body[data-app-theme] #students-screen textarea::placeholder,
-html body[data-app-theme] #settings-screen input::placeholder,
-html body[data-app-theme] #settings-screen textarea::placeholder,
-html body[data-app-theme] #certificate-screen input::placeholder,
-html body[data-app-theme] #certificate-screen textarea::placeholder {
-  color: var(--brand-muted) !important;
-  opacity: 1;
-}
-html body[data-app-theme] #attendance-screen input:focus,
-html body[data-app-theme] #attendance-screen textarea:focus,
-html body[data-app-theme] #attendance-screen select:focus,
-html body[data-app-theme] #students-screen input:focus,
-html body[data-app-theme] #students-screen textarea:focus,
-html body[data-app-theme] #students-screen select:focus,
-html body[data-app-theme] #settings-screen input:focus,
-html body[data-app-theme] #settings-screen textarea:focus,
-html body[data-app-theme] #settings-screen select:focus,
-html body[data-app-theme] #certificate-screen input:focus,
-html body[data-app-theme] #certificate-screen textarea:focus,
-html body[data-app-theme] #certificate-screen select:focus {
-  border-color: var(--brand-secondary) !important;
-  outline-color: var(--brand-secondary) !important;
-  box-shadow: 0 0 0 3px var(--brand-focus) !important;
-}
-html body[data-app-theme] #attendance-screen input[type="checkbox"],
-html body[data-app-theme] #attendance-screen input[type="radio"],
-html body[data-app-theme] #students-screen input[type="checkbox"],
-html body[data-app-theme] #students-screen input[type="radio"],
-html body[data-app-theme] #settings-screen input[type="checkbox"],
-html body[data-app-theme] #settings-screen input[type="radio"],
-html body[data-app-theme] #certificate-screen input[type="checkbox"],
-html body[data-app-theme] #certificate-screen input[type="radio"] {
-  accent-color: var(--brand-primary) !important;
-}
-
-/* Sequence numbers and read-count boxes are primary-blue data rectangles. */
-html body[data-app-theme] #students-screen .serial,
-html body[data-app-theme] #students-screen .student-row-check,
-html body[data-app-theme] #students-screen .student-completion-count,
-html body[data-app-theme] #attendance-screen .attendance-serial {
+/* Defeat the legacy high-specificity rules for the student toolbar. */
+html body[data-app-theme="white"] #students-screen button#show-add-student:not(.student-open-table):not(.page-cell),
+html body[data-app-theme="white"] #students-screen button#student-search-toggle:not(.student-open-table):not(.page-cell) {
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
   background-image: none !important;
-  border-color: var(--brand-border) !important;
-  box-shadow: none !important;
+  border: 1px solid var(--brand-primary) !important;
+  border-radius: var(--brand-action-radius) !important;
 }
-html body[data-app-theme] #students-screen .student-open.student-open-table {
-  color: var(--brand-text) !important;
-  background: transparent !important;
-  background-image: none !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-html body[data-app-theme] #students-screen .student-list-number-heading,
-html body[data-app-theme] #students-screen .student-list-student-heading,
-html body[data-app-theme] #students-screen .student-list-read-heading {
-  color: var(--brand-text) !important;
-}
-html body[data-app-theme] #students-screen .student-ranking-check {
-  color: var(--brand-secondary) !important;
+html body[data-app-theme="white"] #attendance-screen button#attendance-search-toggle,
+html body[data-app-theme="white"] #attendance-screen button#attendance-note-toggle {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
 }
 
-/* Bottom bars and their buttons have the same 48px height across pages. */
-html body[data-app-theme] #attendance-screen .attendance-bottom-nav,
-html body[data-app-theme] #students-screen .students-bottom-nav,
-html body[data-app-theme] #settings-screen .settings-bottom-nav {
+/* Bottom bars are quiet ice grey; their equal-width buttons are 48px navy. */
+html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
+html body[data-app-theme="white"] #students-screen .students-bottom-nav,
+html body[data-app-theme="white"] #settings-screen .settings-bottom-nav {
   box-sizing: border-box !important;
   background: var(--brand-page) !important;
+  background-color: var(--brand-page) !important;
   background-image: none !important;
   border-color: var(--brand-border) !important;
   box-shadow: none !important;
 }
-html body[data-app-theme] #attendance-screen .attendance-bottom-nav .bottom-nav-btn,
-html body[data-app-theme] #students-screen .students-bottom-nav .bottom-nav-btn,
-html body[data-app-theme] #settings-screen .settings-bottom-nav .bottom-nav-btn {
+html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav .bottom-nav-btn,
+html body[data-app-theme="white"] #students-screen .students-bottom-nav .bottom-nav-btn,
+html body[data-app-theme="white"] #settings-screen .settings-bottom-nav .bottom-nav-btn,
+html body[data-app-theme="white"] #certificate-screen .bottom-nav-btn {
   box-sizing: border-box !important;
   min-height: var(--brand-footer-height) !important;
   height: var(--brand-footer-height) !important;
   max-height: var(--brand-footer-height) !important;
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
   background-image: none !important;
   border: 1px solid var(--brand-primary) !important;
-  border-radius: var(--brand-control-radius) !important;
-  box-shadow: 0 2px 6px rgba(27, 54, 93, .12) !important;
+  border-radius: var(--brand-action-radius) !important;
+  box-shadow: 0 2px 7px rgba(27, 54, 93, .13) !important;
 }
-
-/* Certificate headings and details follow the same new brand. */
-html body[data-app-theme] #certificate-screen .certificate-header {
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+html body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button {
+  min-height: var(--brand-footer-height) !important;
+  height: var(--brand-footer-height) !important;
+  max-height: var(--brand-footer-height) !important;
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
+  background-image: none !important;
+  border-color: var(--brand-primary) !important;
+}
+
+/* Inputs, selects and textareas share the white / ink / silver treatment. */
+html body[data-app-theme="white"] #attendance-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body[data-app-theme="white"] #attendance-screen textarea,
+html body[data-app-theme="white"] #attendance-screen select,
+html body[data-app-theme="white"] #students-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body[data-app-theme="white"] #students-screen textarea,
+html body[data-app-theme="white"] #students-screen select,
+html body[data-app-theme="white"] #settings-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body[data-app-theme="white"] #settings-screen textarea,
+html body[data-app-theme="white"] #settings-screen select,
+html body[data-app-theme="white"] #certificate-screen input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body[data-app-theme="white"] #certificate-screen textarea,
+html body[data-app-theme="white"] #certificate-screen select {
+  box-sizing: border-box !important;
+  min-height: var(--brand-field-height) !important;
+  padding: 8px 12px !important;
+  color: var(--brand-text) !important;
+  caret-color: var(--brand-primary) !important;
+  background: var(--brand-card) !important;
+  background-color: var(--brand-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--brand-border) !important;
+  border-radius: var(--brand-action-radius) !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+}
+html body[data-app-theme="white"] #attendance-screen textarea,
+html body[data-app-theme="white"] #students-screen textarea,
+html body[data-app-theme="white"] #settings-screen textarea,
+html body[data-app-theme="white"] #certificate-screen textarea {
+  min-height: 88px !important;
+}
+html body[data-app-theme="white"] #attendance-screen input::placeholder,
+html body[data-app-theme="white"] #attendance-screen textarea::placeholder,
+html body[data-app-theme="white"] #students-screen input::placeholder,
+html body[data-app-theme="white"] #students-screen textarea::placeholder,
+html body[data-app-theme="white"] #settings-screen input::placeholder,
+html body[data-app-theme="white"] #settings-screen textarea::placeholder,
+html body[data-app-theme="white"] #certificate-screen input::placeholder,
+html body[data-app-theme="white"] #certificate-screen textarea::placeholder {
+  color: var(--brand-muted) !important;
+  opacity: 1;
+}
+html body[data-app-theme="white"] #attendance-screen input:focus,
+html body[data-app-theme="white"] #attendance-screen textarea:focus,
+html body[data-app-theme="white"] #attendance-screen select:focus,
+html body[data-app-theme="white"] #students-screen input:focus,
+html body[data-app-theme="white"] #students-screen textarea:focus,
+html body[data-app-theme="white"] #students-screen select:focus,
+html body[data-app-theme="white"] #settings-screen input:focus,
+html body[data-app-theme="white"] #settings-screen textarea:focus,
+html body[data-app-theme="white"] #settings-screen select:focus,
+html body[data-app-theme="white"] #certificate-screen input:focus,
+html body[data-app-theme="white"] #certificate-screen textarea:focus,
+html body[data-app-theme="white"] #certificate-screen select:focus {
+  border-color: var(--brand-secondary) !important;
+  outline-color: var(--brand-secondary) !important;
+  box-shadow: 0 0 0 3px var(--brand-focus) !important;
+}
+
+/* Sequence and read-count rectangles only; the 604 Quran heart cards are out of scope. */
+html body[data-app-theme="white"] #students-screen .serial,
+html body[data-app-theme="white"] #students-screen .student-row-check,
+html body[data-app-theme="white"] #students-screen .student-completion-count,
+html body[data-app-theme="white"] #attendance-screen .attendance-serial {
+  box-sizing: border-box !important;
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
+  background-image: none !important;
+  border-color: var(--brand-primary) !important;
+  border-radius: var(--brand-cell-radius) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+  color: var(--brand-text) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme="white"] #students-screen .student-name,
+html body[data-app-theme="white"] #attendance-screen .attendance-name-input {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  background-color: var(--brand-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--brand-border) !important;
+  border-radius: var(--brand-cell-radius) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme="white"] #students-screen .student-list-number-heading,
+html body[data-app-theme="white"] #students-screen .student-list-student-heading,
+html body[data-app-theme="white"] #students-screen .student-list-read-heading {
+  color: var(--brand-text) !important;
+}
+html body[data-app-theme="white"] #students-screen .student-ranking-check {
+  color: var(--brand-secondary) !important;
+}
+
+/* Shared row and data-cell geometry. */
+html body[data-app-theme="white"] #attendance-screen .attendance-row,
+html body[data-app-theme="white"] #students-screen .student-entry,
+html body[data-app-theme="white"] #students-screen .student-entry-placeholder {
+  box-sizing: border-box !important;
+  min-height: var(--brand-row-height) !important;
+}
+html body[data-app-theme="white"] #attendance-screen .attendance-serial,
+html body[data-app-theme="white"] #attendance-screen .attendance-name-input,
+html body[data-app-theme="white"] #students-screen .serial,
+html body[data-app-theme="white"] #students-screen .student-row-check,
+html body[data-app-theme="white"] #students-screen .student-name {
+  box-sizing: border-box !important;
+  min-height: var(--brand-data-height) !important;
+  height: var(--brand-data-height) !important;
+}
+html body[data-app-theme="white"] #students-screen .student-name {
+  overflow: hidden !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+/* Menu cards are white information cards, not filled action buttons. */
+html body[data-app-theme="white"] #settings-screen button.settings-menu-card,
+html body[data-app-theme="white"] #settings-screen .settings-menu-card {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  background-color: var(--brand-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--brand-border) !important;
+  border-radius: var(--brand-card-radius) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+html body[data-app-theme="white"] #settings-screen .settings-menu-card .arrow {
+  color: var(--brand-secondary) !important;
+}
+
+/* Certificate details use the official brand. */
+html body[data-app-theme="white"] #certificate-screen .certificate-header {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  background-color: var(--brand-primary) !important;
   border-color: var(--brand-border) !important;
   box-shadow: none !important;
 }
-html body[data-app-theme] #certificate-screen .certificate-titles,
-html body[data-app-theme] #certificate-screen .certificate-titles div {
+html body[data-app-theme="white"] #certificate-screen .certificate-titles,
+html body[data-app-theme="white"] #certificate-screen .certificate-titles div {
   color: var(--brand-card) !important;
 }
-html body[data-app-theme] #certificate-screen .student-meta {
+html body[data-app-theme="white"] #certificate-screen .student-meta {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
   border: 1px solid var(--brand-border) !important;
   box-shadow: var(--brand-shadow) !important;
 }
-html body[data-app-theme] #certificate-screen .student-meta::before,
-html body[data-app-theme] #certificate-screen .student-meta::after {
-  color: var(--brand-secondary) !important;
-}
 
-/* Dialogs use the same white cards and blue actions. */
-html body[data-app-theme] #pin-modal .pin-card,
-html body[data-app-theme] #edit-name-modal .edit-name-card,
-html body[data-app-theme] .settings-modal .settings-card,
-html body[data-app-theme] #attendance-note-overlay .attendance-note-diamond {
+/* Dialogs use the same tokens without altering the page behind them. */
+html body[data-app-theme="white"] #pin-modal,
+html body[data-app-theme="white"] #edit-name-modal,
+html body[data-app-theme="white"] .settings-modal,
+html body[data-app-theme="white"] #attendance-note-overlay {
+  --brand-primary: #1B365D;
+  --brand-secondary: #A67C52;
+  --brand-page: #F6F7F9;
+  --brand-card: #FFFFFF;
+  --brand-text: #161E29;
+  --brand-muted: #5E6B7C;
+  --brand-border: #DFE4EC;
+  --brand-danger: #B03A48;
+}
+html body[data-app-theme="white"] #pin-modal .pin-card,
+html body[data-app-theme="white"] #edit-name-modal .edit-name-card,
+html body[data-app-theme="white"] .settings-modal .settings-card,
+html body[data-app-theme="white"] #attendance-note-overlay .attendance-note-diamond {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
+  background-color: var(--brand-card) !important;
   background-image: none !important;
   border-color: var(--brand-border) !important;
   box-shadow: var(--brand-shadow) !important;
 }
-html body[data-app-theme] #pin-modal input,
-html body[data-app-theme] #edit-name-modal input,
-html body[data-app-theme] #attendance-note-overlay textarea {
+html body[data-app-theme="white"] #pin-modal input,
+html body[data-app-theme="white"] #edit-name-modal input,
+html body[data-app-theme="white"] #attendance-note-overlay textarea {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
   border-color: var(--brand-border) !important;
 }
-html body[data-app-theme] #pin-modal button,
-html body[data-app-theme] #edit-name-modal button,
-html body[data-app-theme] #attendance-note-overlay button {
-  min-height: 36px !important;
+html body[data-app-theme="white"] #pin-modal button,
+html body[data-app-theme="white"] #edit-name-modal button,
+html body[data-app-theme="white"] #attendance-note-overlay button {
+  min-height: 38px !important;
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
   border-color: var(--brand-primary) !important;
   border-radius: 7px !important;
 }
-html body[data-app-theme] #pin-modal .pin-error,
-html body[data-app-theme] #edit-name-modal .error,
-html body[data-app-theme] .form-error {
+html body[data-app-theme="white"] #pin-modal .pin-error,
+html body[data-app-theme="white"] #edit-name-modal .error,
+html body[data-app-theme="white"] .form-error {
   color: var(--brand-danger) !important;
 }
 
-/* Date-picker uses neutral white days and the blue primary selection. */
-html body[data-app-theme] #attendance-screen .date-picker-days button:not(.selected),
-html body[data-app-theme] #students-screen .date-picker-days button:not(.selected) {
+/* Date-picker is neutral white; selected day is navy. */
+html body[data-app-theme="white"] #students-screen .date-picker-days button:not(.selected) {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
   border-color: var(--brand-border) !important;
   box-shadow: none !important;
 }
-html body[data-app-theme] #attendance-screen .date-picker-days button.selected,
-html body[data-app-theme] #students-screen .date-picker-days button.selected {
+html body[data-app-theme="white"] #students-screen .date-picker-days button.selected {
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
   border-color: var(--brand-primary) !important;
 }
 
-/* Keyboard focus and selected text use the secondary brown. */
-html body[data-app-theme] #attendance-screen :focus-visible,
-html body[data-app-theme] #students-screen :focus-visible,
-html body[data-app-theme] #settings-screen :focus-visible,
-html body[data-app-theme] #certificate-screen :focus-visible {
+/* Links and keyboard focus use brand tokens. */
+html body[data-app-theme="white"] #attendance-screen a,
+html body[data-app-theme="white"] #students-screen a,
+html body[data-app-theme="white"] #settings-screen a,
+html body[data-app-theme="white"] #certificate-screen a {
+  color: var(--brand-primary) !important;
+}
+html body[data-app-theme="white"] #attendance-screen :focus-visible,
+html body[data-app-theme="white"] #students-screen :focus-visible,
+html body[data-app-theme="white"] #settings-screen :focus-visible,
+html body[data-app-theme="white"] #certificate-screen :focus-visible {
   outline: 2px solid var(--brand-secondary) !important;
   outline-offset: 2px !important;
 }
-html body[data-app-theme] #attendance-screen ::selection,
-html body[data-app-theme] #students-screen ::selection,
-html body[data-app-theme] #settings-screen ::selection,
-html body[data-app-theme] #certificate-screen ::selection {
+html body[data-app-theme="white"] #attendance-screen ::selection,
+html body[data-app-theme="white"] #students-screen ::selection,
+html body[data-app-theme="white"] #settings-screen ::selection,
+html body[data-app-theme="white"] #certificate-screen ::selection {
   color: var(--brand-card);
   background: var(--brand-secondary);
 }
 
-/* Small screens keep the same touch-friendly control hierarchy. */
 @media (max-width: 520px) {
   :root {
-    --brand-control-height: 40px;
+    --brand-action-height: 40px;
     --brand-field-height: 40px;
-    --brand-icon-size: 40px;
+    --brand-icon-size: 38px;
     --brand-footer-height: 48px;
-    --brand-data-height: 34px;
+    --brand-data-height: 38px;
   }
 }
