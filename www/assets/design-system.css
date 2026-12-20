@@ -1,20 +1,20 @@
 /*
- * Al-Khatmati — Enforced Design System v92
- * Palette copied exactly from the supplied reference image.
+ * Al-Khatmati — Enforced Design System v93
+ * Petrol and sand palette; forced on inner screens only.
  * Scoped only to attendance, students, settings, certificate and their dialogs.
  * The home surface and Quran page-heart grid are deliberately not selected.
  */
 :root {
-  --brand-primary: #1B365D;
-  --brand-secondary: #A67C52;
-  --brand-page: #F6F7F9;
+  --brand-primary: #245B62;
+  --brand-secondary: #6C9290;
+  --brand-page: #F3F2EC;
   --brand-card: #FFFFFF;
-  --brand-text: #161E29;
-  --brand-muted: #5E6B7C;
-  --brand-border: #DFE4EC;
-  --brand-danger: #B03A48;
-  --brand-focus: rgba(27, 54, 93, .20);
-  --brand-shadow: 0 4px 14px rgba(22, 30, 41, .07);
+  --brand-text: #202D32;
+  --brand-muted: #778387;
+  --brand-border: #D9E0DC;
+  --brand-danger: #B64B50;
+  --brand-focus: rgba(36, 91, 98, .20);
+  --brand-shadow: 0 4px 14px rgba(32, 45, 50, .07);
   --brand-action-height: 42px;
   --brand-control-height: 42px;
   --brand-field-height: 42px;
@@ -168,7 +168,7 @@ html body[data-app-theme="white"] #attendance-screen .attendance-row {
   border-bottom-color: var(--brand-border) !important;
 }
 
-/* One navy action style. Rows and Quran page-heart buttons are excluded. */
+/* One petrol primary action style. Rows and Quran page-heart buttons are excluded. */
 html body[data-app-theme="white"] #attendance-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
 html body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
 html body[data-app-theme="white"] #settings-screen button:not(.student-open-table):not(.page-cell):not(.student-open-placeholder):not(.settings-menu-card),
@@ -186,7 +186,7 @@ html body[data-app-theme="white"] #certificate-screen button:not(.student-open-t
   background-image: none !important;
   border: 1px solid var(--brand-primary) !important;
   border-radius: var(--brand-action-radius) !important;
-  box-shadow: 0 2px 7px rgba(27, 54, 93, .13) !important;
+  box-shadow: 0 2px 7px rgba(36, 91, 98, .13) !important;
   text-shadow: none !important;
   font-family: inherit !important;
   font-size: 14px !important;
@@ -196,7 +196,7 @@ html body[data-app-theme="white"] #certificate-screen button:not(.student-open-t
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Bronze is reserved for secondary actions. */
+/* Muted petrol is reserved for secondary actions. */
 html body[data-app-theme="white"] #attendance-screen button.secondary-btn,
 html body[data-app-theme="white"] #attendance-screen button.settings-back,
 html body[data-app-theme="white"] #attendance-screen button.settings-action.secondary,
@@ -289,7 +289,7 @@ html body[data-app-theme="white"] #attendance-screen button#attendance-note-togg
   border-color: var(--brand-primary) !important;
 }
 
-/* Bottom bars are quiet ice grey; their equal-width buttons are 48px navy. */
+/* Bottom bars are sand-grey; their equal-width buttons are 48px petrol. */
 html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
 html body[data-app-theme="white"] #students-screen .students-bottom-nav,
 html body[data-app-theme="white"] #settings-screen .settings-bottom-nav,
@@ -315,7 +315,7 @@ html body[data-app-theme="white"] #certificate-screen .bottom-nav-btn {
   background-image: none !important;
   border: 1px solid var(--brand-primary) !important;
   border-radius: var(--brand-action-radius) !important;
-  box-shadow: 0 2px 7px rgba(27, 54, 93, .13) !important;
+  box-shadow: 0 2px 7px rgba(36, 91, 98, .13) !important;
 }
 html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#back-welcome,
 html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#students-settings-button {
@@ -490,14 +490,14 @@ html body[data-app-theme="white"] #pin-modal,
 html body[data-app-theme="white"] #edit-name-modal,
 html body[data-app-theme="white"] .settings-modal,
 html body[data-app-theme="white"] #attendance-note-overlay {
-  --brand-primary: #1B365D;
-  --brand-secondary: #A67C52;
-  --brand-page: #F6F7F9;
+  --brand-primary: #245B62;
+  --brand-secondary: #6C9290;
+  --brand-page: #F3F2EC;
   --brand-card: #FFFFFF;
-  --brand-text: #161E29;
-  --brand-muted: #5E6B7C;
-  --brand-border: #DFE4EC;
-  --brand-danger: #B03A48;
+  --brand-text: #202D32;
+  --brand-muted: #778387;
+  --brand-border: #D9E0DC;
+  --brand-danger: #B64B50;
 }
 html body[data-app-theme="white"] #pin-modal .pin-card,
 html body[data-app-theme="white"] #edit-name-modal .edit-name-card,

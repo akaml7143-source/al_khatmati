@@ -23,14 +23,14 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 
 palette = {
-    "--brand-primary": "#1B365D",
-    "--brand-secondary": "#A67C52",
-    "--brand-page": "#F6F7F9",
+    "--brand-primary": "#245B62",
+    "--brand-secondary": "#6C9290",
+    "--brand-page": "#F3F2EC",
     "--brand-card": "#FFFFFF",
-    "--brand-text": "#161E29",
-    "--brand-muted": "#5E6B7C",
-    "--brand-border": "#DFE4EC",
-    "--brand-danger": "#B03A48",
+    "--brand-text": "#202D32",
+    "--brand-muted": "#778387",
+    "--brand-border": "#D9E0DC",
+    "--brand-danger": "#B64B50",
 }
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
@@ -101,7 +101,7 @@ if depth != 0:
 if "\\ufffd" in html or "\\ufffd" in css:
     raise SystemExit("Replacement character found in app source.")
 
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F6F7F9":
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F2EC":
     raise SystemExit("PWA name/background no longer match the approved app identity.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student data storage key changed.")
