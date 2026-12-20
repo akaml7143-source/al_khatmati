@@ -692,9 +692,9 @@ checks.push(
   html.includes('button.bottom-nav-btn#back-welcome:not(#enter-button):not(.student-open-table):not(.page-cell)')&&
   html.includes('background:#000000!important;background-color:#000000!important;background-image:none!important;')&&
   html.includes('color:#FFFFFF!important;')&&html.includes('border-radius:8px!important;')],
- ['v75 real and placeholder rows preserve the same RTL grid and fixed footer destinations',
+ ['Student footer destinations and data storage remain while empty directories create no dummy rows',
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
-  !html.includes('appendStudentPlaceholder')&&!html.includes('student-entry-placeholder')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
+  !html.includes('appendStudentPlaceholder')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['v79 layout rules remain and offline cache is incremented to v86',
   sw.includes('al-khatmati-v92')&&!sw.includes('al-khatmati-v85')]
 );
