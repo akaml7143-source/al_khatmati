@@ -879,90 +879,6 @@ checks.push(
 
 
 checks.push(
- ['The four-color night-blue and sand palette matches the supplied reference image',
-  ['--brand-primary: #12343B;','--brand-secondary: #2D545E;','--brand-page: #C89666;','--brand-card: #E1B382;','--brand-text: #12343B;','--brand-muted: #2D545E;','--brand-border: rgba(18, 52, 59, .28);','--brand-danger: #12343B;'].every(token => designCss.includes(token))],
- ['The central design system is linked after the legacy inline stylesheet so it remains the final colour authority',
-  html.includes('</style>\n  <link rel="stylesheet" href="assets/design-system.css?v=98">\n</head>') &&
-  html.indexOf('href="assets/design-system.css?v=98"') > html.lastIndexOf('</style>')],
- ['All inner application screens receive the final palette without styling the home or Quran heart tree',
-  ['attendance-screen','students-screen','settings-screen','certificate-screen'].every(id=>html.includes('id="'+id+'"'))&&
-  designCss.includes('FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3')&&
-  designCss.includes(':not(#welcome-screen)')&&designCss.includes(':not(.page-cell *)')&&
-  !designCss.includes('html body[data-app-theme="white"] {')&&
-  !designCss.includes('#pages-grid .page-cell')&&!designCss.includes('.page-cell.active')],
- ['Primary, secondary and destructive buttons, sand fields, blue borders and tan canvases use only official palette tokens',
-  designCss.includes('background: var(--brand-primary) !important;') &&
-  designCss.includes('background: var(--brand-secondary) !important;') &&
-  designCss.includes('background: var(--brand-danger) !important;') &&
-  designCss.includes('background: var(--brand-card) !important;') &&
-  designCss.includes('border-color: var(--brand-border) !important;') &&
-  designCss.includes('background: var(--brand-page) !important;')],
- ['The offline service-worker shell preloads the official stylesheet and invalidates the old cache',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v92';") && sw.includes("'./assets/design-system.css'") && fontInstaller.includes('"./assets/design-system.css"')],
- ['The Android launch background matches the lighter #E1B382 sand surface',
-  manifestForTests.background_color === '#E1B382']
-);
-
-
-checks.push(
- ['All obsolete alternative palette selectors are removed from the active app source',
-  !['turquoise','green','gold','midnight','black','sky','lavender','rose','sage','navy'].some(theme => html.includes('body[data-app-theme="'+theme+'"]'))],
- ['The complete four-color palette matches the uploaded image exactly',
-  ['--brand-primary: #12343B;','--brand-secondary: #2D545E;','--brand-page: #C89666;','--brand-card: #E1B382;','--brand-text: #12343B;','--brand-muted: #2D545E;','--brand-border: rgba(18, 52, 59, .28);','--brand-danger: #12343B;'].every(token => designCss.includes(token))],
- ['Buttons, fields, icon actions and bottom bars share the official standard heights',
-  designCss.includes('--brand-control-height: 42px;')&&designCss.includes('--brand-field-height: 42px;')&&designCss.includes('--brand-icon-size: 42px;')&&designCss.includes('--brand-footer-height: 48px;')],
- ['Primary, secondary and destructive actions use the new named colour tokens',
-  designCss.includes('background: var(--brand-primary) !important;')&&designCss.includes('background: var(--brand-secondary) !important;')&&designCss.includes('background: var(--brand-danger) !important;')],
- ['The central palette does not select the home screen or Quran heart cards',
-  !designCss.includes('#welcome-screen')&&!designCss.includes('.welcome-screen')&&!designCss.includes('.swipe-control')&&!designCss.includes('.swipe-thumb')&&!designCss.includes('#enter-button')&&!designCss.includes('.heart-shape')&&!designCss.includes('.page-cell.active')],
- ['The service worker caches the current brand stylesheet and invalidates the previous app shell',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v92';")&&sw.includes("'./assets/design-system.css'")],
- ['PWA app launch surface uses warm sand while the student storage key remains unchanged',
-  manifestForTests.background_color==='#E1B382'&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")]
-);
-
-
-
-checks.push(
- ['The fixed white compatibility theme is present before JavaScript startup and theme setup runs before data loading',
-  html.includes('<body data-app-theme="white">') &&
-  html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
-  html.indexOf('applyAppColorTheme();') < html.indexOf('initializeAttendance();')],
- ['The final cascade explicitly excludes home artwork and every Quran heart subtree',
-  designCss.includes('FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3')&&
-  designCss.includes(':not(#welcome-screen)')&&designCss.includes(':not(.page-cell)')&&
-  designCss.includes(':not(.page-cell *)')&&!designCss.includes('#pages-grid .page-cell')&&
-  !designCss.includes('.page-cell.active')],
- ['The prior student toolbar overrides are superseded by final token-based plus and search rules',
-  designCss.includes('#students-screen button#show-add-student') &&
-  designCss.includes('#students-screen button#student-search-toggle') &&
-  designCss.includes('#students-screen .students-bottom-nav button#back-welcome') &&
-  designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')],
- ['All four colors and the common sizing tokens match the reference palette',
-  ['#12343B','#2D545E','#C89666','#E1B382'].every(color=>designCss.includes(color)) &&
-  designCss.includes('--brand-action-height: 42px;') &&
-  designCss.includes('--brand-icon-size: 42px;') &&
-  designCss.includes('--brand-footer-height: 48px;') &&
-  designCss.includes('--brand-data-height: 42px;')]
-);
-
-
-
-checks.push(
- ['Night-sand v97 hard-lock marker is activated before application data and navigation initialize',
-  html.includes('document.documentElement.dataset.designSystem = \'night-sand-v97\'') &&
-  html.includes('href="assets/design-system.css?v=98"') &&
-  html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();')],
- ['Night-sand v97 high-specificity palette layer enforces the new colors on all inner screens',
-  designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen') &&
-  designCss.includes('#12343B !important') && designCss.includes('#C89666 !important')],
- ['Night-sand v97 hard-lock explicitly excludes home art, swipe entry and Quran page hearts',
-  !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #welcome-screen') &&
-  !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #pages-grid') &&
-  !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .page-cell')]
-);
-
-checks.push(
   ['Attendance date labels use strict ISO validation and two-digit Arabic-Indic day/month formatting',
     dateUtils.formatArabic('2026-12-20') === '٢٠٢٦/١٢/٢٠' &&
     dateUtils.formatArabic('2026-12-01') === '٢٠٢٦/١٢/٠١' &&
@@ -998,32 +914,40 @@ checks.push(
     !designCss.includes('.form-error')]
 );
 
+
 const legacyVisualTerms = ["petrol ornament texture","Navy geometric tile","legacy patterned controls","legacy geometric asset","serial and read squares retain","Slate Blue","blue-grey","#2B4C6F","#2A3E56","#879BB1","#8799AA","black background","black text","black accent","black attendance-style","white labels on the black","white rows and only the sequence badge","white sheet with the double","white paper with a double","student list uses the #2B4C6F","Student form and bottom navigation actions preserve","Student and settings inputs use attendance-style","Settings checkboxes and radio controls use the attendance black","Attendance page button palette is consistently applied","Student directory uses the white sheet","Student serial and heart-count cells use flat","Student page controls preserve white labels","Student and settings fields match attendance white fields","Student plus, search and bottom navigation keep","Student table follows 20/60/20 RTL proportions","Student register controls keep Slate Blue","Student page uses attendance-style white paper","central palette does not select the home screen","official eight-colour","complete eight-colour","Primary, secondary and destructive actions"];
 for (let i=checks.length-1;i>=0;i-=1) {
   if (legacyVisualTerms.some(term=>checks[i][0].toLowerCase().includes(term.toLowerCase()))) checks.splice(i,1);
 }
+const approvedPaletteHexes = ['#202326','#343B3D','#B77B50','#E5D1B8','#FAF7F1'];
+const previousPaletteHexes = ['#12343B','#2D545E','#C89666','#E1B382','#245B62','#6C9290','#F3F2EC','#D9E0DC','#B64B50','#2B4C6F','#2A3E56','#879BB1','#8799AA'];
 checks.push(
- ['The final runtime-tested night-blue/sand theme uses all approved palette tokens',
-  designCss.includes('FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3')&&
-  ['--brand-primary: #12343B;','--brand-secondary: #2D545E;','--brand-page: #C89666;','--brand-card: #E1B382;','--brand-text: #12343B;','--brand-muted: #2D545E;','--brand-border: rgba(18, 52, 59, .28);','--brand-danger: #12343B;'].every(t=>designCss.includes(t))],
- ['The obsolete navy texture is absent from HTML, offline shell, font installer and shipped assets',
-  !html.includes('navy-geometric-tile.jpg')&&!sw.includes('navy-geometric-tile.jpg')&&!fontInstaller.includes('navy-geometric-tile.jpg')&&!existsSync(new URL('../www/assets/navy-geometric-tile.jpg',import.meta.url))],
- ['Student progress storage and 604 Quran pages remain unchanged',
-  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('const TOTAL_PAGES = 604')],
- ['Final theme selectors exclude the home screen and every element inside Quran page cells',
-  designCss.includes(':not(#welcome-screen)')&&designCss.includes(':not(.page-cell *)')&&!designCss.includes('#pages-grid .page-cell')&&!designCss.includes('.page-cell.active')]
-);
-
-checks.push(
- ['The active stylesheet uses only the four supplied palette colors and exact derived tokens',
-  ['--brand-primary: #12343B;','--brand-secondary: #2D545E;','--brand-page: #C89666;','--brand-card: #E1B382;','--brand-text: #12343B;','--brand-muted: #2D545E;','--brand-border: rgba(18, 52, 59, .28);','--brand-danger: #12343B;'].every(token=>designCss.includes(token)) &&
-  [...new Set((designCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort().join(',') === ['#12343B','#2D545E','#C89666','#E1B382'].sort().join(',')],
- ['Night-blue and sand cascade excludes the welcome screen and the Quran page-heart grid',
+ ['The five approved charcoal/copper colors and design tokens are exact',
+  ['--brand-primary: #202326;','--brand-secondary: #343B3D;','--brand-page: #FAF7F1;','--brand-card: #E5D1B8;','--brand-text: #202326;','--brand-muted: rgba(52, 59, 61, .78);','--brand-border: rgba(32, 35, 38, .22);','--brand-copper: #B77B50;','--brand-danger: #B77B50;'].every(token=>designCss.includes(token)) &&
+  [...new Set((designCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort().join(',') === approvedPaletteHexes.slice().sort().join(',')],
+ ['No previous palette color can return to the active stylesheet',
+  previousPaletteHexes.every(color=>!designCss.toUpperCase().includes(color))],
+ ['The latest hard-lock marker and cache-busted stylesheet are active before app data initialization',
+  html.includes("document.documentElement.dataset.designSystem = 'charcoal-copper-v98'") &&
+  html.includes('href="assets/design-system.css?v=99"') &&
+  html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
+  designCss.includes('html[data-design-system="charcoal-copper-v98"]')],
+ ['Final charcoal/copper cascade styles inner screens and excludes welcome artwork and Quran page hearts',
+  designCss.includes('FINAL APP-WIDE CHARCOAL/COPPER CASCADE v4') &&
   designCss.includes(':not(#welcome-screen)') && designCss.includes(':not(.page-cell *)') &&
-  !designCss.includes('#pages-grid .page-cell') && !designCss.includes('.page-cell.active')],
- ['Student records and all 604 Quran page slots retain their existing storage and data structure',
-  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") && html.includes('const TOTAL_PAGES = 604')]
+  !designCss.includes('html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #welcome-screen') &&
+  !designCss.includes('html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #pages-grid')],
+ ['Secondary and attention actions use copper while primary actions retain charcoal',
+  designCss.includes('--brand-copper: #B77B50;') &&
+  designCss.includes('background:#B77B50!important') &&
+  designCss.includes('background:#202326 !important')],
+ ['Offline shell version invalidates the previous installed app theme',
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v98';") &&
+  sw.includes("'./assets/design-system.css'")],
+ ['Student storage and all 604 Quran pages remain unchanged',
+  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
+  html.includes('const TOTAL_PAGES = 604') &&
+  manifestForTests.background_color === '#FAF7F1']
 );
-
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;

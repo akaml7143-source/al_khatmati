@@ -23,30 +23,62 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 
 palette = {
-    "--brand-primary": "#12343B",
-    "--brand-secondary": "#2D545E",
-    "--brand-page": "#C89666",
-    "--brand-card": "#E1B382",
-    "--brand-text": "#12343B",
-    "--brand-muted": "#2D545E",
-    "--brand-border": "rgba(18, 52, 59, .28)",
-    "--brand-danger": "#12343B",
+    "--brand-primary": "#202326",
+    "--brand-secondary": "#343B3D",
+    "--brand-page": "#FAF7F1",
+    "--brand-card": "#E5D1B8",
+    "--brand-text": "#202326",
+    "--brand-muted": "rgba(52, 59, 61, .78)",
+    "--brand-border": "rgba(32, 35, 38, .22)",
+    "--brand-copper": "#B77B50",
+    "--brand-danger": "#B77B50",
 }
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
-        raise SystemExit(f"Incorrect or missing approved night-blue/sand design token: {token}={value}")
+        raise SystemExit(f"Incorrect or missing approved charcoal/copper design token: {token}={value}")
 
+approved_hexes = {"#202326", "#343B3D", "#B77B50", "#E5D1B8", "#FAF7F1"}
 css_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", css)}
-expected_hexes = {"#12343B", "#2D545E", "#C89666", "#E1B382"}
-if css_hexes != expected_hexes:
-    raise SystemExit("Active design stylesheet contains colors outside the approved four-color palette.")
+if css_hexes != approved_hexes:
+    raise SystemExit("Active design stylesheet contains colors outside the approved five-color palette.")
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=98">' not in html:
-    raise SystemExit("Official design stylesheet is not linked.")
-if 'document.documentElement.dataset.designSystem = \'night-sand-v97\'' not in html:
-    raise SystemExit("The night-sand v97 forced palette marker is not activated.")
-if 'html[data-design-system="night-sand-v97"]' not in css:
-    raise SystemExit("The night-sand v97 high-specificity palette lock is missing.")
+forbidden_legacy_colors = {
+    "#12343B", "#2D545E", "#C89666", "#E1B382",
+    "#245B62", "#6C9290", "#F3F2EC", "#D9E0DC", "#B64B50",
+    "#2B4C6F", "#2A3E56", "#879BB1", "#8799AA",
+}
+present_legacy = sorted(color for color in forbidden_legacy_colors if color in css.upper())
+if present_legacy:
+    raise SystemExit("Legacy palette colors were reintroduced: " + ", ".join(present_legacy))
+
+if '<link rel="stylesheet" href="assets/design-system.css?v=99">' not in html:
+    raise SystemExit("Approved charcoal/copper stylesheet version is not linked.")
+if 'document.documentElement.dataset.designSystem = \'charcoal-copper-v98\'' not in html:
+    raise SystemExit("The charcoal-copper v98 forced palette marker is not activated.")
+if 'html[data-design-system="charcoal-copper-v98"]' not in css:
+    raise SystemExit("The charcoal-copper v98 high-specificity palette lock is missing.")
+if '<body data-app-theme="white">' not in html:
+    raise SystemExit("Fixed app theme is not present in HTML before JavaScript startup.")
+theme_call = html.find("applyAppColorTheme();")
+load_call = html.find("loadStudents();")
+attendance_call = html.find("initializeAttendance();")
+if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
+    raise SystemExit("Fixed palette activation must precede data initialization.")
+
+for protected in ("#welcome-screen {", ".welcome-screen {", ".swipe-control {", ".swipe-thumb {",
+                  "#enter-button {", ".heart-shape {", ".page-cell.active {", ".app-shell {", "#pages-grid {"):
+    if protected in css:
+        raise SystemExit(f"Shared palette directly styles protected UI: {protected}")
+final_marker = "FINAL APP-WIDE CHARCOAL/COPPER CASCADE v4"
+if final_marker not in css:
+    raise SystemExit("Missing final runtime-tested charcoal/copper cascade.")
+final_theme = css[css.index(final_marker):]
+for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *)",
+                 "background:var(--brand-primary)!important", "background:var(--brand-card)!important",
+                 "var(--brand-secondary)", "var(--brand-copper)", "var(--brand-danger)"):
+    if required not in final_theme:
+        raise SystemExit(f"Final theme is incomplete: {required}")
+
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
 if '<body data-app-theme="white">' not in html:
@@ -125,8 +157,8 @@ if depth != 0:
 if "\ufffd" in html or "\ufffd" in css:
     raise SystemExit("Replacement character found in app source.")
 
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#E1B382":
-    raise SystemExit("PWA name/background no longer match the approved app identity.")
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#FAF7F1":
+    raise SystemExit("PWA name/background no longer match the approved charcoal/copper app identity.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student data storage key changed.")
 print(f"PASS local references, CSS integrity, and {len(palette)} palette tokens; package={package.get('name')}")
