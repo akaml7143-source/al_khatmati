@@ -36,7 +36,7 @@ for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
         raise SystemExit(f"Incorrect or missing official design token: {token}={value}")
 
-if not re.search(r'<link rel="stylesheet" href="assets/design-system\\.css(?:\\?v=[0-9]+)?">', html):
+if '<link rel="stylesheet" href="assets/design-system.css?v=94">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
 if 'document.documentElement.dataset.designSystem = \'petrol-sand-v94\'' not in html:
     raise SystemExit("The v94 forced palette marker is not activated.")
