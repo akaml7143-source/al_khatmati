@@ -38,7 +38,7 @@ for token, value in palette.items():
 
 if '<link rel="stylesheet" href="assets/design-system.css">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
-if "'./assets/design-system.css'" not in sw or "al-khatmati-v89" not in sw:
+if "'./assets/design-system.css'" not in sw or "al-khatmati-v90" not in sw:
     raise SystemExit("Offline app shell does not cache the current design stylesheet.")
 if '<body data-app-theme="white">' not in html:
     raise SystemExit("Fixed app theme is not present in HTML before JavaScript startup.")

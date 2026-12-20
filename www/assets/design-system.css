@@ -271,8 +271,9 @@ html body[data-app-theme="white"] #settings-screen button#close-settings svg {
 }
 
 /* Defeat the legacy high-specificity rules for the student toolbar. */
-html body[data-app-theme="white"] #students-screen button#show-add-student:not(.student-open-table):not(.page-cell),
-html body[data-app-theme="white"] #students-screen button#student-search-toggle:not(.student-open-table):not(.page-cell) {
+html body[data-app-theme="white"] #students-screen#students-screen button#show-add-student:not(.student-open-table):not(.page-cell),
+html body[data-app-theme="white"] #students-screen#students-screen button#student-search-toggle:not(.student-open-table):not(.page-cell),
+html body[data-app-theme="white"] #settings-screen#settings-screen button#close-settings {
   color: var(--brand-card) !important;
   background: var(--brand-primary) !important;
   background-color: var(--brand-primary) !important;
@@ -291,7 +292,7 @@ html body[data-app-theme="white"] #attendance-screen button#attendance-note-togg
 /* Bottom bars are quiet ice grey; their equal-width buttons are 48px navy. */
 html body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
 html body[data-app-theme="white"] #students-screen .students-bottom-nav,
-html body[data-app-theme="white"] #settings-screen .settings-bottom-nav {
+html body[data-app-theme="white"] #settings-screen .settings-bottom-nav,
 html body[data-app-theme="white"] #certificate-screen .bottom-nav {
   box-sizing: border-box !important;
   background: var(--brand-page) !important;
@@ -316,8 +317,8 @@ html body[data-app-theme="white"] #certificate-screen .bottom-nav-btn {
   border-radius: var(--brand-action-radius) !important;
   box-shadow: 0 2px 7px rgba(27, 54, 93, .13) !important;
 }
-html body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
-html body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button {
+html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#back-welcome,
+html body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#students-settings-button {
   min-height: var(--brand-footer-height) !important;
   height: var(--brand-footer-height) !important;
   max-height: var(--brand-footer-height) !important;
