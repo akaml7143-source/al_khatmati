@@ -81,27 +81,6 @@ for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *
 
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
-if '<body data-app-theme="white">' not in html:
-    raise SystemExit("Fixed app theme is not present in HTML before JavaScript startup.")
-theme_call = html.find("applyAppColorTheme();")
-load_call = html.find("loadStudents();")
-attendance_call = html.find("initializeAttendance();")
-if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
-    raise SystemExit("Fixed palette activation must precede data initialization.")
-
-for protected in ("#welcome-screen {", ".welcome-screen {", ".swipe-control {", ".swipe-thumb {",
-                  "#enter-button {", ".heart-shape {", ".page-cell.active {", ".app-shell {", "#pages-grid {"):
-    if protected in css:
-        raise SystemExit(f"Shared palette directly styles protected UI: {protected}")
-final_marker = "FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3"
-if final_marker not in css:
-    raise SystemExit("Missing final runtime-tested night-blue/sand cascade.")
-final_theme = css[css.index(final_marker):]
-for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *)",
-                 "background:var(--brand-primary)!important", "background:var(--brand-card)!important",
-                 "var(--brand-secondary)", "var(--brand-danger)"):
-    if required not in final_theme:
-        raise SystemExit(f"Final theme is incomplete: {required}")
 installer_source = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
 for source_name, source_text in (("index.html", html), ("sw.js", sw), ("font installer", installer_source)):
     if "navy-geometric-tile.jpg" in source_text:
