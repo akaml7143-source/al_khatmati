@@ -6693,6 +6693,8 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 
     function closeEditName() {
       $('edit-name-modal').classList.remove('show');
+      $('edit-student-name').setCustomValidity('');
+      $('edit-student-name').setAttribute('aria-invalid', 'false');
       $('edit-student-name').value = '';
       $('edit-student-phone').value = '';
       $('edit-student-address').value = '';
@@ -7277,6 +7279,8 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 
     function resetRegistrationForm() {
       $('add-student-form').reset();
+      $('student-name').setCustomValidity('');
+      $('student-name').setAttribute('aria-invalid', 'false');
       const registrationDate = todayLocalIso();
       $('student-date').value = registrationDate;
       $('student-date-trigger').textContent = formatDate(registrationDate);
