@@ -938,7 +938,7 @@ checks.push(
   designCss.includes('#students-screen button#student-search-toggle') &&
   designCss.includes('#students-screen .students-bottom-nav button#back-welcome') &&
   designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')],
- ['All eight colors and the common sizing tokens match the reference palette',
+ ['All four colors and the common sizing tokens match the reference palette',
   ['#12343B','#2D545E','#C89666','#E1B382'].every(color=>designCss.includes(color)) &&
   designCss.includes('--brand-action-height: 42px;') &&
   designCss.includes('--brand-icon-size: 42px;') &&
@@ -949,14 +949,14 @@ checks.push(
 
 
 checks.push(
- ['v94 hard-lock marker is activated before application data and navigation initialize',
+ ['Night-sand v97 hard-lock marker is activated before application data and navigation initialize',
   html.includes('document.documentElement.dataset.designSystem = \'night-sand-v97\'') &&
   html.includes('href="assets/design-system.css?v=98"') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();')],
- ['v94 final high-specificity palette layer enforces petrol and sand on all inner screens',
+ ['Night-sand v97 high-specificity palette layer enforces the new colors on all inner screens',
   designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #attendance-screen#attendance-screen') &&
-  designCss.includes('#245B62 !important') && designCss.includes('#F3F2EC !important')],
- ['v94 hard-lock explicitly excludes home art, swipe entry and Quran page hearts',
+  designCss.includes('#12343B !important') && designCss.includes('#C89666 !important')],
+ ['Night-sand v97 hard-lock explicitly excludes home art, swipe entry and Quran page hearts',
   !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #welcome-screen') &&
   !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] #pages-grid') &&
   !designCss.includes('html[data-design-system="night-sand-v97"] body[data-app-theme="white"] .page-cell')]
