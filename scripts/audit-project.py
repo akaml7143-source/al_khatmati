@@ -23,24 +23,29 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 
 palette = {
-    "--brand-primary": "#245B62",
-    "--brand-secondary": "#6C9290",
-    "--brand-page": "#F3F2EC",
-    "--brand-card": "#FFFFFF",
-    "--brand-text": "#202D32",
-    "--brand-muted": "#778387",
-    "--brand-border": "#D9E0DC",
-    "--brand-danger": "#B64B50",
+    "--brand-primary": "#12343B",
+    "--brand-secondary": "#2D545E",
+    "--brand-page": "#C89666",
+    "--brand-card": "#E1B382",
+    "--brand-text": "#12343B",
+    "--brand-muted": "#2D545E",
+    "--brand-border": "rgba(18, 52, 59, .28)",
+    "--brand-danger": "#12343B",
 }
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
-        raise SystemExit(f"Incorrect or missing official design token: {token}={value}")
+        raise SystemExit(f"Incorrect or missing approved night-blue/sand design token: {token}={value}")
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=97">' not in html:
+css_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}\\b", css)}
+expected_hexes = {"#12343B", "#2D545E", "#C89666", "#E1B382"}
+if css_hexes != expected_hexes:
+    raise SystemExit("Active design stylesheet contains colors outside the approved four-color palette.")
+
+if '<link rel="stylesheet" href="assets/design-system.css?v=98">' not in html:
     raise SystemExit("Official design stylesheet is not linked.")
-if 'document.documentElement.dataset.designSystem = \'petrol-sand-v96\'' not in html:
+if 'document.documentElement.dataset.designSystem = \'night-sand-v97\'' not in html:
     raise SystemExit("The v94 forced palette marker is not activated.")
-if 'html[data-design-system="petrol-sand-v96"]' not in css:
+if 'html[data-design-system="night-sand-v97"]' not in css:
     raise SystemExit("The v94 high-specificity palette lock is missing.")
 if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
     raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
@@ -56,9 +61,9 @@ for protected in ("#welcome-screen {", ".welcome-screen {", ".swipe-control {", 
                   "#enter-button {", ".heart-shape {", ".page-cell.active {", ".app-shell {", "#pages-grid {"):
     if protected in css:
         raise SystemExit(f"Shared palette directly styles protected UI: {protected}")
-final_marker = "FINAL APP-WIDE PETROL/SAND CASCADE v2"
+final_marker = "FINAL APP-WIDE NIGHT BLUE/SAND CASCADE v3"
 if final_marker not in css:
-    raise SystemExit("Missing final runtime-tested petrol/sand cascade.")
+    raise SystemExit("Missing final runtime-tested night-blue/sand cascade.")
 final_theme = css[css.index(final_marker):]
 for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *)",
                  "background:var(--brand-primary)!important", "background:var(--brand-card)!important",
@@ -120,7 +125,7 @@ if depth != 0:
 if "\ufffd" in html or "\ufffd" in css:
     raise SystemExit("Replacement character found in app source.")
 
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F2EC":
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#E1B382":
     raise SystemExit("PWA name/background no longer match the approved app identity.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student data storage key changed.")
