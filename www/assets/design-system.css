@@ -1,0 +1,342 @@
+/*
+ * Al-Khatmati — Official Design System
+ * Single source of truth for all application screens except the welcome artwork.
+ * Palette: Royal Blue / Silver / Ice Grey.
+ */
+:root {
+  --brand-primary: #243B63;
+  --brand-secondary: #42628B;
+  --brand-silver: #AEBBC9;
+  --brand-page: #F0F3F7;
+  --brand-card: #FFFFFF;
+  --brand-text: #253247;
+  --brand-muted: #687586;
+  --brand-border: #D5DDE6;
+  --brand-focus: rgba(66, 98, 139, .22);
+  --brand-shadow: 0 5px 18px rgba(36, 59, 99, .08);
+}
+
+/*
+ * Keep the welcome artwork, swipe track, entry button and arrow outside this
+ * system. Every other screen gets the official aliases used by legacy rules.
+ */
+html body[data-app-theme] .screen:not(.welcome-screen) {
+  --cream: var(--brand-page);
+  --paper: var(--brand-card);
+  --emerald: var(--brand-primary);
+  --emerald-dark: var(--brand-text);
+  --gold: var(--brand-silver);
+  --gold-light: var(--brand-border);
+  --ink: var(--brand-text);
+  --line: var(--brand-border);
+
+  --ui-bg: var(--brand-page);
+  --ui-panel: var(--brand-card);
+  --ui-panel-soft: var(--brand-page);
+  --ui-field: var(--brand-card);
+  --ui-text: var(--brand-text);
+  --ui-muted: var(--brand-muted);
+  --ui-border: var(--brand-border);
+  --ui-accent: var(--brand-primary);
+  --ui-accent-strong: var(--brand-secondary);
+  --ui-nav: var(--brand-primary);
+  --ui-nav-text: var(--brand-card);
+  --ui-danger-bg: var(--brand-page);
+  --ui-danger-text: var(--brand-text);
+  --ui-gold-bg: var(--brand-page);
+  --ui-shadow: var(--brand-shadow);
+
+  color: var(--brand-text) !important;
+  background-color: var(--brand-page) !important;
+  background-image: none !important;
+}
+
+/* The app shell and inner page canvases use the ice-grey page surface. */
+html body[data-app-theme] {
+  background-color: var(--brand-page) !important;
+  background-image: none !important;
+}
+html body[data-app-theme] .app-shell {
+  background-color: var(--brand-page) !important;
+  background-image: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) {
+  color: var(--brand-text) !important;
+  background-color: var(--brand-page) !important;
+  background-image: none !important;
+}
+
+/* White cards and papers; thin, consistent silver borders. */
+html body[data-app-theme] .screen:not(.welcome-screen) .panel-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-section,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-screen-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-menu-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .form-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .empty-state,
+html body[data-app-theme] .screen:not(.welcome-screen) .edit-name-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .pin-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-entry,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-ranking-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-search-panel,
+html body[data-app-theme] .screen:not(.welcome-screen) .theme-choice,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-meta,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-statistics-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-manage-row,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-paper,
+html body[data-app-theme] .screen:not(.welcome-screen) .certificate-paper,
+html body[data-app-theme] .screen:not(.welcome-screen) .date-picker {
+  color: var(--brand-text) !important;
+  background-color: var(--brand-card) !important;
+  background-image: none !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+/* Paper frame and notebook dividers. */
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-paper,
+html body[data-app-theme] .screen:not(.welcome-screen) .students-screen-content {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-paper::before,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-paper::after {
+  border-color: var(--brand-border) !important;
+  background-image: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-paper-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-columns,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-list-table-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-manage-headings {
+  color: var(--brand-text) !important;
+  background: var(--brand-page) !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-row,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-entry {
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-row {
+  border-bottom-color: var(--brand-border) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .students-page-header,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-page-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .panel-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-heading {
+  color: var(--brand-text) !important;
+  border-color: var(--brand-border) !important;
+  background: transparent !important;
+}
+
+/* Main text and quieter supporting text. */
+html body[data-app-theme] .screen:not(.welcome-screen) h1,
+html body[data-app-theme] .screen:not(.welcome-screen) h2,
+html body[data-app-theme] .screen:not(.welcome-screen) h3,
+html body[data-app-theme] .screen:not(.welcome-screen) h4,
+html body[data-app-theme] .screen:not(.welcome-screen) h5,
+html body[data-app-theme] .screen:not(.welcome-screen) label,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-menu-card strong,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-name,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-name-input {
+  color: var(--brand-text) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) p,
+html body[data-app-theme] .screen:not(.welcome-screen) small,
+html body[data-app-theme] .screen:not(.welcome-screen) .subtle,
+html body[data-app-theme] .screen:not(.welcome-screen) .muted,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-menu-card small,
+html body[data-app-theme] .screen:not(.welcome-screen) .students-page-header .subtle,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-save-state {
+  color: var(--brand-muted) !important;
+}
+
+/* All ordinary in-app actions use royal blue. The welcome screen is excluded. */
+html body[data-app-theme] .screen:not(.welcome-screen) button:not(.student-open-table):not(.page-cell) {
+  color: var(--brand-card) !important;
+  background-color: var(--brand-primary) !important;
+  background-image: none !important;
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 3px 9px rgba(36, 59, 99, .12) !important;
+  text-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) button.secondary-btn,
+html body[data-app-theme] .screen:not(.welcome-screen) button.settings-btn,
+html body[data-app-theme] .screen:not(.welcome-screen) button.settings-back {
+  color: var(--brand-card) !important;
+  background: var(--brand-secondary) !important;
+  border-color: var(--brand-secondary) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) button:disabled {
+  color: var(--brand-card) !important;
+  background: var(--brand-silver) !important;
+  border-color: var(--brand-silver) !important;
+  box-shadow: none !important;
+}
+
+/* The settings menu is a white information card, not a primary action button. */
+html body[data-app-theme] .screen:not(.welcome-screen) button.settings-menu-card,
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-menu-card {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  background-image: none !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .settings-menu-card .arrow {
+  color: var(--brand-secondary) !important;
+}
+
+/* White entry/name fields and silver borders. */
+html body[data-app-theme] .screen:not(.welcome-screen) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body[data-app-theme] .screen:not(.welcome-screen) textarea,
+html body[data-app-theme] .screen:not(.welcome-screen) select,
+html body[data-app-theme] .screen:not(.welcome-screen) .form-date-trigger,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-name-cell,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-name {
+  color: var(--brand-text) !important;
+  background-color: var(--brand-card) !important;
+  background-image: none !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) input::placeholder,
+html body[data-app-theme] .screen:not(.welcome-screen) textarea::placeholder,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-search-panel input::placeholder {
+  color: var(--brand-muted) !important;
+  opacity: 1;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) input:focus,
+html body[data-app-theme] .screen:not(.welcome-screen) textarea:focus,
+html body[data-app-theme] .screen:not(.welcome-screen) select:focus,
+html body[data-app-theme] .screen:not(.welcome-screen) .form-date-trigger:focus {
+  border-color: var(--brand-secondary) !important;
+  outline-color: var(--brand-secondary) !important;
+  box-shadow: 0 0 0 3px var(--brand-focus) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) input[type="checkbox"],
+html body[data-app-theme] .screen:not(.welcome-screen) input[type="radio"] {
+  accent-color: var(--brand-primary) !important;
+}
+
+/* Sequence, attendance serials and completion counters use the primary brand colour. */
+html body[data-app-theme] .screen:not(.welcome-screen) .serial,
+html body[data-app-theme] .screen:not(.welcome-screen) .attendance-serial,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-row-check,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-completion-count {
+  color: var(--brand-card) !important;
+  background-color: var(--brand-primary) !important;
+  background-image: none !important;
+  border-color: var(--brand-silver) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .student-open.student-open-table {
+  color: var(--brand-text) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .student-list-number-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-list-student-heading,
+html body[data-app-theme] .screen:not(.welcome-screen) .student-list-read-heading {
+  color: var(--brand-text) !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .student-ranking-heading {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+}
+
+/* Bottom navigation keeps a quiet page surface and royal-blue action buttons. */
+html body[data-app-theme] .screen:not(.welcome-screen) .bottom-nav {
+  background: var(--brand-page) !important;
+  background-image: none !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .bottom-nav .bottom-nav-btn {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  background-image: none !important;
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 3px 9px rgba(36, 59, 99, .12) !important;
+}
+
+/* Certificate follows the same blue/slate identity instead of a separate gold theme. */
+html body[data-app-theme] #certificate-screen .certificate-header {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  border-color: var(--brand-silver) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] #certificate-screen .certificate-header::before,
+html body[data-app-theme] #certificate-screen .certificate-header::after {
+  border-color: var(--brand-silver) !important;
+  color: var(--brand-silver) !important;
+}
+html body[data-app-theme] #certificate-screen .certificate-titles,
+html body[data-app-theme] #certificate-screen .certificate-titles div {
+  color: var(--brand-card) !important;
+}
+html body[data-app-theme] #certificate-screen .student-meta {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border: 2px solid var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+html body[data-app-theme] #certificate-screen .student-meta::before,
+html body[data-app-theme] #certificate-screen .student-meta::after {
+  color: var(--brand-secondary) !important;
+}
+
+/* Dialogs can be attached to body rather than inside a screen. */
+html body[data-app-theme] .pin-modal .pin-card,
+html body[data-app-theme] .edit-name-modal .edit-name-card,
+html body[data-app-theme] .settings-modal .settings-card,
+html body[data-app-theme] .attendance-note-diamond {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+html body[data-app-theme] .pin-modal input,
+html body[data-app-theme] .edit-name-modal input,
+html body[data-app-theme] .attendance-note-diamond textarea {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+}
+html body[data-app-theme] .pin-modal button,
+html body[data-app-theme] .edit-name-modal button,
+html body[data-app-theme] .attendance-note-diamond button {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+}
+
+/* Date-picker neutral cells; selected day remains royal blue. */
+html body[data-app-theme] .screen:not(.welcome-screen) .date-picker-days button:not(.selected) {
+  color: var(--brand-text) !important;
+  background: var(--brand-card) !important;
+  border-color: var(--brand-border) !important;
+  box-shadow: none !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) .date-picker-days button.selected,
+html body[data-app-theme] .screen:not(.welcome-screen) .page-cell.active {
+  color: var(--brand-card) !important;
+  background: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+}
+
+/* Keep focus and selection visible with the secondary blue. */
+html body[data-app-theme] .screen:not(.welcome-screen) :focus-visible {
+  outline: 2px solid var(--brand-secondary) !important;
+  outline-offset: 2px !important;
+}
+html body[data-app-theme] .screen:not(.welcome-screen) ::selection {
+  color: var(--brand-card);
+  background: var(--brand-secondary);
+}
