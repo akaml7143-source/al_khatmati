@@ -939,7 +939,7 @@ checks.push(
   !designCss.includes('html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #pages-grid')],
  ['Secondary and attention actions use copper while primary actions retain charcoal',
   designCss.includes('--brand-copper: #B77B50;') &&
-  designCss.includes('background:#B77B50!important') &&
+  designCss.includes('background:var(--brand-copper)!important') &&
   designCss.includes('background:#202326 !important')],
  ['Offline shell version invalidates the previous installed app theme',
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v98';") &&

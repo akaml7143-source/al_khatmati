@@ -817,7 +817,7 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen button.settings-back,
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen#certificate-screen button.secondary-btn,
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen#certificate-screen button.secondary {
-  color:#202326!important;background:#B77B50!important;background-color:#B77B50!important;border-color:#B77B50!important;
+  color:#202326!important;background:var(--brand-copper)!important;background-color:var(--brand-copper)!important;border-color:var(--brand-copper)!important;
 }
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen button.danger,
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen button.delete,
@@ -827,5 +827,5 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen button.delete,
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen#certificate-screen button.danger,
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen#certificate-screen button.delete {
-  color:#202326!important;background:#B77B50!important;background-color:#B77B50!important;border-color:#B77B50!important;
+  color:#202326!important;background:var(--brand-copper)!important;background-color:var(--brand-copper)!important;border-color:var(--brand-copper)!important;
 }
