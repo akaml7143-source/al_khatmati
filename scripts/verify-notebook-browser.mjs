@@ -144,6 +144,8 @@ try{
    const rect=form.getBoundingClientRect(),name=document.getElementById('student-name').getBoundingClientRect();
    const age=document.getElementById('student-age').getBoundingClientRect(),education=document.getElementById('student-education').getBoundingClientRect();
    const picker=document.getElementById('student-date-picker');picker.hidden=false;
+   const calendarDays=document.querySelector('#student-date-picker .date-picker-days');
+   if(!calendarDays.querySelector('button'))calendarDays.innerHTML='<button type="button">١</button>';
    const day=document.querySelector('#student-date-picker .date-picker-days button').getBoundingClientRect();
    return {width:rect.width,height:rect.height,maxWidth:Math.min(innerWidth*.96,480),nameHeight:name.height,ageWidth:age.width,educationWidth:education.width,dayHeight:day.height};
   });
