@@ -8,6 +8,7 @@ WWW = ROOT / "www"
 ASSETS = WWW / "assets"
 FONT_ARCHIVE = ROOT / "scripts" / "markazi-text.zip"
 FONT_OUTPUT = ASSETS / "markazi-text-fonts"
+DESIGN_CSS = ASSETS / "design-system.css"
 
 def check_image(path: Path, expected_format: str, minimum: int):
     if not path.is_file():
@@ -56,7 +57,8 @@ extracted = [path for path in FONT_OUTPUT.iterdir()
 if len(extracted) != len(font_files):
     raise SystemExit("Not all Markazi font files were extracted")
 index = (WWW / "index.html").read_text(encoding="utf-8")
-if 'assets/markazi-text-fonts/fonts.css' not in index or 'font-family: "Markazi Text"' not in index:
+design_css = DESIGN_CSS.read_text(encoding="utf-8")
+if 'assets/markazi-text-fonts/fonts.css' not in index or 'font-family: "Markazi Text"' not in design_css:
     raise SystemExit("Markazi Text is not linked as the global app font")
 if "Vahid" in index or (ASSETS / "vahid.zip").exists() or (ASSETS / "vahid-fonts").exists():
     raise SystemExit("Legacy Vahid font files or references remain in the app")
