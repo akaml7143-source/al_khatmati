@@ -101,8 +101,9 @@ try{
    }
   }
   await activate('attendance-screen');
-  const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
-  check(vp.label+': attendance visible top controls share a 34px height',top.length===4&&top.every(x=>x===34),JSON.stringify(top));
+  const top=await page.$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>({height:Math.round(x.getBoundingClientRect().height),width:Math.round(x.getBoundingClientRect().width)})));
+  check(vp.label+': attendance visible top controls share a 34px height',top.length===4&&top.every(x=>x.height===34),JSON.stringify(top));
+  check(vp.label+': previous and next day labels have readable button width',top[0].width>=74&&top[3].width>=74,JSON.stringify([top[0],top[3]]));
   const popup=await page.evaluate(()=>{
    const toggle=document.getElementById('attendance-search-toggle').getBoundingClientRect();
    const panel=document.getElementById('attendance-search-panel');panel.hidden=false;
