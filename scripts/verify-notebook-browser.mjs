@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = await readFile(resolve(root, 'www/index.html'), 'utf8');
 const css = await readFile(resolve(root, 'www/assets/design-system.css'), 'utf8');
 const marker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v1';
-const markerAt = css.lastIndexOf(marker);
+const markerAt = css.lastIndexOf('/* ' + marker);
 if (markerAt < 0) throw new Error('Administrative-ledger stylesheet marker is missing.');
 if (!html.includes('data-admin-layout="admin-v1"')) throw new Error('Administrative layout marker is missing.');
 if (html.includes('data-notebook-layout=')) throw new Error('Retired notebook layout is still enabled.');
