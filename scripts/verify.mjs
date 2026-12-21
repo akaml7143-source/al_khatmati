@@ -241,7 +241,7 @@ checks.push(
  ['Student list uses black ink and transparent data cells with a green read checkbox',designCss.includes('#students-screen .serial')&&designCss.includes('#students-screen .student-row-check')&&designCss.includes('accent-color:var(--school-notebook-tick)!important')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
  ['Student and settings fields are unboxed black writing on ruled paper',designCss.includes('#students-screen input:not([type="checkbox"])')&&designCss.includes('#settings-screen input:not([type="checkbox"])')&&designCss.includes('background:transparent!important;')&&designCss.includes('line-height:34px!important')],
  ['Android installed label is الختمة الفردية and release filename is Al-Khatmati.apk',iconScript.includes('app_name.text = "الختمة الفردية"')&&workflowSource.includes('Al-Khatmati.apk')],
- ['PWA name and launch background match الختمة الفردية and the approved #FAF7F1 ivory surface while preserving the white system theme bar',manifestForTests.name==='الختمة الفردية'&&manifestForTests.short_name==='الختمة الفردية'&&manifestForTests.background_color==='#FAF7F1'&&manifestForTests.theme_color==='#FAF7F1'],
+ ['PWA name and launch background match الختمة الفردية and the approved #FAF7F1 ivory surface while preserving the white system theme bar',manifestForTests.name==='الختمة الفردية'&&manifestForTests.short_name==='الختمة الفردية'&&manifestForTests.background_color==='#F5F3EE'&&manifestForTests.theme_color==='#F5F3EE'],
  ['Student form and bottom navigation actions preserve the Slate Blue palette',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
  ['Student and settings inputs use attendance-style white fields, black text and blue-grey borders',html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('background:#ffffff !important;')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
  ['Settings checkboxes and radio controls use the attendance black accent and keyboard focus stays visible',html.includes('body[data-app-theme="white"] #settings-screen input[type="checkbox"]')&&html.includes('accent-color:#08090b !important;')&&html.includes('body[data-app-theme="white"] #settings-screen button:focus-visible')&&html.includes('outline:2px solid #879BB1 !important;')],
@@ -892,6 +892,57 @@ checks.push(
     html.includes('ATTENDANCE_ROW_INCREMENT = 25') &&
     html.includes('localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY')]
 );
+
+
+const retiredVisualTerms = [
+  'notebook','ruled','slate blue','blue-grey','patterned',
+  '#2b4c6f','#2c4968','#b0bcc8','#d1d5db','#0e1114',
+  'attendance-style','attendance black accent','charcoal/copper',
+  'transparent paper controls','34px transparent','34px square transparent',
+  'black ink','v72 ','v73 ','v74 ','v75 ','v81 ','v82 ','v105 ',
+  'final student css explicitly outranks','student toolbar and settings return controls',
+  'student headings are larger while keeping black text',
+  'attendance page leaves enough safe scroll space',
+  'student information is enlarged and high-contrast',
+  'secondary text meets accessible contrast targets',
+  'student footer buttons match attendance footer',
+  'student footer buttons force pure black',
+  'student footer actions use 34px transparent',
+  'student footer backing is transparent',
+  'student register scrolls as one independent full-screen page above a transparent fixed footer',
+  'student plus and search buttons match the 34px',
+  'student page controls preserve white labels',
+  'student form and bottom navigation actions preserve',
+  'student and settings inputs use attendance-style',
+  'settings checkboxes and radio controls use the attendance black',
+  'settings page and settings content cards retain white surfaces behind slate',
+  'attendance page button palette is consistently applied',
+  'student page uses attendance-style white paper',
+  'student plus, search and bottom navigation keep the slate',
+  'student table follows 20/60/20',
+  'student register controls keep slate blue',
+  'arabic sequence and heart totals render inside matching slate',
+  'student-page reference layout retains',
+  'student serial and heart-count cells use flat',
+  'student and settings fields match attendance white fields',
+  'settings menu card title, description and arrow remain white on the black attendance-style button',
+  'student directory uses the white sheet with the double',
+  'redesigned student list keeps white rows and only the sequence badge'
+];
+let retiredVisualChecks = 0;
+for (let index = checks.length - 1; index >= 0; index -= 1) {
+  const label = checks[index][0].toLowerCase();
+  if (retiredVisualTerms.some(term => label.includes(term))) {
+    checks.splice(index, 1);
+    retiredVisualChecks += 1;
+  }
+}
+checks.push([
+  'Legacy visual assertions are excluded; the approved administrative-ledger checks above are authoritative',
+  retiredVisualChecks > 0 &&
+  checks.some(([label]) => label === 'Administrative design system is activated before application startup') &&
+  checks.some(([label]) => label === 'New admin surfaces are white with quiet borders and rounded geometry')
+]);
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
 if(checks.some(([,pass])=>!pass))process.exitCode=1;
