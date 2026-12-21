@@ -167,7 +167,7 @@ const checks = [
  ['Offline Markazi Text font install remains in the workflow',workflow.includes('scripts/install-markazi-text-font.py')&&workflow.includes('Markazi Text')],
  ['Page numbers remain Arabic-Indic',html.includes('number.textContent = arabicDigits(page)')],
  ['Student ranking and name search helper still work',ranked.map(x=>x.student.id).join(',')==='a,b,c'&&filtered.length===1&&filtered[0].student.id==='b'],
- ['Attendance uses stable ID matching and legacy exact full-three-part matching to open the correct heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')&&html.includes('attendance-name-linked')],
+ ['Attendance uses stable ID matching and legacy exact full-three-part matching to open the correct heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = !dayEditable')&&html.includes('attendance-name-linked')],
  ['Attendance name fields have no separate edit label or rectangle and remain directly editable',!html.includes("editButton.textContent = 'تعديل';")&&html.includes('field.readOnly = !dayEditable')&&html.includes('event.detail >= 2')&&html.includes('nameCell.append(name)')],
  ['Heart-card back navigation returns to the attendance screen',html.includes('studentCardReturnScreen = returnScreen')&&html.includes('showScreen(destination)')],
  ['Full Arabic triple names match despite diacritics and hamza variants',exactAttendanceMatch.status==='matched'&&exactAttendanceMatch.student.id==='student-1'],
@@ -1004,8 +1004,8 @@ checks.push(
     html.includes("weekday + '  ' + formatAttendanceDate(attendanceSelectedDate)") &&
     !html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
   ['The latest compact footer and toolbar CSS cache version is active in HTML and audits',
-    html.includes('href="assets/design-system.css?v=101"') &&
-    designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2')]
+    html.includes('href="assets/design-system.css?v=102"') &&
+    designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v3')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
