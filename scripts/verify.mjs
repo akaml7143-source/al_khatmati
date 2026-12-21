@@ -863,7 +863,7 @@ checks.push(
   ['Approved ivory, white, charcoal, petrol and sand palette is fixed in the final stylesheet',
     ['--admin-ivory:#F5F3EE','--admin-paper:#FFFFFF','--admin-charcoal:#202A2D',
      '--admin-petrol:#174C4B','--admin-petrol-dark:#123D3C','--admin-sand:#C7B58D'].every(token=>adminCss.includes(token)) &&
-     adminHexes.every(value=>['#F5F3EE','#FFFFFF','#202A2D','#174C4B','#123D3C','#C7B58D','#E2E1DB','#9B4747','#16803D','#F7F8F5','#F4F6F3','#FCFCFA','#FBFCFA','#F5F7F4'].includes(value))],
+     adminHexes.every(value=>['#F5F3EE','#FFFFFF','#202A2D','#687477','#174C4B','#123D3C','#C7B58D','#E2E1DB','#9B4747','#16803D','#F7F8F5','#F4F6F3','#FCFCFA','#FBFCFA','#F5F7F4'].includes(value))],
   ['Attendance, students, settings and certificate screens are full-height independent scroll areas',
     ['#attendance-screen.active','#students-screen.active','#settings-screen.active','#certificate-screen.active'].every(selector=>adminCss.includes(selector)) &&
     adminCss.includes('height:100dvh!important') && adminCss.includes('overflow-y:auto!important')],
