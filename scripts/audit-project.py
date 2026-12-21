@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v3"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v3'" not in html:
     raise SystemExit("Runtime admin-v3 marker is missing.")
-if 'href="assets/design-system.css?v=111"' not in html:
+if 'href="assets/design-system.css?v=112"' not in html:
     raise SystemExit("HTML does not link the current CSS v110.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -77,14 +77,14 @@ for required in (
     "#settings-screen.active", "height:100dvh", "overflow-y:auto",
     ".attendance-paper", ".students-screen-content", ".settings-screen-card",
     ".student-list-table-heading", ".settings-menu-card", ".attendance-note-overlay",
-    ".bottom-nav-btn", "--admin-control-height:36px", "--admin-field-height:38px",
+    ".bottom-nav-btn", "--admin-control-height:34px", "--admin-field-height:36px",
 ):
     if required not in admin_css:
         raise SystemExit(f"Admin layout contract is incomplete: {required}")
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v104';") or "'./assets/design-system.css?v=111'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v105';") or "'./assets/design-system.css?v=112'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=111"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")

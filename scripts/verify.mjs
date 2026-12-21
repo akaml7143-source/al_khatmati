@@ -186,8 +186,8 @@ check('All four working screens share the same full-height independent scroll mo
   adminCss.includes('height:100dvh') &&
   adminCss.includes('overflow-y:auto'));
 check('Buttons, form fields and bottom navigation use one shared size system',
-  adminCss.includes('--admin-control-height:36px') &&
-  adminCss.includes('--admin-field-height:38px') &&
+  adminCss.includes('--admin-control-height:34px') &&
+  adminCss.includes('--admin-field-height:36px') &&
   ['#attendance-screen button.bottom-nav-btn','#students-screen button.bottom-nav-btn',
    '#certificate-screen button.bottom-nav-btn','#settings-screen button.bottom-nav-btn']
     .every((selector) => adminCss.includes(selector)));
@@ -223,7 +223,7 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=111') &&
   html.includes('assets/design-system.css?v=111') &&
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v104';") &&
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v105';") &&
   sw.includes('./assets/design-system.css?v=111'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -250,6 +250,21 @@ check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
   html.includes('href="assets/design-system.css?v=111"'));
 
+
+check('Attendance starts with 30 rows and adds 30 when the current batch is full',
+  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 30') &&
+  html.includes('const ATTENDANCE_ROW_INCREMENT = 30') &&
+  html.includes('function maybeAutoExpandAttendanceRows()') && html.includes('increaseAttendanceRows(true)'));
+check('Matched attendance names expose a bold one-tap button to open Quran hearts',
+  html.includes('function showAttendanceHeartLink(field, student)') &&
+  html.includes('className = \'attendance-heart-link\'') &&
+  html.includes('openStudent(linkedId, \'attendance-screen\')') && !html.includes('event.detail >= 2'));
+check('Student serials are independent white circles beside one-tap name links',
+  html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
+check('Attendance search and notes share a centered top toolbar group',
+  html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
+check('Attendance card remains in place while only its student rows scroll',
+  adminCss.includes('#attendance-screen.active{overflow:hidden}') && adminCss.includes('#attendance-screen .attendance-rows') && adminCss.includes('overflow-y:auto'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
