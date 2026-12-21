@@ -113,7 +113,7 @@ const checks = [
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
- ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=104"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
+ ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=105"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
  ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('event.detail >= 2')&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = !dayEditable')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
@@ -200,7 +200,7 @@ const checks = [
  ['Students-page header labels the centered student-name column as الاسم الثلاثي',studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')],
 
  ['Settings cards open dedicated full-screen subpages and return through the in-page back control',html.includes("settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home')")&&html.includes('.settings-screen.settings-subpage-open .settings-detail:not([hidden])')&&html.includes('position:fixed;')&&html.includes('data-settings-home')&&html.includes("function openSettingsDetail(panel)")],
- ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=104"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #202326;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
+ ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=105"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #202326;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
  ['Attendance previous and next buttons show text only without added arrow marks',html.includes('id="attendance-prev-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم السابق">اليوم السابق</button>')&&html.includes('id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم التالي">اليوم التالي</button>')&&html.includes('#attendance-prev-day::before,#attendance-next-day::before')&&html.includes('content:none !important;')],
  ['Quran heart card completion selectors remain intact and every heart subtree is excluded from the final palette',
   html.includes('.page-cell:not(.completed)')&&html.includes('.page-cell.completed')&&
@@ -787,37 +787,24 @@ checks.push(
 
 
 checks.push(
- ['v85 runtime helper reads real attendance controls and copies rendered measurements using inline important styles',
-  html.includes('function applyStudentAttendanceParity()')&&
-  html.includes("attendanceScreen.querySelector('.attendance-bottom-nav .bottom-nav-btn')")&&
-  html.includes("const attendanceSearch = $('attendance-search-toggle')")&&
-  html.includes("attendanceScreen.querySelector('#attendance-rows .attendance-row')")&&
-  html.includes("attendanceScreen.querySelector('.attendance-serial')")&&
-  html.includes("attendanceScreen.querySelector('.attendance-name-input')")&&
-  html.includes('element.getBoundingClientRect()')&&
-  html.includes("element.style.setProperty(property, String(value), 'important')")],
- ['v85 runtime helper matches the exact attendance measurements for footer, search, rows, serial cells, name cells and heart counters',
-  html.includes('setExactBox(button, { width:0, height:footerSize.height })')&&
-  html.includes('setExactBox(studentSearch, { width:attendanceSearchRect.width, height:attendanceSearchRect.height })')&&
-  html.includes("setImportant(row, 'min-height', rowSize.height + 'px')")&&
-  html.includes('setExactHeight(serial, serialSize.height)')&&
-  html.includes('setExactBox(name, { width:0, height:nameSize.height })')&&
-  html.includes('setExactHeight(heartCount, serialSize.height)')],
- ['v85 runtime helper copies attendance visual properties to the student paper, serial and heart fields, name cells and footer',
-  html.includes('copyProperties(attendancePaper, studentPaper, frameVisualProperties)')&&
-  html.includes('copyProperties(attendanceSerial, serial, fieldVisualProperties)')&&
-  html.includes('copyProperties(attendanceSerial, heartCount, fieldVisualProperties)')&&
-  html.includes('copyProperties(attendanceName, name, fieldVisualProperties)')&&
-  html.includes('copyProperties(attendanceFooterNav, studentFooterNav')],
- ['v85 attendance screen is temporarily activated for measurement and restored before returning to the current screen',
-  html.includes("const attendanceWasActive = attendanceScreen.classList.contains('active')")&&
-  html.includes("if (!attendanceWasActive) attendanceScreen.classList.add('active')")&&
-  html.includes("if (!attendanceWasActive) attendanceScreen.classList.remove('active')")],
- ['v85 measurements are refreshed after every student render, directory opening, startup and viewport resize',
-  html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
-  html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
-  html.includes('applyAppColorTheme();\n    loadStudents();\n    initializeAttendance();\n    renderStudents();\n    buildPageGrid();\n    applyStudentAttendanceParity();')&&
-  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
+ ['Student directory layout helper is CSS-only and does not measure attendance or write inline styles',
+  (() => {
+    const parityStart = html.indexOf('function applyStudentAttendanceParity() {');
+    const parityEnd = html.indexOf('\n    function renderStudents()', parityStart);
+    const paritySource = parityStart >= 0 && parityEnd > parityStart ? html.slice(parityStart, parityEnd) : '';
+    return paritySource.includes("studentsScreen.dataset.attendanceParity = 'css-only-v105'") &&
+      !paritySource.includes('getBoundingClientRect') &&
+      !paritySource.includes('getComputedStyle') &&
+      !paritySource.includes('style.setProperty');
+  })()],
+ ['CSS-only student layout helper safely handles a missing student screen',
+  html.includes("const studentsScreen = $('students-screen');") &&
+  html.includes("if (!studentsScreen) return false;") &&
+  html.includes("studentsScreen.dataset.attendanceParity = 'css-only-v105'")],
+ ['Student CSS layout helper remains invoked after renders, screen opening and viewport changes',
+  html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();') &&
+  html.includes("if (id === 'students-screen') applyStudentAttendanceParity();") &&
+  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });')],
  ['v87 active offline cache shell is the new Android WebView cache',
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v98';")]
 );
@@ -833,53 +820,35 @@ checks.push(
 
 
 checks.push(
- ['v85 toolbar copies the real attendance toolbar dimensions and places search at the attendance search button coordinates',
-  html.includes("const attendanceTopline = attendanceScreen.querySelector('.attendance-topline')")&&
-  html.includes("const attendanceSearchRect = rectOf(attendanceSearch)")&&
-  html.includes("setImportant(studentSearch, 'left', '2px')")&&
-  html.includes("setImportant(studentSearch, 'top', '2px')")&&
-  html.includes("setImportant(studentSearch, 'position', 'absolute')")],
- ['v85 student paper matches attendance paper width, frame border, padding, paper finish and top/bottom clearances',
-  html.includes("const attendancePaper = attendanceScreen.querySelector('.attendance-paper')")&&
-  html.includes("const studentPaper = studentsScreen.querySelector('.students-screen-content')")&&
-  html.includes("const topClearance = Math.max(0, attendancePaperRect.top - attendanceToplineRect.bottom)")&&
-  html.includes("const bottomClearance = attendanceFooterNavRect")&&
-  html.includes("setExactBox(studentPaper, { width:attendancePaperRect.width, height:paperHeight })")&&
-  html.includes("copyProperties(attendancePaper, studentPaper, frameVisualProperties)")],
- ['v85 whole student bottom navigation frame is measured from attendance, not just its child buttons',
-  html.includes("const attendanceFooterNav = attendanceScreen.querySelector('.attendance-bottom-nav')")&&
-  html.includes("const studentFooterNav = studentsScreen.querySelector('.students-bottom-nav')")&&
-  html.includes("setExactBox(studentFooterNav, footerNavSize)")&&
-  html.includes("copyProperties(attendanceFooterNav, studentFooterNav")],
- ['v85 student serial and heart fields copy attendance pattern, border, radius, color and typography while retaining three-column widths',
-  html.includes("copyProperties(attendanceSerial, serial, fieldVisualProperties)")&&
-  html.includes("copyProperties(attendanceSerial, heartCount, fieldVisualProperties)")&&
-  html.includes("setExactHeight(serial, serialSize.height)")&&html.includes("setExactHeight(heartCount, serialSize.height)")],
- ['v85 student name cells copy attendance field border, background, typography and box radius without changing their column widths',
-  html.includes("copyProperties(attendanceName, name, fieldVisualProperties)")&&
-  html.includes("setExactBox(name, { width:0, height:nameSize.height })")&&
-  html.includes("setImportant(name, 'overflow-wrap', 'anywhere')")],
- ['v85 student table heading and divider copy attendance heading rhythm while preserving three-column RTL layout',
-  html.includes("copyProperties(attendancePaperHeading, studentPageHeading")&&
-  html.includes("copyProperties(attendanceColumns, studentTableHeading")&&
-  html.includes("studentTableHeading.querySelectorAll('.student-list-number-heading,.student-list-student-heading,.student-list-read-heading')")],
- ['v85 static fallback widens and raises the student paper to the attendance paper margins',
-  html.includes('v85 final attendance geometry fallback')&&
-  html.includes('width:min(calc(100% - 18px),900px)!important')&&
-  html.includes('margin:6px auto 0!important')&&
-  html.includes('border:4px double #B0BCC8!important;border-radius:3px!important;')],
- ['v85 source marks successful attendance parity and refreshes it on every student render, screen opening and resize',
-  html.includes("studentsScreen.dataset.attendanceParity = 'v85'")&&
-  html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();')&&
-  html.includes("if (id === 'students-screen') applyStudentAttendanceParity();")&&
-  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
- ['v87 offline cache is advanced to invalidate previous student and attendance styling in Android WebView',
-  sw.includes('al-khatmati-v98')&&!sw.includes('al-khatmati-v85')]
-);
-
-
-checks.push(
-  ['Attendance date labels use strict ISO validation and two-digit Arabic-Indic day/month formatting',
+ ['v105 student paper uses natural content height and the list scrolls independently',
+  designCss.includes('FINAL PAGE LAYOUT CONTRACT v5') &&
+  designCss.includes('#students-screen .students-screen-content') &&
+  designCss.includes('height:auto!important;') &&
+  designCss.includes('max-height:min(58dvh,620px)!important;') &&
+  designCss.includes('overflow-y:auto!important;')],
+ ['v105 student serial and completed-page count display their actual text',
+  designCss.includes('.student-open.student-open-table .serial') &&
+  designCss.includes('.student-row-check::before') &&
+  designCss.includes('content:attr(data-heart-count)!important;') &&
+  designCss.includes('-webkit-text-fill-color:var(--brand-page)!important;')],
+ ['v105 management page aligns name, information, edit and delete columns',
+  designCss.includes('#settings-screen .student-manage-headings,') &&
+  designCss.includes('grid-template-columns:minmax(54px,.58fr) minmax(0,1.75fr) 44px 44px!important;') &&
+  designCss.includes('#settings-screen .student-manage-info > div') &&
+  designCss.includes('position:static!important;')],
+ ['v105 attendance register makes serial digits visible and name fields light',
+  designCss.includes('#attendance-screen .attendance-serial') &&
+  designCss.includes('font-size:14px!important;') &&
+  designCss.includes('#attendance-screen .attendance-name-input') &&
+  designCss.includes('background:var(--brand-page)!important;')],
+ ['v105 navigation rails are transparent and navigation buttons are exactly 32px',
+  designCss.includes('#attendance-screen .attendance-bottom-nav,') &&
+  designCss.includes('#students-screen .students-bottom-nav,') &&
+  designCss.includes('#certificate-screen .bottom-nav,') &&
+  designCss.includes('#settings-screen .settings-bottom-nav {') &&
+  designCss.includes('height:32px!important;') &&
+  designCss.includes('background:var(--brand-primary)!important;')],
+ ['Attendance date labels use strict ISO validation and two-digit Arabic-Indic day/month formatting',
     dateUtils.formatArabic('2026-12-20') === '٢٠٢٦/١٢/٢٠' &&
     dateUtils.formatArabic('2026-12-01') === '٢٠٢٦/١٢/٠١' &&
     dateUtils.formatArabic('2026-12-200') === '' &&
@@ -929,7 +898,7 @@ checks.push(
   previousPaletteHexes.every(color=>!designCss.toUpperCase().includes(color))],
  ['The latest hard-lock marker and cache-busted stylesheet are active before app data initialization',
   html.includes("document.documentElement.dataset.designSystem = 'charcoal-copper-v98'") &&
-  html.includes('href="assets/design-system.css?v=104"') &&
+  html.includes('href="assets/design-system.css?v=105"') &&
   html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
   designCss.includes('html[data-design-system="charcoal-copper-v98"]')],
  ['Final charcoal/copper cascade styles inner screens and excludes welcome artwork and Quran page hearts',
@@ -1004,7 +973,7 @@ checks.push(
     html.includes("weekday + '  ' + formatAttendanceDate(attendanceSelectedDate)") &&
     !html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
   ['The latest compact footer and toolbar CSS cache version is active in HTML and audits',
-    html.includes('href="assets/design-system.css?v=104"') &&
+    html.includes('href="assets/design-system.css?v=105"') &&
     designCss.includes('FINAL APP FOOTER + STUDENT SEARCH LOCK v4')]
 );
 
@@ -1019,15 +988,13 @@ checks.push(
     designCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') &&
     designCss.includes('height:32px!important;min-height:32px!important;max-height:32px!important;') &&
     designCss.includes('.settings-detail:not([hidden]) > .settings-back')],
-  ['The student list uses the attendance search icon and copies its exact 32px placement at the upper-left',
-    html.includes('id="student-search-toggle"') &&
-    html.includes('class="student-search-toggle attendance-search-toggle"') &&
-    html.includes("const attendanceSearch = $('attendance-search-toggle')") &&
-    html.includes("const studentSearch = $('student-search-toggle')") &&
-    html.includes("setImportant(studentSearch, 'left', '2px')") &&
-    designCss.includes('#students-screen #student-search-toggle') &&
-    designCss.includes('width:32px!important;min-width:32px!important;max-width:32px!important;')],
-  ['Student information has the same attendance-style search icon and a live name filter',
+  ['The student list uses the attendance search icon and pins it at the upper-left through the stylesheet',
+  html.includes('id="student-search-toggle"') &&
+  html.includes('class="student-search-toggle attendance-search-toggle"') &&
+  designCss.includes('#students-screen #student-search-toggle') &&
+  designCss.includes('left:2px!important;') &&
+  designCss.includes('width:32px!important;min-width:32px!important;max-width:32px!important;')],
+ ['Student information has the same attendance-style search icon and a live name filter',
     html.includes('id="manage-student-search-toggle"') &&
     html.includes('id="manage-student-search-panel"') &&
     html.includes('id="manage-student-search-input"') &&
