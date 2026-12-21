@@ -5042,6 +5042,33 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-sc
   overflow-wrap:anywhere!important;
 }
 
+/* Header actions use the same unframed school-notebook controls. */
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen #show-add-student,
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen #student-search-toggle {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen #student-search-toggle svg {
+  width:18px!important;
+  height:18px!important;
+  stroke:#000000!important;
+}
+
 /* Transparent controls, including the fixed footer rails. */
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #attendance-screen button:not(.page-cell),
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen button:not(.page-cell),

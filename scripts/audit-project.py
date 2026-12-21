@@ -80,7 +80,7 @@ for required in (
     "#edit-name-modal.show",
     "#pin-modal.show",
     "#students-screen .students-header-actions",
-    "#students-screen .students-add-btn",
+    "#students-screen #show-add-student",
     "#students-screen #student-search-toggle",
     "#students-screen .students-bottom-nav",
     "#settings-screen .settings-detail:not([hidden])",
