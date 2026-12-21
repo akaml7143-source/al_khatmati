@@ -221,10 +221,10 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=111') &&
-  html.includes('assets/design-system.css?v=111') &&
+  fontInstaller.includes('design-system.css?v=112') &&
+  html.includes('assets/design-system.css?v=112') &&
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v105';") &&
-  sw.includes('./assets/design-system.css?v=111'));
+  sw.includes('./assets/design-system.css?v=112'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
