@@ -86,7 +86,7 @@ if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape
 
 if not sw.startswith("const CACHE_NAME = 'al-khatmati-v105';") or "'./assets/design-system.css?v=112'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=111"' not in font_installer:
+if '"./assets/design-system.css?v=112"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
