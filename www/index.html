@@ -541,7 +541,7 @@
         ? trigger
         : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
-      window.requestAnimationFrame(() => input && input.focus({ preventScroll:true }));
+      window.requestAnimationFrame(() => $('attendance-note-input').focus({ preventScroll:true }));
     }
 
     function closeAttendanceNote(save = true) {
