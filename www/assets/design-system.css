@@ -1094,3 +1094,116 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #att
   display:none!important;width:0!important;min-width:0!important;height:0!important;
   padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;
 }
+
+/* FINAL APP FOOTER + STUDENT SEARCH LOCK v4.
+   The footer rail itself is transparent; every bottom navigation action is exactly 32px.
+   The list and management search buttons reuse the attendance search control geometry. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-bottom-nav,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen .bottom-nav,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav {
+  position:fixed!important;
+  left:0!important;right:0!important;bottom:0!important;
+  z-index:850!important;
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;width:100%!important;
+  height:calc(40px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(40px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(40px + env(safe-area-inset-bottom,0px))!important;
+  margin:0!important;padding:4px 12px calc(4px + env(safe-area-inset-bottom,0px))!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-top:0!important;border-bottom:0!important;border-radius:0!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen .bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav button.bottom-nav-btn {
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:300px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  margin:0!important;padding:2px 8px!important;
+  color:var(--brand-primary)!important;-webkit-text-fill-color:var(--brand-primary)!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.1!important;
+  white-space:nowrap!important;text-align:center!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-color:transparent!important;border-radius:6px!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav button.bottom-nav-btn *,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn *,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen .bottom-nav button.bottom-nav-btn *,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav button.bottom-nav-btn * {
+  color:var(--brand-primary)!important;-webkit-text-fill-color:var(--brand-primary)!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
+  padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden])::after {
+  content:""!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:1!important;height:calc(40px + env(safe-area-inset-bottom,0px))!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;pointer-events:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
+  z-index:2!important;left:50%!important;right:auto!important;
+  bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;
+  transform:translateX(-50%)!important;
+  box-sizing:border-box!important;width:min(190px,calc(100vw - 32px))!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  margin:0!important;padding:2px 8px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  color:var(--brand-primary)!important;-webkit-text-fill-color:var(--brand-primary)!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.1!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-color:transparent!important;border-radius:6px!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+
+/* List-page search is a clean clone of the attendance search: 32px square, same 16px SVG. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen #student-search-toggle,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #manage-student-search-toggle {
+  box-sizing:border-box!important;
+  display:grid!important;place-items:center!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  flex:0 0 32px!important;margin:0!important;padding:0!important;
+  color:var(--brand-card)!important;-webkit-text-fill-color:var(--brand-card)!important;
+  background:var(--brand-primary)!important;background-color:var(--brand-primary)!important;background-image:none!important;
+  border:1px solid var(--brand-primary)!important;border-radius:7px!important;
+  box-shadow:none!important;line-height:1!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen #student-search-toggle svg,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle svg,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #manage-student-search-toggle svg {
+  display:block!important;width:16px!important;height:16px!important;
+  min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;
+  fill:none!important;stroke:var(--brand-card)!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+
+/* Management search sits at the upper-left of the student-information subpage. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-students-toolbar {
+  display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;width:100%!important;min-height:36px!important;margin:4px 0 8px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-students-toolbar .settings-detail-title {
+  flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:right!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-student-search-panel {
+  display:flex!important;align-items:center!important;gap:8px!important;
+  margin:4px 0 10px!important;padding:6px 9px!important;
+  background:var(--brand-page)!important;border:1px solid var(--brand-border)!important;
+  border-radius:7px!important;box-shadow:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-student-search-panel[hidden] {
+  display:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-student-search-panel input {
+  flex:1 1 auto!important;min-width:0!important;height:32px!important;min-height:32px!important;
+  padding:3px 8px!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  color:var(--brand-primary)!important;font-size:15px!important;text-align:right!important;
+}
