@@ -104,6 +104,15 @@ try {
       const card=await measure(cardSelector);
       check(viewport.label+': '+label+' content has one white surface and consistent corners',
         card.background==='rgb(255, 255, 255)'&&card.border==='1px'&&card.radius>=12);
+      if(id==='settings-screen'){
+        const manager=await page.$eval('#settings-screen .student-manage-row',row=>{
+          const s=getComputedStyle(row);
+          const actions=getComputedStyle(row.querySelector('.student-manage-actions'));
+          return {tracks:s.gridTemplateColumns.trim().split(/\s+/).length,actionsDisplay:actions.display};
+        });
+        check(viewport.label+': student manager row has four tracks and edit/delete actions occupy their own cells',
+          manager.tracks===4&&manager.actionsDisplay==='contents');
+      }
       const nav=await measure('#'+id+' .bottom-nav');
       check(viewport.label+': '+label+' footer rail is fixed, full-width and white',
         nav.position==='fixed'&&nav.background==='rgb(255, 255, 255)'&&nav.width===expectedWidth);
@@ -116,6 +125,21 @@ try {
     const topButtons=await page.$$eval('#attendance-screen .attendance-topline button',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
     check(viewport.label+': attendance navigation and search tools share the same 40px height',
       topButtons.length===4&&topButtons.every(h=>h===40));
+    const popupMetrics=await page.evaluate(()=>{
+      const toggle=document.getElementById('attendance-search-toggle').getBoundingClientRect();
+      const panel=document.getElementById('attendance-search-panel');
+      panel.hidden=false;
+      const width=Math.min(window.innerWidth*.88,340);
+      const left=Math.max(12,Math.min(toggle.left,window.innerWidth-width-12));
+      panel.style.setProperty('--attendance-search-left',left+'px');
+      panel.style.setProperty('--attendance-search-top',Math.min(toggle.bottom+8,window.innerHeight-160)+'px');
+      panel.style.setProperty('--attendance-search-width',width+'px');
+      const r=panel.getBoundingClientRect(),s=getComputedStyle(panel);
+      return {position:s.position,left:r.left,right:r.right,top:r.top,bottom:r.bottom};
+    });
+    check(viewport.label+': attendance search popup stays anchored and within viewport bounds',
+      popupMetrics.position==='fixed'&&popupMetrics.left>=0&&popupMetrics.right<=viewport.width+1&&
+      popupMetrics.top>=0&&popupMetrics.bottom<=viewport.height+1);
     const note=await page.evaluate(()=>{
       const overlay=document.getElementById('attendance-note-overlay');
       overlay.hidden=false;
@@ -127,7 +151,14 @@ try {
       note.dialog.backgroundColor==='rgb(255, 255, 255)'&&note.dialog.transform==='none');
 
     await activate('students-screen');
-    const studentTools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
+    const studentTools=await page.$eval('#students-screen .students-header-actions button',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
+    const toolbarPositions=await page.evaluate(()=>{
+      const add=document.querySelector('#students-screen #show-add-student').getBoundingClientRect();
+      const search=document.querySelector('#students-screen #student-search-toggle').getBoundingClientRect();
+      return {addX:add.x,searchX:search.x};
+    });
+    check(viewport.label+': student plus sits on the right and search on the left',
+      toolbarPositions.addX>toolbarPositions.searchX);
     check(viewport.label+': student add and search actions share the same 40px size',
       studentTools.length===2&&studentTools.every(h=>h===40));
     const field=await measure('#student-name');
