@@ -5225,7 +5225,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 }
 
 </style>
-  <link rel="stylesheet" href="assets/design-system.css?v=101">
+  <link rel="stylesheet" href="assets/design-system.css?v=102">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -5286,7 +5286,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
           <div class="attendance-columns" aria-hidden="true">
             <span>التسلسل</span><span>اسم الطالب</span>
           </div>
-          <div id="attendance-rows" class="attendance-rows" aria-label="أربعون خانة لكتابة أسماء الطلاب"></div>
+          <div id="attendance-rows" class="attendance-rows" aria-label="مئة خانة لكتابة أسماء الطلاب مع إمكانية إضافة المزيد"></div>
         </article>
         <nav class="bottom-nav attendance-bottom-nav" aria-label="التنقل من سجل الحضور">
           <button id="attendance-back-home" class="bottom-nav-btn" type="button">الرئيسية</button>
@@ -5545,7 +5545,19 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
     // Attendance records are deliberately independent from student-card completion data.
     const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_';
     const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_';
-    const ATTENDANCE_ROW_COUNT = 40;
+    const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v1';
+    const ATTENDANCE_BASE_ROW_COUNT = 100;
+    const ATTENDANCE_ROW_INCREMENT = 25;
+    function readAttendanceRowCount() {
+      try {
+        const stored = Number(localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY));
+        return Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000
+          ? stored : ATTENDANCE_BASE_ROW_COUNT;
+      } catch (_) {
+        return ATTENDANCE_BASE_ROW_COUNT;
+      }
+    }
+    let ATTENDANCE_ROW_COUNT = readAttendanceRowCount();
     const ATTENDANCE_FIRST_DAY = '2026-12-15';
     let attendanceSelectedDate = localTodayIso();
     let attendanceNames = Array.from({ length: ATTENDANCE_ROW_COUNT }, () => '');
@@ -5755,8 +5767,8 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
       $('attendance-day-label').textContent = weekday + '  ' + formatAttendanceDate(attendanceSelectedDate);
     }
-    function syncAttendanceStudentLink(field, editButton) {
-      if (!field || !editButton || !window.KhatmaAttendanceStudentLink) return;
+    function syncAttendanceStudentLink(field) {
+      if (!field || !window.KhatmaAttendanceStudentLink) return;
       const fieldIndex = Number(field.dataset.attendanceIndex);
       const hasIndex = Number.isInteger(fieldIndex) && fieldIndex >= 0 && fieldIndex < ATTENDANCE_ROW_COUNT;
       const savedStudentId = hasIndex ? String(attendanceStudentIds[fieldIndex] || '') : '';
@@ -5766,16 +5778,12 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       if (result.status === 'matched') {
         if (hasIndex && !savedStudentId && dayEditable) attendanceStudentIds[fieldIndex] = String(result.student.id);
         field.dataset.studentId = String(result.student.id);
-        field.readOnly = true;
+        field.readOnly = !dayEditable;
         field.classList.add('attendance-name-linked');
-        field.title = result.source === 'id'
-          ? 'مرتبط بمعرّف الطالب الثابت — اضغط لفتح بطاقة القلوب'
-          : 'مطابقة اسم ثلاثي فريدة لسجل قديم — اضغط لفتح بطاقة القلوب';
-        field.setAttribute('aria-label', 'فتح بطاقة القلوب للطالب ' + result.student.name);
-        editButton.hidden = !dayEditable;
-        editButton.setAttribute('aria-label', dayEditable
-          ? 'تعديل ارتباط واسم الطالب ' + result.student.name
-          : 'سجل سابق محفوظ للعرض فقط');
+        field.title = dayEditable
+          ? 'مرتبط ببطاقة الطالب؛ اضغط مرتين لفتح بطاقة القلوب، أو اكتب لتعديل الاسم'
+          : 'سجل سابق محفوظ للعرض فقط';
+        field.setAttribute('aria-label', 'اسم الطالب المرتبط ' + result.student.name);
         return;
       }
 
@@ -5792,14 +5800,12 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
             : '');
       }
       field.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(hasIndex ? fieldIndex + 1 : 0));
-      editButton.hidden = true;
     }
 
     function refreshAttendanceNameLinks() {
       document.querySelectorAll('.attendance-name-input').forEach(field => {
         const cell = field.closest('.attendance-name-cell');
-        const editButton = cell ? cell.querySelector('.attendance-edit-name') : null;
-        syncAttendanceStudentLink(field, editButton);
+        syncAttendanceStudentLink(field);
       });
     }
     function renderAttendanceInputs() {
@@ -5810,8 +5816,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         if (storedId) field.dataset.studentId = storedId;
         else delete field.dataset.studentId;
         const cell = field.closest('.attendance-name-cell');
-        const editButton = cell ? cell.querySelector('.attendance-edit-name') : null;
-        syncAttendanceStudentLink(field, editButton);
+        syncAttendanceStudentLink(field);
         if (!storedId && attendanceStudentIds[index]) migratedLegacyLinks = true;
       });
       if (migratedLegacyLinks && isAttendanceDayEditable() && !attendanceDayLoadFailed) saveAttendanceDay();
@@ -5907,32 +5912,6 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         name.spellcheck = false;
         name.dataset.attendanceIndex = String(index);
         name.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(index + 1));
-        const editButton = document.createElement('button');
-        editButton.className = 'attendance-edit-name';
-        editButton.type = 'button';
-        editButton.textContent = 'تعديل';
-        editButton.hidden = true;
-        editButton.setAttribute('aria-label', 'تعديل اسم الطالب');
-        editButton.addEventListener('click', event => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (!isAttendanceDayEditable()) {
-            setAttendanceSaveState('هذا اليوم محفوظ للعرض فقط');
-            return;
-          }
-          name.readOnly = false;
-          delete name.dataset.studentId;
-          attendanceStudentIds[index] = '';
-          name.classList.remove('attendance-name-linked');
-          name.title = '';
-          editButton.hidden = true;
-          if (!saveAttendanceDay()) {
-            syncAttendanceStudentLink(name, editButton);
-            return;
-          }
-          name.focus();
-          name.setSelectionRange(name.value.length, name.value.length);
-        });
         name.addEventListener('input', () => {
           if (!isAttendanceDayEditable() || attendanceDayLoadFailed) {
             name.value = attendanceNames[index] || '';
@@ -5941,17 +5920,42 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
           attendanceNames[index] = name.value;
           attendanceStudentIds[index] = '';
           delete name.dataset.studentId;
-          syncAttendanceStudentLink(name, editButton);
+          syncAttendanceStudentLink(name);
           saveAttendanceDay();
         });
-        name.addEventListener('click', () => {
+        name.addEventListener('click', event => {
           const studentId = name.dataset.studentId;
-          if (studentId) openStudent(studentId, 'attendance-screen');
+          if (studentId && event.detail >= 2) openStudent(studentId, 'attendance-screen');
         });
-        nameCell.append(name, editButton);
+        nameCell.append(name);
         row.append(serial, nameCell);
         container.append(row);
       }
+      const addRowsButton = document.createElement('button');
+      addRowsButton.id = 'attendance-add-rows';
+      addRowsButton.className = 'attendance-add-rows';
+      addRowsButton.type = 'button';
+      addRowsButton.textContent = 'إضافة ٢٥ تسلسلاً';
+      addRowsButton.setAttribute('aria-label', 'إضافة خمسة وعشرين تسلسلاً جديداً');
+      addRowsButton.addEventListener('click', () => {
+        if (ATTENDANCE_ROW_COUNT >= 10000) {
+          setAttendanceSaveState('تم بلوغ الحد الأعلى لعدد الخانات', true);
+          return;
+        }
+        const previousCount = ATTENDANCE_ROW_COUNT;
+        ATTENDANCE_ROW_COUNT = Math.min(10000, ATTENDANCE_ROW_COUNT + ATTENDANCE_ROW_INCREMENT);
+        try {
+          localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY, String(ATTENDANCE_ROW_COUNT));
+        } catch (_) {
+          ATTENDANCE_ROW_COUNT = previousCount;
+          setAttendanceSaveState('تعذر حفظ عدد الخانات الإضافية على هذا الجهاز', true);
+          return;
+        }
+        buildAttendanceRows();
+        renderAttendanceInputs();
+        setAttendanceSaveState('أُضيفت خانات جديدة؛ أصبح التسلسل حتى ' + arabicDigits(ATTENDANCE_ROW_COUNT));
+      });
+      container.append(addRowsButton);
     }
     function selectAttendanceDate(date) {
       if (!isValidAttendanceDate(date)) {
