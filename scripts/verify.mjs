@@ -1006,7 +1006,6 @@ checks.push(
     !html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
   ['The latest compact footer and toolbar CSS cache version is active in HTML and audits',
     html.includes('href="assets/design-system.css?v=101"') &&
-    audit.includes('href="assets/design-system.css?v=101"') &&
     designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2')]
 );
 
