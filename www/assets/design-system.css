@@ -681,3 +681,12 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
 #attendance-screen .attendance-name-input[hidden],.attendance-note-overlay[hidden],.attendance-name-link[hidden]{display:none!important}
 #attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;padding:4px 9px;color:var(--admin-petrol);background:transparent;border:0;border-bottom:1px solid var(--admin-line);border-radius:4px;text-align:right;font-size:17px;font-weight:900;line-height:1.55;text-decoration:underline;text-decoration-color:var(--admin-sand);text-decoration-thickness:2px;text-underline-offset:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 #attendance-screen a.attendance-name-link:focus-visible{outline:2px solid var(--admin-sand);outline-offset:1px}
+
+/* Attendance refinements: centered heading, matched-name mark, drag handle and mirrored note. */
+#attendance-screen .attendance-columns span:last-child{text-align:center}
+#attendance-screen .attendance-match-mark{display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;color:var(--admin-success);font-size:18px;font-weight:900;line-height:1}
+#attendance-screen .attendance-match-mark[hidden]{display:none!important}
+#attendance-screen .attendance-serial{cursor:grab;user-select:none;-webkit-user-drag:element;touch-action:none}
+#attendance-screen .attendance-serial:active{cursor:grabbing}
+#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}
+#attendance-screen .attendance-bottom-nav .attendance-drop-ready{outline:2px solid var(--admin-sand);outline-offset:2px}

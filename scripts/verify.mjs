@@ -262,16 +262,28 @@ check('The student name itself is a direct text link to hearts without a separat
   html.includes("link.className = 'attendance-name-link'") &&
   html.includes('link.textContent = student.name') &&
   html.includes("openStudent(linkedId, 'attendance-screen')") &&
+  html.includes("mark.className = 'attendance-match-mark'") &&
+  html.includes("mark.textContent = '✓'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('The notes control opens a body-level ruled-paper notebook',
   html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
   html.includes('document.body.appendChild(overlay)') &&
   css.includes('.attendance-note-overlay:not([hidden])') &&
-  css.includes('repeating-linear-gradient(to bottom'));
+  css.includes('repeating-linear-gradient(to bottom') &&
+  css.includes('#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}');
 check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
+check('Attendance column title reads attendee names and is centered',
+  html.includes('<span>التسلسل</span><span>أسماء الحاضرين</span>') &&
+  css.includes('#attendance-screen .attendance-columns span:last-child{text-align:center}'));
+check('Attendance serial handles can be dragged onto both footer navigation buttons',
+  html.includes('serial.draggable = true') &&
+  html.includes('function initializeAttendanceRowDragTargets()') &&
+  html.includes('khatma-attendance-row:') &&
+  html.includes("['attendance-back-home', 'attendance-open-students'].forEach") &&
+  html.includes('button.click();'));
 check('Attendance card remains in place while only its student rows scroll',
   adminCss.includes('#attendance-screen.active{overflow:hidden}') && adminCss.includes('#attendance-screen .attendance-rows') && adminCss.includes('overflow-y:auto'));
 check('Legacy attendance data is preserved at its exact last populated row',

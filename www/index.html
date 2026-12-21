@@ -70,7 +70,7 @@
             <p id="attendance-save-state" class="attendance-save-state" role="status" aria-live="polite">جاهز</p>
           </header>
           <div class="attendance-columns" aria-hidden="true">
-            <span>التسلسل</span><span>اسم الطالب</span>
+            <span>التسلسل</span><span>أسماء الحاضرين</span>
           </div>
           <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة باثنتي عشرة خانة، وتُضاف خانة واحدة تلقائياً عند اكتمال الأخيرة"></div>
         </article>
@@ -591,7 +591,9 @@
     function hideAttendanceStudentNameLink(field) {
       const cell = field && field.closest('.attendance-name-cell');
       const link = cell && cell.querySelector('.attendance-name-link');
+      const mark = cell && cell.querySelector('.attendance-match-mark');
       if (link) link.hidden = true;
+      if (mark) mark.hidden = true;
       if (field) field.hidden = false;
     }
     function showAttendanceStudentNameLink(field, student) {
@@ -614,6 +616,15 @@
       link.hidden = false;
       link.setAttribute('aria-label', 'فتح قلوب الطالب ' + student.name);
       link.title = 'اضغط على اسم ' + student.name + ' لفتح القلوب';
+      let mark = cell.querySelector('.attendance-match-mark');
+      if (!mark) {
+        mark = document.createElement('span');
+        mark.className = 'attendance-match-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        cell.append(mark);
+      }
+      mark.textContent = '✓';
+      mark.hidden = false;
       field.hidden = true;
     }
     function syncAttendanceStudentLink(field) {
@@ -739,12 +750,62 @@
       }
     }
 
+    function initializeAttendanceRowDragTargets() {
+      const rows = $('attendance-rows');
+      let draggedIndex = -1;
+      rows.addEventListener('dragstart', event => {
+        const target = event.target instanceof Element
+          ? event.target.closest('.attendance-serial[draggable="true"]')
+          : null;
+        if (!target || !event.dataTransfer) return;
+        const index = Number(target.dataset.attendanceIndex);
+        if (!Number.isInteger(index) || index < 0 || index >= ATTENDANCE_ROW_COUNT) {
+          event.preventDefault();
+          return;
+        }
+        draggedIndex = index;
+        event.dataTransfer.setData('text/plain', 'khatma-attendance-row:' + index);
+        event.dataTransfer.effectAllowed = 'copy';
+      });
+      rows.addEventListener('dragend', () => {
+        draggedIndex = -1;
+        document.querySelectorAll('.attendance-drop-ready').forEach(button => button.classList.remove('attendance-drop-ready'));
+      });
+      ['attendance-back-home', 'attendance-open-students'].forEach(buttonId => {
+        const button = $(buttonId);
+        button.title = 'اسحب رقم أي خانة إلى هذا الزر للتنقل';
+        button.addEventListener('dragover', event => {
+          const types = event.dataTransfer ? Array.from(event.dataTransfer.types) : [];
+          if (!types.includes('text/plain')) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = 'copy';
+          button.classList.add('attendance-drop-ready');
+        });
+        button.addEventListener('dragleave', () => button.classList.remove('attendance-drop-ready'));
+        button.addEventListener('drop', event => {
+          const token = event.dataTransfer ? event.dataTransfer.getData('text/plain') : '';
+          const match = /^khatma-attendance-row:(\d+)$/.exec(token);
+          if (!match) return;
+          event.preventDefault();
+          button.classList.remove('attendance-drop-ready');
+          const index = Number(match[1]);
+          if (index !== draggedIndex || !Number.isInteger(index) || index < 0 || index >= ATTENDANCE_ROW_COUNT) return;
+          draggedIndex = -1;
+          button.click();
+        });
+      });
+    }
+
     function appendAttendanceRow(index, container) {
       const row = document.createElement('div');
       row.className = 'attendance-row';
       const serial = document.createElement('span');
       serial.className = 'attendance-serial';
       serial.textContent = arabicDigits(index + 1);
+      serial.dataset.attendanceIndex = String(index);
+      serial.draggable = true;
+      serial.setAttribute('aria-label', 'اسحب الخانة رقم ' + arabicDigits(index + 1) + ' إلى أحد زري التنقل');
+      serial.title = 'اسحب رقم الخانة إلى زر الرئيسية أو أسماء الطلاب';
       const nameCell = document.createElement('div');
       nameCell.className = 'attendance-name-cell';
       const name = document.createElement('input');
@@ -2333,6 +2394,7 @@
     applyAppColorTheme();
     loadStudents();
     initializeAttendance();
+    initializeAttendanceRowDragTargets();
     renderStudents();
     buildPageGrid();
     applyStudentAttendanceParity();

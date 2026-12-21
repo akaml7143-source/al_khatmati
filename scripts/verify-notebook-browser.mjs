@@ -34,7 +34,7 @@ try{
   await page.addStyleTag({content:css});
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:12},(_,i)=>
-    '<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a></div></div>').join('');
+    '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><span class="attendance-match-mark" aria-hidden="true">✓</span></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
     '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
@@ -123,12 +123,12 @@ try{
    const style=getComputedStyle(writing);
    const values={display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
     background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform,
-    ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
+    writingDirection:style.direction,ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
    overlay.hidden=true;
    return values;
   });
   check(vp.label+': body-level attendance notes open as a centered ruled notebook',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&note.ruled&&note.lineHeight==='32px');
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)'&&note.writingDirection==='rtl'&&note.ruled&&note.lineHeight==='32px');
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
@@ -149,7 +149,13 @@ try{
    icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
   }));
   check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12);
-  check(vp.label+': the name itself is an underlined text link with no icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
+  check(vp.label+': the name itself is an underlined text link with no separate icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
+  const matchedMark=await page.$eval('#attendance-rows .attendance-match-mark',el=>({text:el.textContent.trim(),display:getComputedStyle(el).display,hidden:el.hidden}));
+  const attendanceHeading=await page.$eval('#attendance-screen .attendance-columns span:last-child',el=>({text:el.textContent.trim(),align:getComputedStyle(el).textAlign}));
+  const dragHandle=await page.$eval('#attendance-rows .attendance-serial',el=>({draggable:el.draggable,cursor:getComputedStyle(el).cursor}));
+  check(vp.label+': recognised student name has a non-clickable check mark',matchedMark.text==='✓'&&matchedMark.display==='grid'&&!matchedMark.hidden);
+  check(vp.label+': attendee column heading is centered',attendanceHeading.text==='أسماء الحاضرين'&&attendanceHeading.align==='center');
+  check(vp.label+': serial circle is a visible drag handle',dragHandle.draggable&&dragHandle.cursor==='grab');
   await page.evaluate(()=>{
    const container=document.getElementById('attendance-rows');
    for(let i=12;i<36;i++)container.insertAdjacentHTML('beforeend','<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم إضافي" hidden><a class="attendance-name-link" href="#student-hearts">اسم إضافي</a></div></div>');
@@ -161,12 +167,12 @@ try{
    const list=rows.getBoundingClientRect(),serial=document.querySelector('#attendance-screen .attendance-serial').getBoundingClientRect();
    const action=document.querySelector('#attendance-screen .attendance-name-link').getBoundingClientRect();
    return {cardTop:card.top,listTop:list.top,listScroll:rows.scrollHeight>rows.clientHeight,
-    serialWidth:serial.width,serialHeight:serial.height,serialRadius:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).borderRadius,actionHeight:action.height};
+    serialWidth:serial.width,serialHeight:serial.height,serialRadius:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).borderRadius,serialCursor:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).cursor,actionHeight:action.height};
   });
   check(vp.label+': attendance card remains fixed while only its student rows scroll',
    attendanceScroll.listScroll&&Math.abs(attendanceScroll.cardTop-cardTopBefore)<1&&attendanceScroll.listTop>attendanceScroll.cardTop);
   check(vp.label+': attendance serial is a 36px white circle and direct name link is 36px',
-   attendanceScroll.serialWidth===36&&attendanceScroll.serialHeight===36&&attendanceScroll.serialRadius==='50%'&&attendanceScroll.actionHeight===36);
+   attendanceScroll.serialWidth===36&&attendanceScroll.serialHeight===36&&attendanceScroll.serialRadius==='50%'&&attendanceScroll.serialCursor==='grab'&&attendanceScroll.actionHeight===36);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   await activate('students-screen');
