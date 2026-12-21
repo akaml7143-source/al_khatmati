@@ -160,7 +160,7 @@ try{
 
 
   await activate('attendance-screen');
-  const defaultRows=await page.$eval('#attendance-rows .attendance-row',els=>els.length);
+  const defaultRows=await page.locator('#attendance-rows .attendance-row').count();
   const addRowControl=await page.$eval('#attendance-add-rows',el=>({hidden:el.hidden,hasButton:!!el.querySelector('#attendance-add-row')}));
   check(vp.label+': add-one-row + control exists and starts hidden',addRowControl.hidden&&addRowControl.hasButton);
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
