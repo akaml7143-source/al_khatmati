@@ -1185,6 +1185,14 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
   stroke-linecap:round!important;stroke-linejoin:round!important;
 }
 
+/* Pin the existing list-page cloned search control to the physical upper-left corner. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-header-actions {
+  position:relative!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen #student-search-toggle {
+  position:absolute!important;left:2px!important;top:2px!important;
+}
+
 /* Management search sits at the upper-left of the student-information subpage. */
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen #settings-detail-manage .manage-students-toolbar {
   display:flex!important;direction:rtl!important;align-items:center!important;justify-content:space-between!important;
