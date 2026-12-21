@@ -5225,7 +5225,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 }
 
 </style>
-  <link rel="stylesheet" href="assets/design-system.css?v=103">
+  <link rel="stylesheet" href="assets/design-system.css?v=104">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -5306,7 +5306,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 <header class="students-page-header">
 <h2 id="students-title">قائمة طلّاب</h2>
 <h3 class="students-institute-name">معهد القرآن الكريم في الكميت</h3>
-<p class="students-intro">هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم، ونسأل الله له التوفيق والقبول.</p>
+<p class="students-intro">هنيئاً لمن سجّل اسمه في سجل تعلّم القرآن الكريم.</p>
 <p class="subtle students-count-line" hidden>عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
 </header>
 <div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
@@ -5365,7 +5365,15 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
                   </div>
         <section id="settings-detail-manage" class="settings-detail" hidden>
           <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-          <h3 class="settings-detail-title">١. معلومات الطلاب</h3>
+          <div class="manage-students-toolbar">
+            <h3 class="settings-detail-title">١. معلومات الطلاب</h3>
+            <button id="manage-student-search-toggle" class="attendance-search-toggle manage-student-search-toggle" type="button" aria-label="بحث في معلومات الطلاب" aria-expanded="false" aria-controls="manage-student-search-panel" title="بحث في معلومات الطلاب">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            </button>
+          </div>
+          <div id="manage-student-search-panel" class="student-search-panel manage-student-search-panel" hidden>
+            <input id="manage-student-search-input" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم الطالب..." aria-label="البحث في معلومات الطلاب">
+          </div>
           <div class="student-manage-headings" aria-hidden="true">
             <span>الاسم</span><span>المعلومات</span><span>تعديل</span><span>حذف</span>
           </div>
@@ -6620,6 +6628,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         return;
       }
       renderStudents();
+      renderManageStudents();
       if (activeStudentId === id) {
         activeStudentId = null;
         showScreen('students-screen');
@@ -6630,6 +6639,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       const list = $('manage-students-list');
       if (!list || !hasManageAccess()) return;
       list.replaceChildren();
+
       if (!students.length) {
         const empty = document.createElement('p');
         empty.className = 'subtle';
@@ -6637,7 +6647,24 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         list.append(empty);
         return;
       }
-      students.forEach((student) => {
+
+      const query = $('manage-student-search-input')
+        ? $('manage-student-search-input').value
+        : '';
+      const ranked = window.KhatmaStudentRanking.rankStudents(students);
+      const visibleStudents = window.KhatmaStudentRanking.filterRankedStudents(ranked, query);
+
+      if (!visibleStudents.length) {
+        const empty = document.createElement('p');
+        empty.className = 'subtle';
+        empty.textContent = String(query || '').trim()
+          ? 'لم يتم العثور على طالب بهذا الاسم.'
+          : 'لا توجد معلومات طلاب مسجلة حالياً.';
+        list.append(empty);
+        return;
+      }
+
+      visibleStudents.forEach(({ student }) => {
         const row = document.createElement('div');
         row.className = 'student-manage-row';
         const name = document.createElement('strong');
@@ -6659,10 +6686,13 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         const actions = document.createElement('div');
         actions.className = 'student-manage-actions';
         const edit = document.createElement('button');
-        edit.type = 'button'; edit.textContent = 'تعديل';
+        edit.type = 'button';
+        edit.textContent = 'تعديل';
         edit.addEventListener('click', () => openEditName(student.id));
         const remove = document.createElement('button');
-        remove.type = 'button'; remove.className = 'delete'; remove.textContent = 'حذف';
+        remove.type = 'button';
+        remove.className = 'delete';
+        remove.textContent = 'حذف';
         remove.addEventListener('click', () => {
           if (window.confirm('هل تريد حذف الطالب «' + student.name + '» وجميع صفحات ختمته؟')) deleteStudent(student.id);
         });
@@ -6742,6 +6772,12 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
     function showSettingsPanel(panel) {
       const allowedPanels = ['home', 'manage', 'about', 'backup'];
       if (!allowedPanels.includes(panel)) panel = 'home';
+      if (panel !== 'manage' && $('manage-student-search-panel')) {
+        $('manage-student-search-panel').hidden = true;
+        $('manage-student-search-toggle').setAttribute('aria-expanded', 'false');
+        $('manage-student-search-toggle').setAttribute('aria-label', 'بحث في معلومات الطلاب');
+        $('manage-student-search-input').value = '';
+      }
       const settingsScreen = $('settings-screen');
       settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
       $('settings-home').hidden = panel !== 'home';
@@ -7632,6 +7668,38 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
     searchInput.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeStudentSearch();
     });
+
+    const manageSearchToggle = $('manage-student-search-toggle');
+    const manageSearchPanel = $('manage-student-search-panel');
+    const manageSearchInput = $('manage-student-search-input');
+
+    function closeManageStudentSearch() {
+      if (!manageSearchToggle || !manageSearchPanel || !manageSearchInput) return;
+      manageSearchPanel.hidden = true;
+      manageSearchToggle.setAttribute('aria-expanded', 'false');
+      manageSearchToggle.setAttribute('aria-label', 'بحث في معلومات الطلاب');
+      manageSearchInput.value = '';
+      renderManageStudents();
+    }
+
+    manageSearchToggle.addEventListener('click', () => {
+      const opening = manageSearchPanel.hidden;
+      manageSearchPanel.hidden = !opening;
+      manageSearchToggle.setAttribute('aria-expanded', String(opening));
+      manageSearchToggle.setAttribute('aria-label', opening ? 'إغلاق البحث' : 'بحث في معلومات الطلاب');
+      if (opening) {
+        window.setTimeout(() => manageSearchInput.focus(), 40);
+      } else {
+        manageSearchInput.value = '';
+        renderManageStudents();
+      }
+    });
+
+    manageSearchInput.addEventListener('input', renderManageStudents);
+    manageSearchInput.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeManageStudentSearch();
+    });
+
     document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
     $('close-settings').addEventListener('click', closeSettings);
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => openSettingsDetail(button.dataset.settingsPanel)));
