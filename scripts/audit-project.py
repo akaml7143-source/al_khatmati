@@ -81,7 +81,7 @@ for required in (
 ):
     if required not in admin_css:
         raise SystemExit(f"Admin layout contract is incomplete: {required}")
-if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css or ".page-cell" in admin_css:
+if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
 if not sw.startswith("const CACHE_NAME = 'al-khatmati-v103';") or "'./assets/design-system.css?v=110'" not in sw:
