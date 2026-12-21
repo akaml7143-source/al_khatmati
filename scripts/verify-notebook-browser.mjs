@@ -143,7 +143,7 @@ try{
 
 
   await activate('attendance-screen');
-  const defaultRows=await page.$eval('#attendance-rows .attendance-row',els=>els.length);
+  const defaultRows=await page.$$eval('#attendance-rows .attendance-row',els=>els.length);
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
    icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
