@@ -5353,7 +5353,7 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #pin-modal .
 }
 
 /* ADMINISTRATIVE LEDGER DESIGN SYSTEM v1 — authoritative palette and layout. */
-:root{--admin-ivory:#F5F3EE;--admin-paper:#FFFFFF;--admin-charcoal:#202A2D;--admin-muted:#687477;--admin-petrol:#174C4B;--admin-petrol-dark:#123D3C;--admin-sand:#C7B58D;--admin-border:#E2E1DB;--admin-danger:#9B4747}
+:root{--admin-ivory:#F5F3EE;--admin-paper:#FFFFFF;--admin-charcoal:#202A2D;--admin-muted:#687477;--admin-petrol:#174C4B;--admin-petrol-dark:#123D3C;--admin-sand:#C7B58D;--admin-border:#E2E1DB;--admin-danger:#9B4747;}
 html[data-admin-layout="admin-v1"]{color-scheme:light;background:var(--admin-ivory)}
 html[data-admin-layout="admin-v1"] body[data-app-theme="white"]{min-height:100dvh!important;color:var(--admin-charcoal)!important;background:var(--admin-ivory)!important;background-image:none!important}
 html[data-admin-layout="admin-v1"] body[data-app-theme="white"]:has(> main.app-shell > #attendance-screen.active),
