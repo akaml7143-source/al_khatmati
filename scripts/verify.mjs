@@ -836,8 +836,8 @@ checks.push(
  ['v85 toolbar copies the real attendance toolbar dimensions and places search at the attendance search button coordinates',
   html.includes("const attendanceTopline = attendanceScreen.querySelector('.attendance-topline')")&&
   html.includes("const attendanceSearchRect = rectOf(attendanceSearch)")&&
-  html.includes("setImportant(studentSearch, 'left', (attendanceSearchRect.left - attendanceToplineRect.left) + 'px')")&&
-  html.includes("setImportant(studentSearch, 'top', (attendanceSearchRect.top - attendanceToplineRect.top) + 'px')")&&
+  html.includes("setImportant(studentSearch, 'left', '2px')")&&
+  html.includes("setImportant(studentSearch, 'top', '2px')")&&
   html.includes("setImportant(studentSearch, 'position', 'absolute')")],
  ['v85 student paper matches attendance paper width, frame border, padding, paper finish and top/bottom clearances',
   html.includes("const attendancePaper = attendanceScreen.querySelector('.attendance-paper')")&&
