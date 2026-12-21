@@ -123,7 +123,7 @@ const checks = [
  ['New student registration defaults to the device local date and updates whenever the registration form is opened',html.includes('function todayLocalIso() { return localTodayIso(); }')&&html.includes('const DEFAULT_REGISTRATION_DATE = todayLocalIso();')&&html.includes("const registrationDate = todayLocalIso();")],
  ['New registration form contains name, date, phone, education and age fields',['student-name','student-date','student-phone','student-address','student-education','student-age'].every(x=>html.includes('id="'+x+'"'))&&html.includes("$('student-education').value")&&html.includes("const ageValue")&&html.includes('.student-extra-fields')],
  ['Custom Arabic calendar renders days and supports month navigation',['student-date-picker','date-month-label','date-picker-days','date-prev-month','date-next-month','date-picker-close'].every(x=>html.includes('id="'+x+'"'))&&html.includes('class="date-picker-weekdays"')&&html.includes('function renderStudentCalendar()')&&html.includes('calendarMonthNames')],
- ['Selected date is displayed with Arabic digits in year/month/day order through the validated shared formatter',html.includes('function formatAttendanceDate(value) {')&&html.includes("return window.KhatmaDateUtils.formatArabic(value) || '—';")&&html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
+ ['Selected date is displayed with Arabic digits in year/month/day order through the validated shared formatter without a bullet separator',html.includes('function formatAttendanceDate(value) {')&&html.includes("return window.KhatmaDateUtils.formatArabic(value) || '—';")&&html.includes("weekday + '  ' + formatAttendanceDate(attendanceSelectedDate)")&&!html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
  ['Legacy student records preserve heart progress and receive blank optional contact, education and age values',html.includes('function normalizeStudent(item)')&&html.includes('completedPages: [...pages].sort((a, b) => a - b)')&&html.includes("phone: typeof item.phone === 'string' ? item.phone : ''")&&html.includes("address: typeof item.address === 'string' ? item.address : ''")&&html.includes("education: typeof item.education === 'string' ? item.education : ''")&&html.includes("age: typeof item.age === 'string' || typeof item.age === 'number' ? String(item.age) : ''")],
  ['New student phone, address, education and age are saved without changing the student storage key',html.includes("phone: String(phone || '').trim()")&&html.includes("address: String(address || '').trim()")&&html.includes("education: String(education || '').trim()")&&html.includes("age: String(age || '').trim()")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['Heart taps request the PIN before changing a page state',html.includes("requestPin('heart', { page })")&&html.includes('function completePageToggle(page)')&&html.includes("pending.action === 'heart'")&&html.includes("const ADMIN_PIN = [19, 91].join('')")],
@@ -982,7 +982,10 @@ checks.push(
 checks.push(
   ['The final footer buttons have no frames or shadows on all inner-page bottom navigation bars',
     designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2') &&
-    designCss.includes('.screen:not(#welcome-screen) .bottom-nav button.bottom-nav-btn') &&
+    designCss.includes('#attendance-screen .attendance-bottom-nav button.bottom-nav-btn') &&
+    designCss.includes('#students-screen .students-bottom-nav button.bottom-nav-btn') &&
+    designCss.includes('#settings-screen .settings-bottom-nav button.bottom-nav-btn') &&
+    designCss.includes('#certificate-screen .bottom-nav button.bottom-nav-btn') &&
     designCss.includes('border:0!important;') &&
     designCss.includes('.settings-detail:not([hidden]) > .settings-back')],
   ['Previous, search, notes and next-day controls use the same 32px height and balanced toolbar columns',
@@ -1004,7 +1007,7 @@ checks.push(
   ['The latest compact footer and toolbar CSS cache version is active in HTML and audits',
     html.includes('href="assets/design-system.css?v=101"') &&
     audit.includes('href="assets/design-system.css?v=101"') &&
-    verify.includes('href="assets/design-system.css?v=101"')]
+    designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);

@@ -983,7 +983,10 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
 /* FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2.
    Exact requested scope: bottom-button borders, attendance date controls,
    pencil-free matched-name edit action and separator-free weekday label. */
-html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] .screen:not(#welcome-screen) .bottom-nav button.bottom-nav-btn {
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen .bottom-nav button.bottom-nav-btn {
   border:0!important;border-color:transparent!important;box-shadow:none!important;
 }
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
