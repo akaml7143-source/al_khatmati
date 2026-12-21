@@ -4978,6 +4978,40 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-sc
   -webkit-text-fill-color:var(--school-notebook-tick)!important;
 }
 
+/* Final RTL student register checks and readable green completion mark. */
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .student-list-read-heading {
+  color:#000000!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .student-list-read-heading .student-ranking-check {
+  color:var(--school-notebook-tick)!important;
+  -webkit-text-fill-color:var(--school-notebook-tick)!important;
+  font-size:16px!important;
+  font-weight:900!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .student-name {
+  font-family:inherit!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-overflow:clip!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen #manage-students-list .student-manage-row {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button {
+  min-width:70px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  color:#000000!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
 /* Settings subpages and student manager stay within the settings page scroller. */
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-detail:not([hidden]) {
   position:relative!important;

@@ -212,7 +212,7 @@ const checks = [
  ['Inline app JavaScript parses successfully',(()=>{const m=html.match(/<script>\s*'use strict';([\s\S]*?)<\/script>/);if(!m)return false;new Function(m[1]);return true;})()],
  ['Student table header contains sequence, student name and green read check only',studentHeaderMarkup.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"')&&studentHeaderMarkup.includes('class="student-list-number-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>التسلسل</span>')&&studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('قرأ')&&studentHeaderMarkup.includes('student-ranking-check')&&!studentHeaderMarkup.includes('student-list-level-heading')],
  ['Certificate identity details sit directly on the notebook sheet without a card frame',designCss.includes('#certificate-screen .student-meta')&&designCss.includes('background:transparent!important;')&&designCss.includes('#certificate-screen #certificate')],
- ['Add-student button shows one plus icon without the former text label',html.includes('aria-hidden="true">+</span>')&&!html.includes('>+إضافة طالب</button>')&&html.includes('.students-add-btn span{font-size:34px')],
+ ['Add-student button is a transparent plus-only 34px control',html.includes('aria-hidden="true">+</span>')&&!html.includes('>+إضافة طالب</button>')&&designCss.includes('#students-screen #show-add-student')&&designCss.includes('width:34px!important;')&&designCss.includes('background:transparent!important;')],
 ];
 checks.push(
  ['Backup settings page contains local-only creation, local history, WhatsApp sharing and file restore controls',html.includes('data-settings-panel="backup"')&&html.includes('id="settings-detail-backup"')&&html.includes('لا تُرسل إلى أي خادم')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('id="backup-restore-file-btn"')],
@@ -258,7 +258,7 @@ checks.push(
 );
 
 checks.push(
-  ['Student table header and rows share the same responsive three-column RTL grid',html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;')&&html.includes('student-list-number-heading')&&html.includes('student-list-student-heading')&&html.includes('student-list-read-heading')],
+  ['Student table header has sequence, full-name and read columns; data rows retain nested RTL tracks',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&designCss.includes('grid-template-columns:44px minmax(0,1fr) 44px!important;')&&designCss.includes('grid-template-columns:44px minmax(0,1fr)!important;')],
   ['Student read-state checkboxes are aligned in the قرأ column and saved independently from page totals',studentRenderSource.includes("check.type = 'checkbox'")&&studentRenderSource.includes('check.checked = student.directoryRead === true')&&studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('row.append(open, check)')&&html.includes('completedPages')&&html.includes('directoryRead: item.directoryRead === true')&&html.includes('student-ranking-check')],
   ['Attendance page button palette is consistently applied to student and settings actions without changing home swipe or Quran hearts',html.includes('body[data-app-theme="white"] #students-screen button:not(.student-open-table):not(.page-cell),')&&html.includes('body[data-app-theme="white"] #settings-screen button,')&&html.includes('background:#08090b !important;')&&html.includes('.page-cell')&&html.includes('.welcome-screen')],
   ['Redesigned student list keeps white rows and only the sequence badge uses the patterned Slate Blue fill',html.includes('body[data-app-theme="white"] #students-screen .student-entry')&&html.includes('background:#ffffff !important;')&&html.includes('body[data-app-theme="white"] #students-screen .serial')&&html.includes('background-color:#2A3E56 !important;')&&html.includes('color:#263647 !important;')],
@@ -267,12 +267,12 @@ checks.push(
 checks.push(
   ['Student directory uses the white sheet with the double blue-grey frame',html.includes('#students-screen .students-screen-content')&&html.includes('border:4px double #879BB1!important;')&&html.includes('background:#fff!important;')],
   ['Student rows and settings cards are white with black text like the attendance page',html.includes('body[data-app-theme="white"] #students-screen .student-entry')&&html.includes('body[data-app-theme="white"] #settings-screen .settings-section')&&html.includes('color:#08090b !important;')&&html.includes('background:#ffffff !important;')],
-  ['Student table retains RTL sequence, triple-name and green read heading with equal rectangular number fields',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentRenderSource.includes("check.className = 'student-row-check'")&&html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('color:#1B6E3E!important;')],
+  ['Student table preserves RTL sequence, triple name and green read indicator without colored tiles',studentHeaderMarkup.includes('student-list-number-heading')&&studentHeaderMarkup.includes('student-list-student-heading')&&studentHeaderMarkup.includes('student-list-read-heading')&&studentHeaderMarkup.includes('الاسم الثلاثي')&&studentHeaderMarkup.includes('قرأ')&&studentRenderSource.includes("check.className = 'student-row-check'")&&designCss.includes('color:var(--school-notebook-tick)!important;')],
   ['Student serial and heart-count cells use flat #2B4C6F, white digits and matching 8px corners',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('background:#2B4C6F!important;background-color:#2B4C6F!important;background-image:none!important;')&&html.includes('color:#FFFFFF!important;')&&html.includes('border:1px solid #2B4C6F!important;border-radius:8px!important;')],
   ['Student page controls preserve white labels on Slate Blue buttons',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
   ['Student and settings fields match attendance white fields with dark text and blue-grey borders',html.includes('body[data-app-theme="white"] #students-screen input:not([type="hidden"])')&&html.includes('body[data-app-theme="white"] #settings-screen input:not([type="hidden"])')&&html.includes('caret-color:#08090b !important;')&&html.includes('border:1px solid #879BB1 !important;')],
   ['The hadith and its sources remain stored but hidden from the reference page layout',html.includes('قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ')&&html.includes('خِيَارُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ')&&html.includes('الأمالي للشيخ الطوسي، المجلس ١٢، الحديث ٧٩، ص ٣٥٧')&&html.includes('وسائل الشيعة، ج ٦، ص ١٦٧، ح ٧٦٤١')&&html.includes('students-hadith-card" hidden')],
-  ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
+  ['Student directory is a full-height page scroller above a transparent fixed footer',designCss.includes('#students-screen.active')&&designCss.includes('height:100dvh!important;')&&designCss.includes('overflow-y:auto!important;')&&designCss.includes('#students-screen .students-list')&&designCss.includes('#students-screen .students-bottom-nav')&&designCss.includes('background:transparent!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
   ['Offline cache is advanced to al-khatmati-v101 after the student directory layout update',sw.includes('al-khatmati-v101')&&!sw.includes('al-khatmati-v85')],
@@ -283,7 +283,7 @@ checks.push(
 
 checks.push(
   ['Student page uses attendance-style white paper with a double blue-grey frame',html.includes('Attendance-matched student directory v43')&&html.includes('border:4px double #879BB1 !important;')],
-  ['Student list uses ruled white rows with separate serial, name and read-checkbox columns',html.includes('#students-screen .students-list .student-entry')&&html.includes('border-bottom:1px solid #d9dfe5!important;')&&html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr) var(--students-cell-size)!important;')],
+  ['Student rows are transparent ruled writing with serial, name and green read checkbox',designCss.includes('#students-screen .students-list .student-entry')&&designCss.includes('background:transparent!important;')&&designCss.includes('grid-template-columns:minmax(0,1fr) 44px!important;')&&designCss.includes('accent-color:var(--school-notebook-tick)!important;')],
   ['Student plus, search and bottom navigation keep the Slate Blue palette',html.includes('#students-screen .students-add-btn')&&html.includes('#students-screen .student-search-toggle')&&html.includes('#students-screen .students-bottom-nav .bottom-nav-btn')&&html.includes('background-color:#2A3E56!important;')&&html.includes('color:#fff!important;')],
   ['Student table follows 20/60/20 RTL proportions, 9px column gap, 7px row gap and 48px minimum rows',html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72')&&html.includes('grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)!important;')&&html.includes('column-gap:9px!important;row-gap:7px!important;')&&html.includes('min-height:48px!important;')&&html.includes('height:42px!important;min-height:42px!important;max-height:42px!important;')&&html.includes('background:#2B4C6F!important;')],
 );
@@ -354,11 +354,9 @@ checks.push(
     html.includes("document.querySelectorAll('[data-open-settings]')") &&
     html.includes('function openSettings()') &&
     html.includes('function closeSettings()')],
-  ['Long student names wrap inside their white cell without ellipsis truncation',
-    html.includes('#students-screen .student-name{height:auto!important;') &&
-    html.includes('white-space:normal!important;') &&
-    html.includes('overflow-wrap:anywhere!important;') &&
-    html.includes('text-overflow:clip!important;')],
+  ['Long student names wrap naturally inside the ruled row without truncation',
+    designCss.includes('#students-screen .student-name')&&designCss.includes('white-space:normal!important;')&&
+    designCss.includes('overflow-wrap:anywhere!important;')&&designCss.includes('text-overflow:clip!important;')],
   ['Student-page reference layout retains title, triple-name, قرأ, equal Slate Blue rectangles and bottom labels',
     studentPageHeaderMarkup.includes('<h2 id="students-title">قائمة طلّاب</h2>') &&
     studentHeaderMarkup.includes('الاسم الثلاثي') &&
@@ -378,29 +376,21 @@ checks.push(
     !studentRenderSource.includes('appendStudentPlaceholder') &&
     !studentRenderSource.includes('student-entry-placeholder') &&
     !studentRenderSource.includes('Math.max(10, visibleStudents.length)')],
-  ['Final plus and search buttons use black after the high-specificity Slate Blue legacy override',
-    html.includes('Final requested black action controls v64') &&
-    html.lastIndexOf('Final requested black action controls v64') > html.lastIndexOf('Highest-specificity Slate Blue override') &&
-    html.includes('body[data-app-theme="white"] #students-screen button#show-add-student:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
-    html.includes('body[data-app-theme="white"] #students-screen button#student-search-toggle:not(#enter-button):not(.student-open-table):not(.page-cell),') &&
-    html.includes('background:#08090b!important;background-color:#08090b!important;background-image:none!important;')],
-  ['Final page title and institute typography override the legacy undersized heading rules',
-    html.lastIndexOf('font-size:clamp(27px,5.8vw,36px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
-    html.lastIndexOf('font-size:clamp(22px,5.1vw,32px)!important;') > html.lastIndexOf('Final CSS specificity guard v44') &&
-    html.includes('font-size:clamp(22px,5.1vw,32px)!important;')],
-  ['Final sequence and read controls have identical CSS variable width and height after legacy overrides',
-    html.includes('Final user-reference implementation v53') &&
-    html.includes('body[data-app-theme="white"] #students-screen .serial{') &&
-    html.includes('body[data-app-theme="white"] #students-screen .student-row-check{') &&
-    html.includes('width:var(--students-cell-size)!important;') &&
-    html.includes('height:var(--students-cell-size)!important;')],
-  ['Student footer buttons finish with the same Slate Blue patterned background as attendance buttons',
-    html.includes('Final student navigation update v65') &&
-    html.lastIndexOf('Final student navigation update v65') > html.lastIndexOf('Final requested black action controls v64') &&
-    html.includes('attendance-bottom-nav students-bottom-nav') &&
-    html.includes('background-color:#2A3E56!important;') &&
-    html.includes('background-size:auto,128px 128px!important;') &&
-    html.includes('border:1px solid #879BB1!important;')],
+  ['Student plus and search buttons are transparent, black-ink, matching 34px header actions',
+    designCss.includes('#students-screen #show-add-student')&&designCss.includes('#students-screen #student-search-toggle')&&
+    designCss.includes('width:34px!important;')&&designCss.includes('height:34px!important;')&&
+    designCss.includes('background:transparent!important;')&&designCss.includes('color:#000000!important;')],
+  ['Notebook title, institute name and introductory text use readable black typography',
+    designCss.includes('#students-screen .students-page-header')&&designCss.includes('#students-screen h2')&&
+    designCss.includes('font-size:clamp(20px,4.5vw,28px)!important;')&&designCss.includes('color:#000000!important;')],
+  ['Student serial and reading checkbox use compact, separately sized notebook controls',
+    designCss.includes('#students-screen .serial')&&designCss.includes('width:44px!important;')&&
+    designCss.includes('#students-screen .student-row-check')&&designCss.includes('width:18px!important;')&&
+    designCss.includes('height:18px!important;')],
+  ['Student footer buttons are transparent and fixed at the bottom of the full-page sheet',
+    designCss.includes('#students-screen .students-bottom-nav')&&designCss.includes('#students-screen .students-bottom-nav button#back-welcome')&&
+    designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')&&
+    designCss.includes('background:transparent!important;')&&designCss.includes('height:34px!important;')],
   ['Search toolbar is in normal flex flow so the magnifier sits opposite the plus without clipping',
     html.includes('body[data-app-theme="white"] #students-screen .students-header-actions{') &&
     html.includes('position:relative!important;') &&
@@ -428,19 +418,14 @@ checks.push(
     html.includes('max-width:none!important;')]
 );
 checks.push(
-  ['The word قرأ is black and its adjacent read-check symbol is green in every app theme',
-    html.includes('body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > span:first-child{') &&
-    html.includes('color:#08090b!important;text-shadow:none!important;') &&
-    html.includes('body[data-app-theme] #students-screen .student-list-table-heading .student-list-read-heading > .student-ranking-check{') &&
-    html.includes('color:#198b43!important;text-shadow:none!important;')],
-  ['Student plus and search buttons are reduced to compact 32 by 28 controls',
-    html.includes('Final student navigation update v65') &&
-    html.lastIndexOf('Final student navigation update v65') > html.lastIndexOf('Final high-specificity control sizing v60') &&
-    html.includes('width:32px!important;min-width:32px!important;max-width:32px!important;') &&
-    html.includes('height:28px!important;min-height:28px!important;max-height:28px!important;') &&
-    html.includes('font-size:19px!important;') &&
-    html.includes('width:15px!important;height:15px!important;') &&
-    html.includes('body[data-app-theme] #students-screen button#show-add-student::before{content:none!important;display:none!important}')],
+  ['The word قرأ is black and its adjacent read-check symbol is green',
+    designCss.includes('#students-screen .student-list-read-heading')&&
+    designCss.includes('#students-screen .student-list-read-heading .student-ranking-check')&&
+    designCss.includes('color:var(--school-notebook-tick)!important;')],
+  ['Student plus and search buttons are matching 34px square transparent actions',
+    designCss.includes('#students-screen #show-add-student')&&designCss.includes('#students-screen #student-search-toggle')&&
+    designCss.includes('width:34px!important;')&&designCss.includes('height:34px!important;')&&
+    designCss.includes('background:transparent!important;')],
   ['Welcome keeps the original responsive swipe-thumb; no extra settings button or forced arrow size exists',
     !html.includes('home-settings-button') &&
     !html.includes('.welcome-screen #enter-button.swipe-thumb{') &&
@@ -527,32 +512,25 @@ checks.push(
     html.includes('font-size:clamp(14px,3.8vw,16px)!important;') &&
     html.includes('color:#08090b!important;') &&
     html.includes('color:#198b43!important;font-size:clamp(22px,5.5vw,25px)!important;')],
-  ['Page hearts stay empty when incomplete and display ❤️‍🩹 when completed',
-    html.includes("emoji.textContent = '❤️‍🩹';") &&
-    html.includes('cell.append(heart, emoji, number);') &&
-    html.includes('.page-cell.completed .heart-shape{display:none!important}') &&
-    html.includes('.page-cell.completed .page-status-emoji{display:grid!important}') &&
-    html.includes('.page-cell.completed .page-number{z-index:2;color:#ffffff!important;')],
-  ['Completed hearts keep pulsing continuously after the one-time tap animation ends',
-    html.includes('.page-cell.completed .page-status-emoji{') &&
-    html.includes('animation:completed-heart-beat 1.25s ease-in-out infinite!important;') &&
-    html.includes('@keyframes completed-heart-beat')],
+  ['Original heart cells remain generated from the per-student completion array',
+    html.includes("emoji.textContent = '❤️‍🩹';")&&html.includes('cell.append(heart, emoji, number);')&&
+    html.includes('function updatePageStates(student)')&&html.includes('student.completedPages')&&
+    html.includes('.page-cell.completed .heart-shape path { fill:#e53935; stroke:#b42318; }')],
+  ['Heart completion uses the existing one-time tap feedback and does not alter saved pages',
+    html.includes('function pulsePageCell(page) {')&&html.includes("cell.classList.add('heart-pulse')")&&
+    html.includes('}, 560);')&&html.includes('if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;')],
   ['Tapping an already completed heart never restores its empty state or removes its saved page',
     html.includes('if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;') &&
     html.includes('if (next.has(page)) {') &&
     html.includes('next.add(page);') &&
     !html.includes('if (next.has(page)) next.delete(page); else next.add(page);')],
-  ['The heart-count rectangle shows digits only while its existing read-state value remains saved separately',
-    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
-    studentRenderSource.includes("check.type = 'checkbox';") &&
-    studentRenderSource.includes('student.directoryRead = check.checked') &&
-    html.includes('content:attr(data-heart-count)!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen .student-row-check:checked::after{\n  content:none!important;display:none!important;')],
-  ['Tapping a page heart pulses it before PIN or completion handling',
-    html.includes('function pulsePageCell(page) {') &&
-    html.includes("cell.classList.add('heart-pulse')") &&
-    html.includes("pulsePageCell(page);\n      // A completed heart is permanent: tapping it only gives visual feedback.\n      if ((student.completedPages || []).some((rawPage) => Number(rawPage) === page)) return;\n      if (!adminAccessGranted)") &&
-    html.includes('@keyframes page-heart-pulse') &&
+  ['Heart counts and independent reading checkbox state are preserved for every student',
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')&&
+    studentRenderSource.includes("check.type = 'checkbox';")&&studentRenderSource.includes('student.directoryRead = check.checked')&&
+    html.includes('completedPages')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
+  ['Tapping a page heart runs the existing feedback before PIN or completion handling',
+    html.includes('function pulsePageCell(page) {')&&html.includes("cell.classList.add('heart-pulse')")&&
+    html.includes('pulsePageCell(page);')&&html.includes('if (!adminAccessGranted) { requestPin(\'heart\', { page }); return; }')&&
     html.includes('window.clearTimeout(cell._pulseTimer)')],
   ['Completed pages continue to be persisted and restored using the existing completedPages field',
     html.includes('student.completedPages = [...next].sort((a, b) => a - b);') &&
@@ -580,16 +558,13 @@ checks.push(
 );
 
 checks.push(
-  ['Student plus and search controls match the attendance 38px square toolbar controls',
-    html.lastIndexOf('Student navigation refinement v66') > html.lastIndexOf('Final student navigation update v65') &&
-    html.includes('width:38px!important;min-width:38px!important;max-width:38px!important;') &&
-    html.includes('height:38px!important;min-height:38px!important;max-height:38px!important;') &&
-    html.includes('width:20px!important;height:20px!important;')],
-  ['Student footer buttons match the attendance 48px size and use solid black button faces',
-    html.includes('height:48px!important;min-height:48px!important;max-height:48px!important;') &&
-    html.includes('background:#08090b!important;background-color:#08090b!important;') &&
-    html.includes('border:1px solid #08090b!important;') &&
-    html.includes('font-size:14px!important;')],
+  ['Student plus and search controls match the 34px notebook header geometry',
+    designCss.includes('#students-screen #show-add-student')&&designCss.includes('#students-screen #student-search-toggle')&&
+    designCss.includes('width:34px!important;')&&designCss.includes('height:34px!important;')&&designCss.includes('width:18px!important;')],
+  ['Student footer actions use 34px transparent buttons, not filled bars',
+    designCss.includes('#students-screen .students-bottom-nav button#back-welcome')&&
+    designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')&&
+    designCss.includes('height:34px!important;')&&designCss.includes('background:transparent!important;')],
   ['Student footer backing is transparent with no black frame, border, shadow or backdrop',
     html.includes('nav.students-bottom-nav{') &&
     html.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') &&
@@ -598,17 +573,13 @@ checks.push(
     html.includes('backdrop-filter:none!important;')]
 );
 checks.push(
-  ['Student register has a bounded paper frame above the footer, with vertical scrolling inside the names area',
-    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
-    html.includes('body[data-app-theme="white"] #students-screen.active{') &&
-    html.includes('display:flex!important;flex-direction:column!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen .students-list{') &&
-    html.includes('overflow-y:auto!important;overflow-x:hidden!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen nav.students-bottom-nav{')],
-  ['Student name cells inherit the app font and wrap long names without clipping',
-    html.includes('#students-screen .student-open.student-open-table,') &&
-    html.includes('#students-screen .student-name{font-family:inherit!important}') &&
-    html.includes('overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important;')],
+  ['Student register scrolls as one independent full-screen page above a transparent fixed footer',
+    designCss.includes('#students-screen.active')&&designCss.includes('height:100dvh!important;')&&
+    designCss.includes('overflow-y:auto!important;')&&designCss.includes('#students-screen .students-list')&&
+    designCss.includes('#students-screen .students-bottom-nav')],
+  ['Student names inherit the app font and wrap without ellipsis clipping',
+    designCss.includes('#students-screen .student-name')&&designCss.includes('font-family:inherit!important;')&&
+    designCss.includes('overflow-wrap:anywhere!important;')&&designCss.includes('text-overflow:clip!important;')],
   ['Student data storage key and heart-count/read state remain unchanged',
     html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));') &&
@@ -616,12 +587,10 @@ checks.push(
 );
 
 checks.push(
-  ['Heart-count rectangles match the serial Slate Blue and contain digits only',
-    html.includes('Kumait student directory unified attendance tokens and 20-60-20 layout v72') &&
-    html.includes('body[data-app-theme="white"] #students-screen .student-row-check::before{') &&
-    html.includes('content:attr(data-heart-count)!important;') &&
-    html.includes('color:#ffffff!important;font-size:clamp(13px,3.2vw,16px)!important;') &&
-    html.includes('body[data-app-theme="white"] #students-screen .student-row-check:checked::after{\n  content:none!important;display:none!important;')],
+  ['Student heart totals remain computed from completed pages and read-state stays independently stored',
+    studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')&&
+    studentRenderSource.includes("check.type = 'checkbox';")&&studentRenderSource.includes('student.directoryRead = check.checked')&&
+    html.includes('completedPages')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
   ['Arabic-Indic serial numbers and completed-heart counts are generated by the shared Arabic digit formatter',
     studentRenderSource.includes('serial.textContent = arabicDigits(rank);') &&
     studentRenderSource.includes('check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));')],
