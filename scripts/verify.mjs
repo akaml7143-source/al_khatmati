@@ -108,7 +108,7 @@ const checks = [
  ['Home artwork uses the complete original image with a full-bleed same-image backdrop and no separate black band',html.includes('object-fit:contain !important;')&&html.includes('background-size:cover;')&&html.includes('background-image:url("assets/Kh.png");')&&html.includes('.home-action-space {')&&html.includes('background:linear-gradient(180deg,rgba(5,15,24,0) 0%,rgba(5,15,24,.20) 55%,rgba(5,15,24,.38) 100%) !important;')&&html.includes('src="assets/Kh.png"')],
  ['Bottom navigation frame and buttons follow the selected palette; welcome-page frame stays black',html.includes('body[data-app-theme] .bottom-nav {\n      background:var(--ui-nav) !important;')&&html.includes('background:linear-gradient(135deg,var(--ui-accent-strong),var(--ui-nav)) !important;')&&html.includes('color:var(--ui-nav-text) !important;')&&html.includes('body[data-app-theme] .welcome-screen .bottom-nav {\n      background:#08090b !important;\n      border-color:#08090b !important;')],
  ['Attendance search popup is viewport-anchored, stays within screen bounds and does not auto-focus or shift the page',html.includes('#attendance-search-panel {\n      /* Fixed to the viewport so transformed screen animations cannot shift the page. */\n      position:fixed !important;')&&html.includes('top:var(--attendance-search-top, 80px) !important;')&&html.includes('left:var(--attendance-search-left, 12px) !important;')&&html.includes('function positionAttendanceSearchPanel()')&&html.includes('window.innerWidth - width - 12')&&html.includes("panel.style.setProperty('--attendance-search-left'")&&!html.includes("window.setTimeout(() => $('attendance-search-input').focus(), 30)")&&html.includes("document.addEventListener('pointerdown'")],
- ['Student title and introduction match the approved reference layout',html.includes('id="students-title">قائمة طلّاب</h2>')&&html.includes('معهد القرآن الكريم في الكميت')&&html.includes('هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم، ونسأل الله له التوفيق والقبول.')&&html.includes('id="students-count"')],
+ ['Student title and introduction match the approved reference layout',html.includes('id="students-title">قائمة طلّاب</h2>')&&html.includes('معهد القرآن الكريم في الكميت')&&html.includes('هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم.')&&html.includes('id="students-count"')],
  ['Student name and date plaque uses the official white/sand surface while keeping its student data fields',html.includes('id="certificate-student-name"')&&html.includes('id="certificate-date"')&&designCss.includes('#certificate-screen .student-meta')&&designCss.includes('border: 1px solid var(--brand-border) !important;')],
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
@@ -293,7 +293,7 @@ checks.push(
 checks.push(
   ['Student header removes vowel marks but retains shadda in the title and introduction',
     studentPageHeaderMarkup.includes('<h2 id="students-title">قائمة طلّاب</h2>') &&
-    studentPageHeaderMarkup.includes('هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم، ونسأل الله له التوفيق والقبول.') &&
+    studentPageHeaderMarkup.includes('هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم.') &&
     !studentHeaderHasNonShaddaMarks],
   ['Student add action is a plus-only button with an accessible Arabic name',
     html.includes('aria-label="إضافة طالب"') &&
@@ -1024,7 +1024,7 @@ checks.push(
     html.includes('class="student-search-toggle attendance-search-toggle"') &&
     html.includes("const attendanceSearch = $('attendance-search-toggle')") &&
     html.includes("const studentSearch = $('student-search-toggle')") &&
-    html.includes("setImportant(studentSearch, 'left', (attendanceSearchRect.left - attendanceToplineRect.left) + 'px')") &&
+    html.includes("setImportant(studentSearch, 'left', '2px')") &&
     designCss.includes('#students-screen #student-search-toggle') &&
     designCss.includes('width:32px!important;min-width:32px!important;max-width:32px!important;')],
   ['Student information has the same attendance-style search icon and a live name filter',
