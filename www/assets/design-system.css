@@ -979,3 +979,61 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen.settings-subpage-open .settings-bottom-nav {
   display:none!important;
 }
+
+/* FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2.
+   Exact requested scope: bottom-button borders, attendance date controls,
+   pencil-free matched-name edit action and separator-free weekday label. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] .screen:not(#welcome-screen) .bottom-nav button.bottom-nav-btn {
+  border:0!important;border-color:transparent!important;box-shadow:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
+  border:0!important;border-color:transparent!important;box-shadow:none!important;
+}
+/* Four attendance tools share one measured row: previous, search, notes and next. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-topline {
+  display:grid!important;grid-template-columns:minmax(0,1fr) 32px 32px minmax(0,1fr)!important;
+  align-items:center!important;justify-content:stretch!important;gap:6px!important;
+  min-height:36px!important;height:36px!important;padding:2px 3px!important;box-sizing:border-box!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-prev-day,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-next-day {
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;padding:2px 4px!important;gap:2px!important;
+  font-size:clamp(10px,2.8vw,12px)!important;line-height:1!important;font-weight:800!important;
+  white-space:nowrap!important;border-radius:7px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-topline > .attendance-search-wrap {
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-note-toggle {
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;width:32px!important;
+  min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;
+  max-height:32px!important;padding:0!important;margin:0!important;border-radius:7px!important;
+  font-size:12px!important;line-height:1!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle svg {
+  display:block!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-prev-day::before,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-next-day::before {
+  display:inline-block!important;margin:0 2px!important;font-size:14px!important;line-height:1!important;flex:0 0 auto!important;
+}
+/* Replace the pencil glyph with a clear, unobtrusive text action; editing remains available. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-name-cell .attendance-edit-name {
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;width:auto!important;min-width:38px!important;height:28px!important;
+  min-height:28px!important;max-height:28px!important;margin:0!important;padding:0 4px!important;
+  border:0!important;border-radius:4px!important;color:var(--brand-copper)!important;
+  -webkit-text-fill-color:var(--brand-copper)!important;background:transparent!important;
+  background-color:transparent!important;background-image:none!important;box-shadow:none!important;
+  font-size:11px!important;font-weight:800!important;line-height:1!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-name-cell .attendance-edit-name[hidden] {display:none!important;}
+/* All weekdays use a clean space between the weekday name and Arabic date digits. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-day-label {
+  white-space:normal!important;word-spacing:normal!important;
+}

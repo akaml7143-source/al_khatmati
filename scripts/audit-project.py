@@ -51,7 +51,7 @@ present_legacy = sorted(color for color in forbidden_legacy_colors if color in c
 if present_legacy:
     raise SystemExit("Legacy palette colors were reintroduced: " + ", ".join(present_legacy))
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=100">' not in html:
+if '<link rel="stylesheet" href="assets/design-system.css?v=101">' not in html:
     raise SystemExit("Approved charcoal/copper stylesheet version is not linked.")
 if 'document.documentElement.dataset.designSystem = \'charcoal-copper-v98\'' not in html:
     raise SystemExit("The charcoal-copper v98 forced palette marker is not activated.")

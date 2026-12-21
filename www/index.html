@@ -5225,7 +5225,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 }
 
 </style>
-  <link rel="stylesheet" href="assets/design-system.css?v=100">
+  <link rel="stylesheet" href="assets/design-system.css?v=101">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -5753,7 +5753,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
       const [year, month, day] = attendanceSelectedDate.split('-').map(Number);
       const date = new Date(year, month - 1, day);
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
-      $('attendance-day-label').textContent = weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate);
+      $('attendance-day-label').textContent = weekday + '  ' + formatAttendanceDate(attendanceSelectedDate);
     }
     function syncAttendanceStudentLink(field, editButton) {
       if (!field || !editButton || !window.KhatmaAttendanceStudentLink) return;
@@ -5910,7 +5910,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         const editButton = document.createElement('button');
         editButton.className = 'attendance-edit-name';
         editButton.type = 'button';
-        editButton.textContent = '✎';
+        editButton.textContent = 'تعديل';
         editButton.hidden = true;
         editButton.setAttribute('aria-label', 'تعديل اسم الطالب');
         editButton.addEventListener('click', event => {
