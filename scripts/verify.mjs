@@ -266,8 +266,8 @@ check('The student name itself is a direct text link to hearts without a separat
 check('The notes control opens a body-level ruled-paper notebook',
   html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
   html.includes('document.body.appendChild(overlay)') &&
-  adminCss.includes('.attendance-note-overlay:not([hidden])') &&
-  adminCss.includes('repeating-linear-gradient(to bottom'));
+  css.includes('.attendance-note-overlay:not([hidden])') &&
+  css.includes('repeating-linear-gradient(to bottom'));
 check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
