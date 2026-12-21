@@ -962,7 +962,7 @@ checks.push(
     designCss.includes('#students-screen#students-screen .students-bottom-nav') &&
     designCss.includes('#settings-screen#settings-screen .settings-bottom-nav')],
   ['The three page surfaces extend to the compact footer without removing scroll access',
-    designCss.includes('min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;') &&
+    designCss.includes('min-height:calc(100dvh - 54px - env(safe-area-inset-bottom,0px))!important;') &&
     designCss.includes('#attendance-screen .attendance-shell') &&
     designCss.includes('#students-screen .students-page-shell') &&
     designCss.includes('#settings-screen .settings-screen-card') &&
@@ -970,7 +970,9 @@ checks.push(
   ['Settings subpage back control has a matching footer rail and compact transparent style',
     designCss.includes('.settings-detail:not([hidden])::after') &&
     designCss.includes('.settings-detail:not([hidden]) > .settings-back') &&
-    designCss.includes('width:min(190px,calc(100vw - 32px))!important;')],
+    designCss.includes('width:min(190px,calc(100vw - 32px))!important;') &&
+    designCss.includes('#settings-screen#settings-screen.settings-subpage-open .settings-bottom-nav') &&
+    designCss.includes('display:none!important;')],
   ['Home artwork and all Quran page-heart elements remain excluded from compact navigation rules',
     !designCss.slice(designCss.indexOf('FINAL COMPACT BOTTOM NAVIGATION v1')).includes('#welcome-screen') &&
     !designCss.slice(designCss.indexOf('FINAL COMPACT BOTTOM NAVIGATION v1')).includes('.page-cell')]
