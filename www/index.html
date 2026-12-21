@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v1" data-admin-layout="admin-v1">
+<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v2" data-admin-layout="admin-v2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=109">
+  <link rel="stylesheet" href="assets/design-system.css?v=110">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -1763,8 +1763,8 @@
     function applyAppColorTheme() {
       // Fixed v94 brand marker activates the hard-locked petrol/sand layer.
       // Home artwork, swipe control and Quran heart grid remain excluded.
-      document.documentElement.dataset.designSystem = 'administrative-ledger-v1';
-      document.documentElement.dataset.adminLayout = 'admin-v1';
+      document.documentElement.dataset.designSystem = 'administrative-ledger-v2';
+      document.documentElement.dataset.adminLayout = 'admin-v2';
       document.body.dataset.appTheme = 'white';
       try { localStorage.setItem('khatma_color_theme_v1', 'white'); }
       catch (error) { console.warn('تعذر حفظ الثيم الأبيض الافتراضي:', error); }

@@ -6,13 +6,18 @@ import { chromium } from 'playwright';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = await readFile(resolve(root, 'www/index.html'), 'utf8');
 const css = await readFile(resolve(root, 'www/assets/design-system.css'), 'utf8');
-const marker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v1';
-const markerAt = css.lastIndexOf('/* ' + marker);
-if (markerAt < 0) throw new Error('Administrative-ledger stylesheet marker is missing.');
-if (!html.includes('data-admin-layout="admin-v1"')) throw new Error('Administrative layout marker is missing.');
-if (html.includes('data-notebook-layout=')) throw new Error('Retired notebook layout is still enabled.');
-const baseCss = css.slice(0, markerAt);
+const marker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v2';
+const markerAt = css.lastIndexOf(marker);
+if (markerAt < 0) throw new Error('The unified administrative-ledger stylesheet is missing.');
+if (css.length > 65000) throw new Error('The stylesheet still exceeds the 65 KB ceiling.');
+if (!html.includes('data-admin-layout="admin-v2"')) throw new Error('The admin-v2 root marker is missing.');
+if (/school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#FAF7F1/.test(css)) {
+  throw new Error('A retired visual theme remains in the active stylesheet.');
+}
 const adminCss = css.slice(markerAt);
+if (adminCss.includes('#welcome-screen') || adminCss.includes('#pages-grid') || adminCss.includes('.heart-shape')) {
+  throw new Error('The admin layer must not directly style home artwork or Quran hearts.');
+}
 const pageHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<link\b[^>]*>/gi, '');
 const checks = [];
 const check = (name, ok, details = '') => {
@@ -23,65 +28,66 @@ const check = (name, ok, details = '') => {
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 try {
   for (const viewport of [
-    { width: 393, height: 852, label: 'phone' },
+    { width: 393, height: 852, label: 'phone portrait' },
     { width: 800, height: 1100, label: 'tablet portrait' },
-    { width: 1180, height: 820, label: 'tablet landscape' }
+    { width: 1180, height: 820, label: 'tablet landscape' },
+    { width: 844, height: 390, label: 'phone landscape' }
   ]) {
-    const page = await browser.newPage({
-      viewport: { width: viewport.width, height: viewport.height },
-      deviceScaleFactor: 1
-    });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     await page.setContent(pageHtml, { waitUntil: 'domcontentloaded' });
+    await page.addStyleTag({ content: css });
     await page.evaluate(() => {
       document.getElementById('attendance-rows').innerHTML = Array.from({length:120},(_,i) =>
         '<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="طالب تجريبي"></div></div>').join('');
       document.getElementById('students-list').innerHTML = Array.from({length:70},(_,i) =>
         '<div class="student-entry"><button class="student-open student-open-table" type="button"><span class="serial">'+(i+1)+'</span><span class="student-name">طالب تجريبي طويل للاختبار</span></button><input class="student-row-check" type="checkbox"></div>').join('');
       document.getElementById('manage-students-list').innerHTML = Array.from({length:45},() =>
-        '<div class="student-manage-row"><strong>طالب</strong><div class="student-manage-info"><div>هاتف</div><div>عنوان</div></div><div class="student-manage-actions"><button>تعديل</button><button>حذف</button></div></div>').join('');
+        '<div class="student-manage-row"><strong class="student-manage-name">طالب تجريبي</strong><div class="student-manage-info"><div>هاتف</div><div>عنوان السكن</div><div>التحصيل الدراسي</div></div><div class="student-manage-actions"><button>تعديل</button><button class="delete">حذف</button></div></div>').join('');
       document.getElementById('pages-grid').innerHTML = Array.from({length:604},(_,i) =>
-        '<button class="page-cell" type="button"><span>'+(i+1)+'</span></button>').join('');
+        '<button class="page-cell '+(i===0?'completed':'')+'" type="button" aria-label="صفحة '+(i+1)+'"><svg class="heart-shape" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 82 C40 72 8 51 8 28 C8 9 32 2 50 21 C68 2 92 9 92 28 C92 51 60 72 50 82Z"></path></svg><span class="page-number">'+(i+1)+'</span></button>').join('');
       const detail=document.getElementById('settings-detail-manage');
       if(detail) detail.hidden=false;
     });
 
-    await page.addStyleTag({ content: baseCss });
-    const before = await page.evaluate(() => {
-      const heart=document.querySelector('#pages-grid .page-cell');
-      const home=document.querySelector('#welcome-screen .welcome-hero-image');
-      const hs=getComputedStyle(heart), is=getComputedStyle(home);
+    const measure = selector => page.$eval(selector, e => {
+      const s=getComputedStyle(e),r=e.getBoundingClientRect();
       return {
-        heart:{background:hs.backgroundColor,color:hs.color,border:hs.borderTopWidth,radius:hs.borderRadius,width:hs.width,height:hs.height},
-        home:{objectFit:is.objectFit,width:is.width,height:is.height}
+        x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height),
+        background:s.backgroundColor,border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),
+        position:s.position,overflowX:s.overflowX,overflowY:s.overflowY,
+        scrollWidth:e.scrollWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,
+        objectFit:s.objectFit,transform:s.transform,display:s.display
       };
     });
-    await page.addStyleTag({ content: adminCss });
-    const after = await page.evaluate(() => {
+    const home=await page.evaluate(()=>{
+      const image=document.querySelector('.welcome-hero-image');
+      const slider=document.querySelector('.swipe-control');
       const heart=document.querySelector('#pages-grid .page-cell');
-      const home=document.querySelector('#welcome-screen .welcome-hero-image');
-      const hs=getComputedStyle(heart), is=getComputedStyle(home);
+      const completed=document.querySelector('#pages-grid .page-cell.completed .heart-shape path');
+      const empty=document.querySelector('#pages-grid .page-cell:not(.completed) .heart-shape path');
       return {
-        heart:{background:hs.backgroundColor,color:hs.color,border:hs.borderTopWidth,radius:hs.borderRadius,width:hs.width,height:hs.height},
-        home:{objectFit:is.objectFit,width:is.width,height:is.height}
+        imageFit:getComputedStyle(image).objectFit,
+        imageWidth:Math.round(image.getBoundingClientRect().width),
+        imageHeight:Math.round(image.getBoundingClientRect().height),
+        sliderRadius:getComputedStyle(slider).borderRadius,
+        heartBackground:getComputedStyle(heart).backgroundColor,
+        heartBorder:getComputedStyle(heart).borderTopWidth,
+        emptyFill:getComputedStyle(empty).fill,
+        completedFill:getComputedStyle(completed).fill,
+        heartCount:document.querySelectorAll('#pages-grid .page-cell').length
       };
     });
-    check(viewport.label+': home artwork and Quran-heart computed styles are unchanged',JSON.stringify(before)===JSON.stringify(after));
-    check(viewport.label+': all 604 page hearts remain generated',await page.$$eval('#pages-grid .page-cell',cells=>cells.length===604));
+    check(viewport.label+': original home artwork and swipe control remain intact',
+      home.imageFit==='cover'&&home.imageWidth===viewport.width&&home.imageHeight===viewport.height&&home.sliderRadius==='999px');
+    check(viewport.label+': all 604 hearts retain their original transparent cells and progress colours',
+      home.heartCount===604&&home.heartBackground==='rgba(0, 0, 0, 0)'&&home.heartBorder==='0px'&&
+      home.emptyFill==='rgb(255, 255, 255)'&&home.completedFill==='rgb(229, 57, 53)');
 
     const activate = id => page.evaluate(target => {
       document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-      const e=document.getElementById(target);
-      e.classList.add('active');
-      e.scrollTop=0;
+      document.getElementById(target).classList.add('active');
+      document.getElementById(target).scrollTop=0;
     },id);
-    const metrics = selector => page.$eval(selector,e=>{
-      const s=getComputedStyle(e),r=e.getBoundingClientRect();
-      return {
-        width:Math.round(r.width),height:Math.round(r.height),background:s.backgroundColor,
-        image:s.backgroundImage,border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),
-        overflow:s.overflowY,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight
-      };
-    });
     const expectedWidth=Math.min(viewport.width,1040);
     for (const [id,label,cardSelector] of [
       ['attendance-screen','attendance','#attendance-screen .attendance-paper'],
@@ -89,41 +95,53 @@ try {
       ['settings-screen','settings','#settings-screen .settings-screen-card']
     ]) {
       await activate(id);
-      const screen=await metrics('#'+id);
-      check(viewport.label+': '+label+' fits the responsive content width and owns vertical scrolling',
-        screen.width===expectedWidth&&screen.height===viewport.height&&screen.overflow==='auto'&&screen.scrollHeight>screen.clientHeight);
-      check(viewport.label+': '+label+' uses the ivory administrative canvas',
-        screen.background==='rgb(245, 243, 238)'&&!screen.image.includes('repeating-linear-gradient'));
-      const card=await metrics(cardSelector);
-      check(viewport.label+': '+label+' content is a restrained white surface',
-        card.background==='rgb(255, 255, 255)'&&card.radius>=12&&card.border!=='0px');
+      const screen=await measure('#'+id);
+      check(viewport.label+': '+label+' owns full-height independent scrolling',
+        screen.width===expectedWidth&&screen.height===viewport.height&&screen.overflowY==='auto'&&screen.scrollHeight>screen.clientHeight);
+      check(viewport.label+': '+label+' has no horizontal page overflow',screen.scrollWidth<=screen.clientWidth+1);
+      const card=await measure(cardSelector);
+      check(viewport.label+': '+label+' content has one white surface and consistent corners',
+        card.background==='rgb(255, 255, 255)'&&card.border==='1px'&&card.radius>=12);
+      const nav=await measure('#'+id+' .bottom-nav');
+      check(viewport.label+': '+label+' footer rail is fixed, full-width and white',
+        nav.position==='fixed'&&nav.background==='rgb(255, 255, 255)'&&nav.width===expectedWidth);
+      const navButtons=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
+      check(viewport.label+': '+label+' footer actions use the same 40px height',
+        navButtons.length===2&&navButtons.every(h=>h===40));
     }
 
-    await activate('certificate-screen');
-    const certificate=await metrics('#certificate-screen');
-    check(viewport.label+': certificate page remains independently scrollable with 604 hearts',
-      certificate.width===expectedWidth&&certificate.height===viewport.height&&certificate.overflow==='auto'&&
-      await page.$$eval('#pages-grid .page-cell',cells=>cells.length===604));
-    const nav=await metrics('#certificate-screen .bottom-nav');
-    check(viewport.label+': bottom navigation uses a white floating rail',
-      nav.background==='rgba(255, 255, 255, 0.96)');
-
     await activate('attendance-screen');
-    await page.evaluate(()=>{
+    const topButtons=await page.$$eval('#attendance-screen .attendance-topline button',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
+    check(viewport.label+': attendance navigation and search tools share the same 40px height',
+      topButtons.length===4&&topButtons.every(h=>h===40));
+    const note=await page.evaluate(()=>{
       const overlay=document.getElementById('attendance-note-overlay');
-      if(overlay) overlay.hidden=false;
+      overlay.hidden=false;
+      const dialog=overlay.querySelector('.attendance-note-diamond');
+      return {overlay:getComputedStyle(overlay),dialog:getComputedStyle(dialog)};
     });
-    const note=await metrics('#attendance-note-overlay');
-    check(viewport.label+': attendance-note editor opens as a centered overlay, not notebook paper',
-      note.width===viewport.width&&note.height===viewport.height&&note.background==='rgba(23, 38, 39, 0.38)');
-    const dialog=await metrics('#attendance-note-overlay .attendance-note-diamond');
-    check(viewport.label+': note editor uses a white rounded dialog',
-      dialog.background==='rgb(255, 255, 255)'&&dialog.radius>=12);
+    check(viewport.label+': attendance notes open as a centered white dialog, not a rotated sheet',
+      note.overlay.display==='flex'&&note.overlay.position==='fixed'&&
+      note.dialog.backgroundColor==='rgb(255, 255, 255)'&&note.dialog.transform==='none');
+
+    await activate('students-screen');
+    const studentTools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(e=>Math.round(e.getBoundingClientRect().height)));
+    check(viewport.label+': student add and search actions share the same 40px size',
+      studentTools.length===2&&studentTools.every(h=>h===40));
+    const field=await measure('#student-name');
+    check(viewport.label+': registration fields share the same 42px input height',
+      field.height===42&&field.border==='1px');
+
+    await activate('certificate-screen');
+    const certificate=await measure('#certificate-screen');
+    check(viewport.label+': certificate can scroll through all 604 preserved page hearts',
+      certificate.scrollHeight>certificate.clientHeight&&await page.$$eval('#pages-grid .page-cell',els=>els.length===604));
+
     await page.close();
   }
 } finally {
   await browser.close();
 }
 const failed=checks.filter(x=>!x.ok);
-process.stdout.write('\nAdministrative-ledger viewport checks: '+(checks.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
+process.stdout.write('\nUnified administrative-ledger viewport checks: '+(checks.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
 if(failed.length) process.exitCode=1;
