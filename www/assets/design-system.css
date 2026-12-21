@@ -2477,7 +2477,6 @@ html body[data-app-theme="white"] #students-screen .student-search-panel,
 html body[data-app-theme="white"] #students-screen .student-meta,
 html body[data-app-theme="white"] #students-screen .form-card,
 html body[data-app-theme="white"] #settings-screen .settings-screen-card,
-html body[data-app-theme="white"] #settings-screen .settings-card,
 html body[data-app-theme="white"] #settings-screen .settings-section,
 html body[data-app-theme="white"] #settings-screen .settings-statistics-card,
 html body[data-app-theme="white"] #settings-screen .settings-menu-card,
@@ -2888,7 +2887,6 @@ html body[data-app-theme="white"] #certificate-screen .student-meta {
 /* Dialogs use the same tokens without altering the page behind them. */
 html body[data-app-theme="white"] #pin-modal,
 html body[data-app-theme="white"] #edit-name-modal,
-html body[data-app-theme="white"] .settings-modal,
 html body[data-app-theme="white"] #attendance-note-overlay {
   --brand-primary: #202326;
   --brand-secondary: #343B3D;
@@ -2901,7 +2899,6 @@ html body[data-app-theme="white"] #attendance-note-overlay {
 }
 html body[data-app-theme="white"] #pin-modal .pin-card,
 html body[data-app-theme="white"] #edit-name-modal .edit-name-card,
-html body[data-app-theme="white"] .settings-modal .settings-card,
 html body[data-app-theme="white"] #attendance-note-overlay .attendance-note-diamond {
   color: var(--brand-text) !important;
   background: var(--brand-card) !important;
@@ -4734,7 +4731,6 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #attendance-
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-screen-content,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .form-card,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-screen-card,
-html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-card,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-section,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-statistics-card,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-statistics-item,
@@ -4805,6 +4801,27 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #pin-modal l
   color:#000000!important;
   -webkit-text-fill-color:#000000!important;
   text-shadow:none!important;
+}
+
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-page-header h2 {
+  margin:0!important;
+  color:#000000!important;
+  font-size:clamp(20px,4.5vw,28px)!important;
+  font-weight:800!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-institute-name,
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .students-intro {
+  margin:0!important;
+  color:#000000!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:34px!important;
+  text-align:center!important;
+}
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen .student-ranking-check {
+  color:var(--school-notebook-tick)!important;
+  -webkit-text-fill-color:var(--school-notebook-tick)!important;
 }
 
 /* Attendance fields and rows align to one ruled line. */

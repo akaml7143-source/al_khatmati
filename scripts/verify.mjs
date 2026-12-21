@@ -381,8 +381,9 @@ checks.push(
     designCss.includes('width:34px!important;')&&designCss.includes('height:34px!important;')&&
     designCss.includes('background:transparent!important;')&&designCss.includes('color:#000000!important;')],
   ['Notebook title, institute name and introductory text use readable black typography',
-    designCss.includes('#students-screen .students-page-header')&&designCss.includes('#students-screen h2')&&
-    designCss.includes('font-size:clamp(20px,4.5vw,28px)!important;')&&designCss.includes('color:#000000!important;')],
+    designCss.includes('#students-screen .students-page-header h2')&&designCss.includes('#students-screen .students-institute-name')&&
+    designCss.includes('#students-screen .students-intro')&&designCss.includes('font-size:clamp(20px,4.5vw,28px)!important;')&&
+    designCss.includes('color:#000000!important;')],
   ['Student serial and reading checkbox use compact, separately sized notebook controls',
     designCss.includes('#students-screen .serial')&&designCss.includes('width:44px!important;')&&
     designCss.includes('#students-screen .student-row-check')&&designCss.includes('width:18px!important;')&&
@@ -391,31 +392,28 @@ checks.push(
     designCss.includes('#students-screen .students-bottom-nav')&&designCss.includes('#students-screen .students-bottom-nav button#back-welcome')&&
     designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')&&
     designCss.includes('background:transparent!important;')&&designCss.includes('height:34px!important;')],
-  ['Search toolbar is in normal flex flow so the magnifier sits opposite the plus without clipping',
-    html.includes('body[data-app-theme="white"] #students-screen .students-header-actions{') &&
-    html.includes('position:relative!important;') &&
-    html.includes('position:static!important;inset:auto!important;transform:none!important;')]
+  ['Search toolbar is in normal flex flow with plus and search at opposite sides',
+    designCss.includes('#students-screen .students-header-actions')&&designCss.includes('display:flex!important;')&&
+    designCss.includes('justify-content:space-between!important;')&&designCss.includes('#students-screen #show-add-student')&&
+    designCss.includes('#students-screen #student-search-toggle')]
 );
 checks.push(
-  ['Student header actions and settings back buttons use the charcoal/copper palette instead of legacy black/navy',
-    designCss.includes('FINAL APP-WIDE CHARCOAL/COPPER CASCADE v4')&&
-    designCss.includes('button:not(#enter-button):not(.page-cell)')&&
-    designCss.includes('background:var(--brand-primary)!important')&&
-    designCss.includes('background:var(--brand-card)!important')&&
-    html.includes('id="show-add-student"')&&html.includes('id="student-search-toggle"')&&html.includes('id="close-settings"')]
+  ['Student and settings actions use black ink on transparent paper controls',
+    designCss.includes('#students-screen #show-add-student')&&designCss.includes('#students-screen #student-search-toggle')&&
+    designCss.includes('#settings-screen .settings-back')&&designCss.includes('background:transparent!important;')&&
+    designCss.includes('color:#000000!important;')]
 );
 checks.push(
-  ['Read square uses the exact same patterned-background blend as the sequence square',
-    html.includes('body[data-app-theme="white"] #students-screen .student-row-check{background-blend-mode:screen,screen!important;}') &&
-    html.includes('background-blend-mode:screen,screen!important;')]
+  ['Read checkbox uses green native check styling while sequence and name stay black',
+    designCss.includes('#students-screen .student-row-check')&&designCss.includes('accent-color:var(--school-notebook-tick)!important;')&&
+    designCss.includes('#students-screen .serial')&&designCss.includes('#students-screen .student-name')&&
+    designCss.includes('color:#000000!important;')]
 );
 checks.push(
-  ['Student-open button has exactly two grid tracks: serial and flexible full-width name',
-    html.includes('body[data-app-theme="white"] #students-screen button.student-open.student-open-table:not(#enter-button):not(.page-cell){') &&
-    html.includes('grid-template-columns:var(--students-cell-size) minmax(0,1fr)!important;') &&
-    html.includes('> .student-name{') &&
-    html.includes('grid-column:auto!important;') &&
-    html.includes('max-width:none!important;')]
+  ['Student-open button has sequence and flexible full-width name tracks',
+    designCss.includes('#students-screen .student-open.student-open-table')&&
+    designCss.includes('grid-template-columns:44px minmax(0,1fr)!important;')&&
+    designCss.includes('#students-screen .student-name')&&designCss.includes('overflow-wrap:anywhere!important;')]
 );
 checks.push(
   ['The word قرأ is black and its adjacent read-check symbol is green',
@@ -565,12 +563,10 @@ checks.push(
     designCss.includes('#students-screen .students-bottom-nav button#back-welcome')&&
     designCss.includes('#students-screen .students-bottom-nav button#students-settings-button')&&
     designCss.includes('height:34px!important;')&&designCss.includes('background:transparent!important;')],
-  ['Student footer backing is transparent with no black frame, border, shadow or backdrop',
-    html.includes('nav.students-bottom-nav{') &&
-    html.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') &&
-    html.includes('border:0!important;') &&
-    html.includes('box-shadow:none!important;') &&
-    html.includes('backdrop-filter:none!important;')]
+  ['Student footer backing is transparent and has no border, shadow or backdrop',
+    designCss.includes('#students-screen .students-bottom-nav')&&designCss.includes('background:transparent!important;')&&
+    designCss.includes('border:0!important;')&&designCss.includes('box-shadow:none!important;')&&
+    designCss.includes('backdrop-filter:none!important;')]
 );
 checks.push(
   ['Student register scrolls as one independent full-screen page above a transparent fixed footer',
@@ -847,11 +843,9 @@ checks.push(
 );
 
 checks.push(
-  ['Unused legacy settings modal, obsolete generic form-error styles and uncalled date helper are removed',
-    !html.includes('function validIsoDate(') &&
-    !html.includes('settings-modal') &&
-    !html.includes('settings-card') &&
-    !designCss.includes('.form-error')]
+  ['Retired settings modal/card CSS, generic form-error selector and unused date helper are removed',
+    !html.includes('function validIsoDate(')&&!designCss.includes('.settings-modal')&&
+    !designCss.includes('.settings-card')&&!designCss.includes('.form-error')]
 );
 
 
