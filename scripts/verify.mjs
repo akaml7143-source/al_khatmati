@@ -804,7 +804,7 @@ checks.push(
  ['Student CSS layout helper remains invoked after renders, screen opening and viewport changes',
   html.includes('refreshAttendanceNameLinks();\n      applyStudentAttendanceParity();') &&
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();") &&
-  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });')],
+  html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 active offline cache shell is the new Android WebView cache',
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v98';")]
 );
