@@ -96,6 +96,9 @@ if re.search(r"(?:^|[,{\s])\.page-cell\s*\{", notebook_css) or "#pages-grid" in 
     raise SystemExit("Notebook v7 may not directly style the Quran hearts or their grid.")
 if not re.search(r"button:not\(\.page-cell\)", notebook_css):
     raise SystemExit("Certificate notebook controls must explicitly exclude Quran hearts.")
+font_installer_for_audit = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
+if '"./assets/design-system.css?v=107"' not in font_installer_for_audit:
+    raise SystemExit("Font installer would overwrite the query-versioned notebook CSS cache entry.")
 if "'./assets/design-system.css?v=107'" not in sw or not sw.startswith("const CACHE_NAME = 'al-khatmati-v100';"):
     raise SystemExit("Offline cache must precache the exact notebook CSS URL.")
 
