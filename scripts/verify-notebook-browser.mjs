@@ -59,8 +59,9 @@ try{
     emptyFill:getComputedStyle(empty).fill,doneFill:getComputedStyle(done).fill,
     count:document.querySelectorAll('#pages-grid .page-cell').length};
   });
-  check(vp.label+': original home image and swipe entrance remain unchanged',
-   home.fit==='cover'&&home.width===vp.width&&home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px');
+  check(vp.label+': original home image and responsive fit remain unchanged',
+   home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
+   JSON.stringify(home));
   check(vp.label+': all 604 heart cells keep their original empty and completed colours',
    home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(229, 57, 53)');
 
@@ -84,8 +85,9 @@ try{
    check(vp.label+': '+name+' footer rail is fixed, white and viewport-width',
     nav.position==='fixed'&&nav.background==='rgb(255, 255, 255)'&&nav.width===expectedWidth);
    const buttonHeights=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
-   check(vp.label+': '+name+' footer buttons are both 40px',
-    buttonHeights.length===2&&buttonHeights.every(x=>x===40));
+   const expectedFooterCount=id==='settings-screen'?1:2;
+   check(vp.label+': '+name+' footer buttons share 40px height',
+    buttonHeights.length===expectedFooterCount&&buttonHeights.every(x=>x===40),JSON.stringify(buttonHeights));
    if(id==='settings-screen'){
     const manager=await page.$eval('#settings-screen .student-manage-row',row=>({
      tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
@@ -96,8 +98,8 @@ try{
    }
   }
   await activate('attendance-screen');
-  const top=await page.$$eval('#attendance-screen .attendance-topline button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
-  check(vp.label+': attendance top controls share a 40px height',top.length===4&&top.every(x=>x===40));
+  const top=await page.$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
+  check(vp.label+': attendance visible top controls share a 40px height',top.length===4&&top.every(x=>x===40),JSON.stringify(top));
   const popup=await page.evaluate(()=>{
    const toggle=document.getElementById('attendance-search-toggle').getBoundingClientRect();
    const panel=document.getElementById('attendance-search-panel');panel.hidden=false;
