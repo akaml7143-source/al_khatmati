@@ -980,6 +980,59 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #set
   display:none!important;
 }
 
+/* FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v3.
+   Fit day-navigation backgrounds to their labels and expand the register safely. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-topline {
+  display:grid!important;
+  grid-template-columns:max-content 32px 32px max-content!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:6px!important;
+  width:100%!important;
+  min-height:36px!important;height:36px!important;
+  padding:2px 3px!important;box-sizing:border-box!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-prev-day,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-next-day {
+  box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;min-width:0!important;max-width:100%!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  padding:2px 7px!important;margin:0!important;gap:2px!important;
+  font-size:clamp(10px,2.8vw,12px)!important;line-height:1!important;font-weight:800!important;
+  white-space:nowrap!important;border-radius:7px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-topline > .attendance-search-wrap {
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;
+  min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-note-toggle {
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;width:32px!important;
+  min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;
+  max-height:32px!important;padding:0!important;margin:0!important;border-radius:7px!important;
+  font-size:12px!important;line-height:1!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle svg {
+  display:block!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-add-rows {
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:min(100%,260px)!important;min-height:36px!important;height:36px!important;
+  margin:12px auto 8px!important;padding:4px 14px!important;
+  border:1px solid #b6c3ce!important;border-radius:5px!important;
+  background:#f4f6f8!important;color:#263746!important;
+  font-size:13px!important;font-weight:800!important;line-height:1.2!important;
+  box-shadow:none!important;cursor:pointer!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-name-cell .attendance-edit-name {
+  display:none!important;width:0!important;min-width:0!important;height:0!important;
+  padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;
+}
 /* FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2.
    Exact requested scope: bottom-button borders, attendance date controls,
    pencil-free matched-name edit action and separator-free weekday label. */
