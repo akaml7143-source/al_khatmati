@@ -5306,7 +5306,7 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
 <header class="students-page-header">
 <h2 id="students-title">قائمة طلّاب</h2>
 <h3 class="students-institute-name">معهد القرآن الكريم في الكميت</h3>
-<p class="students-intro">هنيئاً لمن سجّل اسمه في سجل تعلّم القرآن الكريم.</p>
+<p class="students-intro">هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم.</p>
 <p class="subtle students-count-line" hidden>عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
 </header>
 <div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
@@ -6686,13 +6686,10 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
         const actions = document.createElement('div');
         actions.className = 'student-manage-actions';
         const edit = document.createElement('button');
-        edit.type = 'button';
-        edit.textContent = 'تعديل';
+        edit.type = 'button'; edit.textContent = 'تعديل';
         edit.addEventListener('click', () => openEditName(student.id));
         const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'delete';
-        remove.textContent = 'حذف';
+        remove.type = 'button'; remove.className = 'delete'; remove.textContent = 'حذف';
         remove.addEventListener('click', () => {
           if (window.confirm('هل تريد حذف الطالب «' + student.name + '» وجميع صفحات ختمته؟')) deleteStudent(student.id);
         });
