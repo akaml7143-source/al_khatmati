@@ -559,13 +559,14 @@ checks.push(
     html.includes('const completed = new Set(student.completedPages || [])') &&
     html.includes('function updatePageStates(student)') &&
     html.includes('if (!saveStudents())')],
-  ['Screen navigation restores independent scroll positions and avoids vertical entrance movement',
+  ['Screen navigation stores and restores a separate scrollTop for each full-page screen',
     html.includes('const screenScrollPositions = Object.create(null);') &&
-    html.includes('screenScrollPositions[activeScreenId] = Math.max(0, window.scrollY || 0);') &&
-    html.includes("window.scrollTo({ top: savedScrollTop, behavior: 'auto' });") &&
-    html.includes("if (!screens.includes(id) && id !== 'settings-screen')") &&
-    html.includes('@keyframes stable-screen-appear{from{opacity:.72}to{opacity:1}}') &&
-    !html.includes('window.scrollTo({ top: 0, behavior: \'auto\' });')],
+    html.includes('const previousScreen = $(activeScreenId);') &&
+    html.includes('screenScrollPositions[activeScreenId] = Math.max(0, previousScreen ? previousScreen.scrollTop : 0);') &&
+    html.includes('const activeScreen = $(id);') &&
+    html.includes('if (activeScreen) activeScreen.scrollTop = savedScrollTop;') &&
+    html.includes('settingsScreen.scrollTop = 0;') &&
+    !html.includes('window.scrollTo({ top: savedScrollTop')],
   ['PNG optimizer verifies decoded pixels and replaces only strictly smaller, lossless images',
     imageOptimizer.includes('candidate.tobytes() != original_pixels') &&
     imageOptimizer.includes('if after < before:') &&

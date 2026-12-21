@@ -43,7 +43,7 @@ try {
     });
     await activate('attendance-screen');
     let s=await style('#attendance-screen');
-    check(viewport.label+': attendance is a full-screen ruled page',s.width===viewport.width&&s.height===viewport.height&&s.image.includes('repeating-linear-gradient'));
+    check(viewport.label+': attendance is a full-screen ruled page',s.width===viewport.width&&s.height===viewport.height&&s.image.includes('repeating-linear-gradient')&&s.backgroundPosition.startsWith('100% 0%'));
     check(viewport.label+': attendance scroll belongs to the attendance page',await page.$eval('#attendance-screen',e=>e.scrollHeight>e.clientHeight&&getComputedStyle(e).overflowY==='auto'));
     s=await style('#attendance-screen .attendance-name-input');
     check(viewport.label+': attendance writing is unboxed and follows a 34px rule',s.height===34&&s.border==='0px'&&s.bg==='rgba(0, 0, 0, 0)');

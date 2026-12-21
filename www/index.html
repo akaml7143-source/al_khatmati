@@ -278,7 +278,8 @@
         return;
       }
       if (activeScreenId && activeScreenId !== id) {
-        screenScrollPositions[activeScreenId] = Math.max(0, window.scrollY || 0);
+        const previousScreen = $(activeScreenId);
+        screenScrollPositions[activeScreenId] = Math.max(0, previousScreen ? previousScreen.scrollTop : 0);
       }
       for (const screenId of screens) $(screenId).classList.toggle('active', screenId === id);
       const extraScreen = $('settings-screen');
@@ -288,7 +289,8 @@
       if (id === 'students-screen') applyStudentAttendanceParity();
       if (id === 'settings-screen') updateSettingsStatistics(true);
       const savedScrollTop = Math.max(0, Number(screenScrollPositions[id]) || 0);
-      window.scrollTo({ top: savedScrollTop, behavior: 'auto' });
+      const activeScreen = $(id);
+      if (activeScreen) activeScreen.scrollTop = savedScrollTop;
     }
 
     function todayLocalIso() { return localTodayIso(); }
@@ -1305,7 +1307,7 @@
       if (panel !== 'home') {
         const detail = $('settings-detail-' + panel);
         if (detail) detail.hidden = false;
-        window.scrollTo({ top:0, behavior:'auto' });
+        settingsScreen.scrollTop = 0;
       }
     }
     function openSettingsDetail(panel) {
