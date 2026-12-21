@@ -345,10 +345,27 @@
     const ATTENDANCE_BASE_ROW_COUNT = 30;
     const ATTENDANCE_ROW_INCREMENT = 30;
     function readAttendanceRowCount() {
+      let count = ATTENDANCE_BASE_ROW_COUNT;
       try {
         const stored = Number(localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY));
-        return Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000
-          ? stored : ATTENDANCE_BASE_ROW_COUNT;
+        if (Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000) {
+          count = Math.max(count, stored);
+        }
+        // Older releases stored 100 rows in every day record without persisting a row-count setting.
+        // Scan existing daily records before adopting the new 30-row starting batch.
+        for (let index = 0; index < localStorage.length; index += 1) {
+          const key = localStorage.key(index);
+          if (!key || !key.startsWith(ATTENDANCE_STORAGE_PREFIX)) continue;
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+            const names = Array.isArray(parsed) ? parsed
+              : (parsed && Array.isArray(parsed.names) ? parsed.names : null);
+            if (names) count = Math.max(count, Math.min(10000, names.length));
+          } catch (_) {
+            // Keep malformed records untouched; the selected day loader handles recovery.
+          }
+        }
+        return Math.min(10000, Math.max(ATTENDANCE_BASE_ROW_COUNT, count));
       } catch (_) {
         return ATTENDANCE_BASE_ROW_COUNT;
       }

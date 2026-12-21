@@ -109,7 +109,7 @@ jobs:
           node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
-      - name: Verify admin-v3 petrol cards, sand actions and 36/38 dimensions, unchanged home and all 604 Quran hearts in Chromium
+      - name: Verify petrol cards, sand actions, 34/36 dimensions, 30-row attendance scrolling and all 604 Quran hearts in Chromium
         run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |

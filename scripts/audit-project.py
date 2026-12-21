@@ -96,6 +96,8 @@ if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
     raise SystemExit("Attendance storage key changed.")
+if "localStorage.key(index)" not in html or "key.startsWith(ATTENDANCE_STORAGE_PREFIX)" not in html:
+    raise SystemExit("Legacy attendance row counts are not migrated safely.")
 
 def check_local_ref(raw: str, source: str) -> None:
     raw = raw.strip()
