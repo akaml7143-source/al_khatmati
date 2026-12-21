@@ -966,7 +966,7 @@ checks.push(
     designCss.includes('#attendance-screen .attendance-shell') &&
     designCss.includes('#students-screen .students-page-shell') &&
     designCss.includes('#settings-screen .settings-screen-card') &&
-    designCss.includes('scroll-margin-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;')],
+    designCss.includes('scroll-margin-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;')],
   ['Settings subpage back control has a matching footer rail and compact transparent style',
     designCss.includes('.settings-detail:not([hidden])::after') &&
     designCss.includes('.settings-detail:not([hidden]) > .settings-back') &&

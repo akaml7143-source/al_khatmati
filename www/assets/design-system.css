@@ -847,7 +847,7 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #att
   box-sizing:border-box!important;
   display:flex!important;
   flex-direction:column!important;
-  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(100dvh - 54px - env(safe-area-inset-bottom,0px))!important;
 }
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-paper {
   flex:1 0 auto!important;
@@ -859,14 +859,14 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #stu
   box-sizing:border-box!important;
   display:flex!important;
   flex-direction:column!important;
-  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(100dvh - 54px - env(safe-area-inset-bottom,0px))!important;
 }
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-screen-content {
   flex:1 1 auto!important;
 }
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-screen-card {
   box-sizing:border-box!important;
-  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(100dvh - 54px - env(safe-area-inset-bottom,0px))!important;
 }
 
 /* Shared dark footer rail; buttons themselves are transparent, compact and white-lettered. */
