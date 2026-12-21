@@ -4654,6 +4654,22 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"]:has(> main.a
   overflow:hidden!important;
 }
 
+/* Keep the application shell viewport-sized; the active screen below owns scrolling. */
+html[data-notebook-layout="school-v8"] main.app-shell:has(> #attendance-screen.active),
+html[data-notebook-layout="school-v8"] main.app-shell:has(> #students-screen.active),
+html[data-notebook-layout="school-v8"] main.app-shell:has(> #certificate-screen.active),
+html[data-notebook-layout="school-v8"] main.app-shell:has(> #settings-screen.active) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+
 /* The active page is its own independent scroll container. */
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #attendance-screen.active,
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-screen.active,
