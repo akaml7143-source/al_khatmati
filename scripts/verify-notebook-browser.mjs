@@ -33,11 +33,8 @@ try{
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
   await page.addStyleTag({content:css});
   await page.evaluate(()=>{
-   document.getElementById('attendance-rows').innerHTML=Array.from({length:120},(_,i)=>
-    '<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي"></div></div>').join('');
-   document.querySelectorAll('#attendance-rows .attendance-name-cell').forEach(cell=>{
-    const link=document.createElement('button');link.className='attendance-heart-link';link.textContent='القلوب';cell.append(link);
-   });
+   document.getElementById('attendance-rows').innerHTML=Array.from({length:12},(_,i)=>
+    '<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
     '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
@@ -118,13 +115,18 @@ try{
   check(vp.label+': attendance search remains fixed inside viewport',
    popup.position==='fixed'&&popup.left>=0&&popup.right<=vp.width+1&&popup.top>=0&&popup.bottom<=vp.height+1);
   const note=await page.evaluate(()=>{
-   const overlay=document.getElementById('attendance-note-overlay');overlay.hidden=false;
+   const overlay=document.getElementById('attendance-note-overlay');
+   document.body.appendChild(overlay);
+   overlay.hidden=false;
    const dialog=overlay.querySelector('.attendance-note-diamond');
+   const writing=overlay.querySelector('.attendance-note-input');
+   const style=getComputedStyle(writing);
    return {display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
-    background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform};
+    background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform,
+    ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
   });
-  check(vp.label+': attendance notes open as a centered white dialog',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none');
+  check(vp.label+': body-level attendance notes open as a centered ruled notebook',
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(253, 252, 248)'&&note.transform==='none'&&note.ruled&&note.lineHeight==='32px');
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
@@ -139,19 +141,30 @@ try{
 
 
   await activate('attendance-screen');
+  const defaultRows=await page.$eval('#attendance-rows .attendance-row',els=>els.length);
+  const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
+   tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
+   icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
+  }));
+  check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12);
+  check(vp.label+': the name itself is an underlined text link with no icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
+  await page.evaluate(()=>{
+   const container=document.getElementById('attendance-rows');
+   for(let i=12;i<36;i++)container.insertAdjacentHTML('beforeend','<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم إضافي" hidden><a class="attendance-name-link" href="#student-hearts">اسم إضافي</a></div></div>');
+  });
   const cardTopBefore=await page.$eval('#attendance-screen .attendance-paper',el=>el.getBoundingClientRect().top);
   const attendanceScroll=await page.evaluate(()=>{
    const rows=document.getElementById('attendance-rows');rows.scrollTop=Math.min(220,rows.scrollHeight);
    const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
    const list=rows.getBoundingClientRect(),serial=document.querySelector('#attendance-screen .attendance-serial').getBoundingClientRect();
-   const action=document.querySelector('#attendance-screen .attendance-heart-link').getBoundingClientRect();
+   const action=document.querySelector('#attendance-screen .attendance-name-link').getBoundingClientRect();
    return {cardTop:card.top,listTop:list.top,listScroll:rows.scrollHeight>rows.clientHeight,
     serialWidth:serial.width,serialHeight:serial.height,serialRadius:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).borderRadius,actionHeight:action.height};
   });
   check(vp.label+': attendance card remains fixed while only its student rows scroll',
    attendanceScroll.listScroll&&Math.abs(attendanceScroll.cardTop-cardTopBefore)<1&&attendanceScroll.listTop>attendanceScroll.cardTop);
-  check(vp.label+': attendance serial is a 36px white circle and heart action is 34px',
-   attendanceScroll.serialWidth===36&&attendanceScroll.serialHeight===36&&attendanceScroll.serialRadius==='50%'&&attendanceScroll.actionHeight===34);
+  check(vp.label+': attendance serial is a 36px white circle and direct name link is 36px',
+   attendanceScroll.serialWidth===36&&attendanceScroll.serialHeight===36&&attendanceScroll.serialRadius==='50%'&&attendanceScroll.actionHeight===36);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   await activate('students-screen');
@@ -175,7 +188,7 @@ try{
  await browser.close();
 }
 const failed=results.filter(x=>!x.ok);
-process.stdout.write('\nAdmin-v4 responsive regression: '+(results.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
+process.stdout.write('\nAdmin-v5 responsive regression: '+(results.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
 if(failed.length){
  process.stdout.write('Failures:\n'+failed.map(x=>'- '+x.label).join('\n')+'\n');
  process.exitCode=1;

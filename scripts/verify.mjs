@@ -221,10 +221,10 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=112') &&
-  html.includes('assets/design-system.css?v=112') &&
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v105';") &&
-  sw.includes('./assets/design-system.css?v=112'));
+  fontInstaller.includes('design-system.css?v=113') &&
+  html.includes('assets/design-system.css?v=113') &&
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v106';") &&
+  sw.includes('./assets/design-system.css?v=113'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
@@ -248,28 +248,37 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=112"'));
+  html.includes('href="assets/design-system.css?v=113"'));
 
 
-check('Attendance starts with 30 rows and adds 30 when the current batch is full',
-  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 30') &&
-  html.includes('const ATTENDANCE_ROW_INCREMENT = 30') &&
-  html.includes('function maybeAutoExpandAttendanceRows()') && html.includes('increaseAttendanceRows(true)'));
-check('Matched attendance names expose a bold one-tap button to open Quran hearts',
-  html.includes('function showAttendanceHeartLink(field, student)') &&
-  html.includes('className = \'attendance-heart-link\'') &&
-  html.includes('openStudent(linkedId, \'attendance-screen\')') && !html.includes('event.detail >= 2'));
+check('Attendance starts with 12 rows and adds one row when its last field is filled',
+  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12') &&
+  html.includes('const ATTENDANCE_ROW_INCREMENT = 1') &&
+  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v2'") &&
+  html.includes('function maybeAutoExpandAttendanceRows()') &&
+  html.includes("const lastName = String(attendanceNames[ATTENDANCE_ROW_COUNT - 1] || '').trim()") &&
+  html.includes('if (lastName) increaseAttendanceRows(true)'));
+check('The student name itself is a direct text link to hearts without a separate icon or button',
+  html.includes("link.className = 'attendance-name-link'") &&
+  html.includes('link.textContent = student.name') &&
+  html.includes("openStudent(linkedId, 'attendance-screen')") &&
+  !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
+check('The notes control opens a body-level ruled-paper notebook',
+  html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
+  html.includes('document.body.appendChild(overlay)') &&
+  adminCss.includes('.attendance-note-overlay:not([hidden])') &&
+  adminCss.includes('repeating-linear-gradient(to bottom'));
 check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
 check('Attendance card remains in place while only its student rows scroll',
   adminCss.includes('#attendance-screen.active{overflow:hidden}') && adminCss.includes('#attendance-screen .attendance-rows') && adminCss.includes('overflow-y:auto'));
-check('Legacy attendance data is preserved while only populated 30-row batches are restored',
+check('Legacy attendance data is preserved at its exact last populated row',
   html.includes('localStorage.key(index)') &&
   html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
   html.includes('names.reduce((last, value, position)') &&
-  html.includes('Math.ceil(lastUsed / ATTENDANCE_ROW_INCREMENT)'));
+  html.includes('Math.max(lastName, lastId)'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');

@@ -476,15 +476,15 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #attendance-screen button.bottom-nav-btn,#students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;height:36px;min-height:36px;max-height:36px;margin:0;padding:6px 12px;color:#FFF;background:var(--admin-petrol);border:1px solid var(--admin-petrol);border-radius:9px;box-shadow:none;font-size:14px;font-weight:800;white-space:nowrap}
 
 /* Notes, editing and PIN use matching centered white dialogs. */
-#attendance-screen .attendance-note-overlay:not([hidden]),#edit-name-modal.show,#pin-modal.show{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:18px;overflow-y:auto;background:rgba(23,38,39,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#attendance-screen .attendance-note-overlay[hidden],#edit-name-modal:not(.show),#pin-modal:not(.show){display:none!important}
-#attendance-screen .attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{box-sizing:border-box;width:min(100%,560px);max-height:calc(100dvh - 36px);margin:0;padding:22px;overflow-y:auto;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:15px;box-shadow:0 18px 48px rgba(23,38,39,.18);transform:none}
-#attendance-screen .attendance-note-content{display:flex;flex-direction:column;gap:10px;width:100%;height:auto;min-height:0;transform:none}
-#attendance-screen .attendance-note-heading h3{margin:0;color:var(--admin-petrol);font-size:20px}
-#attendance-screen .attendance-note-input{width:100%;min-height:180px;padding:12px;color:var(--admin-ink);background:var(--admin-field);border:1px solid var(--admin-line);border-radius:10px;font-size:16px;line-height:1.7;resize:vertical}
-#attendance-screen .attendance-note-status{margin:0;color:var(--admin-muted);font-size:13px}
-#attendance-screen .attendance-note-actions,#edit-name-modal .edit-name-actions,#pin-modal .pin-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
-#attendance-screen .attendance-note-actions button,#edit-name-modal .edit-name-actions button,#pin-modal .pin-actions button{min-width:100px}
+.attendance-note-overlay:not([hidden]),#edit-name-modal.show,#pin-modal.show{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:18px;overflow-y:auto;background:rgba(23,38,39,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.attendance-note-overlay[hidden],#edit-name-modal:not(.show),#pin-modal:not(.show){display:none!important}
+.attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{box-sizing:border-box;width:min(100%,560px);max-height:calc(100dvh - 36px);margin:0;padding:22px;overflow-y:auto;color:var(--admin-ink);background:#FDFCF8;border:1px solid #D8CDB7;border-radius:5px;box-shadow:0 18px 48px rgba(23,38,39,.18);transform:none}
+.attendance-note-content{display:flex;flex-direction:column;gap:10px;width:100%;height:auto;min-height:0;transform:none}
+.attendance-note-heading h3{margin:0;color:var(--admin-petrol);font-size:20px}
+.attendance-note-input{width:100%;min-height:260px;padding:0 30px 0 12px;color:var(--admin-ink);background-color:#FDFCF8;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(19,70,94,.17) 31px,rgba(19,70,94,.17) 32px);background-size:100% 32px;border:1px solid #D8CDB7;border-radius:4px;font-size:17px;line-height:32px;resize:vertical}
+.attendance-note-status{margin:0;color:var(--admin-muted);font-size:13px}
+.attendance-note-actions,#edit-name-modal .edit-name-actions,#pin-modal .pin-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.attendance-note-actions button,#edit-name-modal .edit-name-actions button,#pin-modal .pin-actions button{min-width:100px}
 #edit-name-modal .edit-name-card h3,#pin-modal .pin-card h3{margin:0 0 12px;color:var(--admin-petrol);font-size:21px}
 #edit-name-modal .edit-name-card>label{margin-top:10px}
 #pin-modal .pin-card p{color:var(--admin-muted)}
@@ -593,7 +593,7 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  #settings-screen .student-manage-actions button{min-width:36px;min-height:36px;padding-inline:4px}
  #certificate-screen .student-meta{grid-template-columns:minmax(0,1fr);gap:5px;padding:10px;font-size:14px}
  #certificate-screen .meta-date{text-align:right}
- #attendance-screen .attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{padding:16px}
+ .attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{padding:16px}
  #attendance-screen .attendance-bottom-nav,#students-screen .students-bottom-nav,#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{gap:8px;padding-inline:10px}
 }
 @media (max-width:370px){
@@ -676,3 +676,8 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
 #attendance-screen button.attendance-day-nav-btn{
  flex:0 0 auto;width:auto;min-width:74px;padding:0 8px;white-space:nowrap;font-size:13px;
 }
+
+/* Linked attendance names are the complete direct tap target, without a separate hearts button. */
+#attendance-screen .attendance-name-input[hidden],.attendance-note-overlay[hidden],.attendance-name-link[hidden]{display:none!important}
+#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;padding:4px 9px;color:var(--admin-petrol);background:transparent;border:0;border-bottom:1px solid var(--admin-line);border-radius:4px;text-align:right;font-size:17px;font-weight:900;line-height:1.55;text-decoration:underline;text-decoration-color:var(--admin-sand);text-decoration-thickness:2px;text-underline-offset:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#attendance-screen a.attendance-name-link:focus-visible{outline:2px solid var(--admin-sand);outline-offset:1px}

@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=112">
+  <link rel="stylesheet" href="assets/design-system.css?v=113">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -52,9 +52,9 @@
           <div class="attendance-note-diamond" role="dialog" aria-modal="true" aria-labelledby="attendance-note-title">
             <div class="attendance-note-content">
               <div class="attendance-note-heading">
-                <h3 id="attendance-note-title">ملاحظات :</h3>
+                <h3 id="attendance-note-title">دفتر ملاحظات الحضور</h3>
               </div>
-              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب ملاحظات هذا اليوم هنا..." aria-label="ملاحظات سجل الحضور"></textarea>
+              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="دوّن ملاحظات هذا اليوم على السطور..." aria-label="ملاحظات سجل الحضور"></textarea>
               <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
               <div class="attendance-note-actions">
                 <button id="attendance-note-save" type="button">حفظ</button>
@@ -72,7 +72,7 @@
           <div class="attendance-columns" aria-hidden="true">
             <span>التسلسل</span><span>اسم الطالب</span>
           </div>
-          <div id="attendance-rows" class="attendance-rows" aria-label="مئة خانة لكتابة أسماء الطلاب مع إمكانية إضافة المزيد"></div>
+          <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة باثنتي عشرة خانة، وتُضاف خانة واحدة تلقائياً عند اكتمال الأخيرة"></div>
         </article>
         <nav class="bottom-nav attendance-bottom-nav" aria-label="التنقل من سجل الحضور">
           <button id="attendance-back-home" class="bottom-nav-btn" type="button">الرئيسية</button>
@@ -341,18 +341,18 @@
     // Attendance records are deliberately independent from student-card completion data.
     const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_';
     const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_';
-    const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v1';
-    const ATTENDANCE_BASE_ROW_COUNT = 30;
-    const ATTENDANCE_ROW_INCREMENT = 30;
+    const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v2';
+    const ATTENDANCE_BASE_ROW_COUNT = 12;
+    const ATTENDANCE_ROW_INCREMENT = 1;
     function readAttendanceRowCount() {
       let count = ATTENDANCE_BASE_ROW_COUNT;
       try {
+        // This v2 key stores the exact number of rows already opened one at a time.
         const stored = Number(localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY));
         if (Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000) {
           count = Math.max(count, stored);
         }
-        // Older releases stored 100 rows in every day record without persisting a row-count setting.
-        // Derive the needed 30-row batches from the last populated field so blank legacy rows do not all appear.
+        // Migrate every populated legacy row, but ignore old blank batches of 30/100 fields.
         for (let index = 0; index < localStorage.length; index += 1) {
           const key = localStorage.key(index);
           if (!key || !key.startsWith(ATTENDANCE_STORAGE_PREFIX)) continue;
@@ -362,17 +362,12 @@
               : (parsed && Array.isArray(parsed.names) ? parsed.names : null);
             const studentIds = parsed && !Array.isArray(parsed) && Array.isArray(parsed.studentIds)
               ? parsed.studentIds : [];
-            if (names) {
-              const lastName = names.reduce((last, value, position) =>
-                typeof value === 'string' && value.trim() ? position + 1 : last, 0);
-              const lastId = studentIds.reduce((last, value, position) =>
-                typeof value === 'string' && value.trim() ? position + 1 : last, 0);
-              const lastUsed = Math.max(lastName, lastId);
-              if (lastUsed > 0) {
-                const requiredBatches = Math.ceil(lastUsed / ATTENDANCE_ROW_INCREMENT) * ATTENDANCE_ROW_INCREMENT;
-                count = Math.max(count, Math.min(10000, requiredBatches));
-              }
-            }
+            if (!names) continue;
+            const lastName = names.reduce((last, value, position) =>
+              typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+            const lastId = studentIds.reduce((last, value, position) =>
+              typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+            count = Math.max(count, Math.min(10000, Math.max(lastName, lastId)));
           } catch (_) {
             // Keep malformed records untouched; the selected day loader handles recovery.
           }
@@ -546,6 +541,7 @@
         ? trigger
         : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
+      window.requestAnimationFrame(() => input && input.focus({ preventScroll:true }));
     }
 
     function closeAttendanceNote(save = true) {
@@ -592,29 +588,33 @@
       const weekday = new Intl.DateTimeFormat('ar-IQ', { weekday: 'long' }).format(date);
       $('attendance-day-label').textContent = weekday + '  ' + formatAttendanceDate(attendanceSelectedDate);
     }
-    function hideAttendanceHeartLink(field) {
+    function hideAttendanceStudentNameLink(field) {
       const cell = field && field.closest('.attendance-name-cell');
-      const link = cell && cell.querySelector('.attendance-heart-link');
+      const link = cell && cell.querySelector('.attendance-name-link');
       if (link) link.hidden = true;
+      if (field) field.hidden = false;
     }
-    function showAttendanceHeartLink(field, student) {
+    function showAttendanceStudentNameLink(field, student) {
       const cell = field && field.closest('.attendance-name-cell');
       if (!cell) return;
-      let link = cell.querySelector('.attendance-heart-link');
+      let link = cell.querySelector('.attendance-name-link');
       if (!link) {
-        link = document.createElement('button');
-        link.type = 'button';
-        link.className = 'attendance-heart-link';
-        link.textContent = 'القلوب';
-        link.addEventListener('click', () => {
-          const linkedId = String(field.dataset.studentId || '');
+        link = document.createElement('a');
+        link.href = '#student-hearts';
+        link.className = 'attendance-name-link';
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const linkedId = String(link.dataset.studentId || '');
           if (linkedId) openStudent(linkedId, 'attendance-screen');
         });
         cell.append(link);
       }
+      link.dataset.studentId = String(student.id);
+      link.textContent = student.name;
       link.hidden = false;
       link.setAttribute('aria-label', 'فتح قلوب الطالب ' + student.name);
-      link.title = 'فتح قلوب ' + student.name + ' بنقرة واحدة';
+      link.title = 'اضغط على اسم ' + student.name + ' لفتح القلوب';
+      field.hidden = true;
     }
     function syncAttendanceStudentLink(field) {
       if (!field || !window.KhatmaAttendanceStudentLink) return;
@@ -626,17 +626,18 @@
       if (result.status === 'matched') {
         if (hasIndex && !savedStudentId && dayEditable) attendanceStudentIds[fieldIndex] = String(result.student.id);
         field.dataset.studentId = String(result.student.id);
-        field.readOnly = !dayEditable;
+        field.readOnly = true;
         field.classList.add('attendance-name-linked');
-        field.title = dayEditable ? 'اسم مرتبط ببطاقة القلوب؛ استخدم زر القلوب لفتحها مباشرة' : 'سجل سابق محفوظ للعرض فقط';
-        field.setAttribute('aria-label', 'اسم الطالب المرتبط ' + result.student.name + '؛ زر القلوب يفتح ختمته');
-        showAttendanceHeartLink(field, result.student);
+        field.title = dayEditable ? 'اسم مرتبط بقلوب الطالب؛ اضغط على الاسم لفتحها مباشرة' : 'سجل سابق محفوظ للعرض فقط';
+        field.setAttribute('aria-label', 'اسم الطالب المرتبط ' + result.student.name);
+        showAttendanceStudentNameLink(field, result.student);
         return;
       }
       delete field.dataset.studentId;
       field.readOnly = !dayEditable;
+      field.hidden = false;
       field.classList.remove('attendance-name-linked');
-      hideAttendanceHeartLink(field);
+      hideAttendanceStudentNameLink(field);
       if (result.status === 'stale-id') {
         field.title = 'معرّف الطالب الأصلي لم يعد موجوداً. لن يُربط السجل بطالب آخر لمجرد تشابه الاسم؛ حرّر الاسم في اليوم الحالي لإعادة اختياره.';
       } else {
@@ -776,29 +777,29 @@
         return false;
       }
       const previousCount = ATTENDANCE_ROW_COUNT;
-      const nextCount = Math.min(10000, previousCount + ATTENDANCE_ROW_INCREMENT);
-      if (nextCount <= previousCount) return false;
+      const nextCount = previousCount + 1;
       ATTENDANCE_ROW_COUNT = nextCount;
       attendanceNames.length = nextCount;
       attendanceStudentIds.length = nextCount;
-      for (let index = previousCount; index < nextCount; index += 1) {
-        attendanceNames[index] = '';
-        attendanceStudentIds[index] = '';
-      }
+      attendanceNames[previousCount] = '';
+      attendanceStudentIds[previousCount] = '';
       try {
         localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY, String(ATTENDANCE_ROW_COUNT));
       } catch (_) {
         ATTENDANCE_ROW_COUNT = previousCount;
         attendanceNames.length = previousCount;
         attendanceStudentIds.length = previousCount;
-        setAttendanceSaveState('تعذر حفظ الخانات الإضافية على هذا الجهاز', true);
+        setAttendanceSaveState('تعذر حفظ خانة التسلسل الجديدة على هذا الجهاز', true);
         return false;
       }
-      buildAttendanceRows();
-      renderAttendanceInputs();
+      appendAttendanceRow(previousCount, $('attendance-rows'));
+      const saved = saveAttendanceDay();
       setAttendanceSaveState(automatic
-        ? 'امتلأت ٣٠ خانة؛ أُضيفت ٣٠ خانة جديدة تلقائياً'
-        : 'أُضيفت ٣٠ خانة جديدة؛ أصبح التسلسل حتى ' + arabicDigits(ATTENDANCE_ROW_COUNT));
+        ? 'اكتملت الخانة ' + arabicDigits(previousCount) + '؛ أُضيفت الخانة ' + arabicDigits(nextCount) + ' تلقائياً'
+        : 'أُضيفت الخانة ' + arabicDigits(nextCount));
+      if (!saved && isAttendanceDayEditable()) {
+        setAttendanceSaveState('أُضيفت الخانة ' + arabicDigits(nextCount) + '، لكن تعذّر حفظ السجل', true);
+      }
       if (automatic) {
         window.requestAnimationFrame(() => {
           const nextField = $('attendance-rows').querySelector('.attendance-name-input[data-attendance-index="' + previousCount + '"]');
@@ -812,23 +813,13 @@
     }
     function maybeAutoExpandAttendanceRows() {
       if (!isAttendanceDayEditable() || attendanceDayLoadFailed || ATTENDANCE_ROW_COUNT >= 10000) return;
-      const batchStart = Math.max(0, ATTENDANCE_ROW_COUNT - ATTENDANCE_ROW_INCREMENT);
-      const lastBatch = attendanceNames.slice(batchStart, ATTENDANCE_ROW_COUNT);
-      if (lastBatch.length === ATTENDANCE_ROW_INCREMENT &&
-          lastBatch.every(value => String(value || '').trim().length > 0)) increaseAttendanceRows(true);
+      const lastName = String(attendanceNames[ATTENDANCE_ROW_COUNT - 1] || '').trim();
+      if (lastName) increaseAttendanceRows(true);
     }
     function buildAttendanceRows() {
       const container = $('attendance-rows');
       container.replaceChildren();
       for (let index = 0; index < ATTENDANCE_ROW_COUNT; index += 1) appendAttendanceRow(index, container);
-      const addRowsButton = document.createElement('button');
-      addRowsButton.id = 'attendance-add-rows';
-      addRowsButton.className = 'attendance-add-rows';
-      addRowsButton.type = 'button';
-      addRowsButton.textContent = 'إضافة ٣٠ تسلسلاً';
-      addRowsButton.setAttribute('aria-label', 'إضافة ثلاثين تسلسلاً جديداً');
-      addRowsButton.addEventListener('click', () => increaseAttendanceRows(false));
-      container.append(addRowsButton);
     }
     function selectAttendanceDate(date) {
       if (!isValidAttendanceDate(date)) {
@@ -922,8 +913,10 @@
         const fields = $('attendance-rows').querySelectorAll('.attendance-name-input');
         const field = fields[latestMatch.index];
         if (field) {
-          field.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (!field.readOnly) field.focus({ preventScroll: true });
+          const link = field.closest('.attendance-name-cell')?.querySelector('.attendance-name-link');
+          const target = link && !link.hidden ? link : field;
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (!link && !field.readOnly) field.focus({ preventScroll: true });
         }
       });
       const results = $('attendance-search-results');
@@ -1102,7 +1095,7 @@
       const studentsScreen = $('students-screen');
       if (!studentsScreen) return false;
       // The shared stylesheet owns layout; never copy attendance geometry or inline styles.
-      studentsScreen.dataset.attendanceParity = 'css-only-v105';
+      studentsScreen.dataset.attendanceParity = 'css-only-v106';
       return true;
     }
     function renderStudents() {
