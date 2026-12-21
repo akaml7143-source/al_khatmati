@@ -829,3 +829,148 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #cer
 html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #certificate-screen#certificate-screen button.delete {
   color:#202326!important;background:var(--brand-copper)!important;background-color:var(--brand-copper)!important;border-color:var(--brand-copper)!important;
 }
+
+
+/* FINAL COMPACT BOTTOM NAVIGATION v1.
+   Applies only to attendance, student directory and settings. The home artwork
+   and Quran heart grid are deliberately outside these selectors. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen.attendance-screen,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen#students-screen,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen {
+  box-sizing:border-box!important;
+  min-height:100dvh!important;
+  padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;
+}
+
+/* Let each screen's working area reach the compact fixed footer. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-shell {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-paper {
+  flex:1 0 auto!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
+  scroll-margin-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-page-shell {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen .students-screen-content {
+  flex:1 1 auto!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen .settings-screen-card {
+  box-sizing:border-box!important;
+  min-height:calc(100dvh - 52px - env(safe-area-inset-bottom,0px))!important;
+}
+
+/* Shared dark footer rail; buttons themselves are transparent, compact and white-lettered. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-bottom-nav,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-bottom-nav {
+  position:fixed!important;
+  left:0!important;right:0!important;bottom:0!important;
+  z-index:850!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  height:calc(44px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(44px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(44px + env(safe-area-inset-bottom,0px))!important;
+  margin:0!important;
+  padding:5px 12px calc(5px + env(safe-area-inset-bottom,0px))!important;
+  background:#202326!important;
+  background-color:#202326!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:1px solid var(--brand-copper)!important;
+  border-radius:0!important;
+  box-shadow:0 -2px 10px rgba(32,35,38,.14)!important;
+  backdrop-filter:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button.bottom-nav-btn,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-bottom-nav button.bottom-nav-btn {
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:300px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:3px 8px!important;
+  color:#FAF7F1!important;
+  -webkit-text-fill-color:#FAF7F1!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  white-space:normal!important;
+  text-shadow:none!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid var(--brand-card)!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-bottom-nav button.bottom-nav-btn *,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button.bottom-nav-btn *,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-bottom-nav button.bottom-nav-btn * {
+  color:#FAF7F1!important;
+  -webkit-text-fill-color:#FAF7F1!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen#attendance-screen .attendance-bottom-nav button.bottom-nav-btn svg,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button.bottom-nav-btn svg,
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-bottom-nav button.bottom-nav-btn svg {
+  stroke:#FAF7F1!important;
+  fill:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen#settings-screen .settings-bottom-nav button.bottom-nav-btn {
+  flex:0 1 190px!important;
+  width:min(190px,calc(100vw - 32px))!important;
+}
+
+/* Settings subpages use a matching rail behind the compact transparent back button. */
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) {
+  padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden])::after {
+  content:""!important;
+  position:fixed!important;
+  left:0!important;right:0!important;bottom:0!important;
+  z-index:1!important;
+  height:calc(44px + env(safe-area-inset-bottom,0px))!important;
+  background:#202326!important;
+  border-top:1px solid var(--brand-copper)!important;
+  pointer-events:none!important;
+}
+html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #settings-screen.settings-subpage-open .settings-detail:not([hidden]) > .settings-back {
+  z-index:2!important;
+  left:50%!important;right:auto!important;
+  bottom:calc(5px + env(safe-area-inset-bottom,0px))!important;
+  transform:translateX(-50%)!important;
+  box-sizing:border-box!important;
+  width:min(190px,calc(100vw - 32px))!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0!important;padding:3px 8px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  color:#FAF7F1!important;-webkit-text-fill-color:#FAF7F1!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.15!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:1px solid var(--brand-card)!important;border-radius:7px!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
