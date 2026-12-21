@@ -2032,8 +2032,8 @@ html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #attendance-
 html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn,
 html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav button.bottom-nav-btn,
 html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #certificate-screen .bottom-nav button.bottom-nav-btn,
-html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#back-welcome,
-html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #students-screen#students-screen .students-bottom-nav button#students-settings-button {
+html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #students-screen .students-bottom-nav button#back-welcome,
+html[data-notebook-layout="school-v7"] body[data-app-theme="white"] #students-screen .students-bottom-nav button#students-settings-button {
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
