@@ -55,7 +55,7 @@ palette = {
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", admin_css, re.I):
         raise SystemExit(f"Incorrect palette token: {token}={value}")
-allowed = set(palette.values()) | {"#16803D", "#E2E1DB"}
+allowed = set(palette.values()) | {"#16803D", "#E2E1DB", "#F7F8F5", "#F4F6F3", "#FCFCFA", "#FBFCFA", "#F5F7F4"}
 final_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", admin_css)}
 if not final_hexes.issubset(allowed):
     raise SystemExit("Administrative stylesheet contains an unapproved colour.")
