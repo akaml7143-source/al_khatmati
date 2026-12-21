@@ -270,7 +270,7 @@ check('The notes control opens a body-level ruled-paper notebook',
   html.includes('document.body.appendChild(overlay)') &&
   css.includes('.attendance-note-overlay:not([hidden])') &&
   css.includes('repeating-linear-gradient(to bottom') &&
-  css.includes('#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}');
+  css.includes("#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}");
 check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
