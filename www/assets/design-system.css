@@ -1521,3 +1521,1371 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #cer
   html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-columns,
   html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #attendance-screen .attendance-row {grid-template-columns:56px minmax(0,1fr)!important;gap:6px!important;}
 }
+
+
+/* FINAL SCHOOL NOTEBOOK FULL PAGE v6
+   All working pages become real full-screen ruled sheets.
+   Only the welcome screen and the individual Quran heart controls are excluded. */
+:root {
+  --school-notebook-line: rgba(91, 145, 190, .36);
+  --school-notebook-margin: rgba(190, 75, 75, .72);
+  --school-notebook-ink: #202326;
+  --school-notebook-row-height: 34px;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] {
+  overflow-x:hidden!important;
+}
+
+/* Remove the app-shell inset only while one of the working pages is open. */
+html[data-notebook-layout="school-v6"] main.app-shell:has(> #attendance-screen.active),
+html[data-notebook-layout="school-v6"] main.app-shell:has(> #students-screen.active),
+html[data-notebook-layout="school-v6"] main.app-shell:has(> #certificate-screen.active),
+html[data-notebook-layout="school-v6"] main.app-shell:has(> #settings-screen.active) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+/* Full-viewport notebook paper with the blue rules and the red left margin. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen.active,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen.active,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen.active,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen.active {
+  position:relative!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:100dvh!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 0 calc(76px + env(safe-area-inset-bottom,0px))!important;
+  overflow:visible!important;
+  color:var(--school-notebook-ink)!important;
+  background-color:white!important;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 53px, var(--school-notebook-margin) 53px, var(--school-notebook-margin) 55px, transparent 55px),
+    repeating-linear-gradient(to bottom, white 0, white 33px, var(--school-notebook-line) 33px, var(--school-notebook-line) 34px)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-position:left top,left top!important;
+  background-attachment:local!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:auto!important;
+}
+
+/* Every page wrapper is transparent and borderless; the ruled page itself remains visible. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-shell,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-shell,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .certificate-scroll,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-screen-card {
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:100dvh!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(82px + env(safe-area-inset-bottom,0px)) 72px!important;
+  overflow:visible!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+
+/* Main attendance paper: no card/frame. Rows are exactly one notebook line high. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper::before,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper::after {
+  display:none!important;
+  content:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper-heading,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-header,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-page-heading {
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 12px!important;
+  padding:8px 0 12px!important;
+  text-align:center!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-top:3px double rgba(91,145,190,.55)!important;
+  border-bottom:3px double rgba(91,145,190,.55)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper-heading::before,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-header::before,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-page-heading::before {
+  display:block!important;
+  content:"❖   ❧   ❖"!important;
+  margin:0 0 2px!important;
+  color:rgba(75,126,170,.82)!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  line-height:26px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-paper-heading h2,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-header h2,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-page-heading h2 {
+  margin:0!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:clamp(21px,4.8vw,28px)!important;
+  font-weight:800!important;
+  line-height:34px!important;
+  text-align:center!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-day-label,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-save-state,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-institute-name,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-intro {
+  margin:0!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:34px!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* The sequence column sits beside the red margin. Names are written directly on the lines. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-columns,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-row {
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  direction:ltr!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-columns {
+  min-height:34px!important;
+  height:34px!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:34px!important;
+  text-align:center!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-row {
+  min-height:34px!important;
+  height:auto!important;
+  line-height:34px!important;
+  border-bottom:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-serial {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:rgba(32,35,38,.78)!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  text-align:center!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-name-cell {
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-name-input {
+  display:block!important;
+  box-sizing:border-box!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:16px!important;
+  font-weight:500!important;
+  line-height:34px!important;
+  direction:rtl!important;
+  text-align:right!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-name-input::placeholder,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen input::placeholder,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen input::placeholder,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen textarea::placeholder {
+  color:rgba(32,35,38,.38)!important;
+  -webkit-text-fill-color:rgba(32,35,38,.38)!important;
+  opacity:1!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-name-input:focus {
+  outline:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-rows {
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 0 12px!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-add-rows {
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:8px auto!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-decoration:underline!important;
+}
+
+/* Student directory: no framed panel, no rectangular rows, no shaded count badge. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-screen-content {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-header-actions {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:42px!important;
+  height:42px!important;
+  margin:0 0 8px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-add-slot {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  margin:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-add-btn,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen #student-search-toggle,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen #manage-student-search-toggle {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen #student-search-toggle svg,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen #manage-student-search-toggle svg,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-toggle svg {
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  stroke:currentColor!important;
+  fill:none!important;
+  stroke-width:2!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-header {
+  margin:0 0 10px!important;
+  padding:8px 0 12px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-header h2 {
+  font-size:clamp(23px,5vw,30px)!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-institute-name,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-intro {
+  display:block!important;
+  font-size:14px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-search-panel,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-student-search-panel {
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-search-panel[hidden],
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-student-search-panel[hidden],
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-card[hidden],
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-detail[hidden] {
+  display:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-list-table-heading {
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) 44px!important;
+  direction:ltr!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:34px!important;
+  height:34px!important;
+  margin:4px 0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-list-number-heading,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-list-student-heading,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-list-read-heading {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-list {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 0 12px!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-entry {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 44px!important;
+  direction:ltr!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-open.student-open-table {
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  direction:ltr!important;
+  align-items:center!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:right!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-open.student-open-table .serial {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:48px!important;
+  min-width:48px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:rgba(32,35,38,.78)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  text-align:center!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-open.student-open-table .student-name {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  font-size:16px!important;
+  font-weight:600!important;
+  line-height:34px!important;
+  overflow-wrap:anywhere!important;
+  text-align:right!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-row-check {
+  position:relative!important;
+  display:inline-grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  width:44px!important;
+  min-width:44px!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-row-check::before {
+  content:attr(data-heart-count)!important;
+  display:block!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-row-check:checked::after {
+  content:"✓"!important;
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:11px!important;
+  line-height:14px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-entry,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-row {
+  border-bottom:0!important;
+}
+
+/* Add-student form writes on ruled lines; the date chooser remains inline in the same page. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-card {
+  display:block!important;
+  width:100%!important;
+  margin:8px 0 16px!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--school-notebook-line) 33px,var(--school-notebook-line) 34px)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-field,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-field {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-field label,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-field label {
+  display:block!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  background:transparent!important;
+  border:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen input:not([type="checkbox"]),
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen textarea,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen select,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen input:not([type="checkbox"]),
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen textarea,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen select {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:34px!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:16px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-extra-fields,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-row {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:8px 0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-extra-fields .form-field {
+  flex:1 1 140px!important;
+  min-width:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-row button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .form-date-trigger,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .date-picker button {
+  min-height:34px!important;
+  height:34px!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-decoration:underline!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .date-picker {
+  position:static!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:4px 0!important;
+  padding:4px 0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+
+/* Settings: every section, statistic and menu item is plain notebook writing. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-screen-card {
+  min-height:100dvh!important;
+  padding-top:calc(8px + env(safe-area-inset-top,0px))!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-card,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-item,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-section,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu-card,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-detail,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-notice,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-record,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-empty,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-status {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-title,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-label,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-value,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu-card strong,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu-card small,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-detail-title,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-section h4,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-section p {
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-title,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-detail-title {
+  font-size:17px!important;
+  font-weight:800!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-statistics-value {
+  display:inline!important;
+  font-size:18px!important;
+  font-weight:800!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu {
+  display:block!important;
+  margin:8px 0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu-card {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border-bottom:1px solid var(--school-notebook-line)!important;
+  text-align:right!important;
+  text-decoration:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-menu-card .arrow {
+  color:var(--school-notebook-ink)!important;
+  font-size:21px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-detail {
+  margin:0!important;
+  padding:0!important;
+  scroll-margin-top:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-students-toolbar {
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-students-toolbar .settings-detail-title {
+  flex:1 1 auto!important;
+  margin:0!important;
+  font-size:17px!important;
+  font-weight:800!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-headings,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-row {
+  display:grid!important;
+  grid-template-columns:minmax(54px,.62fr) minmax(0,1.75fr) 40px 40px!important;
+  direction:rtl!important;
+  align-items:start!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-headings {
+  min-height:34px!important;
+  line-height:34px!important;
+  font-size:13px!important;
+  font-weight:800!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-name {
+  grid-column:1!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 3px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:34px!important;
+  overflow-wrap:anywhere!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-info {
+  grid-column:2!important;
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 4px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  font-size:13px!important;
+  line-height:34px!important;
+  overflow-wrap:anywhere!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-info > div {
+  display:block!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:13px!important;
+  line-height:34px!important;
+  overflow-wrap:anywhere!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-actions {display:contents!important;}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-actions button {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  grid-row:1!important;
+  width:40px!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  text-decoration:underline!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-actions button:first-child {grid-column:3!important;}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-actions button:last-child {grid-column:4!important;}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen #manage-students-content,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen #manage-students-list,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-students-content {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* All inner-page actions are transparent text controls, including the top and bottom bars. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen button {
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-topline,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-header-actions,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-panel,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .student-search-panel,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-student-search-panel {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-topline {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:40px!important;
+  height:auto!important;
+  margin:0 0 6px!important;
+  padding:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-toggle,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-day-nav-btn {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:32px!important;
+  min-height:34px!important;
+  height:34px!important;
+  margin:0!important;
+  padding:0 6px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-panel {
+  position:static!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-line {
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  border-bottom:1px solid var(--school-notebook-line)!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-input,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-submit,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-results,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-hint {
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 5px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-results button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-search-empty {
+  display:block!important;
+  width:100%!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:right!important;
+  border-bottom:1px solid var(--school-notebook-line)!important;
+}
+
+/* Certificate becomes a scrolling notebook page; the 604 heart cells are intentionally untouched. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .certificate-scroll {
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(86px + env(safe-area-inset-bottom,0px)) 72px!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen #certificate {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .student-meta {
+  display:block!important;
+  width:100%!important;
+  min-height:34px!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:15px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .meta-name,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .meta-date {
+  display:inline-block!important;
+  margin:0 0 0 18px!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  line-height:34px!important;
+}
+
+/* Convert pop-up editing, PIN verification and attendance notes into full-screen notebook pages. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal.show,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal.show,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-overlay:not([hidden]) {
+  position:fixed!important;
+  inset:0!important;
+  z-index:2400!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:100dvh!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(76px + env(safe-area-inset-bottom,0px)) 72px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  color:var(--school-notebook-ink)!important;
+  background-color:white!important;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 53px, var(--school-notebook-margin) 53px, var(--school-notebook-margin) 55px, transparent 55px),
+    repeating-linear-gradient(to bottom, white 0, white 33px, var(--school-notebook-line) 33px, var(--school-notebook-line) 34px)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-position:left top,left top!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal:not(.show),
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal:not(.show),
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-overlay[hidden] {
+  display:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal .edit-name-card,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal .pin-card,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-diamond,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-content {
+  position:static!important;
+  display:block!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal h3,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal h3,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-title {
+  display:block!important;
+  margin:0 0 12px!important;
+  padding:8px 0 12px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-top:3px double rgba(91,145,190,.55)!important;
+  border-bottom:3px double rgba(91,145,190,.55)!important;
+  font-size:21px!important;
+  font-weight:800!important;
+  line-height:34px!important;
+  text-align:center!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal label,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal label,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-content p {
+  display:block!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  font-size:14px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal input,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal input,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-input {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:16px!important;
+  line-height:34px!important;
+  text-align:right!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-input {
+  min-height:180px!important;
+  resize:vertical!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal .student-extra-fields,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal .form-field {
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal .edit-name-actions,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal .pin-actions,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-actions {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+  margin:12px 0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #edit-name-modal .edit-name-actions button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #pin-modal .pin-actions button,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-actions button {
+  min-width:70px!important;
+  min-height:34px!important;
+  height:34px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-decoration:underline!important;
+  font-size:14px!important;
+  line-height:34px!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-note-heading {
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+
+/* Remove boxes from every remaining settings control and backup action. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-action,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-action,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-back,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .secondary-btn,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .primary-btn {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:34px!important;
+  height:auto!important;
+  margin:0 8px 0 0!important;
+  padding:0 6px!important;
+  color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  text-decoration:underline!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-back {
+  position:static!important;
+  inset:auto!important;
+  width:auto!important;
+  margin:0 0 8px!important;
+  transform:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-list {
+  display:block!important;
+  width:100%!important;
+  max-height:none!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-record,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .backup-empty {
+  min-height:34px!important;
+  line-height:34px!important;
+  border-bottom:1px solid var(--school-notebook-line)!important;
+}
+
+/* Transparent top and bottom rails; no filled capsules or rectangles. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-bottom-nav,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .bottom-nav,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav {
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  z-index:900!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:18px!important;
+  width:100%!important;
+  min-height:44px!important;
+  height:calc(44px + env(safe-area-inset-bottom,0px))!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:2px 12px calc(2px + env(safe-area-inset-bottom,0px))!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-bottom-nav button.bottom-nav-btn,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-bottom-nav button.bottom-nav-btn,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .bottom-nav button.bottom-nav-btn,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-bottom-nav button.bottom-nav-btn {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-width:72px!important;
+  max-width:48%!important;
+  min-height:34px!important;
+  height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:var(--school-notebook-ink)!important;
+  -webkit-text-fill-color:var(--school-notebook-ink)!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:34px!important;
+  white-space:nowrap!important;
+  text-decoration:underline!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen {
+  scroll-padding-top:8px!important;
+  scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+}
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-rows,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-list,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .manage-students-content,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .certificate-scroll {
+  scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+}
+
+/* Mobile keeps the same notebook proportions; only the gutter and type scale adjust. */
+@media(max-width:520px) {
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen .attendance-shell,
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen .students-page-shell,
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .settings-screen-card,
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen .certificate-scroll {
+    padding-left:68px!important;
+    padding-right:10px!important;
+  }
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-headings,
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-row {
+    grid-template-columns:minmax(44px,.58fr) minmax(0,1.65fr) 34px 34px!important;
+    gap:2px!important;
+  }
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-actions button {
+    width:34px!important;
+    font-size:11px!important;
+  }
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-info,
+  html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen .student-manage-info > div {
+    font-size:12px!important;
+    line-height:34px!important;
+  }
+}
+
+/* Focus is visible without recreating a field box. The Quran heart cells are not selected. */
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen button:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen button:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen button:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #certificate-screen button:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #attendance-screen input:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #students-screen input:focus-visible,
+html[data-notebook-layout="school-v6"] body[data-app-theme="white"] #settings-screen input:focus-visible {
+  outline:1px dashed rgba(91,145,190,.78)!important;
+  outline-offset:1px!important;
+}

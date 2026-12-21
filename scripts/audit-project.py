@@ -51,7 +51,7 @@ present_legacy = sorted(color for color in forbidden_legacy_colors if color in c
 if present_legacy:
     raise SystemExit("Legacy palette colors were reintroduced: " + ", ".join(present_legacy))
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=105">' not in html:
+if '<link rel="stylesheet" href="assets/design-system.css?v=106">' not in html:
     raise SystemExit("Approved charcoal/copper stylesheet version is not linked.")
 if 'document.documentElement.dataset.designSystem = \'charcoal-copper-v98\'' not in html:
     raise SystemExit("The charcoal-copper v98 forced palette marker is not activated.")
@@ -93,6 +93,34 @@ obsolete_themes = ("turquoise", "green", "gold", "midnight", "black", "sky",
 for name in obsolete_themes:
     if f'body[data-app-theme="{name}"]' in html:
         raise SystemExit(f"Obsolete palette selector remains in app source: {name}")
+
+
+notebook_marker = "FINAL SCHOOL NOTEBOOK FULL PAGE v6"
+if notebook_marker not in css:
+    raise SystemExit("Missing full-screen school notebook layout.")
+if 'document.documentElement.dataset.notebookLayout = \'school-v6\'' not in html:
+    raise SystemExit("School notebook design lock is not activated before app initialization.")
+notebook_css = css[css.index(notebook_marker):]
+for required in (
+    "repeating-linear-gradient(to bottom, white 0, white 33px",
+    "var(--school-notebook-line)",
+    "var(--school-notebook-margin)",
+    "main.app-shell:has(> #attendance-screen.active)",
+    "#attendance-screen.active",
+    "#students-screen.active",
+    "#certificate-screen.active",
+    "#settings-screen.active",
+    "background:transparent!important",
+    "overflow:visible!important",
+    "#edit-name-modal.show",
+    "#pin-modal.show",
+):
+    if required not in notebook_css:
+        raise SystemExit(f"Notebook page layout is incomplete: {required}")
+if ".page-cell" in notebook_css or "#pages-grid" in notebook_css or "#welcome-screen" in notebook_css:
+    raise SystemExit("Notebook styling must not touch the home screen or Quran heart grid.")
+if "height:34px!important" not in notebook_css or "line-height:34px!important" not in notebook_css:
+    raise SystemExit("Notebook writing line height is not locked to the ruling.")
 
 # Parse every repository Python script to catch syntax/encoding damage.
 for path in sorted((ROOT / "scripts").glob("*.py")):
