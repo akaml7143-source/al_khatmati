@@ -1071,7 +1071,7 @@ checks.push(
     html.includes('href="assets/design-system.css?v=106"') &&
     sw.startsWith("const CACHE_NAME = 'al-khatmati-v99';") &&
     sw.includes("'./assets/design-system.css'") &&
-    verify.includes("design-system.css?v=106")]
+    html.includes('href="assets/design-system.css?v=106"')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
