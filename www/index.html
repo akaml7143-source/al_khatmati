@@ -72,7 +72,10 @@
           <div class="attendance-columns" aria-hidden="true">
             <span>التسلسل</span><span>أسماء الحاضرين</span>
           </div>
-          <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة باثنتي عشرة خانة، وتُضاف خانة واحدة تلقائياً عند اكتمال الأخيرة"></div>
+          <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة باثنتي عشرة خانة، ويظهر زر إضافة خانة بعد اكتمال الأخيرة"></div>
+          <div id="attendance-add-rows" class="attendance-add-rows" hidden>
+            <button id="attendance-add-row" class="attendance-add-row" type="button" aria-label="إضافة خانة حضور جديدة" title="إضافة خانة واحدة">+</button>
+          </div>
         </article>
         <nav class="bottom-nav attendance-bottom-nav" aria-label="التنقل من سجل الحضور">
           <button id="attendance-back-home" class="bottom-nav-btn" type="button">الرئيسية</button>
@@ -84,7 +87,7 @@
     <section id="students-screen" class="screen" aria-labelledby="students-title">
 <div class="students-page-shell">
 <div class="students-header-actions" aria-label="أدوات صفحة الطلاب">
-<div class="students-add-slot"><button id="show-add-student" class="primary-btn students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
+<div class="students-add-slot"><button id="show-add-student" class="students-add-btn" type="button" aria-label="إضافة طالب" title="إضافة طالب"><span aria-hidden="true">+</span></button></div>
 <button id="student-search-toggle" class="student-search-toggle attendance-search-toggle" type="button" aria-label="بحث عن طالب" aria-expanded="false" aria-controls="student-search-panel" title="بحث عن طالب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
 </div>
 <main class="panel-card students-screen-content">
@@ -96,14 +99,22 @@
 <p class="subtle students-count-line" hidden>عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
 </header>
 <div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
-<form id="add-student-form" class="form-card" hidden>
-<div class="form-field"><label for="student-name">الاسم الثلاثي</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="أدخل الاسم الثلاثي..." aria-describedby="feedback" aria-invalid="false" required></div>
-<div class="form-field"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="أدخل رقم الهاتف"></div>
-<div class="form-field"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="أدخل عنوان السكن"></div>
-<div class="student-extra-fields"><div class="form-field compact-extra-field"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div><div class="form-field compact-extra-field"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div></div>
-<div class="form-field"><label for="student-date-trigger">تاريخ التسجيل</label><button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button><input id="student-date" type="hidden" value="2026-12-15" required><div id="student-date-picker" class="date-picker" hidden><div class="date-picker-toolbar"><button id="date-prev-month" type="button" aria-label="الشهر السابق">‹</button><strong id="date-month-label"></strong><button id="date-next-month" type="button" aria-label="الشهر التالي">›</button></div><div class="date-picker-weekdays" aria-hidden="true"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div><div id="date-picker-days" class="date-picker-days"></div><button id="date-picker-close" class="date-picker-close" type="button">تم</button></div></div>
-<div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="student-add-overlay" class="student-add-overlay" hidden>
+<form id="add-student-form" class="form-card student-registration-form" hidden>
+  <header class="student-registration-heading"><h3>إضافة طالب جديد</h3></header>
+  <div class="student-field-line"><label for="student-name">الاسم</label><input id="student-name" type="text" maxlength="120" autocomplete="off" placeholder="اكتب الاسم الثلاثي..." aria-describedby="feedback" aria-invalid="false" required></div>
+  <div class="student-form-split">
+    <div class="student-field-line student-age-line"><label for="student-age">العمر</label><input id="student-age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="العمر"></div>
+    <div class="student-field-line student-education-line"><label for="student-education">التحصيل الدراسي</label><input id="student-education" type="text" maxlength="100" autocomplete="off" placeholder="التحصيل الدراسي"></div>
+  </div>
+  <div class="student-field-line"><label for="student-address">عنوان السكن</label><input id="student-address" type="text" maxlength="240" autocomplete="street-address" placeholder="عنوان السكن"></div>
+  <div class="student-field-line"><label for="student-phone">رقم الهاتف</label><input id="student-phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="رقم الهاتف"></div>
+  <div class="student-field-line student-date-line"><label for="student-date-trigger">تاريخ التسجيل</label><div class="student-date-control"><button id="student-date-trigger" class="form-date-trigger" type="button" aria-expanded="false" aria-controls="student-date-picker">٢٠٢٦/١٢/١٥</button><input id="student-date" type="hidden" value="2026-12-15" required></div></div>
+  <div id="student-date-picker" class="date-picker" hidden><div class="date-picker-toolbar"><button id="date-prev-month" type="button" aria-label="الشهر السابق">‹</button><strong id="date-month-label"></strong><button id="date-next-month" type="button" aria-label="الشهر التالي">›</button></div><div class="date-picker-weekdays" aria-hidden="true"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div><div id="date-picker-days" class="date-picker-days"></div><button id="date-picker-close" class="date-picker-close" type="button">تم</button></div>
+  <div class="form-row"><button class="primary-btn" type="submit">حفظ التسجيل</button><button id="cancel-add-student" class="secondary-btn" type="button">إلغاء</button></div>
+  <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 </form>
+</div>
 <div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>التسلسل</span></div><div class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg><span>الاسم الثلاثي</span></div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
 <div id="students-list" class="students-list" aria-live="polite"></div>
 </main></div>
@@ -591,7 +602,7 @@
     function hideAttendanceStudentNameLink(field) {
       const cell = field && field.closest('.attendance-name-cell');
       const link = cell && cell.querySelector('.attendance-name-link');
-      const mark = cell && cell.querySelector('.attendance-match-mark');
+      const mark = cell && cell.querySelector('.attendance-edit-name');
       if (link) link.hidden = true;
       if (mark) mark.hidden = true;
       if (field) field.hidden = false;
@@ -616,15 +627,28 @@
       link.hidden = false;
       link.setAttribute('aria-label', 'فتح قلوب الطالب ' + student.name);
       link.title = 'اضغط على اسم ' + student.name + ' لفتح القلوب';
-      let mark = cell.querySelector('.attendance-match-mark');
+      let mark = cell.querySelector('.attendance-edit-name');
       if (!mark) {
-        mark = document.createElement('span');
-        mark.className = 'attendance-match-mark';
-        mark.setAttribute('aria-hidden', 'true');
+        mark = document.createElement('button');
+        mark.type = 'button';
+        mark.className = 'attendance-edit-name';
+        mark.addEventListener('click', () => {
+          const index = Number(field.dataset.attendanceIndex);
+          if (!isAttendanceDayEditable() || attendanceDayLoadFailed || !Number.isInteger(index)) return;
+          field.dataset.attendanceEditing = 'true';
+          field.readOnly = false;
+          field.hidden = false;
+          link.hidden = true;
+          mark.hidden = true;
+          field.focus({ preventScroll:true });
+          field.select();
+        });
         cell.append(mark);
       }
-      mark.textContent = '✓';
-      mark.hidden = false;
+      mark.textContent = '✎';
+      mark.hidden = !isAttendanceDayEditable() || attendanceDayLoadFailed;
+      mark.setAttribute('aria-label', 'تعديل اسم الطالب');
+      mark.title = 'تعديل الاسم';
       field.hidden = true;
     }
     function syncAttendanceStudentLink(field) {
@@ -634,6 +658,12 @@
       const savedStudentId = hasIndex ? String(attendanceStudentIds[fieldIndex] || '') : '';
       const result = window.KhatmaAttendanceStudentLink.resolveStudentLink(students, savedStudentId, field.value);
       const dayEditable = isAttendanceDayEditable() && !attendanceDayLoadFailed;
+      if (field.dataset.attendanceEditing === 'true') {
+        field.hidden = false;
+        field.readOnly = false;
+        hideAttendanceStudentNameLink(field);
+        return;
+      }
       if (result.status === 'matched') {
         if (hasIndex && !savedStudentId && dayEditable) attendanceStudentIds[fieldIndex] = String(result.student.id);
         field.dataset.studentId = String(result.student.id);
@@ -722,7 +752,7 @@
       renderAttendanceInputs();
       updateAttendanceNavigation();
       if (!$('attendance-note-overlay').hidden) loadAttendanceNote();
-      if (isAttendanceDayEditable() && !attendanceDayLoadFailed) maybeAutoExpandAttendanceRows();
+      if (isAttendanceDayEditable() && !attendanceDayLoadFailed) updateAttendanceAddRowVisibility();
     }
 
     function saveAttendanceDay() {
@@ -826,13 +856,21 @@
         delete name.dataset.studentId;
         syncAttendanceStudentLink(name);
         saveAttendanceDay();
-        maybeAutoExpandAttendanceRows();
+        updateAttendanceAddRowVisibility();
+      });
+      name.addEventListener('blur', () => {
+        if (name.dataset.attendanceEditing === 'true') {
+          delete name.dataset.attendanceEditing;
+          syncAttendanceStudentLink(name);
+          saveAttendanceDay();
+          updateAttendanceAddRowVisibility();
+        }
       });
       nameCell.append(name);
       row.append(serial, nameCell);
       container.append(row);
     }
-    function increaseAttendanceRows(automatic = false) {
+    function increaseAttendanceRows() {
       if (ATTENDANCE_ROW_COUNT >= 10000) {
         setAttendanceSaveState('تم بلوغ الحد الأعلى الآمن لعدد الخانات', true);
         return false;
@@ -855,27 +893,29 @@
       }
       appendAttendanceRow(previousCount, $('attendance-rows'));
       const saved = saveAttendanceDay();
-      setAttendanceSaveState(automatic
-        ? 'اكتملت الخانة ' + arabicDigits(previousCount) + '؛ أُضيفت الخانة ' + arabicDigits(nextCount) + ' تلقائياً'
-        : 'أُضيفت الخانة ' + arabicDigits(nextCount));
+      updateAttendanceAddRowVisibility();
+      setAttendanceSaveState('أُضيفت الخانة ' + arabicDigits(nextCount));
       if (!saved && isAttendanceDayEditable()) {
         setAttendanceSaveState('أُضيفت الخانة ' + arabicDigits(nextCount) + '، لكن تعذّر حفظ السجل', true);
       }
-      if (automatic) {
-        window.requestAnimationFrame(() => {
-          const nextField = $('attendance-rows').querySelector('.attendance-name-input[data-attendance-index="' + previousCount + '"]');
-          if (nextField) {
-            nextField.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            nextField.focus({ preventScroll: true });
-          }
-        });
-      }
+      window.requestAnimationFrame(() => {
+        const nextField = $('attendance-rows').querySelector('.attendance-name-input[data-attendance-index="' + previousCount + '"]');
+        if (nextField) {
+          nextField.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          nextField.focus({ preventScroll: true });
+        }
+      });
       return true;
     }
-    function maybeAutoExpandAttendanceRows() {
-      if (!isAttendanceDayEditable() || attendanceDayLoadFailed || ATTENDANCE_ROW_COUNT >= 10000) return;
+    function updateAttendanceAddRowVisibility() {
+      const wrapper = $('attendance-add-rows');
+      const button = $('attendance-add-row');
+      if (!wrapper || !button) return;
       const lastName = String(attendanceNames[ATTENDANCE_ROW_COUNT - 1] || '').trim();
-      if (lastName) increaseAttendanceRows(true);
+      const canAdd = isAttendanceDayEditable() && !attendanceDayLoadFailed
+        && ATTENDANCE_ROW_COUNT < 10000 && lastName.length > 0;
+      wrapper.hidden = !canAdd;
+      button.disabled = !canAdd;
     }
     function buildAttendanceRows() {
       const container = $('attendance-rows');
@@ -1033,6 +1073,10 @@
       loadAttendanceDay();
       $('attendance-prev-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, -1)));
       $('attendance-next-day').addEventListener('click', () => selectAttendanceDate(shiftAttendanceDate(attendanceSelectedDate, 1)));
+      $('attendance-add-row').addEventListener('click', () => {
+        updateAttendanceAddRowVisibility();
+        if (!$('attendance-add-rows').hidden) increaseAttendanceRows();
+      });
       initializeAttendanceSearch();
       initializeAttendanceNotes();
       attendanceLastObservedLocalDate = attendanceSelectedDate;
@@ -1973,6 +2017,7 @@
       $('student-date-trigger').textContent = formatDate(registrationDate);
       closeStudentCalendar();
       $('add-student-form').hidden = true;
+      $('student-add-overlay').hidden = true;
       $('show-add-student').hidden = false;
       hideFeedback();
     }
@@ -2249,13 +2294,22 @@
       studentCardReturnScreen = 'students-screen';
       showScreen(destination);
     });
+    const studentAddOverlay = $('student-add-overlay');
+    document.body.appendChild(studentAddOverlay);
     $('show-add-student').addEventListener('click', () => {
       $('show-add-student').hidden = true;
+      studentAddOverlay.hidden = false;
       $('add-student-form').hidden = false;
       const registrationDate = todayLocalIso();
       $('student-date').value = registrationDate;
       $('student-date-trigger').textContent = formatDate(registrationDate);
-      $('student-name').focus();
+      window.requestAnimationFrame(() => $('student-name').focus({ preventScroll:true }));
+    });
+    studentAddOverlay.addEventListener('click', event => {
+      if (event.target === studentAddOverlay) resetRegistrationForm();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !studentAddOverlay.hidden) resetRegistrationForm();
     });
     $('cancel-add-student').addEventListener('click', resetRegistrationForm);
     $('add-student-form').addEventListener('submit', (event) => {
