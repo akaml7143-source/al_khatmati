@@ -265,10 +265,11 @@ check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
 check('Attendance card remains in place while only its student rows scroll',
   adminCss.includes('#attendance-screen.active{overflow:hidden}') && adminCss.includes('#attendance-screen .attendance-rows') && adminCss.includes('overflow-y:auto'));
-check('Existing attendance arrays are scanned before choosing the new 30-row default',
+check('Legacy attendance data is preserved while only populated 30-row batches are restored',
   html.includes('localStorage.key(index)') &&
   html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
-  html.includes('Math.max(count, Math.min(10000, names.length))'));
+  html.includes('names.reduce((last, value, position)') &&
+  html.includes('Math.ceil(lastUsed / ATTENDANCE_ROW_INCREMENT)'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');

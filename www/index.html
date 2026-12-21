@@ -352,7 +352,7 @@
           count = Math.max(count, stored);
         }
         // Older releases stored 100 rows in every day record without persisting a row-count setting.
-        // Scan existing daily records before adopting the new 30-row starting batch.
+        // Derive the needed 30-row batches from the last populated field so blank legacy rows do not all appear.
         for (let index = 0; index < localStorage.length; index += 1) {
           const key = localStorage.key(index);
           if (!key || !key.startsWith(ATTENDANCE_STORAGE_PREFIX)) continue;
@@ -360,7 +360,19 @@
             const parsed = JSON.parse(localStorage.getItem(key) || 'null');
             const names = Array.isArray(parsed) ? parsed
               : (parsed && Array.isArray(parsed.names) ? parsed.names : null);
-            if (names) count = Math.max(count, Math.min(10000, names.length));
+            const studentIds = parsed && !Array.isArray(parsed) && Array.isArray(parsed.studentIds)
+              ? parsed.studentIds : [];
+            if (names) {
+              const lastName = names.reduce((last, value, position) =>
+                typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+              const lastId = studentIds.reduce((last, value, position) =>
+                typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+              const lastUsed = Math.max(lastName, lastId);
+              if (lastUsed > 0) {
+                const requiredBatches = Math.ceil(lastUsed / ATTENDANCE_ROW_INCREMENT) * ATTENDANCE_ROW_INCREMENT;
+                count = Math.max(count, Math.min(10000, requiredBatches));
+              }
+            }
           } catch (_) {
             // Keep malformed records untouched; the selected day loader handles recovery.
           }
