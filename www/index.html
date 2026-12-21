@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v2" data-admin-layout="admin-v2">
+<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v3" data-admin-layout="admin-v3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-  <meta id="app-theme-color" name="theme-color" content="#ffffff">
+  <meta id="app-theme-color" name="theme-color" content="#F3F1EC">
   <meta name="description" content="الختمة القرآنية الفردية لكل طالب - معهد القرآن الكريم في الكميت، وحدة التلاوة">
   <title>الختمة الفردية</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=110">
+  <link rel="stylesheet" href="assets/design-system.css?v=111">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -1758,13 +1758,13 @@
 
     function updateBrowserThemeColor() {
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', '#ffffff');
+      if (meta) meta.setAttribute('content', '#F3F1EC');
     }
     function applyAppColorTheme() {
       // Fixed v94 brand marker activates the hard-locked petrol/sand layer.
       // Home artwork, swipe control and Quran heart grid remain excluded.
-      document.documentElement.dataset.designSystem = 'administrative-ledger-v2';
-      document.documentElement.dataset.adminLayout = 'admin-v2';
+      document.documentElement.dataset.designSystem = 'administrative-ledger-v3';
+      document.documentElement.dataset.adminLayout = 'admin-v3';
       document.body.dataset.appTheme = 'white';
       try { localStorage.setItem('khatma_color_theme_v1', 'white'); }
       catch (error) { console.warn('تعذر حفظ الثيم الأبيض الافتراضي:', error); }

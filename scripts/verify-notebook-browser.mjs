@@ -6,13 +6,13 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
-const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v2';
+const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
 const at=css.lastIndexOf(marker);
 if(at<0||css.length>=65000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
-for(const token of ['--admin-canvas:#F5F3EE','--admin-paper:#FFFFFF','--admin-petrol:#174C4B','--admin-control-height:40px','--admin-field-height:42px'])
+for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-petrol:#13465E','--admin-control-height:36px','--admin-field-height:38px'])
  if(!admin.includes(token))throw new Error('Missing admin token: '+token);
 if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||!base.includes('.page-cell.completed .heart-shape path'))
  throw new Error('The home art, swipe animation or Quran-heart styling was not preserved.');
@@ -46,7 +46,7 @@ try{
   });
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
-   return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,
+   return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
     border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),position:s.position,
     overflowY:s.overflowY,scrollWidth:el.scrollWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
   });
@@ -81,13 +81,13 @@ try{
    check(vp.label+': '+name+' has viewport-sized independent vertical scrolling',
     screen.width===expectedWidth&&screen.height===vp.height&&screen.overflowY==='auto'&&screen.scrollHeight>screen.clientHeight);
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
-   check(vp.label+': '+name+' uses a clean white surface',surface.background==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
+   check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, white and viewport-width',
     nav.position==='fixed'&&nav.background==='rgb(255, 255, 255)'&&nav.width===expectedWidth);
    const buttonHeights=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
    const expectedFooterCount=id==='settings-screen'?1:2;
-   check(vp.label+': '+name+' footer buttons share 40px height',
-    buttonHeights.length===expectedFooterCount&&buttonHeights.every(x=>x===40),JSON.stringify(buttonHeights));
+   check(vp.label+': '+name+' footer buttons share 36px height',
+    buttonHeights.length===expectedFooterCount&&buttonHeights.every(x=>x===36),JSON.stringify(buttonHeights));
    if(id==='settings-screen'){
     const manager=await page.$eval('#settings-screen .student-manage-row',row=>({
      tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
@@ -99,7 +99,7 @@ try{
   }
   await activate('attendance-screen');
   const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
-  check(vp.label+': attendance visible top controls share a 40px height',top.length===4&&top.every(x=>x===40),JSON.stringify(top));
+  check(vp.label+': attendance visible top controls share a 36px height',top.length===4&&top.every(x=>x===36),JSON.stringify(top));
   const popup=await page.evaluate(()=>{
    const toggle=document.getElementById('attendance-search-toggle').getBoundingClientRect();
    const panel=document.getElementById('attendance-search-panel');panel.hidden=false;
@@ -130,8 +130,8 @@ try{
    return add.left>search.left;
   });
   const input=await measure('#student-name');
-  check(vp.label+': student add/search controls are 40px and in RTL order',tools.length===2&&tools.every(x=>x===40)&&order);
-  check(vp.label+': student registration field is 42px high',input.height===42&&input.border==='1px');
+  check(vp.label+': student add/search controls are 36px and in RTL order',tools.length===2&&tools.every(x=>x===36)&&order);
+  check(vp.label+': student registration field is 38px high',input.height===38&&input.border==='1px');
 
   await activate('certificate-screen');
   const cert=await measure('#certificate-screen');

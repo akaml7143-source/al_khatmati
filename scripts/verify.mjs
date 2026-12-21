@@ -100,10 +100,10 @@ check('Calendar validation rejects impossible dates and accepts leap day',
 check('Date formatter returns Arabic-Indic digits and a consistent date format',
   dateUtils.formatArabic('2026-12-05') === '٢٠٢٦/١٢/٠٥');
 
-check('Application is Arabic RTL and identifies the admin-v2 design system',
+check('Application is Arabic RTL and identifies the admin-v3 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
-  html.includes('data-design-system="administrative-ledger-v2"') &&
-  html.includes('data-admin-layout="admin-v2"'));
+  html.includes('data-design-system="administrative-ledger-v3"') &&
+  html.includes('data-admin-layout="admin-v3"'));
 check('The active application contains exactly 604 Quran page cells in its generation logic',
   html.includes('const TOTAL_PAGES = 604') &&
   html.includes('function updatePageStates(student)') &&
@@ -158,24 +158,24 @@ check('Capacitor build targets the correct Android application and web directory
   config.appName === 'الختمة الفردية' &&
   config.webDir === 'www');
 
-const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v2';
+const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
 const adminAt = css.lastIndexOf(cssMarker);
 const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
 const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
 const preservedVisualCss = adminAt >= 0 ? css.slice(0, adminAt) : '';
 const allowedAdminColors = new Set([
-  '#F5F3EE','#FFFFFF','#FBFCFA','#202A2D','#687477','#174C4B','#123D3C',
-  '#C7B58D','#E2E1DB','#F4F6F3','#FCFCFA','#16803D','#9B4747','#FBF5F4','#08090B'
+  '#F3F1EC','#FFFFFF','#F8F7F3','#222629','#656D70','#13465E','#0F374A',
+  '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheet is compact, balanced and below the size limit',
   css.length < 65000 && countCssBraces(css));
 check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
   adminAt >= 0 &&
-  ['--admin-canvas:#F5F3EE','--admin-paper:#FFFFFF','--admin-card-soft:#FBFCFA',
-   '--admin-ink:#202A2D','--admin-muted:#687477','--admin-petrol:#174C4B',
-   '--admin-petrol-deep:#123D3C','--admin-sand:#C7B58D','--admin-line:#E2E1DB',
-   '--admin-soft:#F4F6F3','--admin-field:#FCFCFA','--admin-success:#16803D',
-   '--admin-danger:#9B4747','--admin-danger-bg:#FBF5F4']
+  ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-card-soft:#F8F7F3',
+   '--admin-ink:#222629','--admin-muted:#656D70','--admin-petrol:#13465E',
+   '--admin-petrol-deep:#0F374A','--admin-sand:#D8C39E','--admin-line:#E1DED7',
+   '--admin-soft:#EEECE6','--admin-field:#FBFAF7','--admin-success:#16803D',
+   '--admin-danger:#9B4747','--admin-danger-bg:#F7F0ED']
     .every((token) => adminCss.includes(token)) &&
   adminColors.every((color) => allowedAdminColors.has(color)));
 check('Retired notebook, slate-blue and charcoal-copper visual layers are absent',
@@ -186,8 +186,8 @@ check('All four working screens share the same full-height independent scroll mo
   adminCss.includes('height:100dvh') &&
   adminCss.includes('overflow-y:auto'));
 check('Buttons, form fields and bottom navigation use one shared size system',
-  adminCss.includes('--admin-control-height:40px') &&
-  adminCss.includes('--admin-field-height:42px') &&
+  adminCss.includes('--admin-control-height:36px') &&
+  adminCss.includes('--admin-field-height:38px') &&
   ['#attendance-screen button.bottom-nav-btn','#students-screen button.bottom-nav-btn',
    '#certificate-screen button.bottom-nav-btn','#settings-screen button.bottom-nav-btn']
     .every((selector) => adminCss.includes(selector)));
@@ -221,15 +221,15 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=110') &&
-  html.includes('assets/design-system.css?v=110') &&
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v103';") &&
-  sw.includes('./assets/design-system.css?v=110'));
+  fontInstaller.includes('design-system.css?v=111') &&
+  html.includes('assets/design-system.css?v=111') &&
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v104';") &&
+  sw.includes('./assets/design-system.css?v=111'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
-  manifest.background_color === '#F5F3EE' &&
-  manifest.theme_color === '#F5F3EE');
+  manifest.background_color === '#F3F1EC' &&
+  manifest.theme_color === '#F3F1EC');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
@@ -248,7 +248,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=110"'));
+  html.includes('href="assets/design-system.css?v=111"'));
 
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +

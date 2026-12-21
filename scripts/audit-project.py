@@ -29,11 +29,11 @@ if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2
     raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
 if "<style>" in html or "</style>" in html:
     raise SystemExit("App styling must remain in the single external stylesheet.")
-if 'data-design-system="administrative-ledger-v2"' not in html or 'data-admin-layout="admin-v2"' not in html:
+if 'data-design-system="administrative-ledger-v3"' not in html or 'data-admin-layout="admin-v3"' not in html:
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
-if "document.documentElement.dataset.adminLayout = 'admin-v2'" not in html:
-    raise SystemExit("Runtime admin-v2 marker is missing.")
-if 'href="assets/design-system.css?v=110"' not in html:
+if "document.documentElement.dataset.adminLayout = 'admin-v3'" not in html:
+    raise SystemExit("Runtime admin-v3 marker is missing.")
+if 'href="assets/design-system.css?v=111"' not in html:
     raise SystemExit("HTML does not link the current CSS v110.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -44,25 +44,25 @@ attendance_call = html.find("initializeAttendance();")
 if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
     raise SystemExit("Theme activation must precede data initialization.")
 
-marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v2"
+marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v3"
 if marker not in css:
     raise SystemExit("The v2 administrative stylesheet block is missing.")
 admin_css = css[css.rfind(marker):]
 palette = {
-    "--admin-canvas": "#F5F3EE",
+    "--admin-canvas": "#F3F1EC",
     "--admin-paper": "#FFFFFF",
-    "--admin-card-soft": "#FBFCFA",
-    "--admin-ink": "#202A2D",
-    "--admin-muted": "#687477",
-    "--admin-petrol": "#174C4B",
-    "--admin-petrol-deep": "#123D3C",
-    "--admin-sand": "#C7B58D",
-    "--admin-line": "#E2E1DB",
-    "--admin-soft": "#F4F6F3",
-    "--admin-field": "#FCFCFA",
+    "--admin-card-soft": "#F8F7F3",
+    "--admin-ink": "#222629",
+    "--admin-muted": "#656D70",
+    "--admin-petrol": "#13465E",
+    "--admin-petrol-deep": "#0F374A",
+    "--admin-sand": "#D8C39E",
+    "--admin-line": "#E1DED7",
+    "--admin-soft": "#EEECE6",
+    "--admin-field": "#FBFAF7",
     "--admin-success": "#16803D",
     "--admin-danger": "#9B4747",
-    "--admin-danger-bg": "#FBF5F4",
+    "--admin-danger-bg": "#F7F0ED",
 }
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", admin_css, re.I):
@@ -77,18 +77,18 @@ for required in (
     "#settings-screen.active", "height:100dvh", "overflow-y:auto",
     ".attendance-paper", ".students-screen-content", ".settings-screen-card",
     ".student-list-table-heading", ".settings-menu-card", ".attendance-note-overlay",
-    ".bottom-nav-btn", "--admin-control-height:40px", "--admin-field-height:42px",
+    ".bottom-nav-btn", "--admin-control-height:36px", "--admin-field-height:38px",
 ):
     if required not in admin_css:
         raise SystemExit(f"Admin layout contract is incomplete: {required}")
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v103';") or "'./assets/design-system.css?v=110'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v104';") or "'./assets/design-system.css?v=111'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=110"' not in font_installer:
+if '"./assets/design-system.css?v=111"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F5F3EE" or manifest.get("theme_color") != "#F5F3EE":
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 if "const TOTAL_PAGES = 604" not in html:
     raise SystemExit("The 604 Quran pages are not present.")
@@ -153,4 +153,4 @@ duplicates = sorted({item for item in ids if ids.count(item) > 1})
 if duplicates:
     raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
 
-print(f"PASS admin-v2 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")
+print(f"PASS admin-v3 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")

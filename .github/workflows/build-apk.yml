@@ -46,7 +46,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Install Chromium for unified admin-v2 visual regression
+      - name: Install Chromium for unified admin-v3 visual regression
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install chromium
@@ -109,7 +109,7 @@ jobs:
           node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
-      - name: Verify unified admin screens, shared dimensions, unchanged home and all 604 Quran hearts in Chromium
+      - name: Verify admin-v3 petrol cards, sand actions and 36/38 dimensions, unchanged home and all 604 Quran hearts in Chromium
         run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |
@@ -174,6 +174,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Build 389: unified administrative-ledger v2; one palette and shared dimensions.
+# Build 400: petrol/cream/sand admin-v3; 36px buttons, 38px fields; home and 604 hearts preserved.
 
 # Rebuild after correcting the legacy offline-cache regression assertions.

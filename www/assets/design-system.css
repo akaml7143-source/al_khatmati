@@ -292,20 +292,20 @@ body[data-app-theme="white"] .swipe-thumb{color:#ffffff !important;
 body[data-app-theme="white"] .page-cell:not(.completed){background:transparent !important; border-color:transparent !important; box-shadow:none !important;}
 body[data-app-theme="white"] .page-cell:not(.completed) .heart-shape path{fill:#fff !important; stroke:#0a1b30 !important;}
 
-/* ADMINISTRATIVE LEDGER DESIGN SYSTEM v2 — one palette, one scale, one cascade. */
+/* ADMINISTRATIVE LEDGER DESIGN SYSTEM v3 — petrol, sand, cream, shared 36/38 dimensions. — one palette, one scale, one cascade. */
 *, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
 :root{
- --admin-canvas:#F5F3EE;--admin-paper:#FFFFFF;--admin-card-soft:#FBFCFA;
- --admin-ink:#202A2D;--admin-muted:#687477;--admin-petrol:#174C4B;--admin-petrol-deep:#123D3C;
- --admin-sand:#C7B58D;--admin-line:#E2E1DB;--admin-soft:#F4F6F3;--admin-field:#FCFCFA;
- --admin-success:#16803D;--admin-danger:#9B4747;--admin-danger-bg:#FBF5F4;
+ --admin-canvas:#F3F1EC;--admin-paper:#FFFFFF;--admin-card-soft:#F8F7F3;
+ --admin-ink:#222629;--admin-muted:#656D70;--admin-petrol:#13465E;--admin-petrol-deep:#0F374A;
+ --admin-sand:#D8C39E;--admin-line:#E1DED7;--admin-soft:#EEECE6;--admin-field:#FBFAF7;
+ --admin-success:#16803D;--admin-danger:#9B4747;--admin-danger-bg:#F7F0ED;
  --admin-shadow:0 8px 24px rgba(32,42,45,.07);--admin-radius:14px;
- --admin-control-height:40px;--admin-field-height:42px;--admin-gutter:16px;--admin-content-width:1040px;
- --cream:#F5F3EE;--paper:#FFFFFF;--emerald:#174C4B;--emerald-dark:#123D3C;--gold:#C7B58D;
- --gold-light:#E2E1DB;--ink:#202A2D;--line:#E2E1DB;--ui-bg:#F5F3EE;--ui-panel:#FFFFFF;
- --ui-panel-soft:#F4F6F3;--ui-field:#FCFCFA;--ui-text:#202A2D;--ui-muted:#687477;
- --ui-border:#E2E1DB;--ui-accent:#174C4B;--ui-accent-strong:#123D3C;--ui-nav:#08090B;
- --ui-nav-text:#FFFFFF;--ui-danger-bg:#FFFFFF;--ui-danger-text:#9B4747;--ui-gold-bg:#F4F6F3;
+ --admin-control-height:36px;--admin-field-height:38px;--admin-gutter:16px;--admin-content-width:1040px;
+ --cream:#F3F1EC;--paper:#FFFFFF;--emerald:#13465E;--emerald-dark:#0F374A;--gold:#D8C39E;
+ --gold-light:#E1DED7;--ink:#222629;--line:#E1DED7;--ui-bg:#F3F1EC;--ui-panel:#FFFFFF;
+ --ui-panel-soft:#EEECE6;--ui-field:#FBFAF7;--ui-text:#222629;--ui-muted:#656D70;
+ --ui-border:#E1DED7;--ui-accent:#13465E;--ui-accent-strong:#0F374A;--ui-nav:#08090B;
+ --ui-nav-text:#FFFFFF;--ui-danger-bg:#FFFFFF;--ui-danger-text:#9B4747;--ui-gold-bg:#EEECE6;
  --ui-shadow:0 8px 24px rgba(32,42,45,.07);
 }
 *{box-sizing:border-box}
@@ -413,7 +413,7 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #students-screen .form-date-trigger{width:100%;text-align:right}
 #students-screen .date-picker{width:100%;margin-top:8px;padding:12px;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:12px;box-shadow:var(--admin-shadow)}
 #students-screen .date-picker-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-#students-screen .date-picker-toolbar button,#students-screen .date-picker-close{min-width:38px;height:38px}
+#students-screen .date-picker-toolbar button,#students-screen .date-picker-close{min-width:36px;height:36px}
 #students-screen .date-picker-weekdays,#students-screen .date-picker-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 #students-screen .date-picker-weekdays{margin-bottom:6px;color:var(--admin-muted);font-size:12px}
 #students-screen .date-picker-days button,#students-screen .date-picker-days span{display:grid;place-items:center;min-width:0;min-height:36px;padding:3px;border-radius:8px}
@@ -447,7 +447,7 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #settings-screen .student-manage-name{min-width:0;color:var(--admin-ink);font-weight:800;overflow-wrap:anywhere}
 #settings-screen .student-manage-info{min-width:0;color:var(--admin-muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 #settings-screen .student-manage-actions{display:contents}
-#settings-screen .student-manage-actions button{min-width:42px;min-height:34px;padding:5px 7px;font-size:12px}
+#settings-screen .student-manage-actions button{min-width:36px;min-height:36px;padding:5px 7px;font-size:12px}
 #settings-screen .backup-notice{margin:10px 0;padding:12px;color:var(--admin-muted);background:var(--admin-soft);border:1px solid var(--admin-line);border-radius:10px;font-size:14px;line-height:1.8}
 #settings-screen .backup-notice strong{color:var(--admin-petrol)}
 #settings-screen .backup-action{width:100%;margin:5px 0}
@@ -473,7 +473,7 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 
 /* Unified fixed footer rail. Both actions share exact height and width behavior. */
 #attendance-screen .attendance-bottom-nav,#students-screen .students-bottom-nav,#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;left:50%;right:auto;bottom:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,var(--admin-content-width));min-height:58px;margin:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#FFF;border:0;border-top:1px solid var(--admin-line);border-radius:0;box-shadow:0 -5px 16px rgba(32,42,45,.055)}
-#attendance-screen button.bottom-nav-btn,#students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;height:40px;min-height:40px;max-height:40px;margin:0;padding:6px 12px;color:#FFF;background:var(--admin-petrol);border:1px solid var(--admin-petrol);border-radius:9px;box-shadow:none;font-size:14px;font-weight:800;white-space:nowrap}
+#attendance-screen button.bottom-nav-btn,#students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;height:36px;min-height:36px;max-height:36px;margin:0;padding:6px 12px;color:#FFF;background:var(--admin-petrol);border:1px solid var(--admin-petrol);border-radius:9px;box-shadow:none;font-size:14px;font-weight:800;white-space:nowrap}
 
 /* Notes, editing and PIN use matching centered white dialogs. */
 #attendance-screen .attendance-note-overlay:not([hidden]),#edit-name-modal.show,#pin-modal.show{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:18px;overflow-y:auto;background:rgba(23,38,39,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -525,6 +525,51 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  100%{transform:translate(-50%,-50%) scale(8);opacity:0}
 }
 
+
+/* v3 cards and actions: petrol card surfaces, white text, sand primary actions. */
+#attendance-screen .attendance-paper,#students-screen .students-screen-content,#settings-screen .settings-screen-card,#certificate-screen #certificate{color:#FFFFFF;background:var(--admin-petrol);border-color:var(--admin-petrol)}
+#attendance-screen .attendance-paper-heading,#students-screen .students-page-header,#settings-screen .settings-page-heading{border-bottom-color:rgba(255,255,255,.24)}
+#attendance-screen .attendance-paper-heading h2,#students-screen .students-page-header h2,#settings-screen .settings-page-heading h2{color:#FFFFFF}
+#attendance-screen .attendance-paper-heading p,#students-screen .students-page-header p,#students-screen .students-institute-name,#students-screen .students-intro,#students-screen .students-count-line,#settings-screen .settings-page-heading p{color:rgba(255,255,255,.82)}
+#attendance-screen .attendance-row{border-bottom-color:rgba(255,255,255,.18)}
+#attendance-screen .attendance-serial{color:#FFFFFF}
+#attendance-screen .attendance-columns,#students-screen .student-list-table-heading,#settings-screen .student-manage-headings{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#attendance-screen .attendance-name-input{color:var(--admin-ink);background:var(--admin-field);border-bottom-color:var(--admin-line)}
+#attendance-screen .attendance-name-linked{background:#F0E7D7}
+#students-screen .student-entry{background:transparent;border-bottom-color:rgba(255,255,255,.18)}
+#students-screen button.student-open.student-open-table{color:#FFFFFF}
+#students-screen .student-name{color:#FFFFFF}
+#students-screen .serial{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#students-screen .student-list-number-heading,#students-screen .student-list-student-heading,#students-screen .student-list-read-heading{color:var(--admin-ink)}
+#students-screen .empty-state{color:var(--admin-ink);background:var(--admin-card-soft);border-color:var(--admin-line)}
+#students-screen .empty-state strong{color:var(--admin-petrol)}
+#students-screen .form-card{background:var(--admin-card-soft)}
+#settings-screen .settings-statistics-card{color:#FFFFFF;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+#settings-screen .settings-statistics-title{color:#FFFFFF}
+#settings-screen .settings-statistics-item{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+#settings-screen .settings-statistics-value{color:var(--admin-sand)}
+#settings-screen .settings-statistics-label{color:rgba(255,255,255,.84)}
+#settings-screen button.settings-menu-card{color:#FFFFFF;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+#settings-screen .settings-menu-card strong{color:#FFFFFF}
+#settings-screen .settings-menu-card small{color:rgba(255,255,255,.82)}
+#settings-screen .settings-menu-card .arrow{color:var(--admin-sand)}
+#settings-screen .settings-detail{color:var(--admin-ink);background:var(--admin-paper);border-color:var(--admin-line)}
+#settings-screen .settings-detail-title{color:var(--admin-petrol)}
+#settings-screen .student-manage-headings{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#settings-screen .student-manage-row{background:transparent;border-bottom-color:rgba(255,255,255,.2)}
+#settings-screen .student-manage-name{color:#FFFFFF}
+#settings-screen .student-manage-info{color:rgba(255,255,255,.8)}
+#settings-screen .student-manage-actions button:not(.delete){color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#certificate-screen .student-meta{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#certificate-screen .meta-name span,#certificate-screen .meta-date span{color:var(--admin-ink)}
+#attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn,#certificate-screen button.primary-btn,#students-screen button.students-add-btn{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#attendance-screen button.attendance-search-submit,#settings-screen button.backup-action:not(.secondary),#students-screen button.date-picker-close,#students-screen .date-picker-days button.selected{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+#attendance-screen button.bottom-nav-btn,#students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{height:36px;min-height:36px;max-height:36px}
+#settings-screen .student-manage-actions button{min-width:36px;min-height:36px;height:36px}
+#students-screen .date-picker-toolbar button,#students-screen .date-picker-close{min-width:36px;height:36px;min-height:36px}
+#students-screen .form-date-trigger,#settings-screen .backup-action,#attendance-screen .attendance-search-submit{min-height:36px;height:36px}
+@media (max-width:600px){#settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) 36px 36px}#settings-screen .student-manage-actions button{min-width:36px;min-height:36px;height:36px;padding:4px}}
+@media (max-width:370px){#settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(48px,.68fr) minmax(0,1fr) 36px 36px}}
 /* Responsive scales: tablet content widens; phone controls retain the same dimensions. */
 @media (min-width:760px){
  #attendance-screen.active,#students-screen.active,#certificate-screen.active,#settings-screen.active{padding-left:22px;padding-right:22px}
@@ -543,9 +588,9 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  #students-screen .student-entry{grid-template-columns:minmax(0,1fr) 34px;padding-inline:3px}
  #students-screen button.student-open.student-open-table{grid-template-columns:42px minmax(0,1fr);gap:6px}
  #students-screen .serial{width:42px;min-width:42px}
- #settings-screen .student-manage-headings{grid-template-columns:minmax(62px,.8fr) minmax(0,1.2fr) 40px 40px;gap:5px;font-size:12px}
+ #settings-screen .student-manage-headings{grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) 36px 36px;gap:5px;font-size:12px}
  #settings-screen .student-manage-row{grid-template-columns:minmax(62px,.8fr) minmax(0,1.2fr) 40px 40px;gap:5px;padding-inline:4px}
- #settings-screen .student-manage-actions button{min-width:34px;padding-inline:4px}
+ #settings-screen .student-manage-actions button{min-width:36px;min-height:36px;padding-inline:4px}
  #certificate-screen .student-meta{grid-template-columns:minmax(0,1fr);gap:5px;padding:10px;font-size:14px}
  #certificate-screen .meta-date{text-align:right}
  #attendance-screen .attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{padding:16px}
@@ -555,7 +600,7 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  #attendance-screen .attendance-day-nav-btn{padding-inline:6px;font-size:13px}
  #attendance-screen .attendance-topline{gap:5px}
  #students-screen .students-screen-content{padding:10px}
- #settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 66px}
+ #settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) 36px 36px}
 }
 @media (orientation:landscape) and (max-height:600px){
  #attendance-screen.active,#students-screen.active,#certificate-screen.active,#settings-screen.active{padding-top:calc(8px + max(env(safe-area-inset-top,0px),18px));padding-bottom:74px}
