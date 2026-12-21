@@ -86,7 +86,7 @@ if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape
 
 if not sw.startswith("const CACHE_NAME = 'al-khatmati-v106';") or "'./assets/design-system.css?v=113'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=112"' not in font_installer:
+if '"./assets/design-system.css?v=113"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -96,6 +96,8 @@ if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
     raise SystemExit("Attendance storage key changed.")
+if "ATTENDANCE_BASE_ROW_COUNT = 12" not in html or "ATTENDANCE_ROW_INCREMENT = 1" not in html:
+    raise SystemExit("Attendance must start with 12 rows and add one row at a time.")
 if "localStorage.key(index)" not in html or "key.startsWith(ATTENDANCE_STORAGE_PREFIX)" not in html:
     raise SystemExit("Legacy attendance row counts are not migrated safely.")
 
