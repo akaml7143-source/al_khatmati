@@ -121,9 +121,11 @@ try{
    const dialog=overlay.querySelector('.attendance-note-diamond');
    const writing=overlay.querySelector('.attendance-note-input');
    const style=getComputedStyle(writing);
-   return {display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
+   const values={display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
     background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform,
     ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
+   overlay.hidden=true;
+   return values;
   });
   check(vp.label+': body-level attendance notes open as a centered ruled notebook',
    note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&note.ruled&&note.lineHeight==='32px');
