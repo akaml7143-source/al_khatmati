@@ -38,7 +38,7 @@ try {
     }, id);
     const style = selector => page.$eval(selector,e=>{
       const s=getComputedStyle(e),r=e.getBoundingClientRect();
-      return {width:Math.round(r.width),height:Math.round(r.height),bg:s.backgroundColor,image:s.backgroundImage,
+      return {width:Math.round(r.width),height:Math.round(r.height),bg:s.backgroundColor,image:s.backgroundImage,backgroundPosition:s.backgroundPosition,
         border:s.borderTopWidth,shadow:s.boxShadow,overflowY:s.overflowY,position:s.position};
     });
     await activate('attendance-screen');
