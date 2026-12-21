@@ -98,7 +98,7 @@ try{
    }
   }
   await activate('attendance-screen');
-  const top=await page.$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
+  const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
   check(vp.label+': attendance visible top controls share a 40px height',top.length===4&&top.every(x=>x===40),JSON.stringify(top));
   const popup=await page.evaluate(()=>{
    const toggle=document.getElementById('attendance-search-toggle').getBoundingClientRect();
