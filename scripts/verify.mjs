@@ -992,7 +992,7 @@ checks.push(
      '--admin-soft:#F4F6F3','--admin-field:#FCFCFA','--admin-success:#16803D',
      '--admin-danger:#9B4747'].every(x=>adminCss.includes(x)) &&
     adminHexes.every(x=>['#F5F3EE','#FFFFFF','#FBFCFA','#202A2D','#687477','#174C4B',
-      '#123D3C','#C7B58D','#E2E1DB','#F4F6F3','#FCFCFA','#16803D','#9B4747','#FBF5F4'].includes(x))],
+      '#123D3C','#08090B','#C7B58D','#E2E1DB','#F4F6F3','#FCFCFA','#16803D','#9B4747','#FBF5F4'].includes(x))],
   ['All four working screens share one full-height scroll model',
     ['#attendance-screen.active','#students-screen.active','#settings-screen.active','#certificate-screen.active'].every(x=>adminCss.includes(x)) &&
     adminCss.includes('height:100dvh') && adminCss.includes('overflow-y:auto')],

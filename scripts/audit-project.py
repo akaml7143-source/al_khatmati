@@ -67,7 +67,7 @@ palette = {
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", admin_css, re.I):
         raise SystemExit(f"Incorrect palette token: {token}={value}")
-allowed = set(palette.values())
+allowed = set(palette.values()) | {"#08090B"}  # preserved black canvas token for the original home screen
 final_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", admin_css)}
 if not final_hexes.issubset(allowed):
     raise SystemExit("Admin stylesheet contains a colour outside the approved palette.")
