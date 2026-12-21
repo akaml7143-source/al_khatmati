@@ -6353,8 +6353,8 @@ html body[data-app-theme="white"] #students-screen.active .students-screen-conte
             setExactBox(studentSearch, { width:attendanceSearchRect.width, height:attendanceSearchRect.height });
             copyProperties(attendanceSearch, studentSearch, fieldVisualProperties.concat(['display','align-items','justify-content']));
             setImportant(studentSearch, 'position', 'absolute');
-            setImportant(studentSearch, 'left', (attendanceSearchRect.left - attendanceToplineRect.left) + 'px');
-            setImportant(studentSearch, 'top', (attendanceSearchRect.top - attendanceToplineRect.top) + 'px');
+            setImportant(studentSearch, 'left', '2px');
+            setImportant(studentSearch, 'top', '2px');
             setImportant(studentSearch, 'margin', '0');
             setImportant(studentSearch, 'transform', 'none');
             const sourceIcon = attendanceSearch.querySelector('svg');
