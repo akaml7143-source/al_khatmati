@@ -10,6 +10,7 @@ ASSETS = WWW / "assets"
 ARCHIVE = ROOT / "scripts" / "markazi-text.zip"
 OUTPUT = ASSETS / "markazi-text-fonts"
 HTML = WWW / "index.html"
+CSS = ASSETS / "design-system.css"
 SW = WWW / "sw.js"
 SUPPORTED = {
     ".ttf": ("truetype", b"\x00\x01\x00\x00"),
@@ -19,8 +20,8 @@ SUPPORTED = {
 }
 if not ARCHIVE.is_file():
     raise SystemExit("Missing Markazi Text archive: scripts/markazi-text.zip")
-if not HTML.is_file() or not SW.is_file():
-    raise SystemExit("Application HTML or service worker is missing")
+if not HTML.is_file() or not CSS.is_file() or not SW.is_file():
+    raise SystemExit("Application HTML, consolidated design stylesheet or service worker is missing")
 
 # Clean any output left by the previous font before extracting the new family.
 if OUTPUT.exists():
@@ -97,9 +98,10 @@ for filename, fmt, original, digest in generated:
 (OUTPUT / "fonts.css").write_text("\n".join(rules) + "\n", encoding="utf-8")
 
 html = HTML.read_text(encoding="utf-8")
+css = CSS.read_text(encoding="utf-8")
 required_link = '<link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">'
 required_rule = '*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }'
-if required_link not in html or required_rule not in html:
+if required_link not in html or required_rule not in css:
     raise SystemExit("index.html is not configured to use Markazi Text globally")
 if "Vahid" in html or "vahid-fonts" in html:
     raise SystemExit("Old Vahid font reference remains in the app HTML")
