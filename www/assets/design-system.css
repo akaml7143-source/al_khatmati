@@ -2,3 +2,5 @@
 #attendance-screen .attendance-name-link{flex:1 1 auto}
 #students-screen .students-header-actions button.students-add-btn{width:34px;min-width:34px;height:34px;min-height:34px;max-height:34px;color:var(--admin-petrol);background:var(--admin-paper);border:1px solid var(--admin-line);font-size:24px}
 #student-add-overlay .date-picker-days button.selected{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
+
+*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
