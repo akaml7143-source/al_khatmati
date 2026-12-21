@@ -45,6 +45,8 @@ try {
         '<div class="student-manage-row"><strong class="student-manage-name">طالب تجريبي</strong><div class="student-manage-info"><div>هاتف</div><div>عنوان السكن</div><div>التحصيل الدراسي</div></div><div class="student-manage-actions"><button>تعديل</button><button class="delete">حذف</button></div></div>').join('');
       document.getElementById('pages-grid').innerHTML = Array.from({length:604},(_,i) =>
         '<button class="page-cell '+(i===0?'completed':'')+'" type="button" aria-label="صفحة '+(i+1)+'"><svg class="heart-shape" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 82 C40 72 8 51 8 28 C8 9 32 2 50 21 C68 2 92 9 92 28 C92 51 60 72 50 82Z"></path></svg><span class="page-number">'+(i+1)+'</span></button>').join('');
+      const addForm=document.getElementById('add-student-form');
+      if(addForm) addForm.hidden=false;
       const detail=document.getElementById('settings-detail-manage');
       if(detail) detail.hidden=false;
     });
