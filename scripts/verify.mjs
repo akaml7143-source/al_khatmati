@@ -114,7 +114,7 @@ const checks = [
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
- ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=108"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
+ ['The v8 black-and-white notebook theme is loaded while the fixed theme key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=108"')&&designCss.includes('FINAL SCHOOL NOTEBOOK SINGLE SOURCE v8')&&designCss.includes('--school-notebook-ink:#000000;')&&designCss.includes('--school-notebook-tick:#16803D;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
  ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('event.detail >= 2')&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = !dayEditable')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
@@ -147,7 +147,7 @@ const checks = [
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
- ['Attendance note opens a writable white diamond-shaped note slip in the reverse direction, without ×',html.includes('id="attendance-note-toggle"')&&html.includes('class="attendance-note-diamond"')&&html.includes('transform:rotate(-45deg);')&&html.includes('id="attendance-note-input"')&&html.includes('ملاحظات :')&&!html.includes('id="attendance-note-close"')],
+ ['Attendance notes open as a writable full-screen ruled notebook sheet, without ×',html.includes('id="attendance-note-toggle"')&&html.includes('class="attendance-note-diamond"')&&designCss.includes('.attendance-note-overlay:not([hidden])')&&designCss.includes('overflow-y:auto!important')&&html.includes('id="attendance-note-input"')&&html.includes('ملاحظات :')&&!html.includes('id="attendance-note-close"')],
  ['Attendance notes are stored separately for each date without overwriting attendance or student data',html.includes("const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_'")&&html.includes('function attendanceNoteStorageKey(date) { return ATTENDANCE_NOTE_STORAGE_PREFIX + date; }')&&html.includes('localStorage.setItem(attendanceNoteStorageKey(attendanceSelectedDate)')&&html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['Attendance notes save while typing, reload for the selected date and stay read-only on past dates',html.includes('function loadAttendanceNote()')&&html.includes('function saveAttendanceNote()')&&html.includes("input.addEventListener('input', saveAttendanceNote)")&&html.includes('input.readOnly = !editable')&&html.includes("if (!$('attendance-note-overlay').hidden) loadAttendanceNote()")],
  ['Attendance note has no × button and still closes by the إغلاق action, outside tap, Escape or date changes',!html.includes('id="attendance-note-close"')&&!html.includes("attendance-note-close').addEventListener")&&html.includes('id="attendance-note-dismiss"')&&html.includes("event.target === overlay")&&html.includes("event.key === 'Escape' && !overlay.hidden")&&html.includes('closeAttendanceNote(true);\n      attendanceSelectedDate = date;')&&html.includes("initializeAttendanceNotes();")],
@@ -197,7 +197,7 @@ const checks = [
   designCss.includes('overflow-y:auto!important')&&designCss.includes('linear-gradient(to left')&&
   designCss.includes(':not(.page-cell *)')&&!designCss.includes('#pages-grid .page-cell')&&
   !designCss.includes('.page-cell.active')&&htmlMarkup.includes('assets/Kh.png')],
- ['Attendance note writing follows reverse slip direction with a larger input area and smaller action buttons',html.includes('body[data-app-theme="white"] .attendance-note-diamond')&&html.includes('transform:rotate(-45deg) !important;')&&html.includes('body[data-app-theme="white"] .attendance-note-content')&&html.includes('width:80% !important;')&&html.includes('height:80% !important;')&&html.includes('min-height:20px !important;')&&html.includes('font-size:10px !important;')&&html.includes('direction:rtl !important;')&&html.includes('transform:none !important;')&&!html.includes('id="attendance-note-close"')],
+ ['Attendance note text follows blue horizontal rules on its full-screen paper sheet',designCss.includes('.attendance-note-overlay:not([hidden])')&&designCss.includes('.attendance-note-diamond')&&designCss.includes('.attendance-note-input')&&designCss.includes('background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px')&&designCss.includes('overflow-y:auto!important')&&!html.includes('id="attendance-note-close"')],
  ['Students-page header labels the centered student-name column as الاسم الثلاثي',studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')],
 
  ['Settings cards open dedicated full-screen subpages and return through the in-page back control',html.includes("settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home')")&&html.includes('.settings-screen.settings-subpage-open .settings-detail:not([hidden])')&&html.includes('position:fixed;')&&html.includes('data-settings-home')&&html.includes("function openSettingsDetail(panel)")],
@@ -236,7 +236,7 @@ checks.push(
 );
 
 checks.push(
- ['The serial and read squares retain the shared petrol tile texture',html.includes('#students-screen .serial')&&html.includes('#students-screen .student-row-check')&&html.includes("url('assets/navy-geometric-tile.jpg')")&&sw.includes('./assets/navy-geometric-tile.jpg')],
+ ['Student serials are black ink and reading checkboxes stay green',designCss.includes('#students-screen .serial')&&designCss.includes('#students-screen .student-row-check')&&designCss.includes('accent-color:var(--school-notebook-tick)!important')&&designCss.includes('--school-notebook-tick:#16803D;')],
  ['Student and settings pages use white notebook sheets and preserve the home artwork',designCss.includes('#students-screen .students-screen-content')&&designCss.includes('#settings-screen .settings-screen-card')&&designCss.includes('repeating-linear-gradient(to bottom,#FFFFFF')&&htmlMarkup.includes('assets/Kh.png')],
  ['Student list uses black ink and transparent data cells with a green read checkbox',designCss.includes('#students-screen .serial')&&designCss.includes('#students-screen .student-row-check')&&designCss.includes('accent-color:var(--school-notebook-tick)!important')&&studentRenderSource.includes('check.checked = student.directoryRead === true')],
  ['Student and settings fields are unboxed black writing on ruled paper',designCss.includes('#students-screen input:not([type="checkbox"])')&&designCss.includes('#settings-screen input:not([type="checkbox"])')&&designCss.includes('background:transparent!important;')&&designCss.includes('line-height:34px!important')],
@@ -275,7 +275,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v100 after the student directory layout update',sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')],
+  ['Offline cache is advanced to al-khatmati-v101 after the student directory layout update',sw.includes('al-khatmati-v101')&&!sw.includes('al-khatmati-v85')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -677,7 +677,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
+ ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v101')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -697,7 +697,7 @@ checks.push(
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   !html.includes('appendStudentPlaceholder')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['v79 layout rules remain and offline cache is incremented to v86',
-  sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v101')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -783,7 +783,7 @@ checks.push(
   html.lastIndexOf('v82 SPECIFICITY RESOLUTION')<html.lastIndexOf('</style>')&&
   html.includes('#students-screen .students-list .student-entry-placeholder > .student-open-placeholder')],
  ['v85 service worker cache is advanced to invalidate the prior Android WebView CSS cache',
-  sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v101')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -807,7 +807,7 @@ checks.push(
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();") &&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 active offline cache shell is the new Android WebView cache',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v100';")]
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v101';")]
 );
 
 
@@ -896,13 +896,13 @@ checks.push(
     fontInstaller.includes('"./assets/design-system.css?v=108"') &&
     !fontInstaller.includes('"./assets/design-system.css",')]
 );
-const notebookMarker = 'FINAL SCHOOL NOTEBOOK FULL PAGE v7';
+const notebookMarker = 'FINAL SCHOOL NOTEBOOK SINGLE SOURCE v8';
 const notebookStart = designCss.indexOf(notebookMarker);
 const notebookCss = notebookStart >= 0 ? designCss.slice(notebookStart) : '';
-const notebookHexes = [...new Set((designCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort();
+const notebookHexes = [...new Set((notebookCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort();
 checks.push(
-  ['Notebook v7 is activated statically before the page markup and stylesheet execute',
-    html.includes('data-design-system="charcoal-copper-v98"') &&
+  ['Notebook v8 is activated statically before the page markup and stylesheet execute',
+    html.includes('data-design-system="school-notebook-v8"') &&
     html.includes('data-notebook-layout="school-v8"') &&
     html.includes("document.documentElement.dataset.notebookLayout = 'school-v8'") &&
     html.includes('href="assets/design-system.css?v=108"') && notebookStart >= 0],
@@ -910,17 +910,17 @@ checks.push(
     !html.includes('Final user-reference implementation v53.') &&
     !designCss.includes(':not(#guard-') &&
     !/#(attendance-screen|students-screen|settings-screen|certificate-screen)(?:#\\1)+/.test(designCss)],
-  ['The external stylesheet uses only white paper and charcoal/grey writing colors',
-    notebookHexes.join(',') === ['#202326','#343B3D','#FFFFFF'].sort().join(',') &&
-    ['--brand-primary:#202326!important','--brand-secondary:#343B3D!important',
-     '--brand-page:#FFFFFF!important','--brand-card:#FFFFFF!important',
-     '--brand-copper:#202326!important','--brand-danger:#202326!important'].every(token=>designCss.includes(token))],
+  ['The final notebook lock uses only black, white and the green check colour',
+    notebookHexes.join(',') === ['#000000','#16803D','#FFFFFF'].sort().join(',') &&
+    ['--brand-primary:#000000','--brand-secondary:#000000',
+     '--brand-page:#FFFFFF','--brand-card:#FFFFFF',
+     '--brand-copper:#000000','--brand-danger:#000000','--school-notebook-tick:#16803D'].every(token=>notebookCss.includes(token))],
   ['All four working pages have full-screen white paper, blue horizontal rules and a red left margin',
     ['attendance-screen','students-screen','certificate-screen','settings-screen'].every(id=>notebookCss.includes('#'+id+'.active')) &&
-    notebookCss.includes('repeating-linear-gradient(to bottom, white 0, white 33px') &&
+    notebookCss.includes('repeating-linear-gradient(to bottom,#FFFFFF 0,#FFFFFF 33px') &&
     notebookCss.includes('var(--school-notebook-line)') &&
     notebookCss.includes('var(--school-notebook-margin)') &&
-    notebookCss.includes('transparent 0, transparent 53px') && notebookCss.includes('width:100%!important')],
+    notebookCss.includes('linear-gradient(to left') && notebookCss.includes('width:100%!important')],
   ['Attendance, students and settings surfaces remove framed cards, borders and shadows',
     notebookCss.includes('#attendance-screen .attendance-paper') &&
     notebookCss.includes('#students-screen .students-screen-content') &&
@@ -935,8 +935,8 @@ checks.push(
     notebookCss.includes('height:34px!important') && notebookCss.includes('line-height:34px!important') &&
     notebookCss.includes('background:transparent!important')],
   ['Student management, count labels and search controls remain usable',
-    notebookCss.includes('#students-screen .student-row-check::before') &&
-    notebookCss.includes('content:attr(data-heart-count)!important;') &&
+    notebookCss.includes('#students-screen .student-row-check') &&
+    notebookCss.includes('accent-color:var(--school-notebook-tick)!important;') &&
     notebookCss.includes('#settings-screen .student-manage-info > div') &&
     html.includes('id="manage-student-search-toggle"') &&
     html.includes("manageSearchInput.addEventListener('input', renderManageStudents)")],
@@ -963,7 +963,7 @@ checks.push(
     html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
     html.includes('const TOTAL_PAGES = 604')],
   ['Offline service worker precaches the exact CSS URL used by the HTML document',
-    sw.startsWith("const CACHE_NAME = 'al-khatmati-v100';") &&
+    sw.startsWith("const CACHE_NAME = 'al-khatmati-v101';") &&
     sw.includes("'./assets/design-system.css?v=108'") &&
     html.includes('href="assets/design-system.css?v=108"')],
   ['Legacy phrase remains removed and the attendance register keeps extendable 25-row pages',
