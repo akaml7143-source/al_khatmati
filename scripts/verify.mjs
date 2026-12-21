@@ -850,50 +850,6 @@ checks.push(
 
 
 
-const adminMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v2';
-const adminStart = designCss.lastIndexOf(adminMarker);
-const adminCss = adminStart >= 0 ? designCss.slice(adminStart) : '';
-const adminHexes = [...new Set((adminCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort();
-checks.push(
-  ['Administrative design system is activated before application startup',
-    htmlMarkup.includes('data-design-system="administrative-ledger-v2"') &&
-    htmlMarkup.includes('data-admin-layout="admin-v2"') &&
-    html.includes("document.documentElement.dataset.adminLayout = 'admin-v2'") &&
-    html.includes('href="assets/design-system.css?v=110"') && adminStart >= 0],
-  ['Approved ivory, white, charcoal, petrol and sand palette is fixed in the final stylesheet',
-    ['--admin-canvas:#F5F3EE','--admin-paper:#FFFFFF','--admin-ink:#202A2D',
-     '--admin-petrol:#174C4B','--admin-petrol-dark:#123D3C','--admin-sand:#C7B58D'].every(token=>adminCss.includes(token)) &&
-     adminHexes.every(value=>['#F5F3EE','#FFFFFF','#202A2D','#687477','#174C4B','#123D3C','#C7B58D','#E2E1DB','#9B4747','#16803D','#F7F8F5','#F4F6F3','#FCFCFA','#FBFCFA','#F5F7F4'].includes(value))],
-  ['Attendance, students, settings and certificate screens are full-height independent scroll areas',
-    ['#attendance-screen.active','#students-screen.active','#settings-screen.active','#certificate-screen.active'].every(selector=>adminCss.includes(selector)) &&
-    adminCss.includes('height:100dvh') && adminCss.includes('overflow-y:auto')],
-  ['New admin surfaces are white with quiet borders and rounded geometry',
-    adminCss.includes('background:var(--admin-paper)!important') &&
-    adminCss.includes('border:1px solid var(--admin-line)') &&
-    adminCss.includes('border-radius:var(--admin-radius)')],
-  ['Primary actions use petrol and destructive controls use a restrained red',
-    adminCss.includes('background:var(--admin-petrol)') && adminCss.includes('--admin-danger:#9B4747')],
-  ['Home artwork and 604 Quran hearts remain outside the new CSS layer and data is unchanged',
-    !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
-    !/(?:^|[,{\\s])\\.page-cell\\s*\\{/.test(adminCss) &&
-    html.includes('src="assets/Kh.png"') && html.includes('const TOTAL_PAGES = 604') &&
-    html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
-    html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'")],
-  ['Retired school-notebook layout is no longer activated',
-    !htmlMarkup.includes('data-notebook-layout=') && !html.includes('dataset.notebookLayout')],
-  ['Offline service worker, HTML and font installer share the exact CSS v109 URL',
-    sw.startsWith("const CACHE_NAME = 'al-khatmati-v103';") &&
-    sw.includes("'./assets/design-system.css?v=110'") &&
-    htmlMarkup.includes('href="assets/design-system.css?v=110"') &&
-    fontInstaller.includes('"./assets/design-system.css?v=110"')],
-  ['Legacy phrase is absent and attendance rows remain extendable',
-    !html.includes('ونسأل الله له التوفيق والقبول') &&
-    html.includes('ATTENDANCE_BASE_ROW_COUNT = 100') &&
-    html.includes('ATTENDANCE_ROW_INCREMENT = 25') &&
-    html.includes('localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY')]
-);
-
-
 const retiredVisualTerms = [
   'notebook','ruled','slate blue','blue-grey','patterned',
   '#2b4c6f','#2c4968','#b0bcc8','#d1d5db','#0e1114',
@@ -969,8 +925,8 @@ for (let index = checks.length - 1; index >= 0; index -= 1) {
 checks.push([
   'Legacy visual assertions are excluded; the approved administrative-ledger checks above are authoritative',
   retiredVisualChecks > 0 &&
-  checks.some(([label]) => label === 'Administrative design system is activated before application startup') &&
-  checks.some(([label]) => label === 'New admin surfaces are white with quiet borders and rounded geometry')
+  checks.some(([label]) => label === 'The unified admin-v2 palette is active before application startup') &&
+  checks.some(([label]) => label === 'The stylesheet is consolidated and every active admin colour belongs to the approved palette')
 ]);
 
 
