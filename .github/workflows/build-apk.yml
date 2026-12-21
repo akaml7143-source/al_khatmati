@@ -49,7 +49,7 @@ jobs:
       - name: Install Chromium for unified admin-v2 visual regression
         run: |
           npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Install Markazi Text font for all app screens and offline use
         run: python scripts/install-markazi-text-font.py
       - name: Generate Android project
