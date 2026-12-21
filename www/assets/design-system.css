@@ -332,6 +332,7 @@ body[data-app-theme="white"] .page-cell:not(.completed){background:transparent !
 body[data-app-theme="white"] .page-cell:not(.completed) .heart-shape path{fill:#fff !important; stroke:#0a1b30 !important;}
 
 /* ADMINISTRATIVE LEDGER DESIGN SYSTEM v2 — one palette, one scale, one cascade. */
+*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
 :root{
  --admin-canvas:#F5F3EE;--admin-paper:#FFFFFF;--admin-card-soft:#FBFCFA;
  --admin-ink:#202A2D;--admin-muted:#687477;--admin-petrol:#174C4B;--admin-petrol-deep:#123D3C;
