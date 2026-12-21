@@ -8,7 +8,7 @@ const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
 const at=css.lastIndexOf(marker);
-if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+if(at<0||css.length>=65000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
