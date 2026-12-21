@@ -46,6 +46,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Install Chromium for real computed-style notebook regression
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
       - name: Install Markazi Text font for all app screens and offline use
         run: python scripts/install-markazi-text-font.py
       - name: Generate Android project
@@ -102,8 +106,11 @@ jobs:
           python scripts/audit-project.py
           for source in www/*.js; do node --check "$source"; done
           python -m py_compile scripts/*.py
+          node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
+      - name: Verify actual school notebook appearance, scroll and full-page controls in Chromium
+        run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |
           set -euo pipefail

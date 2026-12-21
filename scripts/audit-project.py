@@ -25,81 +25,54 @@ package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 palette = {
     "--brand-primary": "#202326",
     "--brand-secondary": "#343B3D",
-    "--brand-page": "#FAF7F1",
-    "--brand-card": "#E5D1B8",
+    "--brand-page": "#FFFFFF",
+    "--brand-card": "#FFFFFF",
     "--brand-text": "#202326",
-    "--brand-muted": "rgba(52, 59, 61, .78)",
-    "--brand-border": "rgba(32, 35, 38, .22)",
-    "--brand-copper": "#B77B50",
-    "--brand-danger": "#B77B50",
+    "--brand-muted": "rgba(52,59,61,.78)",
+    "--brand-border": "rgba(32,35,38,.22)",
+    "--brand-copper": "#202326",
+    "--brand-danger": "#202326",
 }
 for token, value in palette.items():
-    if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", css, re.I):
-        raise SystemExit(f"Incorrect or missing approved charcoal/copper design token: {token}={value}")
+    if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*!important\s*;", css, re.I):
+        raise SystemExit(f"Incorrect notebook design token: {token}={value}")
 
-approved_hexes = {"#202326", "#343B3D", "#B77B50", "#E5D1B8", "#FAF7F1"}
+approved_hexes = {"#202326", "#343B3D", "#FFFFFF"}
 css_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", css)}
 if css_hexes != approved_hexes:
-    raise SystemExit("Active design stylesheet contains colors outside the approved five-color palette.")
+    raise SystemExit("The active notebook stylesheet contains a color outside white, charcoal and grey.")
 
-forbidden_legacy_colors = {
-    "#12343B", "#2D545E", "#C89666", "#E1B382",
-    "#245B62", "#6C9290", "#F3F2EC", "#D9E0DC", "#B64B50",
-    "#2B4C6F", "#2A3E56", "#879BB1", "#8799AA",
-}
-present_legacy = sorted(color for color in forbidden_legacy_colors if color in css.upper())
-if present_legacy:
-    raise SystemExit("Legacy palette colors were reintroduced: " + ", ".join(present_legacy))
+for forbidden in ("#B77B50", "#E5D1B8", "#FAF7F1", "#2A3E56", "#879BB1", "#2B4C6F"):
+    if forbidden in css.upper():
+        raise SystemExit(f"An obsolete inner-page color returned: {forbidden}")
 
-if '<link rel="stylesheet" href="assets/design-system.css?v=106">' not in html:
-    raise SystemExit("Approved charcoal/copper stylesheet version is not linked.")
-if 'document.documentElement.dataset.designSystem = \'charcoal-copper-v98\'' not in html:
-    raise SystemExit("The charcoal-copper v98 forced palette marker is not activated.")
-if 'html[data-design-system="charcoal-copper-v98"]' not in css:
-    raise SystemExit("The charcoal-copper v98 high-specificity palette lock is missing.")
-if '<body data-app-theme="white">' not in html:
-    raise SystemExit("Fixed app theme is not present in HTML before JavaScript startup.")
+if '<link rel="stylesheet" href="assets/design-system.css?v=107">' not in html:
+    raise SystemExit("Notebook v7 stylesheet cache version is not linked.")
+if 'data-notebook-layout="school-v7"' not in html:
+    raise SystemExit("Notebook v7 must be activated by the static HTML root marker.")
+if "Input fields, note writing and the attendance sheet retain white paper." in html:
+    raise SystemExit("Obsolete accumulated inline CSS remains in index.html.")
+if ":not(#guard-" in css or re.search(r"#(attendance-screen|students-screen|settings-screen|certificate-screen)(?:#\1)+", css):
+    raise SystemExit("Legacy CSS specificity boosters remain.")
+
 theme_call = html.find("applyAppColorTheme();")
 load_call = html.find("loadStudents();")
 attendance_call = html.find("initializeAttendance();")
 if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
-    raise SystemExit("Fixed palette activation must precede data initialization.")
-
-for protected in ("#welcome-screen {", ".welcome-screen {", ".swipe-control {", ".swipe-thumb {",
-                  "#enter-button {", ".heart-shape {", ".page-cell.active {", ".app-shell {", "#pages-grid {"):
-    if protected in css:
-        raise SystemExit(f"Shared palette directly styles protected UI: {protected}")
-final_marker = "FINAL APP-WIDE CHARCOAL/COPPER CASCADE v4"
-if final_marker not in css:
-    raise SystemExit("Missing final runtime-tested charcoal/copper cascade.")
-final_theme = css[css.index(final_marker):]
-for required in (":not(#welcome-screen)", ":not(.page-cell)", ":not(.page-cell *)",
-                 "background:var(--brand-primary)!important", "background:var(--brand-card)!important",
-                 "var(--brand-secondary)", "var(--brand-copper)", "var(--brand-danger)"):
-    if required not in final_theme:
-        raise SystemExit(f"Final theme is incomplete: {required}")
-
-if "'./assets/design-system.css'" not in sw or not re.search(r"const CACHE_NAME = .al-khatmati-v[0-9]+.;", sw):
-    raise SystemExit("Offline app shell must cache the design stylesheet and use a versioned cache name.")
-installer_source = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
-for source_name, source_text in (("index.html", html), ("sw.js", sw), ("font installer", installer_source)):
-    if "navy-geometric-tile.jpg" in source_text:
-        raise SystemExit(f"Obsolete navy texture referenced in {source_name}.")
-if (WWW / "assets" / "navy-geometric-tile.jpg").exists():
-    raise SystemExit("Obsolete navy texture asset was not removed.")
-
-obsolete_themes = ("turquoise", "green", "gold", "midnight", "black", "sky",
-                   "lavender", "rose", "sage", "navy")
-for name in obsolete_themes:
-    if f'body[data-app-theme="{name}"]' in html:
-        raise SystemExit(f"Obsolete palette selector remains in app source: {name}")
+    raise SystemExit("Notebook theme activation must precede data initialization.")
 
 
-notebook_marker = "FINAL SCHOOL NOTEBOOK FULL PAGE v6"
+notebook_marker = "FINAL SCHOOL NOTEBOOK FULL PAGE v7"
 if notebook_marker not in css:
-    raise SystemExit("Missing full-screen school notebook layout.")
-if 'document.documentElement.dataset.notebookLayout = \'school-v6\'' not in html:
-    raise SystemExit("School notebook design lock is not activated before app initialization.")
+    raise SystemExit("Missing full-screen school notebook layout v7.")
+if 'data-notebook-layout="school-v7"' not in html:
+    raise SystemExit("School notebook v7 root marker is not statically present.")
+if 'document.documentElement.dataset.notebookLayout = \'school-v7\'' not in html:
+    raise SystemExit("School notebook v7 runtime marker is missing.")
+if "Input fields, note writing and the attendance sheet retain white paper." in html:
+    raise SystemExit("The obsolete inline visual override stack is still present.")
+if ":not(#guard-" in css or re.search(r"#(attendance-screen|students-screen|settings-screen|certificate-screen)(?:#\1)+", css):
+    raise SystemExit("Obsolete fake CSS specificity guards remain.")
 notebook_css = css[css.index(notebook_marker):]
 for required in (
     "repeating-linear-gradient(to bottom, white 0, white 33px",
@@ -110,17 +83,21 @@ for required in (
     "#students-screen.active",
     "#certificate-screen.active",
     "#settings-screen.active",
-    "background:transparent!important",
-    "overflow:visible!important",
     "#edit-name-modal.show",
     "#pin-modal.show",
+    "#students-screen .students-bottom-nav button#back-welcome",
+    "#students-screen .students-bottom-nav button#students-settings-button",
+    "height:34px!important",
+    "overflow:visible!important",
 ):
     if required not in notebook_css:
-        raise SystemExit(f"Notebook page layout is incomplete: {required}")
-if ".page-cell" in notebook_css or "#pages-grid" in notebook_css or "#welcome-screen" in notebook_css:
-    raise SystemExit("Notebook styling must not touch the home screen or Quran heart grid.")
-if "height:34px!important" not in notebook_css or "line-height:34px!important" not in notebook_css:
-    raise SystemExit("Notebook writing line height is not locked to the ruling.")
+        raise SystemExit(f"Notebook v7 layout is incomplete: {required}")
+if re.search(r"(?:^|[,{\s])\.page-cell\s*\{", notebook_css) or "#pages-grid" in notebook_css or ".heart-shape" in notebook_css:
+    raise SystemExit("Notebook v7 may not directly style the Quran hearts or their grid.")
+if not re.search(r"button:not\(\.page-cell\)", notebook_css):
+    raise SystemExit("Certificate notebook controls must explicitly exclude Quran hearts.")
+if "'./assets/design-system.css?v=107'" not in sw or not sw.startswith("const CACHE_NAME = 'al-khatmati-v100';"):
+    raise SystemExit("Offline cache must precache the exact notebook CSS URL.")
 
 # Parse every repository Python script to catch syntax/encoding damage.
 for path in sorted((ROOT / "scripts").glob("*.py")):

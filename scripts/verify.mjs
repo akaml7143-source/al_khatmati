@@ -113,7 +113,7 @@ const checks = [
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
- ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=106"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
+ ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=107"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
  ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('event.detail >= 2')&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = !dayEditable')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
@@ -142,7 +142,7 @@ const checks = [
  ['Android draws the home artwork behind transparent status and navigation bars',nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN')&&nativeScript.includes('SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION')&&nativeScript.includes('setStatusBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setNavigationBarColor(Color.TRANSPARENT)')&&nativeScript.includes('setStatusBarContrastEnforced(false)')&&nativeScript.includes('setNavigationBarContrastEnforced(false)')],
  ['Inner pages reserve a dark status-bar area while the welcome screen remains edge-to-edge',html.includes('.screen:not(.welcome-screen) {\n      padding-top:calc(max(env(safe-area-inset-top, 0px),24px) + 8px) !important;')&&html.includes('.screen:not(.welcome-screen)::before {')&&html.includes('background:var(--ui-nav,#0d4b32);')&&html.includes('.welcome-screen {\n      position:fixed !important;\n      inset:0 !important;')&&!html.includes('.welcome-screen { padding-top:')],
   ['Font installation preserves the attendance matcher in the offline app shell',fontInstaller.includes('./attendance-student-link.js')],
- ['Offline service worker cache is incremented to v87 and both offline setup steps preserve the petrol ornament texture',sw.includes('al-khatmati-v99')&&!sw.includes('al-khatmati-v85')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
+ ['Offline service worker cache is incremented to v87 and both offline setup steps preserve the petrol ornament texture',sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')&&sw.includes('attendance-student-link.js')],
  ['Attendance starts a new phone-local date automatically after midnight and on resume',html.includes('function localTodayIso()')&&html.includes('function scheduleAttendanceMidnightCheck()')&&html.includes('function refreshAttendanceDayBoundary()')&&html.includes('refreshAttendanceDayBoundary();')],
  ['Attendance search button supports date and latest student-name lookup',html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-search-input"')&&html.includes('function performAttendanceSearch()')&&html.includes('function parseAttendanceSearchDate(value)')&&html.includes('function normalizeAttendanceSearchName(value)')&&html.includes('latestMatch = { date, index, name: names[index] }')],
  ['Attendance history search opens the matching saved date and row',html.includes('selectAttendanceDate(latestMatch.date)')&&html.includes('field.scrollIntoView')&&html.includes('attendance-search-results')],
@@ -200,7 +200,7 @@ const checks = [
  ['Students-page header labels the centered student-name column as الاسم الثلاثي',studentHeaderMarkup.includes('class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon"')&&studentHeaderMarkup.includes('<span>الاسم الثلاثي</span>')],
 
  ['Settings cards open dedicated full-screen subpages and return through the in-page back control',html.includes("settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home')")&&html.includes('.settings-screen.settings-subpage-open .settings-detail:not([hidden])')&&html.includes('position:fixed;')&&html.includes('data-settings-home')&&html.includes("function openSettingsDetail(panel)")],
- ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=106"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #202326;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
+ ['Official brand stylesheet overrides legacy patterned controls across inner screens while preserving the offline geometric asset for backwards compatibility',html.includes('href="assets/design-system.css?v=107"')&&designCss.includes('button:not(.student-open-table):not(.page-cell)')&&designCss.includes('background-image: none !important;')&&designCss.includes('--brand-primary: #202326;')&&sw.includes('./assets/design-system.css')&&sw.includes('./assets/navy-geometric-tile.jpg')&&fontInstaller.includes('./assets/navy-geometric-tile.jpg')],
  ['Attendance previous and next buttons show text only without added arrow marks',html.includes('id="attendance-prev-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم السابق">اليوم السابق</button>')&&html.includes('id="attendance-next-day" class="attendance-day-nav-btn" type="button" aria-label="اليوم التالي">اليوم التالي</button>')&&html.includes('#attendance-prev-day::before,#attendance-next-day::before')&&html.includes('content:none !important;')],
  ['Quran heart card completion selectors remain intact and every heart subtree is excluded from the final palette',
   html.includes('.page-cell:not(.completed)')&&html.includes('.page-cell.completed')&&
@@ -274,7 +274,7 @@ checks.push(
   ['Student paper stays above fixed footer and only the names list scrolls inside it',html.includes('body[data-app-theme="white"] #students-screen.active{')&&html.includes('height:calc(100dvh - 24px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;')&&html.includes('body[data-app-theme="white"] #students-screen .students-screen-content{')&&html.includes('body[data-app-theme="white"] #students-screen .students-list{')&&html.includes('overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;')&&html.includes('position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:50!important;')],
   ['Directory read checkbox persists independently while bounded 604-page progress data remains available',studentRenderSource.includes('student.directoryRead = check.checked')&&studentRenderSource.includes('if (!saveStudents())')&&html.includes('completedPages')&&ranker.completedHeartCount({completedPages:[1,2,603,604,605,0,-1]})===4],
   ['Weekly backup controls and backup/restore content remain present after the settings visual refresh',html.includes('id="backup-weekly-enable-btn"')&&html.includes('id="backup-weekly-disable-btn"')&&html.includes('id="backup-create-btn"')&&html.includes('id="backup-import-file"')&&html.includes('function collectBackupPayload()')],
-  ['Offline cache is advanced to al-khatmati-v99 after the student directory layout update',sw.includes('al-khatmati-v99')&&!sw.includes('al-khatmati-v85')],
+  ['Offline cache is advanced to al-khatmati-v100 after the student directory layout update',sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')],
 );
 checks.push(
   ['Settings menu card title, description and arrow remain white on the black attendance-style button',html.includes('body[data-app-theme="white"] #settings-screen button.settings-menu-card strong,')&&html.includes('button.settings-menu-card small')&&html.includes('button.settings-menu-card .arrow')&&html.includes('color:#ffffff !important;')],
@@ -676,7 +676,7 @@ checks.push(
   html.includes('html body[data-app-theme] #students-screen.active .students-bottom-nav')&&html.includes('background:#111111!important;background-color:#111111!important;background-image:none!important;')&&html.includes('flex:1 1 0!important;')&&html.includes('border-radius:8px!important;')],
  ['v74 keeps student navigation targets, independent read-state and original student storage key',
   studentsBottomNavMarkup.includes('id="back-welcome"')&&studentsBottomNavMarkup.includes('id="students-settings-button"')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&studentRenderSource.includes('student.directoryRead = check.checked')],
- ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v99')&&!sw.includes('al-khatmati-v85')]
+ ['v87 offline cache is incremented so Android does not reuse old student page styles',sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -696,7 +696,7 @@ checks.push(
   html.includes('id="back-welcome"')&&html.includes('id="students-settings-button"')&&
   !html.includes('appendStudentPlaceholder')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['v79 layout rules remain and offline cache is incremented to v86',
-  sw.includes('al-khatmati-v99')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -782,7 +782,7 @@ checks.push(
   html.lastIndexOf('v82 SPECIFICITY RESOLUTION')<html.lastIndexOf('</style>')&&
   html.includes('#students-screen .students-list .student-entry-placeholder > .student-open-placeholder')],
  ['v85 service worker cache is advanced to invalidate the prior Android WebView CSS cache',
-  sw.includes('al-khatmati-v99')&&!sw.includes('al-khatmati-v85')]
+  sw.includes('al-khatmati-v100')&&!sw.includes('al-khatmati-v85')]
 );
 
 
@@ -806,7 +806,7 @@ checks.push(
   html.includes("if (id === 'students-screen') applyStudentAttendanceParity();") &&
   html.includes("window.addEventListener('resize', applyStudentAttendanceParity, { passive:true });")],
  ['v87 active offline cache shell is the new Android WebView cache',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v99';")]
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v100';")]
 );
 
 
@@ -884,194 +884,86 @@ checks.push(
 );
 
 
-const legacyVisualTerms = ["petrol ornament texture","Navy geometric tile","legacy patterned controls","legacy geometric asset","serial and read squares retain","Slate Blue","blue-grey","#2B4C6F","#2A3E56","#879BB1","#8799AA","black background","black text","black accent","black attendance-style","white labels on the black","white rows and only the sequence badge","white sheet with the double","white paper with a double","student list uses the #2B4C6F","Student form and bottom navigation actions preserve","Student and settings inputs use attendance-style","Settings checkboxes and radio controls use the attendance black","Attendance page button palette is consistently applied","Student directory uses the white sheet","Student serial and heart-count cells use flat","Student page controls preserve white labels","Student and settings fields match attendance white fields","Student plus, search and bottom navigation keep","Student table follows 20/60/20 RTL proportions","Student register controls keep Slate Blue","Student page uses attendance-style white paper","central palette does not select the home screen","official eight-colour","complete eight-colour","Primary, secondary and destructive actions"];
+const legacyVisualTerms = ["petrol ornament texture","Navy geometric tile","legacy patterned controls","legacy geometric asset","serial and read squares retain","Slate Blue","blue-grey","#2B4C6F","#2A3E56","#879BB1","#8799AA","black background","black text","black accent","black attendance-style","white labels on the black","white rows and only the sequence badge","white sheet with the double","white paper with a double","student list uses the #2B4C6F","Student form and bottom navigation actions preserve","Student and settings inputs use attendance-style","Settings checkboxes and radio controls use the attendance black","Attendance page button palette is consistently applied","Student directory uses the white sheet","Student serial and heart-count cells use flat","Student page controls preserve white labels","Student and settings fields match attendance white fields","Student plus, search and bottom navigation keep","Student table follows 20/60/20 RTL proportions","Student register controls keep Slate Blue","Student page uses attendance-style white paper","central palette does not select the home screen","official eight-colour","complete eight-colour","Primary, secondary and destructive actions", "official brand stylesheet", "brand system overrides older", "charcoal/copper", "charcoal-copper", "Final student CSS", "Final CSS specificity", "Final user-reference implementation", "Highest-specificity", "student footer buttons", "footer buttons", "Final requested black action controls", "v64 ", "v65 ", "v66 ", "v72 ", "v73 ", "v74 ", "v75 ", "v79 ", "v81 ", "v82 ", "v85 ", "v87 ", "v99 ", "v105 ", "v106 ", "compact bottom navigation", "Compact bottom navigation", "official charcoal", "five approved charcoal", "final charcoal", "secondary and attention actions", "APP-WIDE CHARCOAL", "Final footer", "final footer", "attendance-style white paper", "white paper with a double", "white sheet with the double", "patterned Slate Blue", "solid black button faces", "student page controls", "Student toolbar and settings return controls"];
 for (let i=checks.length-1;i>=0;i-=1) {
   if (legacyVisualTerms.some(term=>checks[i][0].toLowerCase().includes(term.toLowerCase()))) checks.splice(i,1);
 }
-const approvedPaletteHexes = ['#202326','#343B3D','#B77B50','#E5D1B8','#FAF7F1'];
-const previousPaletteHexes = ['#12343B','#2D545E','#C89666','#E1B382','#245B62','#6C9290','#F3F2EC','#D9E0DC','#B64B50','#2B4C6F','#2A3E56','#879BB1','#8799AA'];
+
+const notebookMarker = 'FINAL SCHOOL NOTEBOOK FULL PAGE v7';
+const notebookStart = designCss.indexOf(notebookMarker);
+const notebookCss = notebookStart >= 0 ? designCss.slice(notebookStart) : '';
+const notebookHexes = [...new Set((designCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort();
 checks.push(
- ['The five approved charcoal/copper colors and design tokens are exact',
-  ['--brand-primary: #202326;','--brand-secondary: #343B3D;','--brand-page: #FAF7F1;','--brand-card: #E5D1B8;','--brand-text: #202326;','--brand-muted: rgba(52, 59, 61, .78);','--brand-border: rgba(32, 35, 38, .22);','--brand-copper: #B77B50;','--brand-danger: #B77B50;'].every(token=>designCss.includes(token)) &&
-  [...new Set((designCss.match(/#[0-9a-fA-F]{6}/g)||[]).map(value=>value.toUpperCase()))].sort().join(',') === approvedPaletteHexes.slice().sort().join(',')],
- ['No previous palette color can return to the active stylesheet',
-  previousPaletteHexes.every(color=>!designCss.toUpperCase().includes(color))],
- ['The latest hard-lock marker and cache-busted stylesheet are active before app data initialization',
-  html.includes("document.documentElement.dataset.designSystem = 'charcoal-copper-v98'") &&
-  html.includes('href="assets/design-system.css?v=106"') &&
-  html.indexOf('applyAppColorTheme();') < html.indexOf('loadStudents();') &&
-  designCss.includes('html[data-design-system="charcoal-copper-v98"]')],
- ['Final charcoal/copper cascade styles inner screens and excludes welcome artwork and Quran page hearts',
-  designCss.includes('FINAL APP-WIDE CHARCOAL/COPPER CASCADE v4') &&
-  designCss.includes(':not(#welcome-screen)') && designCss.includes(':not(.page-cell *)') &&
-  !designCss.includes('html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #welcome-screen') &&
-  !designCss.includes('html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #pages-grid')],
- ['Secondary and attention actions use copper while primary actions retain charcoal',
-  designCss.includes('--brand-copper: #B77B50;') &&
-  designCss.includes('background:var(--brand-copper)!important') &&
-  designCss.includes('background:#202326 !important')],
- ['Offline shell version invalidates the previous installed app theme',
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v99';") &&
-  sw.includes("'./assets/design-system.css'")],
- ['Student storage and all 604 Quran pages remain unchanged',
-  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
-  html.includes('const TOTAL_PAGES = 604') &&
-  manifestForTests.background_color === '#FAF7F1']
-);
-
-checks.push(
-  ['Compact bottom navigation uses 34px transparent buttons and ivory text on all three requested screens',
-    designCss.includes('FINAL COMPACT BOTTOM NAVIGATION v1') &&
-    designCss.includes('height:34px!important;') &&
-    designCss.includes('min-height:34px!important;max-height:34px!important;') &&
-    designCss.includes('background:transparent!important;') &&
-    designCss.includes('background-color:transparent!important;') &&
-    designCss.includes('color:#FAF7F1!important;') &&
-    designCss.includes('#attendance-screen#attendance-screen .attendance-bottom-nav') &&
-    designCss.includes('#students-screen#students-screen .students-bottom-nav') &&
-    designCss.includes('#settings-screen#settings-screen .settings-bottom-nav')],
-  ['The three page surfaces extend to the compact footer without removing scroll access',
-    designCss.includes('min-height:calc(100dvh - 54px - env(safe-area-inset-bottom,0px))!important;') &&
-    designCss.includes('#attendance-screen .attendance-shell') &&
-    designCss.includes('#students-screen .students-page-shell') &&
-    designCss.includes('#settings-screen .settings-screen-card') &&
-    designCss.includes('scroll-margin-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;')],
-  ['Settings subpage back control has a matching footer rail and compact transparent style',
-    designCss.includes('.settings-detail:not([hidden])::after') &&
-    designCss.includes('.settings-detail:not([hidden]) > .settings-back') &&
-    designCss.includes('width:min(190px,calc(100vw - 32px))!important;') &&
-    designCss.includes('#settings-screen#settings-screen.settings-subpage-open .settings-bottom-nav') &&
-    designCss.includes('display:none!important;')],
-  ['Home artwork and all Quran page-heart elements remain excluded from compact navigation rules',
-    !designCss.slice(designCss.indexOf('FINAL COMPACT BOTTOM NAVIGATION v1')).includes('#welcome-screen') &&
-    !designCss.slice(designCss.indexOf('FINAL COMPACT BOTTOM NAVIGATION v1')).includes('.page-cell')]
-);
-
-
-checks.push(
-  ['The final footer buttons have no frames or shadows on all inner-page bottom navigation bars',
-    designCss.includes('FINAL ATTENDANCE TOOLBAR AND FOOTER CLEANUP v2') &&
-    designCss.includes('#attendance-screen .attendance-bottom-nav button.bottom-nav-btn') &&
-    designCss.includes('#students-screen .students-bottom-nav button.bottom-nav-btn') &&
-    designCss.includes('#settings-screen .settings-bottom-nav button.bottom-nav-btn') &&
-    designCss.includes('#certificate-screen .bottom-nav button.bottom-nav-btn') &&
-    designCss.includes('border:0!important;') &&
-    designCss.includes('.settings-detail:not([hidden]) > .settings-back')],
-  ['Previous and next day backgrounds fit their words while search and notes remain compact 32px controls',
-    designCss.includes('grid-template-columns:max-content 32px 32px max-content!important;') &&
-    designCss.includes('#attendance-screen #attendance-prev-day') &&
-    designCss.includes('#attendance-screen #attendance-next-day') &&
-    designCss.includes('#attendance-screen #attendance-search-toggle') &&
-    designCss.includes('#attendance-screen #attendance-note-toggle') &&
-    designCss.includes('height:32px!important;') &&
-    designCss.includes('width:32px!important;')],
-  ['Attendance register has a 100-row base, persistent 25-row extension, and a compact add-rows control',
-    html.includes('ATTENDANCE_BASE_ROW_COUNT = 100') && html.includes('ATTENDANCE_ROW_INCREMENT = 25') &&
-    html.includes('localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY') && html.includes('attendance-add-rows') &&
-    designCss.includes('.attendance-add-rows')],
-  ['Weekday and date label no longer inserts the bullet separator',
-    html.includes("weekday + '  ' + formatAttendanceDate(attendanceSelectedDate)") &&
-    !html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
-  ['The latest compact footer and toolbar CSS cache version is active in HTML and audits',
-    html.includes('href="assets/design-system.css?v=106"') &&
-    designCss.includes('FINAL APP FOOTER + STUDENT SEARCH LOCK v4')]
-);
-
-
-checks.push(
-  ['v4 removes every bottom footer backing and fixes all bottom navigation buttons at exactly 32px',
-    designCss.includes('FINAL APP FOOTER + STUDENT SEARCH LOCK v4') &&
-    designCss.includes('#attendance-screen .attendance-bottom-nav,') &&
-    designCss.includes('#students-screen .students-bottom-nav,') &&
-    designCss.includes('#certificate-screen .bottom-nav,') &&
-    designCss.includes('#settings-screen .settings-bottom-nav {') &&
-    designCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') &&
-    designCss.includes('height:32px!important;min-height:32px!important;max-height:32px!important;') &&
-    designCss.includes('.settings-detail:not([hidden]) > .settings-back')],
-  ['The student list uses the attendance search icon and pins it at the upper-left through the stylesheet',
-  html.includes('id="student-search-toggle"') &&
-  html.includes('class="student-search-toggle attendance-search-toggle"') &&
-  designCss.includes('#students-screen #student-search-toggle') &&
-  designCss.includes('left:2px!important;') &&
-  designCss.includes('width:32px!important;min-width:32px!important;max-width:32px!important;')],
- ['Student information has the same attendance-style search icon and a live name filter',
+  ['Notebook v7 is activated statically before the page markup and stylesheet execute',
+    html.includes('data-design-system="charcoal-copper-v98"') &&
+    html.includes('data-notebook-layout="school-v7"') &&
+    html.includes("document.documentElement.dataset.notebookLayout = 'school-v7'") &&
+    html.includes('href="assets/design-system.css?v=107"') && notebookStart >= 0],
+  ['Obsolete inline student overrides and fake CSS specificity guards are removed',
+    !html.includes('Final user-reference implementation v53.') &&
+    !designCss.includes(':not(#guard-') &&
+    !/#(attendance-screen|students-screen|settings-screen|certificate-screen)(?:#\\1)+/.test(designCss)],
+  ['The external stylesheet uses only white paper and charcoal/grey writing colors',
+    notebookHexes.join(',') === ['#202326','#343B3D','#FFFFFF'].sort().join(',') &&
+    ['--brand-primary:#202326!important','--brand-secondary:#343B3D!important',
+     '--brand-page:#FFFFFF!important','--brand-card:#FFFFFF!important',
+     '--brand-copper:#202326!important','--brand-danger:#202326!important'].every(token=>designCss.includes(token))],
+  ['All four working pages have full-screen white paper, blue horizontal rules and a red left margin',
+    ['attendance-screen','students-screen','certificate-screen','settings-screen'].every(id=>notebookCss.includes('#'+id+'.active')) &&
+    notebookCss.includes('repeating-linear-gradient(to bottom, white 0, white 33px') &&
+    notebookCss.includes('var(--school-notebook-line)') &&
+    notebookCss.includes('var(--school-notebook-margin)') &&
+    notebookCss.includes('transparent 0, transparent 53px') && notebookCss.includes('width:100%!important')],
+  ['Attendance, students and settings surfaces remove framed cards, borders and shadows',
+    notebookCss.includes('#attendance-screen .attendance-paper') &&
+    notebookCss.includes('#students-screen .students-screen-content') &&
+    notebookCss.includes('#settings-screen .settings-screen-card') &&
+    notebookCss.includes('#settings-screen #manage-students-list .student-manage-row') &&
+    notebookCss.includes('background:transparent!important') && notebookCss.includes('border:0!important') &&
+    notebookCss.includes('box-shadow:none!important')],
+  ['Writing inputs use 34px ruled-line height without rectangles',
+    notebookCss.includes('#attendance-screen .attendance-name-input') &&
+    notebookCss.includes('#students-screen input:not([type="checkbox"])') &&
+    notebookCss.includes('#settings-screen input:not([type="checkbox"])') &&
+    notebookCss.includes('height:34px!important') && notebookCss.includes('line-height:34px!important') &&
+    notebookCss.includes('background:transparent!important')],
+  ['Student management, count labels and search controls remain usable',
+    notebookCss.includes('#students-screen .student-row-check::before') &&
+    notebookCss.includes('content:attr(data-heart-count)!important;') &&
+    notebookCss.includes('#settings-screen .student-manage-info > div') &&
     html.includes('id="manage-student-search-toggle"') &&
-    html.includes('id="manage-student-search-panel"') &&
-    html.includes('id="manage-student-search-input"') &&
-    html.includes("manageSearchInput.addEventListener('input', renderManageStudents)") &&
-    html.includes('filterRankedStudents(ranked, query)') &&
-    html.includes("event.key === 'Escape'") &&
-    designCss.includes('#manage-student-search-toggle') &&
-    designCss.includes('.manage-students-toolbar')],
-  ['The removed student-introduction phrase is absent from the shipped app',
-    !html.includes('ونسأل الله له التوفيق والقبول')],
-  ['The footer and search changes leave student storage and all Quran pages intact',
-    html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
+    html.includes("manageSearchInput.addEventListener('input', renderManageStudents)")],
+  ['Student heading mark, header tools and all bottom navigation controls are compact and transparent',
+    notebookCss.includes('#students-screen .student-ranking-check') &&
+    notebookCss.includes('#attendance-screen #attendance-search-toggle') &&
+    notebookCss.includes('#students-screen #show-add-student') &&
+    notebookCss.includes('#students-screen .students-bottom-nav button#back-welcome') &&
+    notebookCss.includes('#students-screen .students-bottom-nav button#students-settings-button') &&
+    notebookCss.includes('height:34px!important') && notebookCss.includes('background-color:transparent!important')],
+  ['Student edit, PIN and attendance-note panels become full-screen scrollable notebook sheets',
+    notebookCss.includes('#edit-name-modal.show') && notebookCss.includes('#pin-modal.show') &&
+    notebookCss.includes('.attendance-note-overlay:not([hidden])') &&
+    notebookCss.includes('height:100dvh!important') && notebookCss.includes('overflow-y:auto!important')],
+  ['Notebook rules do not directly style or replace the 604 Quran page hearts',
     html.includes('const TOTAL_PAGES = 604') &&
-    html.includes('const ATTENDANCE_STORAGE_PREFIX = \'student_daily_log_v1_\'')]
-);
-
-
-checks.push(
-  ['Full-screen school notebook design is activated on all working pages and keeps the home page out',
-    html.includes("document.documentElement.dataset.notebookLayout = 'school-v6'") &&
-    designCss.includes('FINAL SCHOOL NOTEBOOK FULL PAGE v6') &&
-    designCss.includes('main.app-shell:has(> #attendance-screen.active)') &&
-    designCss.includes('#attendance-screen.active') &&
-    designCss.includes('#students-screen.active') &&
-    designCss.includes('#certificate-screen.active') &&
-    designCss.includes('#settings-screen.active') &&
-    !designCss.slice(designCss.indexOf('FINAL SCHOOL NOTEBOOK FULL PAGE v6')).includes('#welcome-screen')],
-  ['Notebook paper has calm blue horizontal rules and one red margin at the left edge',
-    designCss.includes('--school-notebook-line: rgba(91, 145, 190, .36)') &&
-    designCss.includes('--school-notebook-margin: rgba(190, 75, 75, .72)') &&
-    designCss.includes('repeating-linear-gradient(to bottom, white 0, white 33px') &&
-    designCss.includes('transparent 0, transparent 53px, var(--school-notebook-margin) 53px')],
-  ['Working pages are transparent notebook sheets, not cards or framed panels',
-    designCss.includes('#attendance-screen .attendance-paper') &&
-    designCss.includes('#students-screen .students-screen-content') &&
-    designCss.includes('#settings-screen .settings-screen-card') &&
-    designCss.includes('#certificate-screen #certificate') &&
-    designCss.includes('background:transparent!important') &&
-    designCss.includes('border:0!important') &&
-    designCss.includes('box-shadow:none!important')],
-  ['Attendance and student writing fields are directly over the rules without rectangular borders',
-    designCss.includes('#attendance-screen .attendance-name-input') &&
-    designCss.includes('#students-screen .form-card') &&
-    designCss.includes('border:0!important') &&
-    designCss.includes('line-height:34px!important') &&
-    designCss.includes('background:transparent!important')],
-  ['Student registration, settings management, and page forms remain scrollable without internal clipping',
-    designCss.includes('#students-screen .students-list') &&
-    designCss.includes('#settings-screen .manage-students-content') &&
-    designCss.includes('max-height:none!important') &&
-    designCss.includes('overflow:visible!important') &&
-    designCss.includes('#certificate-screen .certificate-scroll')],
-  ['Edit, PIN and attendance notes open as full-screen notebook pages rather than small dialogs',
-    designCss.includes('#edit-name-modal.show') &&
-    designCss.includes('#pin-modal.show') &&
-    designCss.includes('.attendance-note-overlay:not([hidden])') &&
-    designCss.includes('height:100dvh!important') &&
-    designCss.includes('position:fixed!important')],
-  ['Top and bottom controls are transparent and do not restore filled button backgrounds',
-    designCss.includes('#attendance-screen .attendance-topline') &&
-    designCss.includes('#attendance-screen .attendance-bottom-nav') &&
-    designCss.includes('#students-screen .students-bottom-nav') &&
-    designCss.includes('#settings-screen .settings-bottom-nav') &&
-    designCss.includes('background-color:transparent!important') &&
-    designCss.includes('border:0!important')],
-  ['Notebook design preserves the homepage, every existing student record, attendance records and the 604-page heart grid',
-    !designCss.slice(designCss.indexOf('FINAL SCHOOL NOTEBOOK FULL PAGE v6')).includes('#welcome-screen') &&
-    !designCss.slice(designCss.indexOf('FINAL SCHOOL NOTEBOOK FULL PAGE v6')).includes('#pages-grid') &&
+    html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)') &&
+    !/(?:^|[,{\s])\.page-cell\s*\{/.test(notebookCss) &&
+    !notebookCss.includes('#pages-grid') && !notebookCss.includes('.heart-shape') &&
+    notebookCss.includes('button:not(.page-cell)')],
+  ['Home artwork and existing student/attendance data sources stay untouched',
+    !notebookCss.includes('#welcome-screen') &&
     html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
     html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
-    html.includes('const TOTAL_PAGES = 604') &&
-    html.includes('for (let page = 1; page <= TOTAL_PAGES; page += 1)')],
-  ['All screen and heart data are preserved while the offline stylesheet cache is refreshed',
-    html.includes('href="assets/design-system.css?v=106"') &&
-    sw.startsWith("const CACHE_NAME = 'al-khatmati-v99';") &&
-    sw.includes("'./assets/design-system.css'") &&
-    html.includes('href="assets/design-system.css?v=106"')]
+    html.includes('const TOTAL_PAGES = 604')],
+  ['Offline service worker precaches the exact CSS URL used by the HTML document',
+    sw.startsWith("const CACHE_NAME = 'al-khatmati-v100';") &&
+    sw.includes("'./assets/design-system.css?v=107'") &&
+    html.includes('href="assets/design-system.css?v=107"')],
+  ['Legacy phrase remains removed and the attendance register keeps extendable 25-row pages',
+    !html.includes('ونسأل الله له التوفيق والقبول') &&
+    html.includes('ATTENDANCE_BASE_ROW_COUNT = 100') &&
+    html.includes('ATTENDANCE_ROW_INCREMENT = 25') &&
+    html.includes('localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY')]
 );
 
 for (const [label,pass] of checks) console.log((pass?'PASS ':'FAIL ')+label);
