@@ -248,7 +248,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=111"'));
+  html.includes('href="assets/design-system.css?v=112"'));
 
 
 check('Attendance starts with 30 rows and adds 30 when the current batch is full',
