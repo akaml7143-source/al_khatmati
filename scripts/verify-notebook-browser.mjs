@@ -108,6 +108,7 @@ try {
     check(viewport.label+': bottom navigation uses a white floating rail',
       nav.background==='rgba(255, 255, 255, 0.96)');
 
+    await activate('attendance-screen');
     await page.evaluate(()=>{
       const overlay=document.getElementById('attendance-note-overlay');
       if(overlay) overlay.hidden=false;
