@@ -291,7 +291,6 @@ body[data-app-theme="white"] .swipe-thumb{color:#ffffff !important;
       text-shadow:0 1px 3px rgba(0,0,0,.6);}
 body[data-app-theme="white"] .page-cell:not(.completed){background:transparent !important; border-color:transparent !important; box-shadow:none !important;}
 body[data-app-theme="white"] .page-cell:not(.completed) .heart-shape path{fill:#fff !important; stroke:#0a1b30 !important;}
-
 /* ADMINISTRATIVE LEDGER DESIGN SYSTEM v3 — petrol, sand, cream, shared 36/38 dimensions. — one palette, one scale, one cascade. */
 *, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
 :root{
@@ -334,23 +333,17 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 .subtle,.attendance-day-label,.attendance-save-state,.students-institute-name,.students-intro,.settings-menu-card small,.student-manage-info,.backup-empty{color:var(--admin-muted)}
 :focus-visible{outline:2px solid var(--admin-sand);outline-offset:2px}
 [hidden]{display:none!important}
-
-/* Consistent control geometry. Quran heart cells are excluded. */
 #attendance-screen button:not(.page-cell),#students-screen button:not(.page-cell),#settings-screen button:not(.page-cell),#certificate-screen button:not(.page-cell){box-sizing:border-box;min-height:var(--admin-control-height);padding:7px 12px;border:1px solid var(--admin-line);border-radius:9px;color:var(--admin-petrol);background:var(--admin-soft);box-shadow:none;font-size:15px;font-weight:800;line-height:1.25;text-shadow:none;transition:background-color .14s ease,border-color .14s ease,transform .14s ease,box-shadow .14s ease}
 #attendance-screen button:not(.page-cell):active,#students-screen button:not(.page-cell):active,#settings-screen button:not(.page-cell):active,#certificate-screen button:not(.page-cell):active{transform:translateY(1px)}
 #attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn{color:#FFF;background:var(--admin-petrol);border-color:var(--admin-petrol)}
 #attendance-screen button.secondary-btn,#students-screen button.secondary-btn,#settings-screen button.secondary-btn,#attendance-screen button.settings-back,#students-screen button.settings-back,#settings-screen button.settings-back{color:var(--admin-petrol);background:var(--admin-soft);border-color:var(--admin-line)}
 #attendance-screen button.danger-btn,#students-screen button.delete,#settings-screen button.delete{color:var(--admin-danger);border-color:rgba(155,71,71,.25);background:var(--admin-danger-bg)}
 #attendance-screen button:focus-visible,#students-screen button:focus-visible,#settings-screen button:focus-visible,#certificate-screen button:focus-visible{outline:2px solid var(--admin-sand);outline-offset:2px}
-
-/* Shared top toolbar metrics. */
 #attendance-screen .attendance-topline,#students-screen .students-header-actions,#settings-screen .manage-students-toolbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:0;background:transparent}
 #attendance-screen button.attendance-day-nav-btn,#attendance-screen button.attendance-search-toggle,#students-screen button.students-add-btn,#students-screen button.student-search-toggle,#settings-screen button.manage-student-search-toggle{display:inline-flex;flex:0 0 var(--admin-control-height);align-items:center;justify-content:center;width:var(--admin-control-height);min-width:var(--admin-control-height);height:var(--admin-control-height);min-height:var(--admin-control-height);max-height:var(--admin-control-height);padding:0;color:var(--admin-petrol);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:10px;box-shadow:none;font-weight:800}
 #students-screen button.students-add-btn{color:#FFF;background:var(--admin-petrol);border-color:var(--admin-petrol);font-size:25px;line-height:1}
 #students-screen .students-add-btn span{display:block;line-height:1}
 #attendance-screen .attendance-search-toggle svg,#students-screen .student-search-toggle svg,#settings-screen .manage-student-search-toggle svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* Attendance register: equal columns and writing row height. */
 #attendance-screen .attendance-paper{position:relative;isolation:isolate;width:100%;min-width:0;margin:0;padding:18px;overflow:visible;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:var(--admin-radius);box-shadow:var(--admin-shadow)}
 #attendance-screen .attendance-paper-heading,#students-screen .students-page-header,#settings-screen .settings-page-heading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;margin:0 0 16px;padding:4px 0 14px;text-align:center;background:transparent;border:0;border-bottom:1px solid var(--admin-line);border-radius:0;box-shadow:none}
 #attendance-screen .attendance-paper-heading h2,#students-screen .students-page-header h2,#settings-screen .settings-page-heading h2{margin:0;color:var(--admin-petrol);font-size:clamp(22px,4.4vw,28px);font-weight:900;line-height:1.35}
@@ -372,8 +365,6 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #attendance-screen .attendance-search-hint,#attendance-screen .attendance-search-empty{margin:8px 0 0;color:var(--admin-muted);font-size:13px}
 #attendance-screen .attendance-search-results{display:grid;gap:6px;margin-top:8px}
 #attendance-screen button.attendance-search-result{width:100%;text-align:right;justify-content:flex-start}
-
-/* Student directory: RTL three-column header and clean rows. */
 #students-screen .students-header-actions{margin-bottom:10px}
 #students-screen .students-add-slot{display:flex;align-items:center}
 #students-screen .students-screen-content{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:18px;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:var(--admin-radius);box-shadow:var(--admin-shadow)}
@@ -398,8 +389,6 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #students-screen .feedback{display:none;margin:12px 0;padding:12px;border-radius:9px;background:var(--admin-soft);color:var(--admin-petrol)}
 #students-screen .feedback.show{display:block}
 #students-screen .feedback.error{color:var(--admin-danger);background:var(--admin-danger-bg);border:1px solid rgba(155,71,71,.25)}
-
-/* Registration and editing forms use fixed common fields. */
 #students-screen .form-card,#edit-name-modal .edit-name-card{box-sizing:border-box;width:100%;margin:12px 0;padding:16px;color:var(--admin-ink);background:var(--admin-card-soft);border:1px solid var(--admin-line);border-radius:12px;box-shadow:none}
 #students-screen .form-field,#settings-screen .backup-field,#edit-name-modal .form-field{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0 0 12px}
 #students-screen .form-field label,#settings-screen .backup-field label,#edit-name-modal label{display:block;margin:0;color:var(--admin-ink);font-size:14px;font-weight:800}
@@ -419,8 +408,6 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #students-screen .date-picker-days button,#students-screen .date-picker-days span{display:grid;place-items:center;min-width:0;min-height:36px;padding:3px;border-radius:8px}
 #students-screen .date-picker-days button.selected{color:#FFF;background:var(--admin-petrol);border-color:var(--admin-petrol)}
 #students-screen .date-picker-close{width:100%;margin-top:8px}
-
-/* Settings cards, student manager and backup actions. */
 #settings-screen .settings-page-heading{margin-bottom:14px}
 #settings-screen .settings-page-heading h2{color:var(--admin-petrol)}
 #settings-screen .settings-menu{display:grid;gap:10px;margin:0;padding:0}
@@ -463,19 +450,13 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #settings-screen .backup-record-actions button{min-height:36px}
 #settings-screen .backup-empty{padding:12px;text-align:center;background:var(--admin-soft);border-radius:9px}
 #settings-screen input[type="checkbox"],#settings-screen input[type="radio"]{accent-color:var(--admin-petrol)}
-
-/* Certificate identity only. The original 604 heart controls are untouched. */
 #certificate-screen #certificate{box-sizing:border-box;width:100%;min-width:0;margin:0 auto;padding:12px 10px 16px;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:var(--admin-radius);box-shadow:var(--admin-shadow);overflow:visible}
 #certificate-screen .student-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;min-height:60px;margin:2px 2px 14px;padding:12px 14px;color:var(--admin-petrol);background:var(--admin-soft);border:1px solid var(--admin-line);border-radius:10px;outline:0;box-shadow:none;font-size:15px;font-weight:800}
 #certificate-screen .meta-name,#certificate-screen .meta-date{min-width:0;overflow-wrap:anywhere}
 #certificate-screen .meta-date{text-align:left;white-space:nowrap}
 #certificate-screen .meta-name span,#certificate-screen .meta-date span{color:var(--admin-ink);font-weight:700}
-
-/* Unified fixed footer rail. Both actions share exact height and width behavior. */
 #attendance-screen .attendance-bottom-nav,#students-screen .students-bottom-nav,#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;left:50%;right:auto;bottom:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,var(--admin-content-width));min-height:58px;margin:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#FFF;border:0;border-top:1px solid var(--admin-line);border-radius:0;box-shadow:0 -5px 16px rgba(32,42,45,.055)}
 #attendance-screen button.bottom-nav-btn,#students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;width:auto;height:36px;min-height:36px;max-height:36px;margin:0;padding:6px 12px;color:#FFF;background:var(--admin-petrol);border:1px solid var(--admin-petrol);border-radius:9px;box-shadow:none;font-size:14px;font-weight:800;white-space:nowrap}
-
-/* Notes, editing and PIN use matching centered white dialogs. */
 .attendance-note-overlay:not([hidden]),#edit-name-modal.show,#pin-modal.show{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:18px;overflow-y:auto;background:rgba(23,38,39,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .attendance-note-overlay[hidden],#edit-name-modal:not(.show),#pin-modal:not(.show){display:none!important}
 .attendance-note-diamond,#edit-name-modal .edit-name-card,#pin-modal .pin-card{box-sizing:border-box;width:min(100%,560px);max-height:calc(100dvh - 36px);margin:0;padding:22px;overflow-y:auto;color:var(--admin-ink);background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:5px;box-shadow:0 18px 48px rgba(23,38,39,.18);transform:none}
@@ -490,9 +471,6 @@ h1,h2,h3,h4,p{overflow-wrap:anywhere}
 #pin-modal .pin-card p{color:var(--admin-muted)}
 #pin-modal .pin-error{display:none;color:var(--admin-danger)}
 #pin-modal .pin-error.show{display:block}
-
-
-/* Restore the non-home touch response without changing the swipe entrance. */
 html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button-press{
  position:relative;
  overflow:hidden;
@@ -524,9 +502,6 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  0%{transform:translate(-50%,-50%) scale(0);opacity:.62}
  100%{transform:translate(-50%,-50%) scale(8);opacity:0}
 }
-
-
-/* v3 cards and actions: petrol card surfaces, white text, sand primary actions. */
 #attendance-screen .attendance-paper,#students-screen .students-screen-content,#settings-screen .settings-screen-card,#certificate-screen #certificate{color:#FFFFFF;background:var(--admin-petrol);border-color:var(--admin-petrol)}
 #attendance-screen .attendance-paper-heading,#students-screen .students-page-header,#settings-screen .settings-page-heading{border-bottom-color:rgba(255,255,255,.24)}
 #attendance-screen .attendance-paper-heading h2,#students-screen .students-page-header h2,#settings-screen .settings-page-heading h2{color:#FFFFFF}
@@ -570,7 +545,6 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
 #students-screen .form-date-trigger,#settings-screen .backup-action,#attendance-screen .attendance-search-submit{min-height:36px;height:36px}
 @media (max-width:600px){#settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) 36px 36px}#settings-screen .student-manage-actions button{min-width:36px;min-height:36px;height:36px;padding:4px}}
 @media (max-width:370px){#settings-screen .student-manage-headings,#settings-screen .student-manage-row{grid-template-columns:minmax(48px,.68fr) minmax(0,1fr) 36px 36px}}
-/* Responsive scales: tablet content widens; phone controls retain the same dimensions. */
 @media (min-width:760px){
  #attendance-screen.active,#students-screen.active,#certificate-screen.active,#settings-screen.active{padding-left:22px;padding-right:22px}
  #attendance-screen .attendance-paper,#students-screen .students-screen-content,#settings-screen .settings-screen-card,#certificate-screen #certificate{padding:22px}
@@ -609,8 +583,6 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  #attendance-screen .attendance-row{min-height:38px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* APPROVED CONTROL AND SCROLL GEOMETRY v4 — 34px controls, 36px fields, 30-row attendance batches. */
 #attendance-screen button:not(.page-cell):not(.settings-menu-card),#students-screen button:not(.page-cell):not(.settings-menu-card),
 #settings-screen button:not(.page-cell):not(.settings-menu-card),#certificate-screen button:not(.page-cell):not(.settings-menu-card){
  height:34px;min-height:34px;max-height:34px;box-sizing:border-box;padding:0 10px;line-height:1.15;
@@ -671,18 +643,12 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
  #attendance-screen .attendance-paper-heading h2,#students-screen .students-page-header h2{font-size:24px}
  #attendance-screen .attendance-rows{max-height:none}
 }
-
-/* Keep labeled day navigation readable without changing the requested 34px button height. */
 #attendance-screen button.attendance-day-nav-btn{
  flex:0 0 auto;width:auto;min-width:74px;padding:0 8px;white-space:nowrap;font-size:13px;
 }
-
-/* Linked attendance names are the complete direct tap target, without a separate hearts button. */
 #attendance-screen .attendance-name-input[hidden],.attendance-note-overlay[hidden],.attendance-name-link[hidden]{display:none!important}
 #attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;padding:4px 9px;color:var(--admin-petrol);background:transparent;border:0;border-bottom:1px solid var(--admin-line);border-radius:4px;text-align:right;font-size:17px;font-weight:900;line-height:1.55;text-decoration:underline;text-decoration-color:var(--admin-sand);text-decoration-thickness:2px;text-underline-offset:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 #attendance-screen a.attendance-name-link:focus-visible{outline:2px solid var(--admin-sand);outline-offset:1px}
-
-/* Attendance refinements: centered heading, matched-name mark, drag handle and mirrored note. */
 #attendance-screen .attendance-columns span:last-child{text-align:center}
 #attendance-screen .attendance-match-mark{display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;color:var(--admin-success);font-size:18px;font-weight:900;line-height:1}
 #attendance-screen .attendance-match-mark[hidden]{display:none!important}
@@ -690,3 +656,44 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
 #attendance-screen .attendance-serial:active{cursor:grabbing}
 #attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}
 #attendance-screen .attendance-bottom-nav .attendance-drop-ready{outline:2px solid var(--admin-sand);outline-offset:2px}
+
+#attendance-screen.active{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+#attendance-screen .attendance-shell{padding-bottom:0}
+#attendance-screen .attendance-add-rows[hidden]{display:none!important}
+#attendance-screen .attendance-add-rows{display:flex;flex:0 0 36px;align-items:center;justify-content:center;height:36px;min-height:36px;padding-top:4px}
+#attendance-screen .attendance-add-row{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;min-height:30px;padding:0;color:var(--admin-petrol);background:var(--admin-sand);border:1px solid var(--admin-sand);border-radius:7px;font-size:23px;font-weight:900;line-height:1}
+#attendance-screen .attendance-add-row:disabled{opacity:.45}
+#attendance-screen .attendance-edit-name{display:inline-flex;flex:0 0 24px;align-items:center;justify-content:center;width:24px;height:28px;min-height:28px;padding:0;color:var(--admin-sand);background:transparent;border:0;border-radius:4px;font-size:19px;font-weight:900;line-height:1;cursor:pointer}
+#attendance-screen .attendance-edit-name[hidden]{display:none!important}
+#attendance-screen a.attendance-name-link{flex:1 1 auto}
+#students-screen button.students-add-btn{width:34px;min-width:34px;height:34px;min-height:34px;max-height:34px;color:var(--admin-petrol);background:var(--admin-paper);border:1px solid var(--admin-line);font-size:24px}
+#students-screen button.student-search-toggle{width:34px;min-width:34px;height:34px;min-height:34px;max-height:34px}
+#student-add-overlay{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:calc(26px + env(safe-area-inset-top,0px)) 12px 12px;background:rgba(20,34,39,.48);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#student-add-overlay[hidden]{display:none!important}
+#student-add-overlay .student-registration-form{box-sizing:border-box;width:min(100%,480px);max-height:calc(100dvh - 42px - env(safe-area-inset-top,0px));margin:0;padding:13px;overflow-x:hidden;overflow-y:auto;background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:12px;box-shadow:0 16px 42px rgba(0,0,0,.2)}
+#student-add-overlay .student-registration-heading{margin:0 0 11px;text-align:center}
+#student-add-overlay .student-registration-heading h3{margin:0;color:var(--admin-petrol);font-size:19px;font-weight:900}
+#student-add-overlay .student-field-line{display:flex;align-items:center;gap:7px;min-width:0;margin:0 0 9px}
+#student-add-overlay .student-field-line>label{flex:0 0 88px;margin:0;color:var(--admin-ink);font-size:13px;font-weight:800}
+#student-add-overlay .student-field-line>input,#student-add-overlay .student-field-line .student-date-control{flex:1 1 auto;width:1%;min-width:0}
+#student-add-overlay input:not([type=hidden]){box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;margin:0;padding:6px 9px;color:var(--admin-ink);background:var(--admin-field);border:1px solid var(--admin-line);border-radius:8px;font-size:14px;text-align:right}
+#student-add-overlay .student-form-split{display:flex;align-items:center;gap:8px;min-width:0}
+#student-add-overlay .student-age-line{flex:0 0 112px}
+#student-add-overlay .student-age-line>label{flex-basis:34px}
+#student-add-overlay .student-education-line{flex:1 1 auto}
+#student-add-overlay .student-education-line>label{flex:0 0 82px}
+#student-add-overlay .student-date-control{display:flex;min-width:0}
+#student-add-overlay .form-date-trigger{width:100%;height:34px;min-height:34px;padding:6px 9px;text-align:right}
+#student-add-overlay .date-picker{box-sizing:border-box;width:min(100%,330px);margin:6px auto 8px;padding:8px;background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:9px;box-shadow:none}
+#student-add-overlay .date-picker-toolbar{gap:6px;margin-bottom:6px}
+#student-add-overlay .date-picker-toolbar button{width:30px;min-width:30px;height:30px;min-height:30px;padding:0}
+#student-add-overlay .date-picker-weekdays,#student-add-overlay .date-picker-days{gap:2px}
+#student-add-overlay .date-picker-weekdays{margin-bottom:3px;font-size:10px}
+#student-add-overlay .date-picker-days button,#student-add-overlay .date-picker-days span{min-height:29px;height:29px;padding:1px;border-radius:6px;font-size:12px}
+#student-add-overlay .date-picker-close{height:30px;min-height:30px;margin-top:5px}
+#student-add-overlay .form-row{gap:7px;margin-top:8px}
+#student-add-overlay .form-row button{flex:1 1 0;height:34px;min-height:34px;padding:5px 8px;font-size:13px}
+#student-add-overlay .feedback{display:none;margin:7px 0;padding:8px;font-size:12px}
+#student-add-overlay .feedback.show{display:block}
+#student-add-overlay .feedback.error{color:var(--admin-danger);background:var(--admin-danger-bg);border:1px solid var(--admin-line)}
+@media(max-width:370px){#student-add-overlay{padding-inline:8px}#student-add-overlay .student-registration-form{padding:10px}#student-add-overlay .student-field-line>label{flex-basis:78px;font-size:12px}#student-add-overlay .student-age-line{flex-basis:100px}#student-add-overlay .student-education-line>label{flex-basis:75px}}

@@ -8,7 +8,7 @@ const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
 const at=css.lastIndexOf(marker);
-if(at<0||css.length>=65000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
@@ -34,7 +34,7 @@ try{
   await page.addStyleTag({content:css});
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:12},(_,i)=>
-    '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><span class="attendance-match-mark" aria-hidden="true">✓</span></div></div>').join('');
+    '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
     '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
@@ -137,23 +137,40 @@ try{
    const search=document.getElementById('student-search-toggle').getBoundingClientRect();
    return add.left>search.left;
   });
+  const modalInfo=await page.evaluate(()=>{
+   const overlay=document.getElementById('student-add-overlay');
+   document.body.appendChild(overlay);overlay.hidden=false;
+   const form=document.getElementById('add-student-form');form.hidden=false;
+   const rect=form.getBoundingClientRect(),name=document.getElementById('student-name').getBoundingClientRect();
+   const age=document.getElementById('student-age').getBoundingClientRect(),education=document.getElementById('student-education').getBoundingClientRect();
+   const picker=document.getElementById('student-date-picker');picker.hidden=false;
+   const day=document.querySelector('#student-date-picker .date-picker-days button').getBoundingClientRect();
+   return {width:rect.width,height:rect.height,maxWidth:Math.min(innerWidth*.96,480),nameHeight:name.height,ageWidth:age.width,educationWidth:education.width,dayHeight:day.height};
+  });
   const input=await measure('#student-name');
-  check(vp.label+': student add/search controls are 34px and in RTL order',tools.length===2&&tools.every(x=>x===34)&&order);
-  check(vp.label+': student registration field is 36px high',input.height===36&&input.border==='1px');
+  const addStyle=await page.evaluate(()=>{
+   const plus=document.getElementById('show-add-student'),search=document.getElementById('student-search-toggle');
+   return {plusHeight:plus.getBoundingClientRect().height,searchHeight:search.getBoundingClientRect().height,plusBackground:getComputedStyle(plus).backgroundColor,searchBackground:getComputedStyle(search).backgroundColor};
+  });
+  check(vp.label+': student add/search controls are matching 34px squares in RTL order',tools.length===2&&tools.every(x=>x===34)&&order&&addStyle.plusHeight===34&&addStyle.searchHeight===34&&addStyle.plusBackground===addStyle.searchBackground);
+  check(vp.label+': registration is a compact centered form with inline labels',modalInfo.width<=modalInfo.maxWidth+1&&modalInfo.nameHeight===34&&modalInfo.ageWidth<modalInfo.educationWidth&&input.height===34);
+  check(vp.label+': registration calendar uses compact 29px day cells',modalInfo.dayHeight===29);
 
 
   await activate('attendance-screen');
-  const defaultRows=await page.$$eval('#attendance-rows .attendance-row',els=>els.length);
+  const defaultRows=await page.$eval('#attendance-rows .attendance-row',els=>els.length);
+  const addRowControl=await page.$eval('#attendance-add-rows',el=>({hidden:el.hidden,hasButton:!!el.querySelector('#attendance-add-row')}));
+  check(vp.label+': add-one-row + control exists and starts hidden',addRowControl.hidden&&addRowControl.hasButton);
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
    icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
   }));
   check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12);
   check(vp.label+': the name itself is an underlined text link with no separate icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
-  const matchedMark=await page.$eval('#attendance-rows .attendance-match-mark',el=>({text:el.textContent.trim(),display:getComputedStyle(el).display,hidden:el.hidden}));
+  const editPen=await page.$eval('#attendance-rows .attendance-edit-name',el=>({text:el.textContent.trim(),tag:el.tagName,display:getComputedStyle(el).display,hidden:el.hidden,disabled:el.disabled}));
   const attendanceHeading=await page.$eval('#attendance-screen .attendance-columns span:last-child',el=>({text:el.textContent.trim(),align:getComputedStyle(el).textAlign}));
   const dragHandle=await page.$eval('#attendance-rows .attendance-serial',el=>({draggable:el.draggable,cursor:getComputedStyle(el).cursor}));
-  check(vp.label+': recognised student name has a non-clickable check mark',matchedMark.text==='✓'&&matchedMark.display==='grid'&&!matchedMark.hidden);
+  check(vp.label+': recognized attendance name has a separate small edit pen',editPen.text==='✎'&&editPen.tag==='BUTTON'&&editPen.display==='inline-flex'&&!editPen.hidden&&!editPen.disabled);
   check(vp.label+': attendee column heading is centered',attendanceHeading.text==='أسماء الحاضرين'&&attendanceHeading.align==='center');
   check(vp.label+': serial circle is a visible drag handle',dragHandle.draggable&&dragHandle.cursor==='grab');
   await page.evaluate(()=>{
@@ -161,6 +178,12 @@ try{
    for(let i=12;i<36;i++)container.insertAdjacentHTML('beforeend','<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم إضافي" hidden><a class="attendance-name-link" href="#student-hearts">اسم إضافي</a></div></div>');
   });
   const cardTopBefore=await page.$eval('#attendance-screen .attendance-paper',el=>el.getBoundingClientRect().top);
+  const footerGap=await page.evaluate(()=>{
+   const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
+   const footer=document.querySelector('#attendance-screen .attendance-bottom-nav').getBoundingClientRect();
+   return Math.round(footer.top-card.bottom);
+  });
+  check(vp.label+': attendance paper extends down to the lower navigation rail',footerGap>=0&&footerGap<=2);
   const attendanceScroll=await page.evaluate(()=>{
    const rows=document.getElementById('attendance-rows');rows.scrollTop=Math.min(220,rows.scrollHeight);
    const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();

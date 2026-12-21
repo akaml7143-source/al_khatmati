@@ -221,10 +221,10 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=113') &&
-  html.includes('assets/design-system.css?v=113') &&
+  fontInstaller.includes('design-system.css?v=114') &&
+  html.includes('assets/design-system.css?v=114') &&
   sw.startsWith("const CACHE_NAME = 'al-khatmati-v106';") &&
-  sw.includes('./assets/design-system.css?v=113'));
+  sw.includes('./assets/design-system.css?v=114'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
@@ -248,22 +248,26 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=113"'));
+  html.includes('href="assets/design-system.css?v=114"'));
 
 
-check('Attendance starts with 12 rows and adds one row when its last field is filled',
+check('Attendance starts with 12 rows and shows + only after the last field is filled',
   html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12') &&
   html.includes('const ATTENDANCE_ROW_INCREMENT = 1') &&
   html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v2'") &&
-  html.includes('function maybeAutoExpandAttendanceRows()') &&
-  html.includes("const lastName = String(attendanceNames[ATTENDANCE_ROW_COUNT - 1] || '').trim()") &&
-  html.includes('if (lastName) increaseAttendanceRows(true)'));
+  html.includes('id="attendance-add-rows"') &&
+  html.includes('id="attendance-add-row"') &&
+  html.includes('function updateAttendanceAddRowVisibility()') &&
+  html.includes('lastName.length > 0') &&
+  html.includes("if (!$('attendance-add-rows').hidden) increaseAttendanceRows()") &&
+  !html.includes('increaseAttendanceRows(true)'));
 check('The student name itself is a direct text link to hearts without a separate icon or button',
   html.includes("link.className = 'attendance-name-link'") &&
   html.includes('link.textContent = student.name') &&
   html.includes("openStudent(linkedId, 'attendance-screen')") &&
-  html.includes("mark.className = 'attendance-match-mark'") &&
-  html.includes("mark.textContent = '✓'") &&
+  html.includes("mark.className = 'attendance-edit-name'") &&
+  html.includes("mark.textContent = '✎'") &&
+  html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('The notes control opens a body-level ruled-paper notebook',
   html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
@@ -275,6 +279,13 @@ check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
+check('Student add form is a compact modal with inline labels and a compact calendar',
+  html.includes('id="student-add-overlay"') &&
+  html.includes('class="student-registration-form"') &&
+  html.includes('class="student-form-split"') &&
+  html.includes('document.body.appendChild(studentAddOverlay)') &&
+  css.includes('#student-add-overlay .student-registration-form') &&
+  css.includes('#student-add-overlay .date-picker-days button'));
 check('Attendance column title reads attendee names and is centered',
   html.includes('<span>التسلسل</span><span>أسماء الحاضرين</span>') &&
   css.includes('#attendance-screen .attendance-columns span:last-child{text-align:center}'));
