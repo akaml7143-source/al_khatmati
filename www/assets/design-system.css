@@ -535,7 +535,7 @@ html body[data-app-theme="white"] .screen:not(.welcome-screen) button.app-button
 #attendance-screen .attendance-serial{color:#FFFFFF}
 #attendance-screen .attendance-columns,#students-screen .student-list-table-heading,#settings-screen .student-manage-headings{color:var(--admin-ink);background:var(--admin-sand);border-color:var(--admin-sand)}
 #attendance-screen .attendance-name-input{color:var(--admin-ink);background:var(--admin-field);border-bottom-color:var(--admin-line)}
-#attendance-screen .attendance-name-linked{background:#F0E7D7}
+#attendance-screen .attendance-name-linked{background:var(--admin-soft)}
 #students-screen .student-entry{background:transparent;border-bottom-color:rgba(255,255,255,.18)}
 #students-screen button.student-open.student-open-table{color:#FFFFFF}
 #students-screen .student-name{color:#FFFFFF}
