@@ -5012,6 +5012,28 @@ html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #students-sc
   box-shadow:none!important;
 }
 
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #attendance-screen #attendance-search-toggle,
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #attendance-screen #attendance-note-toggle,
+html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen #manage-student-search-toggle {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
 /* Settings subpages and student manager stay within the settings page scroller. */
 html[data-notebook-layout="school-v8"] body[data-app-theme="white"] #settings-screen .settings-detail:not([hidden]) {
   position:relative!important;
