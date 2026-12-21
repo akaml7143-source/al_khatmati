@@ -1085,8 +1085,8 @@ html[data-design-system="charcoal-copper-v98"] body[data-app-theme="white"] #att
   box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
   width:min(100%,260px)!important;min-height:36px!important;height:36px!important;
   margin:12px auto 8px!important;padding:4px 14px!important;
-  border:1px solid #b6c3ce!important;border-radius:5px!important;
-  background:#f4f6f8!important;color:#263746!important;
+  border:1px solid var(--brand-card)!important;border-radius:5px!important;
+  background:var(--brand-page)!important;color:var(--brand-primary)!important;
   font-size:13px!important;font-weight:800!important;line-height:1.2!important;
   box-shadow:none!important;cursor:pointer!important;
 }
