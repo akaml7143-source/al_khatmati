@@ -113,7 +113,7 @@ const checks = [
  ['Student management and heart completion retain separate PIN grants',html.includes("requestPin('manage-students')")&&html.includes("requestPin('heart', { page })")&&html.includes('manageAccessUntil')&&html.includes('adminAccessGranted = true;')&&html.includes("if (pending.action === 'manage-students')")&&html.includes("if (pending.action === 'heart'")&&!html.includes('themeAccessUntil')],
  ['Student-management PIN remains separate from the page-completion permission',html.includes("if (panel === 'manage' && Date.now() >= manageAccessUntil)")&&html.includes('manageAccessUntil = Date.now() + 120000')&&html.includes("requestPin('heart', { page })")&&!html.includes('color-theme')],
  ['Color-selection PIN actions and settings panel are fully removed',!html.includes('color-theme')&&!html.includes('themeAccessUntil')&&!html.includes('settings-detail-colors')&&!html.includes('data-color-theme-choice')],
- ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=101"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
+ ['The official charcoal/copper palette is loaded for inner screens while the fixed theme compatibility key and student storage remain stable',html.includes("document.body.dataset.appTheme = 'white'")&&html.includes("localStorage.setItem('khatma_color_theme_v1', 'white')")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")&&html.includes('href="assets/design-system.css?v=102"')&&designCss.includes('--brand-primary: #202326;')&&designCss.includes('--brand-page: #FAF7F1;')&&!html.includes("document.body.dataset.appTheme = 'green'")],
  ['Attendance full-name matches still open the correct individual heart card directly',html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')],
 
  ['Attendance page title, controls and sequence label match the requested layout',html.includes('سجّل الحضور اليومي')&&!html.includes('سجل يومي مستقل')&&html.includes('اليوم السابق')&&html.includes('اليوم التالي')&&html.includes('<span>التسلسل</span>')&&html.includes('attendance-topline > .attendance-search-wrap { grid-column:2;')],
@@ -158,7 +158,7 @@ const checks = [
  ['Every non-home application button gets a jiggle, ripple wave and haptic pulse',html.includes("event.target.closest('button')")&&html.includes("button === swipeHandle || button.closest('.welcome-screen')")&&html.includes('vibrate([12, 22, 14])')&&html.includes('button.classList.add(\'app-button-press\')')&&html.includes('@keyframes app-button-jiggle')&&html.includes('@keyframes app-button-wave')],
  ['Attendance and student data remain in separate storage keys',html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'")&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
  ['Attendance screen is between home and student cards',html.indexOf('id="welcome-screen"') < html.indexOf('id="attendance-screen"') && html.indexOf('id="attendance-screen"') < html.indexOf('id="students-screen"') && html.includes("showScreen('attendance-screen')")],
- ['Attendance has 40 numbered blank name fields and no attendance status controls',html.includes('const ATTENDANCE_ROW_COUNT = 40')&&html.includes('attendance-serial')&&html.includes('attendance-name-input')&&html.includes('arabicDigits(index + 1)')&&!html.includes('حاضر')&&!html.includes('غائب')],
+ ['Attendance starts with 100 numbered Arabic-digit name fields and supports persistent additions beyond 100',html.includes('const ATTENDANCE_BASE_ROW_COUNT = 100')&&html.includes('ATTENDANCE_ROW_INCREMENT = 25')&&html.includes('attendance-serial')&&html.includes('attendance-name-input')&&html.includes('arabicDigits(index + 1)')&&html.includes('attendance-add-rows')&&html.includes('attendance_row_count_v1')&&!html.includes('حاضر')&&!html.includes('غائب')],
  ['Attendance uses separate daily storage and preserves student-card storage key',html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'")&&html.includes('localStorage.setItem(attendanceStorageKey(attendanceSelectedDate)')&&html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'")],
   ['Attendance header contains search, notes, previous and next buttons without legacy controls',html.includes('class="attendance-topline"')&&html.includes('id="attendance-search-toggle"')&&html.includes('id="attendance-note-toggle"')&&html.includes('>م</button>')&&html.includes('id="attendance-prev-day"')&&html.includes('id="attendance-next-day"')&&html.includes('.attendance-topline > #attendance-note-toggle { grid-column:3;')&&!html.includes('id="attendance-date-input"')&&!html.includes('id="attendance-today"')&&!html.includes('id="attendance-copy-names"')&&!html.includes('id="attendance-clear-day"')&&!html.includes('class="attendance-toolbar"')],
  ['Attendance and student navigation route between the daily register, student list and welcome screen',html.includes("$('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); })")&&html.includes("$('back-welcome').addEventListener('click', () => {\n      refreshAttendanceDayBoundary();\n      renderAttendanceInputs();\n      showScreen('attendance-screen');\n    });")&&html.includes("$('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'))")&&html.includes('id="students-settings-button"')&&html.includes('data-open-settings')&&html.includes("showScreen('attendance-screen')")],
@@ -168,7 +168,7 @@ const checks = [
  ['Page numbers remain Arabic-Indic',html.includes('number.textContent = arabicDigits(page)')],
  ['Student ranking and name search helper still work',ranked.map(x=>x.student.id).join(',')==='a,b,c'&&filtered.length===1&&filtered[0].student.id==='b'],
  ['Attendance uses stable ID matching and legacy exact full-three-part matching to open the correct heart card',html.includes('src="attendance-student-link.js"')&&html.includes("openStudent(studentId, 'attendance-screen')")&&html.includes('field.dataset.studentId = String(result.student.id)')&&html.includes("resolveStudentLink(students, savedStudentId, field.value)")&&html.includes('field.readOnly = true')&&html.includes('attendance-name-linked')],
- ['Matched attendance names can be edited again with a dedicated edit control',html.includes('attendance-edit-name')&&html.includes('name.readOnly = false')&&html.includes('name.setSelectionRange(name.value.length, name.value.length)')],
+ ['Attendance name fields have no separate edit label or rectangle and remain directly editable',!html.includes("editButton.textContent = 'تعديل';")&&html.includes('field.readOnly = !dayEditable')&&html.includes('event.detail >= 2')&&html.includes('nameCell.append(name)')],
  ['Heart-card back navigation returns to the attendance screen',html.includes('studentCardReturnScreen = returnScreen')&&html.includes('showScreen(destination)')],
  ['Full Arabic triple names match despite diacritics and hamza variants',exactAttendanceMatch.status==='matched'&&exactAttendanceMatch.student.id==='student-1'],
  ['Matcher requires three name parts and rejects a different full name',incompleteAttendanceMatch.status==='incomplete'&&wrongAttendanceMatch.status==='not-found'],
@@ -988,19 +988,18 @@ checks.push(
     designCss.includes('#certificate-screen .bottom-nav button.bottom-nav-btn') &&
     designCss.includes('border:0!important;') &&
     designCss.includes('.settings-detail:not([hidden]) > .settings-back')],
-  ['Previous, search, notes and next-day controls use the same 32px height and balanced toolbar columns',
-    designCss.includes('grid-template-columns:minmax(0,1fr) 32px 32px minmax(0,1fr)!important;') &&
+  ['Previous and next day backgrounds fit their words while search and notes remain compact 32px controls',
+    designCss.includes('grid-template-columns:max-content 32px 32px max-content!important;') &&
     designCss.includes('#attendance-screen #attendance-prev-day') &&
     designCss.includes('#attendance-screen #attendance-next-day') &&
     designCss.includes('#attendance-screen #attendance-search-toggle') &&
     designCss.includes('#attendance-screen #attendance-note-toggle') &&
     designCss.includes('height:32px!important;') &&
     designCss.includes('width:32px!important;')],
-  ['Matched attendance names retain edit capability without a pencil glyph',
-    html.includes("editButton.textContent = 'تعديل';") &&
-    !html.includes("editButton.textContent = '✎';") &&
-    html.includes('name.readOnly = false') &&
-    designCss.includes('.attendance-name-cell .attendance-edit-name')],
+  ['Attendance register has a 100-row base, persistent 25-row extension, and a compact add-rows control',
+    html.includes('ATTENDANCE_BASE_ROW_COUNT = 100') && html.includes('ATTENDANCE_ROW_INCREMENT = 25') &&
+    html.includes('localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY') && html.includes('attendance-add-rows') &&
+    designCss.includes('.attendance-add-rows')],
   ['Weekday and date label no longer inserts the bullet separator',
     html.includes("weekday + '  ' + formatAttendanceDate(attendanceSelectedDate)") &&
     !html.includes("weekday + '  •  ' + formatAttendanceDate(attendanceSelectedDate)")],
