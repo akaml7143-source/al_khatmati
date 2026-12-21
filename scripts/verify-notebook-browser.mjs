@@ -19,7 +19,7 @@ if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
-const check=(label,ok)=>{results.push({label,ok:Boolean(ok)});process.stdout.write((ok?'PASS ':'FAIL ')+label+'\n');};
+const check=(label,ok,detail='')=>{results.push({label,ok:Boolean(ok),detail});process.stdout.write((ok?'PASS ':'FAIL ')+label+(detail?' — '+detail:'')+'\n');};
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  const viewports=[
@@ -167,7 +167,7 @@ try{
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
    icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
   }));
-  check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12);
+  check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12,'rows='+defaultRows);
   check(vp.label+': the name itself is an underlined text link with no separate icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
   const editPen=await page.$eval('#attendance-rows .attendance-edit-name',el=>({text:el.textContent.trim(),tag:el.tagName,display:getComputedStyle(el).display,hidden:el.hidden,disabled:el.disabled}));
   const attendanceHeading=await page.$eval('#attendance-screen .attendance-columns span:last-child',el=>({text:el.textContent.trim(),align:getComputedStyle(el).textAlign}));
