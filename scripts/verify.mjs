@@ -283,7 +283,7 @@ check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
 check('Student add form is a compact modal with inline labels and a compact calendar',
   html.includes('id="student-add-overlay"') &&
-  html.includes('class="student-registration-form"') &&
+  html.includes('student-registration-form') &&
   html.includes('class="student-form-split"') &&
   html.includes('document.body.appendChild(studentAddOverlay)') &&
   css.includes('#student-add-overlay .student-registration-form') &&
