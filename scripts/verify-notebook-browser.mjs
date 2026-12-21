@@ -126,7 +126,7 @@ try{
     ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
   });
   check(vp.label+': body-level attendance notes open as a centered ruled notebook',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(253, 252, 248)'&&note.transform==='none'&&note.ruled&&note.lineHeight==='32px');
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&note.ruled&&note.lineHeight==='32px');
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
