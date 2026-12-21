@@ -47,6 +47,7 @@ palette = {
     "--admin-ivory": "#F5F3EE",
     "--admin-paper": "#FFFFFF",
     "--admin-charcoal": "#202A2D",
+    "--admin-muted": "#687477",
     "--admin-petrol": "#174C4B",
     "--admin-petrol-dark": "#123D3C",
     "--admin-sand": "#C7B58D",
