@@ -33,8 +33,8 @@ if 'data-design-system="administrative-ledger-v3"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v3'" not in html:
     raise SystemExit("Runtime admin-v3 marker is missing.")
-if 'href="assets/design-system.css?v=112"' not in html:
-    raise SystemExit("HTML does not link the current CSS v110.")
+if 'href="assets/design-system.css?v=113"' not in html:
+    raise SystemExit("HTML does not link the current CSS v113.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
