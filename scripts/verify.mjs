@@ -254,7 +254,9 @@ check('External styles are not duplicated in inline style blocks',
 check('Attendance starts with 12 rows and shows + only after the last field is filled',
   html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12') &&
   html.includes('const ATTENDANCE_ROW_INCREMENT = 1') &&
-  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v2'") &&
+  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v3'") &&
+  html.includes("const ATTENDANCE_LEGACY_ROW_COUNT_KEY = 'attendance_row_count_v2'") &&
+  html.includes('legacyStored - 1') &&
   html.includes('id="attendance-add-rows"') &&
   html.includes('id="attendance-add-row"') &&
   html.includes('function updateAttendanceAddRowVisibility()') &&

@@ -352,16 +352,23 @@
     // Attendance records are deliberately independent from student-card completion data.
     const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_';
     const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_';
-    const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v2';
+    const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v3';
+    const ATTENDANCE_LEGACY_ROW_COUNT_KEY = 'attendance_row_count_v2';
     const ATTENDANCE_BASE_ROW_COUNT = 12;
     const ATTENDANCE_ROW_INCREMENT = 1;
     function readAttendanceRowCount() {
       let count = ATTENDANCE_BASE_ROW_COUNT;
       try {
-        // This v2 key stores the exact number of rows already opened one at a time.
+        // v3 stores user-opened rows. The previous v2 auto-expanded after filling the last cell,
+        // so its stored total includes one empty row that must remain available behind the new +.
         const stored = Number(localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY));
         if (Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000) {
           count = Math.max(count, stored);
+        } else {
+          const legacyStored = Number(localStorage.getItem(ATTENDANCE_LEGACY_ROW_COUNT_KEY));
+          if (Number.isSafeInteger(legacyStored) && legacyStored >= ATTENDANCE_BASE_ROW_COUNT && legacyStored <= 10000) {
+            count = Math.max(count, legacyStored - 1, ATTENDANCE_BASE_ROW_COUNT);
+          }
         }
         // Migrate every populated legacy row, but ignore old blank batches of 30/100 fields.
         for (let index = 0; index < localStorage.length; index += 1) {
@@ -383,7 +390,11 @@
             // Keep malformed records untouched; the selected day loader handles recovery.
           }
         }
-        return Math.min(10000, Math.max(ATTENDANCE_BASE_ROW_COUNT, count));
+        const resolved = Math.min(10000, Math.max(ATTENDANCE_BASE_ROW_COUNT, count));
+        if (localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY) === null) {
+          try { localStorage.setItem(ATTENDANCE_ROW_COUNT_KEY, String(resolved)); } catch (_) {}
+        }
+        return resolved;
       } catch (_) {
         return ATTENDANCE_BASE_ROW_COUNT;
       }
