@@ -103,16 +103,8 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 /* Attendance note readability contract v5: preserve the paper size and keep Arabic readable after reflection. */
 #attendance-note-overlay .attendance-note-diamond{padding:0!important}
 
-/* STUDENT DIRECTORY LAYOUT CONTRACT V5 — fixed footer, white name cells, circular completed-heart totals. */
 #students-screen.active{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-#students-screen .students-bottom-nav{position:fixed!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;min-height:58px!important;height:58px!important;padding:8px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#students-screen .student-entry{grid-template-columns:42px minmax(0,1fr) 42px!important;min-height:44px;margin:3px 0;padding:4px 3px;background:#fff!important;border:1px solid var(--admin-line)!important;border-radius:9px}
-#students-screen .serial,#students-screen .heart-count-circle{display:grid;place-items:center;justify-self:center;align-self:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;max-width:36px;max-height:36px;border:1px solid var(--admin-line);border-radius:50%;font-size:14px;font-weight:900;line-height:1;white-space:nowrap}
-#students-screen .serial{color:var(--admin-petrol);background:var(--admin-sand);border-color:var(--admin-sand)}
-#students-screen .heart-count-circle{color:var(--admin-petrol);background:#fff;border-color:var(--admin-petrol)}
-#students-screen button.student-open.student-open-table{height:auto;min-height:36px;max-height:none;padding:4px 8px;color:var(--admin-ink)!important;background:#fff!important;border:1px solid var(--admin-line)!important;border-radius:7px}
+#students-screen .students-bottom-nav{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+#students-screen .heart-count-circle{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--admin-petrol);border-radius:50%;color:var(--admin-petrol);background:#fff}
+#students-screen button.student-open.student-open-table{background:#fff!important;color:var(--admin-ink)!important;border:1px solid var(--admin-line)!important;border-radius:7px}
 #students-screen .student-name{color:var(--admin-ink)!important}
-#students-screen .student-list-table-heading{grid-template-columns:42px minmax(0,1fr) 42px!important}
-#students-screen .student-list-read-heading{justify-content:center;text-align:center}
-@media(max-width:600px){#students-screen .student-entry{grid-template-columns:42px minmax(0,1fr) 42px!important;gap:5px;padding-inline:3px}#students-screen .students-bottom-nav{padding-inline:10px!important}}
-/* END STUDENT DIRECTORY LAYOUT CONTRACT V5 */
