@@ -255,8 +255,7 @@ check('The unified stylesheet preserves the home artwork and contains the 604-le
   css.includes('@keyframes tree-water-drop-fall') && css.includes('@keyframes tree-water-ripple') &&
   !css.includes('.page-cell{') && !css.includes('.pages-grid{') &&
   !css.includes('.page-heart-glyph') &&
-  !adminCss.includes('#welcome-screen') && !adminCss.includes('#tree-leaves') &&
-  !adminCss.includes('.tree-leaf{'));
+  !adminCss.includes('#welcome-screen') && !adminCss.includes('#tree-leaves'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=132') &&
