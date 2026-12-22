@@ -105,6 +105,9 @@ try{
     if(id==='students-screen'){
      const toolbar=document.querySelector('#students-screen .students-header-actions').getBoundingClientRect();
      topGap=Math.round(card.getBoundingClientRect().top-toolbar.bottom);
+    }else if(id==='attendance-screen'){
+     const toolbar=document.querySelector('#attendance-screen .attendance-topline').getBoundingClientRect();
+     topGap=Math.round(card.getBoundingClientRect().top-toolbar.bottom);
     }else topGap=Math.round(card.getBoundingClientRect().top-24);
     screen.scrollTop=screen.scrollHeight;
     return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom)};
