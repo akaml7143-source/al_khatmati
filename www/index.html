@@ -2196,7 +2196,7 @@
         text.setAttribute('x',String(x));text.setAttribute('y',String(y+.5));
         text.textContent=arabicDigits(page);
         cell.append(title,rect,text);
-        const activate=()=>{vibrate([18,20,34]);togglePage(page);};
+        const activate=()=>{vibrate([18, 20, 34]);togglePage(page);};
         cell.addEventListener('click',activate);
         cell.addEventListener('keydown',event=>{
           if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
