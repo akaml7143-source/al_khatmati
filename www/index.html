@@ -654,8 +654,9 @@
           field.focus({ preventScroll:true });
           field.select();
         });
-        cell.append(link, mark);
       }
+      // Always place the visible name link first and the edit pencil last.
+      cell.append(link, mark);
       mark.textContent = '✎';
       mark.hidden = !isAttendanceDayEditable() || attendanceDayLoadFailed;
       mark.setAttribute('aria-label', 'تعديل اسم الطالب');
@@ -2114,7 +2115,10 @@
         number.className = 'page-number';
         number.textContent = arabicDigits(page);
         cell.append(heart, emoji, number);
-        cell.addEventListener('click', () => togglePage(page));
+        cell.addEventListener('click', () => {
+          vibrate([18, 20, 34]);
+          togglePage(page);
+        });
         fragment.append(cell);
       }
       grid.append(fragment);

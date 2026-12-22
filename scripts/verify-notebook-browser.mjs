@@ -52,21 +52,27 @@ try{
   });
   const home=await page.evaluate(()=>{
    const image=document.querySelector('.welcome-hero-image'),hero=document.querySelector('.welcome-hero'),swipe=document.querySelector('.swipe-control');
-   const empty=document.querySelector('#pages-grid .page-cell:not(.completed) .heart-shape path');
-   const done=document.querySelector('#pages-grid .page-cell.completed .heart-shape path');
-   const status=document.querySelector('#pages-grid .page-cell .page-status-emoji');
-   const number=document.querySelector('#pages-grid .page-cell .page-number');
-   const heartCell=document.querySelector('#pages-grid .page-cell');
-   return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),
-    heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),swipeRadius:getComputedStyle(swipe).borderRadius,
-    emptyFill:getComputedStyle(empty).fill,doneFill:getComputedStyle(done).fill,
-    count:document.querySelectorAll('#pages-grid .page-cell').length,emoji:status?.textContent,emojiVisible:!!status&&getComputedStyle(status).display!=='none'&&getComputedStyle(status).fontSize!=='0px',numberShadow:number?getComputedStyle(number).textShadow:'',pulse:heartCell?getComputedStyle(heartCell).animationName:'',pulseDuration:heartCell?getComputedStyle(heartCell).animationDuration:''};
+   const emptyCell=document.querySelector('#pages-grid .page-cell:not(.completed)'),doneCell=document.querySelector('#pages-grid .page-cell.completed');
+   const empty=emptyCell?.querySelector('.heart-shape path'),done=doneCell?.querySelector('.heart-shape path');
+   const emptyEmoji=emptyCell?.querySelector('.page-status-emoji'),doneEmoji=doneCell?.querySelector('.page-status-emoji'),number=doneCell?.querySelector('.page-number');
+   emptyCell?.classList.add('heart-pulse');
+   const tapPulse=emptyCell?getComputedStyle(emptyCell).animationName:'',tapDuration=emptyCell?getComputedStyle(emptyCell).animationDuration:'';
+   emptyCell?.classList.remove('heart-pulse');
+   return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),swipeRadius:getComputedStyle(swipe).borderRadius,
+    emptyFill:empty?getComputedStyle(empty).fill:'',doneFill:done?getComputedStyle(done).fill:'',count:document.querySelectorAll('#pages-grid .page-cell').length,
+    emoji:doneEmoji?.textContent,emptyEmojiDisplay:emptyEmoji?getComputedStyle(emptyEmoji).display:'',doneEmojiDisplay:doneEmoji?getComputedStyle(doneEmoji).display:'',
+    numberPosition:number?getComputedStyle(number).position:'',numberTop:number?getComputedStyle(number).top:'',numberBackground:number?getComputedStyle(number).backgroundColor:'',numberColor:number?getComputedStyle(number).color:'',
+    emptyPulse:emptyCell?getComputedStyle(emptyCell).animationName:'',completedPulse:doneCell?getComputedStyle(doneCell).animationName:'',tapPulse,tapDuration};
   });
   check(vp.label+': original home image and responsive fit remain unchanged',
    home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
    JSON.stringify(home));
-  check(vp.label+': all 604 heart cells keep their original empty and completed colours',
-   home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(229, 57, 53)'&&home.emoji==='❤️‍🩹'&&home.emojiVisible&&home.numberShadow!=='none'&&home.pulse==='quran-heartbeat'&&home.pulseDuration!=='0s');
+  check(vp.label+': all 604 hearts stay white until completed, then show ❤️‍🩹',
+   home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(255, 255, 255)'&&home.emoji==='❤️‍🩹'&&home.emptyEmojiDisplay==='none'&&home.doneEmojiDisplay==='grid');
+  check(vp.label+': page numbers are clear badges above the heart',
+   home.numberPosition==='absolute'&&home.numberTop==='1px'&&home.numberBackground==='rgba(0, 0, 0, 0.78)'&&home.numberColor==='rgb(255, 255, 255)');
+  check(vp.label+': completed hearts pulse at varied rates and tapping animates once',
+   home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.tapPulse==='quran-heartbeat'&&home.tapDuration==='0.56s');
 
   const activate=id=>page.evaluate(target=>{
    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
@@ -168,10 +174,14 @@ try{
   check(vp.label+': add-one-row + control exists and starts hidden',addRowControl.hidden&&addRowControl.hasButton);
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
-   icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display
+   icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display,color:getComputedStyle(el).color
   }));
+  const nameAndPenOrder=await page.$eval('#attendance-rows .attendance-name-cell',cell=>{
+   const name=cell.querySelector('.attendance-name-link'),pen=cell.querySelector('.attendance-edit-name');
+   return !!name&&!!pen&&!!(name.compareDocumentPosition(pen)&Node.DOCUMENT_POSITION_FOLLOWING);
+  });
   check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12,'rows='+defaultRows);
-  check(vp.label+': the name itself is an underlined text link with no separate icon',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.decoration.includes('underline')&&nameLink.icons===0&&nameLink.display==='block');
+  check(vp.label+': recognised name stays visible as a direct hearts link with pencil after it',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.icons===0&&nameLink.display==='block'&&nameLink.color!=='rgb(255, 255, 255)'&&nameAndPenOrder);
   const editPen=await page.$eval('#attendance-rows .attendance-edit-name',el=>({text:el.textContent.trim(),tag:el.tagName,display:getComputedStyle(el).display,hidden:el.hidden,disabled:el.disabled}));
   const attendanceHeading=await page.$eval('#attendance-screen .attendance-columns span:last-child',el=>({text:el.textContent.trim(),align:getComputedStyle(el).textAlign}));
   const dragHandle=await page.$eval('#attendance-rows .attendance-serial',el=>({draggable:el.draggable,cursor:getComputedStyle(el).cursor}));
@@ -188,7 +198,13 @@ try{
    const footer=document.querySelector('#attendance-screen .attendance-bottom-nav').getBoundingClientRect();
    return Math.round(footer.top-card.bottom);
   });
-  check(vp.label+': attendance paper keeps exactly 14px above lower navigation',Math.abs(footerGap-14)<=1,String(footerGap)+'px gap');
+  const upperGap=await page.evaluate(()=>{
+   const toolbar=document.querySelector('#attendance-screen .attendance-topline').getBoundingClientRect();
+   const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
+   return Math.round(card.top-toolbar.bottom);
+  });
+  check(vp.label+': attendance paper keeps exactly 10px from upper controls',Math.abs(upperGap-10)<=1,String(upperGap)+'px gap');
+  check(vp.label+': attendance paper keeps exactly 10px above lower navigation',Math.abs(footerGap-10)<=1,String(footerGap)+'px gap');
   const attendanceScroll=await page.evaluate(()=>{
    const rows=document.getElementById('attendance-rows');rows.scrollTop=Math.min(220,rows.scrollHeight);
    const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();

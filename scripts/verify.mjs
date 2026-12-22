@@ -213,7 +213,7 @@ check('The original swipe animation keyframe remains present',
 check('The new admin design layer does not recolour the home image or 604 Quran hearts',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.page-status-emoji{position:absolute') && css.includes('@keyframes quran-heartbeat') &&
+  css.includes('.page-status-emoji{position:absolute') && css.includes('.page-cell.completed .page-status-emoji{display:grid}') && css.includes('.page-cell.heart-pulse{animation:quran-heartbeat .56s ease-out 1}') && css.includes('@keyframes quran-heartbeat') &&
   !adminCss.includes('#welcome-screen') &&
   !adminCss.includes('#pages-grid') &&
   !adminCss.includes('.heart-shape') &&
@@ -221,11 +221,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=114') &&
+  fontInstaller.includes('design-system.css?v=115') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=114') &&
+  html.includes('assets/design-system.css?v=115') &&
   css.includes('font-family: "Markazi Text", Tahoma, Arial, sans-serif !important;') &&
-  sw.includes('./assets/design-system.css?v=114') &&
+  sw.includes('./assets/design-system.css?v=115') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -234,15 +234,16 @@ check('PWA application name and launch colours match the app identity',
   manifest.theme_color === '#F3F1EC');
 
 
-check('Attendance paper keeps a measured 14px gap above the fixed lower navigation',
-  css.includes('#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;height:0;min-height:0;max-height:none;') &&
-  css.includes('height:calc(100dvh - 44px - env(safe-area-inset-bottom,0px) - 26px);') && css.includes('#attendance-screen .attendance-paper{margin-bottom:-12px}'));
+check('Attendance paper keeps a measured 10px gap above and below its controls',
+  css.includes('#attendance-screen .attendance-topline{margin-bottom:6px}') &&
+  css.includes('height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px) + 18px)') &&
+  css.includes('#attendance-screen .attendance-paper{margin-bottom:-12px}'));
 check('Attendance rows remain the only vertically scrollable area when additional rows are added',
   css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
-check('Recognized student name stays unchanged as a direct hearts link with a separate pencil after it',
-  css.includes('#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;width:100%;') &&
+check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
+  css.includes('#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;flex:1 1 auto;width:auto;') &&
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
   html.includes('cell.append(link, mark)') &&
@@ -265,7 +266,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=114"'));
+  html.includes('href="assets/design-system.css?v=115"'));
 
 
 check('Attendance starts with 12 rows and shows + only after the last field is filled',
@@ -280,14 +281,17 @@ check('Attendance starts with 12 rows and shows + only after the last field is f
   html.includes('lastName.length > 0') &&
   html.includes("if (!$('attendance-add-rows').hidden) increaseAttendanceRows()") &&
   !html.includes('increaseAttendanceRows(true)'));
-check('The student name itself is a direct text link to hearts without a separate icon or button',
+check('The student name itself stays visible as a direct hearts link and the pencil is appended after it',
   html.includes("link.className = 'attendance-name-link'") &&
   html.includes('link.textContent = student.name') &&
   html.includes("openStudent(linkedId, 'attendance-screen')") &&
   html.includes("mark.className = 'attendance-edit-name'") &&
   html.includes("mark.textContent = '✎'") &&
+  html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
+check('A heart tap triggers tactile feedback',
+  html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
 check('The notes control opens a body-level ruled-paper notebook',
   html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
   html.includes('document.body.appendChild(overlay)') &&
