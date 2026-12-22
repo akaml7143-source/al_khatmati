@@ -232,17 +232,18 @@ check('PWA application name and launch colours match the app identity',
   manifest.theme_color === '#F3F1EC');
 
 
-check('Attendance card no longer stretches down to the bottom navigation', 
-  css.includes('#attendance-screen .attendance-paper{flex:1 1 auto;max-height:100%;min-height:0}') &&
-  css.includes('#attendance-screen .attendance-shell{gap:4px;padding-bottom:0}'));
-check('Attendance rows remain a touch-scrollable list when additional rows are added',
-  css.includes('#attendance-screen .attendance-rows{flex:0 1 auto;max-height:calc(100dvh - 250px);min-height:0;overflow-y:auto') &&
+check('Attendance paper fills the space above the fixed navigation without leaving a footer gap',
+  css.includes('#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;height:0;min-height:0;max-height:none;') &&
+  css.includes('#attendance-screen .attendance-shell{display:flex;flex-direction:column;gap:4px;height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px));'));
+check('Attendance rows remain the only vertically scrollable area when additional rows are added',
+  css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
-check('Recognized student name is visible in white and stays the direct hearts link beside a separate edit pencil',
-  css.includes('#attendance-screen a.attendance-name-link{display:flex;align-items:center;color:#FFFFFF!important') &&
+check('Recognized student name stays unchanged as a direct hearts link with a separate pencil immediately before it',
+  css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;min-width:0;') &&
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
+  html.includes('cell.insertBefore(mark, link)') &&
   html.includes("openStudent(linkedId, 'attendance-screen')"));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
