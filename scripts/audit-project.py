@@ -98,8 +98,23 @@ if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
     raise SystemExit("Attendance storage key changed.")
 if "ATTENDANCE_BASE_ROW_COUNT = 12" not in html or "ATTENDANCE_ROW_INCREMENT = 1" not in html:
     raise SystemExit("Attendance must start with 12 rows and add one row at a time.")
+if "const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'" not in html:
+    raise SystemExit("Attendance row-count storage was not migrated to v4.")
+if "ATTENDANCE_LEGACY_ROW_COUNT_KEY" in html or "legacyStored - 1" in html:
+    raise SystemExit("Legacy phantom empty-row counters are still trusted.")
 if "localStorage.key(index)" not in html or "key.startsWith(ATTENDANCE_STORAGE_PREFIX)" not in html:
-    raise SystemExit("Legacy attendance row counts are not migrated safely.")
+    raise SystemExit("Populated rows are not recovered from saved attendance records.")
+if "lastName = names.reduce" not in html or "lastId = studentIds.reduce" not in html:
+    raise SystemExit("Existing populated attendance names or IDs could be lost.")
+if "const nextCount = previousCount + 1" not in html or "lastName.length > 0" not in html:
+    raise SystemExit("Attendance + must add exactly one row only after the last field is populated.")
+if "ATTENDANCE LAYOUT CONTRACT V4" not in css:
+    raise SystemExit("The single attendance layout contract is missing.")
+for selector in ("#attendance-screen .attendance-shell{", "#attendance-screen .attendance-paper{"):
+    if css.count(selector) != 1:
+        raise SystemExit(f"Conflicting attendance CSS rules remain for {selector}: {css.count(selector)}")
+if "margin-bottom:-12px" in css or "height:calc(100dvh - 44px" in css:
+    raise SystemExit("A retired negative margin or conflicting viewport-height calculation remains.")
 
 def check_local_ref(raw: str, source: str) -> None:
     raw = raw.strip()

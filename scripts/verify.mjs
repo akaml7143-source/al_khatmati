@@ -224,7 +224,7 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   fontInstaller.includes('design-system.css?v=117') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
   html.includes('assets/design-system.css?v=117') &&
-  css.includes('font-family: "Markazi Text", Tahoma, Arial, sans-serif !important;') &&
+  css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=117') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
@@ -234,13 +234,19 @@ check('PWA application name and launch colours match the app identity',
   manifest.theme_color === '#F3F1EC');
 
 
-check('Attendance paper keeps a measured 10px gap above and below its controls',
-  css.includes('#attendance-screen .attendance-topline{margin-bottom:6px}') &&
-  css.includes('height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px) + 18px)') &&
-  css.includes('#attendance-screen .attendance-paper{margin-bottom:-12px}'));
-check('Attendance rows remain the only vertically scrollable area when additional rows are added',
-  css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
+check('Attendance uses one CSS contract and measured 10px gaps above and below the paper',
+  css.includes('ATTENDANCE LAYOUT CONTRACT V4') &&
+  css.includes('gap:10px') &&
+  css.includes('padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px)') &&
+  css.includes('calc(44px + env(safe-area-inset-bottom,0px) + 10px)') &&
+  !css.includes('margin-bottom:-12px') &&
+  (css.match(/#attendance-screen \.attendance-shell\{/g)||[]).length===1 &&
+  (css.match(/#attendance-screen \.attendance-paper\{/g)||[]).length===1);
+check('Only attendance rows scroll while paper and bottom controls stay fixed',
+  css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;width:100%;height:auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
+  css.includes('#attendance-screen .attendance-bottom-nav{position:absolute') &&
+  !css.includes('height:calc(100dvh - 44px') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
   css.includes('#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;flex:1 1 auto;width:auto;') &&
@@ -269,17 +275,20 @@ check('External styles are not duplicated in inline style blocks',
   html.includes('href="assets/design-system.css?v=117"'));
 
 
-check('Attendance starts with 12 rows and shows + only after the last field is filled',
+check('Attendance starts with 12 rows, removes legacy phantom rows and adds one row only after the last field is filled',
   html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12') &&
   html.includes('const ATTENDANCE_ROW_INCREMENT = 1') &&
-  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v3'") &&
-  html.includes("const ATTENDANCE_LEGACY_ROW_COUNT_KEY = 'attendance_row_count_v2'") &&
-  html.includes('legacyStored - 1') &&
+  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
+  !html.includes('ATTENDANCE_LEGACY_ROW_COUNT_KEY') &&
+  !html.includes('legacyStored - 1') &&
+  html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
+  html.includes('lastName = names.reduce') &&
+  html.includes('lastId = studentIds.reduce') &&
   html.includes('id="attendance-add-rows"') &&
   html.includes('id="attendance-add-row"') &&
   html.includes('function updateAttendanceAddRowVisibility()') &&
   html.includes('lastName.length > 0') &&
-  html.includes("if (!$('attendance-add-rows').hidden) increaseAttendanceRows()") &&
+  html.includes('const nextCount = previousCount + 1') &&
   !html.includes('increaseAttendanceRows(true)'));
 check('The student name itself stays visible as a direct hearts link and the pencil is appended after it',
   html.includes("link.className = 'attendance-name-link'") &&
