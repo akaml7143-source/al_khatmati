@@ -654,7 +654,7 @@
           field.focus({ preventScroll:true });
           field.select();
         });
-        cell.append(mark);
+        cell.insertBefore(mark, link);
       }
       mark.textContent = '✎';
       mark.hidden = !isAttendanceDayEditable() || attendanceDayLoadFailed;
