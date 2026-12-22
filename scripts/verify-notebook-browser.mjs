@@ -168,7 +168,7 @@ try{
    ink:getComputedStyle(document.getElementById('attendance-note-input')).color
   }));
   check(vp.label+': attendance note matches the white ruled RTL reference sheet',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)&&
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)'&&
    note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
    noteFields.title==='طلاب معهد القرآن الكريم'&&noteFields.ink==='rgb(17, 17, 17)');
 
