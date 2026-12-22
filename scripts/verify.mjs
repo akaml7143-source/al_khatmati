@@ -354,7 +354,7 @@ check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('.students-page-shell,.certificate-scroll,.settings-screen-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;')&&
  css.includes('#attendance-screen .attendance-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px'));
 check('Student serials are independent white circles beside one-tap name links',
-  html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
+  html.includes('row.append(serial, open, heartCount)') && html.includes("heartCount.className = 'heart-count-circle'") && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%') && adminCss.includes('.heart-count-circle'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
 check('Student registration calendar uses a seven-column RTL grid with 42 cells and today/selection states',
