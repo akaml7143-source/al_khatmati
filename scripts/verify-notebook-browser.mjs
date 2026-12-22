@@ -335,7 +335,7 @@ try{
     serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
   });
   check(vp.label+': student rows use matching serial and heart-count circles with white name cells',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34);
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34);
 
   await activate('certificate-screen');
   const certificateGap=await page.evaluate(()=>{
