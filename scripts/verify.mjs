@@ -327,13 +327,23 @@ check('Attendance serial handles can be dragged onto both footer navigation butt
   html.includes('khatma-attendance-row:') &&
   html.includes("['attendance-back-home', 'attendance-open-students'].forEach") &&
   html.includes('button.click();'));
-check('Attendance card remains in place while only its student rows scroll',
-  adminCss.includes('#attendance-screen.active{overflow:hidden}') && adminCss.includes('#attendance-screen .attendance-rows') && adminCss.includes('overflow-y:auto'));
-check('Legacy attendance data is preserved at its exact last populated row',
+check('Attendance card is fixed in the viewport while only its inner rows scroll',
+  adminCss.includes('#attendance-screen.active{position:fixed;') &&
+  adminCss.includes('height:100dvh') &&
+  adminCss.includes('overflow:hidden') &&
+  adminCss.includes('#attendance-screen .attendance-rows{') &&
+  adminCss.includes('overflow-y:auto') &&
+  adminCss.includes('#attendance-screen .attendance-bottom-nav{position:absolute'));
+check('Attendance v4 migration removes only the legacy empty tail and preserves every populated name or student ID',
+  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
+  !html.includes('ATTENDANCE_LEGACY_ROW_COUNT_KEY') &&
+  !html.includes('legacyStored - 1') &&
   html.includes('localStorage.key(index)') &&
   html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
   html.includes('names.reduce((last, value, position)') &&
-  html.includes('Math.max(lastName, lastId)'));
+  html.includes('studentIds.reduce((last, value, position)') &&
+  html.includes('Math.max(lastName, lastId)') &&
+  html.includes('const nextCount = previousCount + 1'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
