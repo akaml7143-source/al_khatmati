@@ -156,7 +156,7 @@ try{
    const dialog=overlay.querySelector('.attendance-note-diamond');
    const writing=overlay.querySelector('.attendance-note-input');
    const style=getComputedStyle(writing);
-   const dialogStyle=getComputedStyle(dialog),matrix=dialogStyle.transform.match(/matrix\\(([^)]+)\\)/);
+   const dialogStyle=getComputedStyle(dialog),matrix=dialogStyle.transform.match(/matrix\(([^)]+)\)/);
    const parts=matrix?matrix[1].split(',').map(Number):[];
    const rect=dialog.getBoundingClientRect();
    const values={display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
