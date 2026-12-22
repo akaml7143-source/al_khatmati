@@ -233,8 +233,8 @@ check('PWA application name and launch colours match the app identity',
 
 
 check('Attendance card no longer stretches down to the bottom navigation', 
-  css.includes('#attendance-screen .attendance-paper{flex:0 1 auto;max-height:calc(100dvh - 150px);min-height:0}') &&
-  css.includes('#attendance-screen .attendance-shell{gap:8px}'));
+  css.includes('#attendance-screen .attendance-paper{flex:1 1 auto;max-height:100%;min-height:0}') &&
+  css.includes('#attendance-screen .attendance-shell{gap:4px;padding-bottom:0}'));
 check('Attendance rows remain a touch-scrollable list when additional rows are added',
   css.includes('#attendance-screen .attendance-rows{flex:0 1 auto;max-height:calc(100dvh - 250px);min-height:0;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
