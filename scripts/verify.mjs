@@ -204,6 +204,14 @@ check('Buttons, form fields and bottom navigation use one shared size system',
   ['#attendance-screen button.bottom-nav-btn','#students-screen button.bottom-nav-btn',
    '#certificate-screen button.bottom-nav-btn','#settings-screen button.bottom-nav-btn']
     .every((selector) => adminCss.includes(selector)));
+check('Settings and hearts pages share the exact 44px attendance footer and safe-area alignment',
+  adminCss.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;right:0;bottom:env(safe-area-inset-bottom,0px);left:0;transform:none;') &&
+  adminCss.includes('width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}') &&
+  !adminCss.includes('min-height:58px') &&
+  !adminCss.includes('padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))'));
+check('Settings and hearts screens use the same fixed centered viewport frame as attendance and students',
+  adminCss.includes('#students-screen.active,#certificate-screen.active,#settings-screen.active{position:fixed;z-index:10;top:0;bottom:0;left:50%;right:auto;transform:translateX(-50%);') &&
+  adminCss.includes('min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))'));
 check('Student-manager columns align name, information, edit and delete in four tracks',
   adminCss.includes('grid-template-columns:minmax(66px,.78fr) minmax(0,1.45fr) 48px 48px') &&
   adminCss.includes('#settings-screen .student-manage-actions{display:contents}'));
@@ -234,11 +242,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=127') &&
+  fontInstaller.includes('design-system.css?v=128') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=127') &&
+  html.includes('assets/design-system.css?v=128') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=127') &&
+  sw.includes('./assets/design-system.css?v=128') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -311,7 +319,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=127"'));
+  html.includes('href="assets/design-system.css?v=128"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

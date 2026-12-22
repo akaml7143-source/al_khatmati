@@ -48,7 +48,8 @@ try{
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
-    border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),position:s.position,
+    border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),position:s.position,top:s.top,bottom:s.bottom,
+    paddingTop:s.paddingTop,paddingBottom:s.paddingBottom,
     overflowY:s.overflowY,scrollWidth:el.scrollWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
   });
   const home=await page.evaluate(()=>{
@@ -89,12 +90,12 @@ try{
   ]){
    await activate(id);
    const screen=await measure('#'+id),surface=await measure(card),nav=await measure('#'+id+' .bottom-nav');
-   check(vp.label+': '+name+' keeps viewport-sized layout',
-    screen.width===expectedWidth&&screen.height===vp.height&&true);
+   check(vp.label+': '+name+' keeps the shared fixed viewport frame',
+    screen.position==='fixed'&&screen.width===expectedWidth&&screen.height===vp.height&&screen.top==='0px'&&screen.bottom==='0px');
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
-    nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth);
+    nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth&&nav.height===44&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
    const buttonHeights=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
    const expectedFooterCount=id==='settings-screen'?1:2;
    check(vp.label+': '+name+' footer buttons share 34px height',
@@ -110,9 +111,9 @@ try{
      topGap=Math.round(card.getBoundingClientRect().top-toolbar.bottom);
     }else topGap=Math.round(card.getBoundingClientRect().top-24);
     screen.scrollTop=screen.scrollHeight;
-    return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom)};
+    return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
    },{id,cardSelector:card});
-   check(vp.label+': '+name+' card has exactly 10px above and below',edgeSpacing.topGap===10&&edgeSpacing.bottomGap===10,JSON.stringify(edgeSpacing));
+   check(vp.label+': '+name+' card has exactly 10px above and below and shares a 44px footer',edgeSpacing.topGap===10&&edgeSpacing.bottomGap===10&&edgeSpacing.footerHeight===44,JSON.stringify(edgeSpacing));
    await page.locator('#'+id).evaluate(el=>{el.scrollTop=0;});
    if(id==='settings-screen'){
     const manager=await page.$eval('#settings-screen .student-manage-row',row=>({
@@ -346,13 +347,18 @@ try{
    studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='center'&&studentCells.nameJustify==='center'&&studentCells.nameChildOnly);
 
   await activate('certificate-screen');
+  const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
+  check(vp.label+': hearts page shares the fixed centered viewport frame',
+   certificateScreen.position==='fixed'&&certificateScreen.width===expectedWidth&&certificateScreen.height===vp.height&&certificateScreen.top==='0px'&&certificateScreen.bottom==='0px');
+  check(vp.label+': hearts footer is exactly 44px at the safe-area edge with no added padding',
+   certificateNav.position==='fixed'&&certificateNav.height===44&&certificateNav.width===expectedWidth&&certificateNav.bottom==='0px'&&certificateNav.paddingTop==='0px'&&certificateNav.paddingBottom==='0px');
   const certificateGap=await page.evaluate(()=>{
    const screen=document.getElementById('certificate-screen'),card=document.getElementById('certificate'),nav=document.querySelector('#certificate-screen .bottom-nav');
    const topGap=Math.round(card.getBoundingClientRect().top-24);
    screen.scrollTop=screen.scrollHeight;
-   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom)};
+   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
   });
-  check(vp.label+': certificate card has exactly 10px above and below',certificateGap.topGap===10&&certificateGap.bottomGap===10,JSON.stringify(certificateGap));
+  check(vp.label+': certificate card keeps exactly 10px above and below its 44px footer',certificateGap.topGap===10&&certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
   await page.locator('#certificate-screen').evaluate(el=>{el.scrollTop=0;});
   const cert=await measure('#certificate-screen');
   const hearts=await page.$$eval('#pages-grid .page-cell',els=>els.length);

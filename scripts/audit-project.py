@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=127"' not in html:
+if 'href="assets/design-system.css?v=128"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -92,9 +92,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v117';") or "'./assets/design-system.css?v=127'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v118';") or "'./assets/design-system.css?v=128'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=127"' not in font_installer:
+if '"./assets/design-system.css?v=128"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -146,6 +146,18 @@ student_layout_contract = (
 )
 if not student_layout_contract:
     raise SystemExit("Student page must use the attendance card dimensions and the same 10px footer gap.")
+shared_44_footer_contract = (
+    "#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;right:0;bottom:env(safe-area-inset-bottom,0px);left:0;transform:none;" in css
+    and "width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}" in css
+    and "min-height:58px" not in css
+    and "padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))" not in css
+)
+if not shared_44_footer_contract:
+    raise SystemExit("Settings and hearts footer bars must match the 44px attendance footer without extra safe-area padding.")
+if "#students-screen.active,#certificate-screen.active,#settings-screen.active{position:fixed;z-index:10;top:0;bottom:0;left:50%;right:auto;transform:translateX(-50%);" not in css:
+    raise SystemExit("Settings and hearts must use the same centered fixed viewport frame as attendance and students.")
+if "min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))" not in css:
+    raise SystemExit("Settings card height must account for both safe areas and the 44px footer.")
 if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
     raise SystemExit("Student rows must display completed-read totals in matching circular counters.")
 if "background:#fff!important" not in css or "student-row-check" in html:
