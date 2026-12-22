@@ -47,8 +47,9 @@ try{
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
    const detail=document.getElementById('settings-detail-manage');if(detail)detail.hidden=false;
    document.getElementById('tree-leaves').innerHTML=Array.from({length:604},(_,i)=>{
-    const tone=(i+1)%5===0?'pink':'green',completed=i===0||i===4;
-    return '<g class="tree-leaf '+(completed?'is-completed leaf-'+tone:'')+'" data-page="'+(i+1)+'" data-tone="'+tone+'" role="button" tabindex="0" aria-pressed="'+completed+'"><title>الصفحة '+(i+1)+'</title><path class="tree-leaf-shape" d="M0 -14 C9 -12 14 -4 13 0 C10 7 5 12 0 15 C-5 12 -10 7 -13 0 C-14 -4 -9 -12 0 -14 Z"></path><text class="tree-leaf-number" x="0" y="3" text-anchor="middle">'+(i+1)+'</text></g>';
+    const page=i+1,tone=page%5===0?'pink':'green',completed=i===0||i===4;
+    const arabicPage=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+    return '<g class="tree-leaf '+(completed?'is-completed leaf-'+tone:'')+'" data-page="'+page+'" data-tone="'+tone+'" role="button" tabindex="0" aria-label="الصفحة '+arabicPage+' - '+(completed?'مكتملة':'غير مكتملة')+'" aria-pressed="'+completed+'"><title>الصفحة '+arabicPage+'</title><path class="tree-leaf-shape" d="M0 -14 C9 -12 14 -4 13 0 C10 7 5 12 0 15 C-5 12 -10 7 -13 0 C-14 -4 -9 -12 0 -14 Z"></path><text class="tree-leaf-number" x="0" y="3" text-anchor="middle">'+page+'</text></g>';
    }).join('');
    document.getElementById('tree-progress-text').textContent='٢ من ٦٠٤ صفحة';
    document.getElementById('tree-progressbar').setAttribute('aria-valuenow','2');
