@@ -24,6 +24,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  const viewports=[
   {width:393,height:852,label:'phone portrait'},
+  {width:393,height:876,label:'Galaxy A23 screenshot viewport'},
   {width:800,height:1100,label:'tablet portrait'},
   {width:1180,height:820,label:'tablet landscape'},
   {width:844,height:390,label:'phone landscape'}
@@ -108,7 +109,9 @@ try{
    }
   }
   await activate('attendance-screen');
-  const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>({height:Math.round(x.getBoundingClientRect().height),width:Math.round(x.getBoundingClientRect().width)})));
+  const topInset=await page.$eval('#attendance-screen .attendance-topline',el=>Math.round(el.getBoundingClientRect().top));
+  check(vp.label+': attendance controls clear the 24px Android status-bar region',topInset>=24,String(topInset)+'px top inset');
+  const top=await page.$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>({height:Math.round(x.getBoundingClientRect().height),width:Math.round(x.getBoundingClientRect().width)})));
   check(vp.label+': attendance visible top controls share a 34px height',top.length===4&&top.every(x=>x.height===34),JSON.stringify(top));
   check(vp.label+': previous and next day labels have readable button width',top[0].width>=74&&top[3].width>=74,JSON.stringify([top[0],top[3]]));
   const popup=await page.evaluate(()=>{
@@ -180,7 +183,7 @@ try{
    return {count:rows.length,lastRowBottom:last?.bottom,listBottom:list.bottom};
   });
   check(vp.label+': twelve initial attendance rows are not cut at the bottom',
-   initialRows.count===12&&(vp.label!=='phone portrait'||initialRows.lastRowBottom<=initialRows.listBottom+1),JSON.stringify(initialRows));
+   initialRows.count===12&&(!(/phone portrait|Galaxy A23 screenshot viewport/.test(vp.label))||initialRows.lastRowBottom<=initialRows.listBottom+1),JSON.stringify(initialRows));
   await page.evaluate(()=>{
    const last=document.querySelector('#attendance-rows .attendance-row:last-child .attendance-name-input');
    if(last)last.value='اسم مكتمل';
@@ -195,7 +198,7 @@ try{
    return {visible:!wrapper.hidden,plusTop:plus.top,plusBottom:plus.bottom,cardBottom:card.bottom,lastBottom:last.bottom,listBottom:list.bottom};
   });
   check(vp.label+': + appears inside the card after the twelfth row',
-   plusLayout.visible&&plusLayout.plusBottom<=plusLayout.cardBottom+1&&(vp.label!=='phone portrait'||(plusLayout.plusTop>=plusLayout.lastBottom-2&&plusLayout.lastBottom<=plusLayout.listBottom+1)),JSON.stringify(plusLayout));
+   plusLayout.visible&&plusLayout.plusBottom<=plusLayout.cardBottom+1&&(!(/phone portrait|Galaxy A23 screenshot viewport/.test(vp.label))||(plusLayout.plusTop>=plusLayout.lastBottom-2&&plusLayout.lastBottom<=plusLayout.listBottom+1)),JSON.stringify(plusLayout));
   await page.evaluate(()=>{document.getElementById('attendance-add-rows').hidden=true;});
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
