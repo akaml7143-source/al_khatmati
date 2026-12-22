@@ -245,7 +245,7 @@ check('Attendance uses one CSS contract and measured 10px gaps above and below t
 check('Only attendance rows scroll while paper and bottom controls stay fixed',
   css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;width:100%;height:auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
-  css.includes('#attendance-screen .attendance-bottom-nav{position:absolute') &&
+  css.includes('#attendance-screen .attendance-bottom-nav{position:fixed') &&
   !css.includes('height:calc(100dvh - 44px') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
