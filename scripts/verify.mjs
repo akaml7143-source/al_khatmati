@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=123') &&
+  fontInstaller.includes('design-system.css?v=124') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=123') &&
+  html.includes('assets/design-system.css?v=124') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=123') &&
+  sw.includes('./assets/design-system.css?v=124') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -295,7 +295,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=123"'));
+  html.includes('href="assets/design-system.css?v=124"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
@@ -338,7 +338,7 @@ check('Attendance note matches the white ruled RTL reference sheet with black wr
  css.includes('width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1')&&
  css.includes('transform:rotate(-45deg) scaleX(-1)!important;')&&css.includes('#attendance-note-overlay .attendance-note-input')&&
  css.includes('repeating-linear-gradient(to bottom')&&css.includes('color:#111!important')&&
- css.includes('direction:rtl!important')&&css.includes('text-align:right!important'));
+ css.includes('direction:rtl!important')&&css.includes('text-align:left!important')&&css.includes('flex:0 0 16px')&&css.includes('height:16px;min-height:16px;max-height:16px')&&css.includes('#attendance-note-overlay #attendance-note-save{min-width:56px}'));
 check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
  css.includes('min-height:calc(100dvh - 88px)')&&

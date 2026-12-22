@@ -166,7 +166,12 @@ try{
     small:parseFloat(dialogStyle.width)<=innerWidth*.70,
     centered:Math.abs((rect.left+rect.right)/2-innerWidth/2)<=2&&Math.abs((rect.top+rect.bottom)/2-innerHeight/2)<=2,
     mirrored:parts.length===6&&Math.abs(parts[0]*parts[3]-parts[1]*parts[2]+1)<.02,
-    writingDirection:style.direction,textAlign:style.textAlign,ruled:style.backgroundImage.includes('repeating-linear-gradient')};
+    writingDirection:style.direction,textAlign:style.textAlign,
+    headingAlign:getComputedStyle(document.getElementById('attendance-note-title')).textAlign,
+    actionHeight:document.querySelector('.attendance-note-actions').getBoundingClientRect().height,
+    saveHeight:document.getElementById('attendance-note-save').getBoundingClientRect().height,
+    closeHeight:document.getElementById('attendance-note-dismiss').getBoundingClientRect().height,
+    ruled:style.backgroundImage.includes('repeating-linear-gradient')};
    overlay.hidden=true;
    return values;
   });
@@ -186,7 +191,7 @@ try{
   });
   check(vp.label+': attendance note restores the small centered diamond popup and mirrors its writing with it',
    note.display==='grid'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.mirrored&&
-   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&
+   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='left'&&note.headingAlign==='left'&&note.actionHeight===16&&note.saveHeight===16&&note.closeHeight===16&&note.ruled&&
    !noteFields.person&&noteFields.inputs===0&&noteFields.title==='ملاحظة'&&!noteFields.subtitle&&
    noteFields.fieldLabels===0&&noteFields.statusHidden&&noteFields.save==='حفظ تلقائي'&&
    noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)');

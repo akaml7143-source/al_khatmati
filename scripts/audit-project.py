@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=123"' not in html:
+if 'href="assets/design-system.css?v=124"' not in html:
     raise SystemExit("HTML does not link the current CSS v123.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -84,9 +84,9 @@ for required in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v113';") or "'./assets/design-system.css?v=123'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v114';") or "'./assets/design-system.css?v=124'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=123"' not in font_installer:
+if '"./assets/design-system.css?v=124"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -110,7 +110,7 @@ if "function attendanceNamesAreComplete(names, count)" not in html or "function 
     raise SystemExit("Next row must wait until every preceding name is filled.")
 if "const nextCount = previousCount + 1" not in html or "أُضيفت الخانة" in html:
     raise SystemExit("Attendance row addition contains the wrong increment or old status announcement.")
-if "#attendance-note-overlay:not([hidden]){display:grid;place-items:center;" not in css or "width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1" not in css or "transform:rotate(-45deg) scaleX(-1)!important;" not in css or "repeating-linear-gradient(to bottom" not in css or '<h3 id="attendance-note-title">ملاحظة</h3>' not in html or 'id="attendance-note-person"' in html or '<p>في الكميت</p>' in html or '<button id="attendance-note-save" type="button">حفظ تلقائي</button>' not in html or '<button id="attendance-note-dismiss" type="button">إغلاق</button>' not in html:
+if "#attendance-note-overlay:not([hidden]){display:grid;place-items:center;" not in css or "width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1" not in css or "transform:rotate(-45deg) scaleX(-1)!important;" not in css or "repeating-linear-gradient(to bottom" not in css or "direction:rtl!important;text-align:left!important" not in css or "flex:0 0 16px" not in css or "height:16px;min-height:16px;max-height:16px" not in css or '<h3 id="attendance-note-title">ملاحظة</h3>' not in html or 'id="attendance-note-person"' in html or '<p>في الكميت</p>' in html or '<button id="attendance-note-save" type="button">حفظ تلقائي</button>' not in html or '<button id="attendance-note-dismiss" type="button">إغلاق</button>' not in html:
     raise SystemExit("Attendance note must contain only the small mirrored ruled popup, a right-aligned Arabic note field, autosave, and close.")
 if not all(token in css for token in ("calc(10px + max(env(safe-area-inset-top,0px),24px))","calc(54px + env(safe-area-inset-bottom,0px))","min-height:calc(100dvh - 88px)")):
     raise SystemExit("Main cards do not share 10px vertical edge spacing.")
