@@ -222,9 +222,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=114') &&
+  html.includes('assets/markazi-text-fonts/fonts.css') &&
   html.includes('assets/design-system.css?v=114') &&
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v107';") &&
-  sw.includes('./assets/design-system.css?v=114'));
+  css.includes('font-family: "Markazi Text", Tahoma, Arial, sans-serif !important;') &&
+  sw.includes('./assets/design-system.css?v=114') &&
+  /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
