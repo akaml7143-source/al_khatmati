@@ -50,7 +50,7 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 
 
 /* ADMINISTRATIVE LEDGER V4 — authoritative layout rules; edit this contract, do not append competing overrides. */
-#students-screen.active{display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+#students-screen.active{display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
 #students-screen .students-page-shell{display:flex;flex:1 1 auto;flex-direction:column;height:100%;min-height:0}
 #students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;padding:13px 13px 0;overflow:hidden;color:#fff;background:var(--admin-petrol);border-color:var(--admin-petrol)}
 #students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}

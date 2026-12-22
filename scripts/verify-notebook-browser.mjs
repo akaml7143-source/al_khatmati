@@ -239,7 +239,7 @@ try{
    const name=cell.querySelector('.attendance-name-link'),pen=cell.querySelector('.attendance-edit-name');
    return !!name&&!!pen&&!!(name.compareDocumentPosition(pen)&Node.DOCUMENT_POSITION_FOLLOWING);
   });
-  check(vp.label+': attendance begins with exactly 12 rows',defaultRows===12,'rows='+defaultRows);
+  check(vp.label+': attendance begins with forty visible rows',defaultRows===40,'rows='+defaultRows);
   check(vp.label+': recognised name stays visible as a direct hearts link with pencil after it',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.icons===0&&nameLink.display==='block'&&nameLink.color!=='rgb(255, 255, 255)'&&nameAndPenOrder);
   const editPen=await page.$eval('#attendance-rows .attendance-edit-name',el=>({text:el.textContent.trim(),tag:el.tagName,display:getComputedStyle(el).display,hidden:el.hidden,disabled:el.disabled}));
   const attendanceHeading=await page.$eval('#attendance-screen .attendance-columns span:last-child',el=>({text:el.textContent.trim(),align:getComputedStyle(el).textAlign}));
