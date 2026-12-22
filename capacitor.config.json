@@ -1,9 +1,0 @@
-{
-  "appId": "com.akaml7143.alkhatmati",
-  "appName": "الختمة الفردية",
-  "webDir": "www",
-  "bundledWebRuntime": false,
-  "server": {
-    "androidScheme": "https"
-  }
-}

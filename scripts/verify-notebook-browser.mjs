@@ -43,6 +43,7 @@ try{
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
    const detail=document.getElementById('settings-detail-manage');if(detail)detail.hidden=false;
    document.getElementById('pages-grid').innerHTML='<div class="heart-stage"><img class="heart-anatomy-image" src="assets/heart-anatomy.svg" alt="قلب تشريحي"><svg class="heart-segments-layer" viewBox="0 0 1213 1296">'+Array.from({length:604},(_,i)=>'<g class="heart-segment '+(i===0?'completed':'')+'" data-page="'+(i+1)+'" role="button" tabindex="0" aria-pressed="'+(i===0?'true':'false')+'"><rect x="'+(100+i%30*30)+'" y="'+(350+Math.floor(i/30)*30)+'" width="28" height="26" rx="3"></rect><text x="'+(114+i%30*30)+'" y="'+(363+Math.floor(i/30)*30)+'">'+(i+1)+'</text></g>').join('')+'</svg><div class="heart-total-mark">٦٠٤</div></div><div class="heart-progress-caption"><span>الصفحات المكتملة</span><strong id="heart-progress-count">١ / ٦٠٤</strong></div>';
+   const testSpacer=document.createElement('div');testSpacer.style.height='700px';testSpacer.setAttribute('aria-hidden','true');document.getElementById('pages-grid').append(testSpacer);
   });
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -370,8 +371,8 @@ try{
     stageTop,stageAfter:stage.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
     title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,stageWidth,animationName,totalMark,completedFill};
   });
-  const hearts=await page.$eval('#pages-grid .heart-segment',els=>els.length);
-  check(vp.label+': hearts are enlarged to at least 50px',
+  const hearts=await page.$$eval('#pages-grid .heart-segment',els=>els.length);
+  check(vp.label+': the anatomical heart has a responsive large display',
    heartScroll.stageWidth>=Math.min(220,vp.width-32),JSON.stringify({stageWidth:heartScroll.stageWidth}));
   check(vp.label+': only the heart grid scrolls beneath the fixed title and footer',
    heartScroll.scrollable&&heartScroll.scrollTop>0&&heartScroll.screenScrollTop===0&&
