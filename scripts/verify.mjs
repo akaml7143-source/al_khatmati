@@ -265,7 +265,7 @@ check('Attendance displays all forty rows without an inner scrolling list',
   css.includes('#attendance-screen .attendance-add-rows'));
 check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
   css.includes('#students-screen.active{display:flex;flex-direction:column;overflow:hidden') &&
-  css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow:hidden}') &&
+  css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;padding:13px 13px 0;overflow:hidden') &&
   css.includes('#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}') &&
   css.includes('#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto') &&
   css.includes('#students-screen .students-bottom-nav{z-index:120;pointer-events:auto'));
