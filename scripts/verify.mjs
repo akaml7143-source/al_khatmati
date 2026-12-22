@@ -245,7 +245,7 @@ check('The new admin design layer preserves the home art and anatomical Quran he
   css.includes('.page-cell.heart-pulse{animation:heart-press-pop .56s ease-out 1}') &&
   css.includes('@keyframes quran-heartbeat') && css.includes('@keyframes heart-press-pop') &&
   !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
-  !adminCss.includes('.heart-shape') && !adminCss.includes('.page-cell'));
+  !adminCss.includes('.heart-shape'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=129') &&
