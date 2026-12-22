@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=120') &&
+  fontInstaller.includes('design-system.css?v=121') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=120') &&
+  html.includes('assets/design-system.css?v=121') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=120') &&
+  sw.includes('./assets/design-system.css?v=121') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -255,13 +255,14 @@ check('Attendance uses one CSS contract and measured 10px gaps above and below t
   !css.includes('margin-bottom:-12px') &&
   (css.match(/#attendance-screen \.attendance-shell\{/g)||[]).length===1 &&
   (css.match(/#attendance-screen \.attendance-paper\{/g)||[]).length===1);
-check('Attendance displays all forty rows without an inner scrolling list',
+check('Attendance starts with forty full-size rows and scrolls inside its paper card',
   html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40') &&
-  html.includes('function setAttendanceRowTrackCount(container, count)') &&
-  html.includes('setAttendanceRowTrackCount(container, visibleCount)') &&
-  css.includes('#attendance-screen .attendance-rows{display:grid!important;') &&
-  css.includes('grid-template-rows:repeat(var(--attendance-visible-rows,40),minmax(0,1fr))') &&
-  css.includes('overflow-y:hidden!important') &&
+  css.includes('#attendance-screen .attendance-rows{display:block!important;') &&
+  css.includes('overflow-y:auto!important') &&
+  css.includes('#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;') &&
+  css.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
+  css.includes('#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;') &&
+  css.includes('#attendance-screen .attendance-serial{width:36px;height:36px;') &&
   css.includes('#attendance-screen .attendance-add-rows'));
 check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
   css.includes('#students-screen.active{display:flex;flex-direction:column;overflow:hidden') &&
@@ -294,7 +295,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=120"'));
+  html.includes('href="assets/design-system.css?v=121"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
@@ -330,7 +331,7 @@ check('Attendance note matches the white ruled RTL reference sheet with black wr
  html.includes('<h3 id="attendance-note-title">طلاب معهد القرآن الكريم</h3>')&&html.includes('id="attendance-note-person"')&&
  html.includes('attendance-note-field-label')&&html.includes('studentName: personInput.value.trim().slice(0, 120)')&&
  css.includes('#attendance-note-overlay .attendance-note-input')&&css.includes('repeating-linear-gradient(to bottom')&&
- css.includes('color:#111!important')&&css.includes('direction:rtl!important')&&css.includes('text-align:right!important')&&!css.includes('scaleX(-1)'));
+ css.includes('color:#111!important')&&css.includes('direction:rtl!important')&&css.includes('text-align:right!important')&&css.includes('#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)!important;background:#fff}'));
 check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
  css.includes('min-height:calc(100dvh - 88px)')&&

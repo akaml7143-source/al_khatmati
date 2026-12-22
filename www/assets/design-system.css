@@ -58,18 +58,20 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 #students-screen .student-list-table-heading{background:var(--admin-sand);border-color:var(--admin-sand)}
 #students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #students-screen .students-bottom-nav{z-index:120;pointer-events:auto;touch-action:manipulation}
-#attendance-screen .attendance-rows{display:grid!important;grid-template-rows:repeat(var(--attendance-visible-rows,40),minmax(0,1fr));overflow:hidden!important;overflow-y:hidden!important;overscroll-behavior:none;scrollbar-width:none}
-#attendance-screen .attendance-row{grid-template-columns:clamp(20px,3vh,28px) minmax(0,1fr);height:100%;min-height:0!important;padding:0 3px;gap:5px;overflow:hidden}
-#attendance-screen .attendance-columns{flex-basis:23px;height:23px;min-height:23px;grid-template-columns:clamp(20px,3vh,28px) minmax(0,1fr);gap:5px;font-size:12px}
-#attendance-screen .attendance-serial{width:min(22px,1.5vh);height:min(22px,1.5vh);min-width:0;min-height:0;max-width:22px;aspect-ratio:1;font-size:clamp(6px,1.05vh,12px)}
-#attendance-screen .attendance-name-cell{height:100%;min-height:0;gap:4px}
-#attendance-screen .attendance-name-input,#attendance-screen .attendance-name-link{height:100%;min-height:0;max-height:none;padding:0 6px;font-size:clamp(8px,1.15vh,13px);line-height:1.1}
-#attendance-screen .attendance-edit-name{flex-basis:18px;width:18px;height:100%;min-height:0;font-size:clamp(9px,1.25vh,14px)}
+#attendance-screen .attendance-rows{display:block!important;flex:1 1 0;width:100%;height:auto;min-height:0;max-height:none;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--admin-sand) transparent}
+#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;padding:2px 3px;gap:7px;overflow:visible}
+#attendance-screen .attendance-columns{flex-basis:36px;height:36px;min-height:36px;grid-template-columns:42px minmax(0,1fr);gap:7px;font-size:14px}
+#attendance-screen .attendance-serial{width:36px;height:36px;min-width:36px;min-height:36px;max-width:36px;aspect-ratio:1;font-size:14px}
+#attendance-screen .attendance-name-cell{height:auto;min-height:0;gap:5px}
+#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;padding:0 9px;font-size:16px;font-weight:600;line-height:1.4}
+#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;padding:4px 9px;font-size:17px;font-weight:900;line-height:1.55}
+#attendance-screen .attendance-edit-name{flex-basis:24px;width:24px;height:28px;min-height:28px;font-size:16px}
 #attendance-screen .attendance-paper-heading{gap:1px;margin-bottom:4px;padding:0 0 5px}
 #attendance-screen .attendance-paper-heading h2{font-size:clamp(19px,2.9vh,26px);line-height:1.08}
 #attendance-screen .attendance-paper-heading p{font-size:clamp(9px,1.2vh,12px);line-height:1.1}
-#attendance-screen .attendance-add-rows{flex-basis:24px;height:24px;min-height:24px}
-#attendance-screen .attendance-add-row{width:24px;height:22px;min-height:22px;max-height:22px;font-size:19px}
+#attendance-screen .attendance-add-rows{flex-basis:32px;height:32px;min-height:32px}
+#attendance-screen .attendance-add-row{width:34px;height:30px;min-height:30px;max-height:30px;font-size:23px}
+#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)!important;background:#fff}
 #attendance-note-overlay .attendance-note-content{direction:rtl;text-align:right}
 #attendance-note-overlay .attendance-note-heading h3{margin:0;color:var(--admin-petrol);font-size:22px;font-weight:900;text-align:center}
 #attendance-note-overlay .attendance-note-heading p{margin:0;color:var(--admin-muted);font-size:14px;font-weight:800;text-align:center}

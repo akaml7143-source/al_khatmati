@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=120">
+  <link rel="stylesheet" href="assets/design-system.css?v=121">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -370,9 +370,6 @@
       const maximum = Math.max(ATTENDANCE_BASE_ROW_COUNT, Math.min(10000, Number(capacity) || ATTENDANCE_BASE_ROW_COUNT));
       while (visibleCount < maximum && attendanceNamesAreComplete(names, visibleCount)) visibleCount += 1;
       return visibleCount;
-    }
-    function setAttendanceRowTrackCount(container, count) {
-      if (container) container.style.setProperty('--attendance-visible-rows', String(count));
     }
     function inferSavedAttendanceRowCount(names, studentIds) {
       const nameList = Array.isArray(names) ? names : [];
@@ -955,14 +952,12 @@
       const container = $('attendance-rows');
       container.replaceChildren();
       const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
-      setAttendanceRowTrackCount(container, visibleCount);
       for (let index = 0; index < visibleCount; index += 1) appendAttendanceRow(index, container);
     }
     function syncAttendanceVisibleRows() {
       const container = $('attendance-rows');
       if (!container) return;
       const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
-      setAttendanceRowTrackCount(container, visibleCount);
       let currentCount = container.querySelectorAll('.attendance-row').length;
       while (currentCount < visibleCount) {
         appendAttendanceRow(currentCount, container);

@@ -36,7 +36,6 @@ try{
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
-   document.getElementById('attendance-rows').style.setProperty('--attendance-visible-rows','40');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
     '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
@@ -169,7 +168,7 @@ try{
    ink:getComputedStyle(document.getElementById('attendance-note-input')).color
   }));
   check(vp.label+': attendance note matches the white ruled RTL reference sheet',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)&&
    note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
    noteFields.title==='طلاب معهد القرآن الكريم'&&noteFields.ink==='rgb(17, 17, 17)');
 
@@ -208,13 +207,11 @@ try{
   check(vp.label+': add-one-row + control exists and starts hidden',addRowControl.hidden&&addRowControl.hasButton);
   const initialRows=await page.evaluate(()=>{
    const rows=[...document.querySelectorAll('#attendance-rows .attendance-row')];
-   const list=document.getElementById('attendance-rows').getBoundingClientRect();
-   const last=rows[rows.length-1]?.getBoundingClientRect();
-   return {count:rows.length,lastRowBottom:last?.bottom,listBottom:list.bottom};
+   const list=document.getElementById('attendance-rows'),first=rows[0]?.getBoundingClientRect();
+   return {count:rows.length,firstRowHeight:first?.height,scrollHeight:list.scrollHeight,clientHeight:list.clientHeight,overflow:getComputedStyle(list).overflowY};
   });
-  const rowsOverflow=await page.$eval('#attendance-rows',el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,overflow:getComputedStyle(el).overflowY,trackCount:el.style.getPropertyValue('--attendance-visible-rows')}));
-  check(vp.label+': all forty attendance rows fit visibly without inner scrolling',
-   initialRows.count===40&&initialRows.lastRowBottom<=initialRows.listBottom+1&&rowsOverflow.scrollHeight<=rowsOverflow.clientHeight+1&&rowsOverflow.overflow==='hidden'&&rowsOverflow.trackCount==='40',JSON.stringify({...initialRows,...rowsOverflow}));
+  check(vp.label+': forty full-size attendance rows scroll inside the paper card',
+   initialRows.count===40&&initialRows.firstRowHeight>=42&&initialRows.scrollHeight>initialRows.clientHeight+1&&initialRows.overflow==='auto',JSON.stringify(initialRows));
   await page.evaluate(()=>{
    const last=document.querySelector('#attendance-rows .attendance-row:last-child .attendance-name-input');
    if(last)last.value='اسم مكتمل';
@@ -228,8 +225,8 @@ try{
    const last=document.querySelector('#attendance-rows .attendance-row:last-child').getBoundingClientRect();
    return {visible:!wrapper.hidden,plusTop:plus.top,plusBottom:plus.bottom,cardBottom:card.bottom,lastBottom:last.bottom,listBottom:list.bottom};
   });
-  check(vp.label+': + appears inside the card after the twelfth row',
-   plusLayout.visible&&plusLayout.plusBottom<=plusLayout.cardBottom+1&&(!(/phone portrait|Galaxy A23 screenshot viewport/.test(vp.label))||(plusLayout.plusTop>=plusLayout.lastBottom-2&&plusLayout.lastBottom<=plusLayout.listBottom+1)),JSON.stringify(plusLayout));
+  check(vp.label+': + appears below the scroll area and inside the card after all forty names',
+   plusLayout.visible&&plusLayout.plusTop>=plusLayout.listBottom-1&&plusLayout.plusBottom<=plusLayout.cardBottom+1,JSON.stringify(plusLayout));
   await page.evaluate(()=>{document.getElementById('attendance-add-rows').hidden=true;});
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
@@ -262,20 +259,21 @@ try{
   check(vp.label+': attendance paper keeps exactly 10px above lower navigation',Math.abs(footerGap-10)<=1,String(footerGap)+'px gap');
   const attendanceLayout=await page.evaluate(()=>{
    const rows=document.getElementById('attendance-rows'),card=document.querySelector('#attendance-screen .attendance-paper');
+   rows.scrollTop=rows.scrollHeight;
    const list=rows.getBoundingClientRect(),last=rows.lastElementChild?.getBoundingClientRect();
+   const first=rows.firstElementChild?.getBoundingClientRect();
    const serial=document.querySelector('#attendance-screen .attendance-serial'),sr=serial.getBoundingClientRect();
    const link=document.querySelector('#attendance-screen .attendance-name-link'),lr=link.getBoundingClientRect();
    return {cardTop:card.getBoundingClientRect().top,listTop:list.top,count:rows.children.length,
-    noScroll:rows.scrollHeight<=rows.clientHeight+1,overflow:getComputedStyle(rows).overflowY,
-    lastVisible:!!last&&last.bottom<=list.bottom+1,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,linkHeight:lr.height};
+    scrolls:rows.scrollHeight>rows.clientHeight+1,overflow:getComputedStyle(rows).overflowY,
+    lastVisible:!!last&&last.bottom<=list.bottom+1,firstRowHeight:first?.height,
+    serialWidth:sr.width,serialHeight:sr.height,serialRadius:getComputedStyle(serial).borderRadius,linkHeight:lr.height};
   });
-  check(vp.label+': forty attendance rows stay inside the fixed card without scrolling',
-   attendanceLayout.count===40&&attendanceLayout.noScroll&&attendanceLayout.overflow==='hidden'&&attendanceLayout.lastVisible&&
-   Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
-  check(vp.label+': compact attendance serials stay circular and name fields remain visible',
-   attendanceLayout.serialWidth>0&&Math.abs(attendanceLayout.serialWidth-attendanceLayout.serialHeight)<=1&&
-   attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight>0);
+  check(vp.label+': forty full-size attendance rows scroll inside the fixed card',
+   attendanceLayout.count===40&&attendanceLayout.scrolls&&attendanceLayout.overflow==='auto'&&attendanceLayout.lastVisible&&
+   attendanceLayout.firstRowHeight>=42&&Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
+  check(vp.label+': attendance name fields and serials retain the previous 36px size',
+   attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===36);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   await activate('students-screen');

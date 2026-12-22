@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=120"' not in html:
+if 'href="assets/design-system.css?v=121"' not in html:
     raise SystemExit("HTML does not link the current CSS v119.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -84,9 +84,9 @@ for required in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v111';") or "'./assets/design-system.css?v=120'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v111';") or "'./assets/design-system.css?v=121'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=120"' not in font_installer:
+if '"./assets/design-system.css?v=121"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -110,16 +110,18 @@ if "function attendanceNamesAreComplete(names, count)" not in html or "function 
     raise SystemExit("Next row must wait until every preceding name is filled.")
 if "const nextCount = previousCount + 1" not in html or "أُضيفت الخانة" in html:
     raise SystemExit("Attendance row addition contains the wrong increment or old status announcement.")
-if "scaleX(-1)" in css or "repeating-linear-gradient(to bottom" not in css or 'id="attendance-note-person"' not in html or "طلاب معهد القرآن الكريم" not in html:
-    raise SystemExit("Attendance note must be a white ruled RTL sheet with the institute heading and name field.")
+if "#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)!important;background:#fff}" not in css or "repeating-linear-gradient(to bottom" not in css or 'id="attendance-note-person"' not in html or "طلاب معهد القرآن الكريم" not in html:
+    raise SystemExit("Attendance note must remain horizontally mirrored, including its writing, on white ruled paper.")
 if not all(token in css for token in ("calc(10px + max(env(safe-area-inset-top,0px),24px))","calc(54px + env(safe-area-inset-bottom,0px))","min-height:calc(100dvh - 88px)")):
     raise SystemExit("Main cards do not share 10px vertical edge spacing.")
 if re.search(r"--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):", css):
     raise SystemExit("Unused legacy palette aliases remain.")
-if "function setAttendanceRowTrackCount(container, count)" not in html or "setAttendanceRowTrackCount(container, visibleCount)" not in html:
-    raise SystemExit("Attendance row-grid track count is not synchronized.")
-if "overflow-y:hidden!important" not in css or "grid-template-rows:repeat(var(--attendance-visible-rows,40),minmax(0,1fr))" not in css:
-    raise SystemExit("Forty attendance rows must fit without an inner scrolling list.")
+if "#attendance-screen .attendance-rows{display:block!important;" not in css or "overflow-y:auto!important" not in css:
+    raise SystemExit("Attendance rows must scroll inside the card.")
+if "#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;" not in css:
+    raise SystemExit("Attendance rows have been reduced below the previous 42px row height.")
+if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;" not in css or "#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;" not in css:
+    raise SystemExit("Attendance name fields must retain the previous 36px size.")
 if "#students-screen.active{display:flex;flex-direction:column;overflow:hidden" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
     raise SystemExit("The student directory must scroll only its names list.")
 if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
