@@ -5,11 +5,11 @@
 
 *, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }
 
-/* Attendance screen fit: keep the register compact and scroll only its rows. */
-#attendance-screen .attendance-shell{gap:8px}
-#attendance-screen .attendance-paper{flex:0 1 auto;max-height:calc(100dvh - 150px);min-height:0}
-#attendance-screen .attendance-rows{flex:0 1 auto;max-height:calc(100dvh - 250px);min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
-#attendance-screen a.attendance-name-link{display:flex;align-items:center;color:#FFFFFF!important;background:transparent!important;font-size:17px;font-weight:900;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.28);min-height:36px;height:36px}
+/* Attendance screen fit: reduce footer gap while keeping added rows inside a scrollable list. */
+#attendance-screen .attendance-shell{gap:4px;padding-bottom:0}
+#attendance-screen .attendance-paper{flex:1 1 auto;max-height:100%;min-height:0}
+#attendance-screen .attendance-rows{flex:1 1 auto;max-height:none;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;color:#FFFFFF!important;background:transparent!important;text-decoration:underline!important;text-decoration-color:var(--admin-sand)!important;text-decoration-thickness:2px;text-underline-offset:4px}
 #attendance-screen a.attendance-name-link:active{color:var(--admin-sand)!important}
 #attendance-screen .attendance-edit-name{flex:0 0 24px;color:var(--admin-sand);font-size:17px}
-@media (max-height:700px){#attendance-screen .attendance-rows{max-height:calc(100dvh - 220px)}#attendance-screen .attendance-paper{max-height:calc(100dvh - 120px)}}
+@media (max-height:700px){#attendance-screen .attendance-paper{max-height:100%}#attendance-screen .attendance-rows{max-height:none}}
