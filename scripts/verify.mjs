@@ -116,13 +116,17 @@ check('Application is Arabic RTL and identifies the admin-v4 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
   html.includes('data-design-system="administrative-ledger-v4"') &&
   html.includes('data-admin-layout="admin-v4"'));
-check('The active application creates 604 numbered outline hearts that become medical hearts when completed',
+check('The active application creates 604 individually addressable tree leaves, preserves page mapping and waters the tree on successful completion',
   html.includes('const TOTAL_PAGES = 604') && html.includes('function buildPageGrid()') &&
-  html.includes("heartGlyph.textContent = '♡'") &&
-  html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '♡'") &&
+  html.includes("const grid = $('tree-leaves')") &&
+  html.includes("leaf.classList.add('tree-leaf')") &&
+  html.includes("leaf.dataset.tone = page % 5 === 0 ? 'pink' : 'green'") &&
   html.includes('number.textContent = arabicDigits(page)') &&
-  html.includes('student.completedPages') &&
-  !html.includes('heart-anatomy.svg') && !html.includes('generateHeartSegmentCenters'));
+  html.includes('function animateTreeWatering()') &&
+  html.includes("tree.classList.add('watering')") &&
+  html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
+  html.includes('id="khatma-tree"') && html.includes('id="tree-progressbar"') &&
+  !html.includes('id="pages-grid"') && !html.includes('page-heart-glyph'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -159,7 +163,7 @@ check('Backup creation and restore retain authenticated local encrypted storage'
   html.includes("name: 'AES-GCM'") &&
   html.includes('crypto.getRandomValues(new Uint8Array(16))') &&
   html.includes('crypto.getRandomValues(new Uint8Array(12))'));
-check('Backup scope includes student, heart, attendance, note and settings records',
+check('Backup scope includes student page-progress, attendance, note and settings records',
   html.includes("key.startsWith('student_daily_log_v1_')") &&
   html.includes("key.startsWith('student_daily_note_v1_')") &&
   html.includes("key.startsWith('khatma_')") &&
@@ -196,10 +200,11 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
 check('Unused legacy palette aliases and obsolete note colors are absent',
  !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
  !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}') && (css.match(/scaleX\(-1\)/g)||[]).length===2);
-check('The hearts screen keeps its title fixed above an independently scrolling white 604-heart area',
+check('The tree page keeps its student heading fixed above the white 604-leaf scene',
   html.includes('class="certificate-sticky-header"') &&
-  html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&
+  html.includes('id="certificate-heading-title" class="certificate-heading-title">شجرة الختمة</h2>') &&
   html.indexOf('class="certificate-sticky-header"') < html.indexOf('class="certificate-scroll"') &&
+  html.includes('id="tree-leaves"') && html.includes('id="tree-page-feedback"') &&
   adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
@@ -242,23 +247,23 @@ check('Legacy selectors for attendance, students and settings were removed from 
     '.settings-screen-card'].some((selector) => preservedVisualCss.includes(selector)));
 check('The original swipe animation keyframe remains present',
   css.includes('@keyframes swipe-wave-pulse') && css.includes('animation:swipe-wave-pulse'));
-check('The new admin design layer preserves the home art and anatomical Quran hearts',
+check('The unified stylesheet preserves the home artwork and contains the 604-leaf tree with watering animations',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.page-cell.completed .page-heart-glyph') &&
-  css.includes('.page-cell.heart-pulse{animation:heart-press-pop .56s ease-out 1}') &&
-  css.includes('@keyframes quran-heartbeat') && css.includes('@keyframes heart-press-pop') &&
-  !css.includes('.heart-anatomy-image') &&
-  !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
-  !adminCss.includes('.heart-shape') &&
-  !adminCss.includes('.page-cell{'));
+  css.includes('.tree-leaf-shape') && css.includes('.tree-leaf.is-completed.leaf-green') &&
+  css.includes('.tree-leaf.is-completed.leaf-pink') &&
+  css.includes('@keyframes tree-water-drop-fall') && css.includes('@keyframes tree-water-ripple') &&
+  !css.includes('.page-cell{') && !css.includes('.pages-grid{') &&
+  !css.includes('.page-heart-glyph') &&
+  !adminCss.includes('#welcome-screen') && !adminCss.includes('#tree-leaves') &&
+  !adminCss.includes('.tree-leaf{'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=131') &&
+  fontInstaller.includes('design-system.css?v=132') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=131') &&
+  html.includes('assets/design-system.css?v=132') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=131') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=132') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -331,7 +336,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=131"'));
+  html.includes('href="assets/design-system.css?v=132"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
@@ -360,7 +365,7 @@ check('The student name itself stays visible as a direct hearts link and the pen
   html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
-check('A heart tap triggers tactile feedback',
+check('A tree-leaf tap triggers tactile feedback',
   html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&

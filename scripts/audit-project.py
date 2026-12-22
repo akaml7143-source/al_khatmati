@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=131"' not in html:
+if 'href="assets/design-system.css?v=132"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -92,14 +92,18 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v120';") or "'./assets/design-system.css?v=131'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v120';") or "'./assets/design-system.css?v=132'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=131"' not in font_installer:
+if '"./assets/design-system.css?v=132"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 if "const TOTAL_PAGES = 604" not in html:
     raise SystemExit("The 604 Quran pages are not present.")
+if 'id="khatma-tree"' not in html or 'id="tree-leaves"' not in html or 'id="tree-progressbar"' not in html:
+    raise SystemExit("The 604-page khatma tree, leaf group or progress bar is missing.")
+if ".tree-leaf.is-completed.leaf-green" not in css or ".tree-leaf.is-completed.leaf-pink" not in css or "@keyframes tree-water-drop-fall" not in css:
+    raise SystemExit("The tree leaf colours or page-watering animation are missing.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
