@@ -334,7 +334,7 @@ check('Attendance card is fixed in the viewport while only its inner rows scroll
   adminCss.includes('overflow:hidden') &&
   adminCss.includes('#attendance-screen .attendance-rows{') &&
   adminCss.includes('overflow-y:auto') &&
-  adminCss.includes('#attendance-screen .attendance-bottom-nav{position:absolute'));
+  adminCss.includes('#attendance-screen .attendance-bottom-nav{position:fixed'));
 check('Attendance v4 migration removes only the legacy empty tail and preserves every populated name or student ID',
   html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
   !html.includes('ATTENDANCE_LEGACY_ROW_COUNT_KEY') &&
