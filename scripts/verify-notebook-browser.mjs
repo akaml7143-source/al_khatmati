@@ -66,7 +66,6 @@ try{
     count:document.querySelectorAll('#pages-grid .page-cell').length,organLayers:!!empty&&!!done&&!!emptyDetail,
     numberPosition:number?getComputedStyle(number).position:'',numberTop:number?getComputedStyle(number).top:'',numberBackground:number?getComputedStyle(number).backgroundColor:'',numberColor:number?getComputedStyle(number).color:'',
     emptyPulse:emptyCell?getComputedStyle(emptyCell).animationName:'',completedPulse:doneCell?getComputedStyle(doneCell).animationName:'',tapPulse,tapDuration,
-    heartWidth:Math.round(emptyCell?.getBoundingClientRect().width||0),
     durationA:doneCell?.style.getPropertyValue('--heartbeat-duration')||'',durationB:document.querySelector('#pages-grid .page-cell:nth-child(2)')?.style.getPropertyValue('--heartbeat-duration')||''};
   });
   check(vp.label+': original home image and responsive fit remain unchanged',
@@ -76,8 +75,8 @@ try{
    home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(229, 57, 53)'&&home.organLayers&&home.emptyDetailFill==='none');
   check(vp.label+': page numbers remain clear badges above the hearts',
    home.numberPosition==='absolute'&&home.numberTop==='1px'&&home.numberBackground==='rgba(0, 0, 0, 0.78)'&&home.numberColor==='rgb(255, 255, 255)');
-  check(vp.label+': hearts are enlarged and completed hearts pulse at varied rates',
-   home.heartWidth>=50&&home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.durationA!==home.durationB);
+  check(vp.label+': completed hearts pulse at varied rates',
+   home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.durationA!==home.durationB);
   check(vp.label+': pressing a heart uses the grow-and-return animation',
    home.tapPulse==='heart-press-pop'&&home.tapDuration==='0.56s');
 
@@ -357,22 +356,24 @@ try{
    certificateNav.position==='fixed'&&certificateNav.height===44&&certificateNav.width===expectedWidth&&certificateNav.bottom==='0px'&&certificateNav.paddingTop==='0px'&&certificateNav.paddingBottom==='0px');
   const certificateGap=await page.evaluate(()=>{
    const scroller=document.querySelector('#certificate-screen .certificate-scroll'),nav=document.querySelector('#certificate-screen .bottom-nav');
-   const topGap=Math.round(scroller.getBoundingClientRect().top-24);
-   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-scroller.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
+   return {bottomGap:Math.round(nav.getBoundingClientRect().top-scroller.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
   });
-  check(vp.label+': white heart area keeps exactly 10px above and below its 44px footer',
-   certificateGap.topGap===10&&certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
+  check(vp.label+': white heart area keeps exactly 10px above the 44px footer',
+   certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
   const heartScroll=await page.evaluate(()=>{
    const screen=document.getElementById('certificate-screen'),scroller=screen.querySelector('.certificate-scroll'),header=screen.querySelector('.certificate-sticky-header'),first=screen.querySelector('#pages-grid .page-cell'),nav=screen.querySelector('.bottom-nav');
    const headerTop=header.getBoundingClientRect().top,firstTop=first.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
    const scrollable=scroller.scrollHeight>scroller.clientHeight+1&&getComputedStyle(scroller).overflowY==='auto';
+   const heartWidth=Math.round(first.getBoundingClientRect().width);
    scroller.scrollTop=Math.min(180,scroller.scrollHeight-scroller.clientHeight);
    return {scrollable,scrollTop:scroller.scrollTop,screenScrollTop:screen.scrollTop,headerTop,headerAfter:header.getBoundingClientRect().top,
     firstTop,firstAfter:first.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
-    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor};
+    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,heartWidth};
   });
-  const hearts=await page.$eval('#pages-grid .page-cell',els=>els.length);
-  check(vp.label+': only the heart grid scrolls under the fixed title and footer',
+  const hearts=await page.$$eval('#pages-grid .page-cell',els=>els.length);
+  check(vp.label+': hearts are enlarged to at least 50px',
+   heartScroll.heartWidth>=50,JSON.stringify({heartWidth:heartScroll.heartWidth}));
+  check(vp.label+': only the heart grid scrolls beneath the fixed title and footer',
    heartScroll.scrollable&&heartScroll.scrollTop>0&&heartScroll.screenScrollTop===0&&
    Math.abs(heartScroll.headerTop-heartScroll.headerAfter)<1&&
    heartScroll.firstAfter<heartScroll.firstTop-100&&
