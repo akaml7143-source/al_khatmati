@@ -194,7 +194,8 @@ try{
    note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='left'&&note.headingAlign==='left'&&note.actionHeight===16&&note.saveHeight===16&&note.closeHeight===16&&note.ruled&&
    !noteFields.person&&noteFields.inputs===0&&noteFields.title==='ملاحظة'&&!noteFields.subtitle&&
    noteFields.fieldLabels===0&&noteFields.statusHidden&&noteFields.save==='حفظ تلقائي'&&
-   noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)');
+   noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)',
+   JSON.stringify({note,noteFields}));
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
