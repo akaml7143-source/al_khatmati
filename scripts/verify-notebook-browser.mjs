@@ -55,30 +55,15 @@ try{
   const home=await page.evaluate(()=>{
    document.body.dataset.appTheme='white';
    const image=document.querySelector('.welcome-hero-image'),hero=document.querySelector('.welcome-hero'),swipe=document.querySelector('.swipe-control');
-   const emptyCell=document.querySelector('#pages-grid .page-cell:not(.completed)'),doneCell=document.querySelector('#pages-grid .page-cell.completed');
-   const empty=emptyCell?.querySelector('.heart-shape .organ-main'),done=doneCell?.querySelector('.heart-shape .organ-main');
-   const emptyDetail=emptyCell?.querySelector('.heart-shape .organ-detail'),number=doneCell?.querySelector('.page-number');
-   emptyCell?.classList.add('heart-pulse');
-   const tapPulse=emptyCell?getComputedStyle(emptyCell).animationName:'',tapDuration=emptyCell?getComputedStyle(emptyCell).animationDuration:'';
-   emptyCell?.classList.remove('heart-pulse');
-   return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),swipeRadius:getComputedStyle(swipe).borderRadius,
-    emptyFill:empty?getComputedStyle(empty).fill:'',doneFill:done?getComputedStyle(done).fill:'',emptyDetailFill:emptyDetail?getComputedStyle(emptyDetail).fill:'',emptyDetailStroke:emptyDetail?getComputedStyle(emptyDetail).stroke:'',
-    count:document.querySelectorAll('#pages-grid .page-cell').length,organLayers:!!empty&&!!done&&!!emptyDetail,
-    numberPosition:number?getComputedStyle(number).position:'',numberTop:number?getComputedStyle(number).top:'',numberBackground:number?getComputedStyle(number).backgroundColor:'',numberColor:number?getComputedStyle(number).color:'',
-    emptyPulse:emptyCell?getComputedStyle(emptyCell).animationName:'',completedPulse:doneCell?getComputedStyle(doneCell).animationName:'',tapPulse,tapDuration,
-    durationA:doneCell?.style.getPropertyValue('--heartbeat-duration')||'',durationB:document.querySelector('#pages-grid .page-cell:nth-child(2)')?.style.getPropertyValue('--heartbeat-duration')||''};
+   return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),
+    heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),
+    swipeRadius:getComputedStyle(swipe).borderRadius};
   });
   check(vp.label+': original home image and responsive fit remain unchanged',
-   home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
+   home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&
+   home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
    JSON.stringify(home));
-  check(vp.label+': 604 anatomical hearts are white until completed, then turn red',
-   home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(229, 57, 53)'&&home.organLayers&&home.emptyDetailFill==='none');
-  check(vp.label+': page numbers remain clear badges above the hearts',
-   home.numberPosition==='absolute'&&home.numberTop==='1px'&&home.numberBackground==='rgba(0, 0, 0, 0.78)'&&home.numberColor==='rgb(255, 255, 255)');
-  check(vp.label+': completed hearts pulse at varied rates',
-   home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.durationA!==home.durationB);
-  check(vp.label+': pressing a heart uses the grow-and-return animation',
-   home.tapPulse==='heart-press-pop'&&home.tapDuration==='0.56s');
+
 
   const activate=id=>page.evaluate(target=>{
    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
@@ -366,10 +351,13 @@ try{
    const scrollable=scroller.scrollHeight>scroller.clientHeight+1&&getComputedStyle(scroller).overflowY==='auto';
    const stageWidth=Math.round(stage.getBoundingClientRect().width),animationName=getComputedStyle(stage).animationName;
    const totalMark=document.querySelector('.heart-total-mark')?.textContent.trim(),completedFill=getComputedStyle(first.querySelector('rect')).fill;
+   first.classList.add('segment-press');
+   const pressAnimationName=getComputedStyle(first).animationName;
+   first.classList.remove('segment-press');
    scroller.scrollTop=Math.min(180,scroller.scrollHeight-scroller.clientHeight);
    return {scrollable,scrollTop:scroller.scrollTop,screenScrollTop:screen.scrollTop,headerTop,headerAfter:header.getBoundingClientRect().top,
     stageTop,stageAfter:stage.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
-    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,stageWidth,animationName,totalMark,completedFill};
+    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,stageWidth,animationName,totalMark,completedFill,pressAnimationName};
   });
   const hearts=await page.$$eval('#pages-grid .heart-segment',els=>els.length);
   check(vp.label+': the anatomical heart has a responsive large display',
@@ -382,6 +370,7 @@ try{
    heartScroll.background==='rgb(255, 255, 255)'&&hearts===604&&heartScroll.totalMark==='٦٠٤',JSON.stringify({...heartScroll,hearts}));
   check(vp.label+': exactly 604 segments exist and a completed segment turns red',hearts===604&&heartScroll.completedFill==='rgba(220, 38, 52, 0.84)',JSON.stringify({hearts,fill:heartScroll.completedFill}));
   check(vp.label+': translucent ٦٠٤ and continuous heartbeat are active',heartScroll.totalMark==='٦٠٤'&&heartScroll.animationName==='heart-organ-beat',JSON.stringify({number:heartScroll.totalMark,animation:heartScroll.animationName}));
+  check(vp.label+': pressing one segment has a grow-and-return animation',heartScroll.pressAnimationName==='heart-segment-pop',heartScroll.pressAnimationName);
   await page.emulateMedia({reducedMotion:'reduce'});
   const reducedMotion=await page.$eval('.heart-stage',el=>getComputedStyle(el).animationName);
   check(vp.label+': reduced-motion preference disables heartbeat',reducedMotion==='none',reducedMotion);
