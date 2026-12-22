@@ -43,7 +43,7 @@ try{
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
    const detail=document.getElementById('settings-detail-manage');if(detail)detail.hidden=false;
    document.getElementById('pages-grid').innerHTML=Array.from({length:604},(_,i)=>
-    '<button class="page-cell '+(i===0?'completed':'')+'" type="button" style="--heartbeat-duration:'+ (1.28+((i+1)*29)%121/100) +'s;--heartbeat-delay:-'+ (((i+1)*17)%83/100) +'s"><svg class="heart-shape" viewBox="0 0 100 90"><path d="M50 82 C40 72 8 51 8 28 C8 9 32 2 50 21 C68 2 92 9 92 28 C92 51 60 72 50 82Z"></path></svg><span class="page-status-emoji">❤️‍🩹</span><span class="page-number">'+(i+1)+'</span></button>').join('');
+    '<button class="page-cell '+(i===0?'completed':'')+'" type="button" style="--heartbeat-duration:'+ (1.28+((i+1)*29)%121/100) +'s;--heartbeat-delay:-'+ (((i+1)*17)%83/100) +'s"><svg class="heart-shape" viewBox="0 0 100 100"><path class="organ-main" d="M51 92 C43 87 29 78 20 66 C10 53 7 39 15 28 C21 19 34 17 44 25 C47 28 49 31 51 36 C55 26 64 19 74 20 C87 21 94 33 90 47 C86 63 70 81 51 92 Z"></path><path class="organ-vessels" d="M39 29 C33 22 31 13 35 7 C39 1 47 3 50 10 C54 3 62 3 66 9 C70 16 64 25 59 31 L59 42 L40 42 Z"></path><path class="organ-detail" d="M49 40 C45 50 43 62 45 75 M58 39 C64 49 68 58 65 68 M37 48 C43 49 47 53 50 58"></path></svg><span class="page-number">'+(i+1)+'</span></button>').join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -56,26 +56,30 @@ try{
    document.body.dataset.appTheme='white';
    const image=document.querySelector('.welcome-hero-image'),hero=document.querySelector('.welcome-hero'),swipe=document.querySelector('.swipe-control');
    const emptyCell=document.querySelector('#pages-grid .page-cell:not(.completed)'),doneCell=document.querySelector('#pages-grid .page-cell.completed');
-   const empty=emptyCell?.querySelector('.heart-shape path'),done=doneCell?.querySelector('.heart-shape path');
-   const emptyEmoji=emptyCell?.querySelector('.page-status-emoji'),doneEmoji=doneCell?.querySelector('.page-status-emoji'),number=doneCell?.querySelector('.page-number');
+   const empty=emptyCell?.querySelector('.heart-shape .organ-main'),done=doneCell?.querySelector('.heart-shape .organ-main');
+   const emptyDetail=emptyCell?.querySelector('.heart-shape .organ-detail'),number=doneCell?.querySelector('.page-number');
    emptyCell?.classList.add('heart-pulse');
    const tapPulse=emptyCell?getComputedStyle(emptyCell).animationName:'',tapDuration=emptyCell?getComputedStyle(emptyCell).animationDuration:'';
    emptyCell?.classList.remove('heart-pulse');
    return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),swipeRadius:getComputedStyle(swipe).borderRadius,
-    emptyFill:empty?getComputedStyle(empty).fill:'',doneFill:done?getComputedStyle(done).fill:'',count:document.querySelectorAll('#pages-grid .page-cell').length,
-    emoji:doneEmoji?.textContent,emptyEmojiDisplay:emptyEmoji?getComputedStyle(emptyEmoji).display:'',doneEmojiDisplay:doneEmoji?getComputedStyle(doneEmoji).display:'',
+    emptyFill:empty?getComputedStyle(empty).fill:'',doneFill:done?getComputedStyle(done).fill:'',emptyDetailFill:emptyDetail?getComputedStyle(emptyDetail).fill:'',emptyDetailStroke:emptyDetail?getComputedStyle(emptyDetail).stroke:'',
+    count:document.querySelectorAll('#pages-grid .page-cell').length,organLayers:!!empty&&!!done&&!!emptyDetail,
     numberPosition:number?getComputedStyle(number).position:'',numberTop:number?getComputedStyle(number).top:'',numberBackground:number?getComputedStyle(number).backgroundColor:'',numberColor:number?getComputedStyle(number).color:'',
-    emptyPulse:emptyCell?getComputedStyle(emptyCell).animationName:'',completedPulse:doneCell?getComputedStyle(doneCell).animationName:'',tapPulse,tapDuration};
+    emptyPulse:emptyCell?getComputedStyle(emptyCell).animationName:'',completedPulse:doneCell?getComputedStyle(doneCell).animationName:'',tapPulse,tapDuration,
+    heartWidth:Math.round(emptyCell?.getBoundingClientRect().width||0),
+    durationA:doneCell?.style.getPropertyValue('--heartbeat-duration')||'',durationB:document.querySelector('#pages-grid .page-cell:nth-child(2)')?.style.getPropertyValue('--heartbeat-duration')||''};
   });
   check(vp.label+': original home image and responsive fit remain unchanged',
    home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
    JSON.stringify(home));
-  check(vp.label+': all 604 hearts stay white until completed, then show ❤️‍🩹',
-   home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(255, 255, 255)'&&home.emoji==='❤️‍🩹'&&home.emptyEmojiDisplay==='none'&&home.doneEmojiDisplay==='grid');
-  check(vp.label+': page numbers are clear badges above the heart',
+  check(vp.label+': 604 anatomical hearts are white until completed, then turn red',
+   home.count===604&&home.emptyFill==='rgb(255, 255, 255)'&&home.doneFill==='rgb(229, 57, 53)'&&home.organLayers&&home.emptyDetailFill==='none');
+  check(vp.label+': page numbers remain clear badges above the hearts',
    home.numberPosition==='absolute'&&home.numberTop==='1px'&&home.numberBackground==='rgba(0, 0, 0, 0.78)'&&home.numberColor==='rgb(255, 255, 255)');
-  check(vp.label+': completed hearts pulse at varied rates and tapping animates once',
-   home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.tapPulse==='quran-heartbeat'&&home.tapDuration==='0.56s');
+  check(vp.label+': hearts are enlarged and completed hearts pulse at varied rates',
+   home.heartWidth>=50&&home.emptyPulse==='none'&&home.completedPulse==='quran-heartbeat'&&home.durationA!==home.durationB);
+  check(vp.label+': pressing a heart uses the grow-and-return animation',
+   home.tapPulse==='heart-press-pop'&&home.tapDuration==='0.56s');
 
   const activate=id=>page.evaluate(target=>{
    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
@@ -348,19 +352,32 @@ try{
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
   check(vp.label+': hearts page shares the fixed centered viewport frame',
-   certificateScreen.position==='fixed'&&certificateScreen.width===expectedWidth&&certificateScreen.height===vp.height&&certificateScreen.top==='0px'&&certificateScreen.bottom==='0px');
+   certificateScreen.position==='fixed'&&certificateScreen.width===expectedWidth&&certificateScreen.height===vp.height&&certificateScreen.top==='0px'&&certificateScreen.bottom==='0px'&&certificateScreen.overflowY==='hidden');
   check(vp.label+': hearts footer is exactly 44px at the safe-area edge with no added padding',
    certificateNav.position==='fixed'&&certificateNav.height===44&&certificateNav.width===expectedWidth&&certificateNav.bottom==='0px'&&certificateNav.paddingTop==='0px'&&certificateNav.paddingBottom==='0px');
   const certificateGap=await page.evaluate(()=>{
-   const screen=document.getElementById('certificate-screen'),card=document.getElementById('certificate'),nav=document.querySelector('#certificate-screen .bottom-nav');
-   const topGap=Math.round(card.getBoundingClientRect().top-24);
-      return {topGap,bottomGap:Math.round(parseFloat(getComputedStyle(screen).paddingBottom)-nav.getBoundingClientRect().height),footerHeight:Math.round(nav.getBoundingClientRect().height)};
+   const scroller=document.querySelector('#certificate-screen .certificate-scroll'),nav=document.querySelector('#certificate-screen .bottom-nav');
+   const topGap=Math.round(scroller.getBoundingClientRect().top-24);
+   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-scroller.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
   });
-  check(vp.label+': certificate card keeps exactly 10px above and below its 44px footer',certificateGap.topGap===10&&certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
-  await page.locator('#certificate-screen').evaluate(el=>{el.scrollTop=0;});
-  const cert=await measure('#certificate-screen');
-  const hearts=await page.$$eval('#pages-grid .page-cell',els=>els.length);
-  check(vp.label+': certificate scrolls through all 604 heart cells',cert.scrollHeight>cert.clientHeight&&hearts===604);
+  check(vp.label+': white heart area keeps exactly 10px above and below its 44px footer',
+   certificateGap.topGap===10&&certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
+  const heartScroll=await page.evaluate(()=>{
+   const screen=document.getElementById('certificate-screen'),scroller=screen.querySelector('.certificate-scroll'),header=screen.querySelector('.certificate-sticky-header'),first=screen.querySelector('#pages-grid .page-cell'),nav=screen.querySelector('.bottom-nav');
+   const headerTop=header.getBoundingClientRect().top,firstTop=first.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
+   const scrollable=scroller.scrollHeight>scroller.clientHeight+1&&getComputedStyle(scroller).overflowY==='auto';
+   scroller.scrollTop=Math.min(180,scroller.scrollHeight-scroller.clientHeight);
+   return {scrollable,scrollTop:scroller.scrollTop,screenScrollTop:screen.scrollTop,headerTop,headerAfter:header.getBoundingClientRect().top,
+    firstTop,firstAfter:first.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor};
+  });
+  const hearts=await page.$eval('#pages-grid .page-cell',els=>els.length);
+  check(vp.label+': only the heart grid scrolls under the fixed title and footer',
+   heartScroll.scrollable&&heartScroll.scrollTop>0&&heartScroll.screenScrollTop===0&&
+   Math.abs(heartScroll.headerTop-heartScroll.headerAfter)<1&&
+   heartScroll.firstAfter<heartScroll.firstTop-100&&
+   Math.abs(heartScroll.footerTop-heartScroll.footerAfter)<1&&heartScroll.title==='قلوب الختمة'&&
+   heartScroll.background==='rgb(255, 255, 255)'&&hearts===604,JSON.stringify({...heartScroll,hearts}));
   await page.close();
  }
 } finally {

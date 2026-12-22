@@ -193,6 +193,13 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
 check('Unused legacy palette aliases and obsolete note colors are absent',
  !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
  !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}') && (css.match(/scaleX\(-1\)/g)||[]).length===2);
+check('The hearts screen keeps its title fixed and scrolls only the white 604-heart area',
+  html.includes('class="certificate-sticky-header"') &&
+  html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&
+  adminCss.includes('#certificate-screen.active{overflow:hidden;background:#fff;') &&
+  adminCss.includes('#certificate-screen .certificate-scroll{position:absolute;') &&
+  adminCss.includes('overflow-y:auto;overscroll-behavior-y:contain') &&
+  adminCss.includes('.certificate-sticky-header{position:sticky;top:0;'));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -231,22 +238,21 @@ check('Legacy selectors for attendance, students and settings were removed from 
     '.settings-screen-card'].some((selector) => preservedVisualCss.includes(selector)));
 check('The original swipe animation keyframe remains present',
   css.includes('@keyframes swipe-wave-pulse') && css.includes('animation:swipe-wave-pulse'));
-check('The new admin design layer does not recolour the home image or 604 Quran hearts',
+check('The new admin design layer preserves the home art and anatomical Quran hearts',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.page-status-emoji{position:absolute') && css.includes('.page-cell.completed .page-status-emoji{display:grid}') && css.includes('.page-cell.heart-pulse{animation:quran-heartbeat .56s ease-out 1}') && css.includes('@keyframes quran-heartbeat') &&
-  !adminCss.includes('#welcome-screen') &&
-  !adminCss.includes('#pages-grid') &&
-  !adminCss.includes('.heart-shape') &&
-  !/(?:^|[,{\s])\.page-cell\s*\{/.test(adminCss) &&
-  adminCss.includes('button:not(.page-cell)'));
+  css.includes('.page-cell.completed .heart-shape .organ-main') &&
+  css.includes('.page-cell.heart-pulse{animation:heart-press-pop .56s ease-out 1}') &&
+  css.includes('@keyframes quran-heartbeat') && css.includes('@keyframes heart-press-pop') &&
+  !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
+  !adminCss.includes('.heart-shape') && !adminCss.includes('.page-cell'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=128') &&
+  fontInstaller.includes('design-system.css?v=129') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=128') &&
+  html.includes('assets/design-system.css?v=129') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=128') &&
+  sw.includes('./assets/design-system.css?v=129') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -319,7 +325,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=128"'));
+  html.includes('href="assets/design-system.css?v=129"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

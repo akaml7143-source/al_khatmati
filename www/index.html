@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=128">
+  <link rel="stylesheet" href="assets/design-system.css?v=129">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -123,13 +123,16 @@
 <button id="students-settings-button" class="bottom-nav-btn" type="button" data-open-settings aria-label="الإعدادات"><span>الإعدادات</span></button>
 </nav></section>
 
-    <section id="certificate-screen" class="screen certificate-screen" aria-label="صفحة الختمة الخاصة بالطالب">
+    <section id="certificate-screen" class="screen certificate-screen" aria-labelledby="certificate-heading-title">
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
-          <div class="student-meta" dir="rtl">
-            <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
-            <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
-          </div>
+          <header class="certificate-sticky-header">
+            <h2 id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>
+            <div class="student-meta" dir="rtl">
+              <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
+              <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
+            </div>
+          </header>
           <div id="pages-grid" class="pages-grid" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
         </article>
       </div>
@@ -2128,26 +2131,28 @@
         const heartbeatDelay = -(((page * 17) % 83) / 100);
         cell.style.setProperty('--heartbeat-duration', heartbeatDuration.toFixed(2) + 's');
         cell.style.setProperty('--heartbeat-delay', heartbeatDelay.toFixed(2) + 's');
-        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير منجزة');
+        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير منجزة، 🫀 أبيض');
         cell.setAttribute('aria-pressed', 'false');
 
         const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        heart.setAttribute('viewBox', '0 0 100 92');
+        heart.setAttribute('viewBox', '0 0 100 100');
         heart.setAttribute('aria-hidden', 'true');
         heart.classList.add('heart-shape');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', 'M50 88 C43 81 7 53 7 29 C7 13 18 5 31 5 C41 5 47 11 50 21 C54 11 60 5 70 5 C83 5 94 13 94 29 C94 53 57 81 50 88 Z');
-        heart.append(path);
-
-        const emoji = document.createElement('span');
-        emoji.className = 'page-status-emoji';
-        emoji.textContent = '❤️‍🩹';
-        emoji.setAttribute('aria-hidden', 'true');
+        const organBody = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        organBody.classList.add('organ-main');
+        organBody.setAttribute('d', 'M51 92 C43 87 29 78 20 66 C10 53 7 39 15 28 C21 19 34 17 44 25 C47 28 49 31 51 36 C55 26 64 19 74 20 C87 21 94 33 90 47 C86 63 70 81 51 92 Z');
+        const vessels = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        vessels.classList.add('organ-vessels');
+        vessels.setAttribute('d', 'M39 29 C33 22 31 13 35 7 C39 1 47 3 50 10 C54 3 62 3 66 9 C70 16 64 25 59 31 L59 42 L40 42 Z');
+        const detail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        detail.classList.add('organ-detail');
+        detail.setAttribute('d', 'M49 40 C45 50 43 62 45 75 M58 39 C64 49 68 58 65 68 M37 48 C43 49 47 53 50 58');
+        heart.append(organBody, vessels, detail);
 
         const number = document.createElement('span');
         number.className = 'page-number';
         number.textContent = arabicDigits(page);
-        cell.append(heart, emoji, number);
+        cell.append(heart, number);
         cell.addEventListener('click', () => {
           vibrate([18, 20, 34]);
           togglePage(page);
@@ -2175,8 +2180,8 @@
         cell.classList.toggle('completed', isDone);
         cell.setAttribute('aria-pressed', String(isDone));
         const pageLabel = arabicDigits(Number(cell.dataset.page));
-        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة، ❤️‍🩹' : ' - غير منجزة'));
-        cell.title = isDone ? 'الصفحة منجزة - يبقى القلب ❤️‍🩹' : 'اضغط لتحويل القلب إلى ❤️‍🩹';
+        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة، 🫀 أحمر' : ' - غير منجزة، 🫀 أبيض'));
+        cell.title = isDone ? 'الصفحة منجزة - القلب أحمر' : 'اضغط لتحويل القلب الأبيض 🫀 إلى الأحمر';
       });
     }
 
