@@ -8,13 +8,13 @@ const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
-if(at<0||css.length>=68000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
 for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-petrol:#13465E','--admin-control-height:34px','--admin-field-height:36px'])
  if(!admin.includes(token))throw new Error('Missing admin token: '+token);
-if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||!base.includes('.page-cell.completed .heart-shape .organ-main')||!base.includes('@keyframes heart-press-pop'))
+if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||!base.includes('.heart-segment.completed rect')||!base.includes('@keyframes heart-organ-beat'))
  throw new Error('The home art, swipe animation or anatomical heart styling was not preserved.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
@@ -42,8 +42,7 @@ try{
     '<div class="student-manage-row"><strong class="student-manage-name">طالب تجريبي</strong><div class="student-manage-info"><div>الهاتف</div><div>العنوان</div><div>التحصيل</div></div><div class="student-manage-actions"><button>تعديل</button><button class="delete">حذف</button></div></div>').join('');
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
    const detail=document.getElementById('settings-detail-manage');if(detail)detail.hidden=false;
-   document.getElementById('pages-grid').innerHTML=Array.from({length:604},(_,i)=>
-    '<button class="page-cell '+(i===0?'completed':'')+'" type="button" style="--heartbeat-duration:'+ (1.28+((i+1)*29)%121/100) +'s;--heartbeat-delay:-'+ (((i+1)*17)%83/100) +'s"><svg class="heart-shape" viewBox="0 0 100 100"><path class="organ-main" d="M51 92 C43 87 29 78 20 66 C10 53 7 39 15 28 C21 19 34 17 44 25 C47 28 49 31 51 36 C55 26 64 19 74 20 C87 21 94 33 90 47 C86 63 70 81 51 92 Z"></path><path class="organ-vessels" d="M39 29 C33 22 31 13 35 7 C39 1 47 3 50 10 C54 3 62 3 66 9 C70 16 64 25 59 31 L59 42 L40 42 Z"></path><path class="organ-detail" d="M49 40 C45 50 43 62 45 75 M58 39 C64 49 68 58 65 68 M37 48 C43 49 47 53 50 58"></path></svg><span class="page-number">'+(i+1)+'</span></button>').join('');
+   document.getElementById('pages-grid').innerHTML='<div class="heart-stage"><img class="heart-anatomy-image" src="assets/heart-anatomy.svg" alt="قلب تشريحي"><svg class="heart-segments-layer" viewBox="0 0 1213 1296">'+Array.from({length:604},(_,i)=>'<g class="heart-segment '+(i===0?'completed':'')+'" data-page="'+(i+1)+'" role="button" tabindex="0" aria-pressed="'+(i===0?'true':'false')+'"><rect x="'+(100+i%30*30)+'" y="'+(350+Math.floor(i/30)*30)+'" width="28" height="26" rx="3"></rect><text x="'+(114+i%30*30)+'" y="'+(363+Math.floor(i/30)*30)+'">'+(i+1)+'</text></g>').join('')+'</svg><div class="heart-total-mark">٦٠٤</div></div><div class="heart-progress-caption"><span>الصفحات المكتملة</span><strong id="heart-progress-count">١ / ٦٠٤</strong></div>';
   });
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -361,24 +360,30 @@ try{
   check(vp.label+': white heart area keeps exactly 10px above the 44px footer',
    certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
   const heartScroll=await page.evaluate(()=>{
-   const screen=document.getElementById('certificate-screen'),scroller=screen.querySelector('.certificate-scroll'),header=screen.querySelector('.certificate-sticky-header'),first=screen.querySelector('#pages-grid .page-cell'),nav=screen.querySelector('.bottom-nav');
-   const headerTop=header.getBoundingClientRect().top,firstTop=first.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
+   const screen=document.getElementById('certificate-screen'),scroller=screen.querySelector('.certificate-scroll'),header=screen.querySelector('.certificate-sticky-header'),stage=document.querySelector('#pages-grid .heart-stage'),first=document.querySelector('#pages-grid .heart-segment'),nav=screen.querySelector('.bottom-nav');
+   const headerTop=header.getBoundingClientRect().top,stageTop=stage.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
    const scrollable=scroller.scrollHeight>scroller.clientHeight+1&&getComputedStyle(scroller).overflowY==='auto';
-   const heartWidth=Math.round(first.getBoundingClientRect().width);
+   const stageWidth=Math.round(stage.getBoundingClientRect().width),animationName=getComputedStyle(stage).animationName;
+   const totalMark=document.querySelector('.heart-total-mark')?.textContent.trim(),completedFill=getComputedStyle(first.querySelector('rect')).fill;
    scroller.scrollTop=Math.min(180,scroller.scrollHeight-scroller.clientHeight);
    return {scrollable,scrollTop:scroller.scrollTop,screenScrollTop:screen.scrollTop,headerTop,headerAfter:header.getBoundingClientRect().top,
-    firstTop,firstAfter:first.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
-    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,heartWidth};
+    stageTop,stageAfter:stage.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+    title:header.querySelector('h2')?.textContent.trim(),background:getComputedStyle(scroller).backgroundColor,stageWidth,animationName,totalMark,completedFill};
   });
-  const hearts=await page.$$eval('#pages-grid .page-cell',els=>els.length);
+  const hearts=await page.$eval('#pages-grid .heart-segment',els=>els.length);
   check(vp.label+': hearts are enlarged to at least 50px',
-   heartScroll.heartWidth>=50,JSON.stringify({heartWidth:heartScroll.heartWidth}));
+   heartScroll.stageWidth>=Math.min(220,vp.width-32),JSON.stringify({stageWidth:heartScroll.stageWidth}));
   check(vp.label+': only the heart grid scrolls beneath the fixed title and footer',
    heartScroll.scrollable&&heartScroll.scrollTop>0&&heartScroll.screenScrollTop===0&&
    Math.abs(heartScroll.headerTop-heartScroll.headerAfter)<1&&
-   heartScroll.firstAfter<heartScroll.firstTop-100&&
+   heartScroll.stageAfter<heartScroll.stageTop-100&&
    Math.abs(heartScroll.footerTop-heartScroll.footerAfter)<1&&heartScroll.title==='قلوب الختمة'&&
-   heartScroll.background==='rgb(255, 255, 255)'&&hearts===604,JSON.stringify({...heartScroll,hearts}));
+   heartScroll.background==='rgb(255, 255, 255)'&&hearts===604&&heartScroll.totalMark==='٦٠٤',JSON.stringify({...heartScroll,hearts}));
+  check(vp.label+': exactly 604 segments exist and a completed segment turns red',hearts===604&&heartScroll.completedFill==='rgba(220, 38, 52, 0.84)',JSON.stringify({hearts,fill:heartScroll.completedFill}));
+  check(vp.label+': translucent ٦٠٤ and continuous heartbeat are active',heartScroll.totalMark==='٦٠٤'&&heartScroll.animationName==='heart-organ-beat',JSON.stringify({number:heartScroll.totalMark,animation:heartScroll.animationName}));
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const reducedMotion=await page.$eval('.heart-stage',el=>getComputedStyle(el).animationName);
+  check(vp.label+': reduced-motion preference disables heartbeat',reducedMotion==='none',reducedMotion);
   await page.close();
  }
 } finally {

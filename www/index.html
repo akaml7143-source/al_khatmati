@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=129">
+  <link rel="stylesheet" href="assets/design-system.css?v=130">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -133,7 +133,7 @@
       </header>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate">
-          <div id="pages-grid" class="pages-grid" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
+          <div id="pages-grid" class="heart-visualization" aria-label="قلوب الصفحات من ١ إلى ٦٠٤"></div>
         </article>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -2117,49 +2117,109 @@
     }
 
 
-    function buildPageGrid() {
-      const grid = $('pages-grid');
-      if (!grid) return;
-      grid.replaceChildren();
-      const fragment = document.createDocumentFragment();
-      for (let page = 1; page <= TOTAL_PAGES; page += 1) {
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'page-cell';
-        cell.dataset.page = String(page);
-        const heartbeatDuration = 1.28 + ((page * 29) % 121) / 100;
-        const heartbeatDelay = -(((page * 17) % 83) / 100);
-        cell.style.setProperty('--heartbeat-duration', heartbeatDuration.toFixed(2) + 's');
-        cell.style.setProperty('--heartbeat-delay', heartbeatDelay.toFixed(2) + 's');
-        cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير منجزة، 🫀 أبيض');
-        cell.setAttribute('aria-pressed', 'false');
-
-        const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        heart.setAttribute('viewBox', '0 0 100 100');
-        heart.setAttribute('aria-hidden', 'true');
-        heart.classList.add('heart-shape');
-        const organBody = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        organBody.classList.add('organ-main');
-        organBody.setAttribute('d', 'M51 92 C43 87 29 78 20 66 C10 53 7 39 15 28 C21 19 34 17 44 25 C47 28 49 31 51 36 C55 26 64 19 74 20 C87 21 94 33 90 47 C86 63 70 81 51 92 Z');
-        const vessels = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        vessels.classList.add('organ-vessels');
-        vessels.setAttribute('d', 'M39 29 C33 22 31 13 35 7 C39 1 47 3 50 10 C54 3 62 3 66 9 C70 16 64 25 59 31 L59 42 L40 42 Z');
-        const detail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        detail.classList.add('organ-detail');
-        detail.setAttribute('d', 'M49 40 C45 50 43 62 45 75 M58 39 C64 49 68 58 65 68 M37 48 C43 49 47 53 50 58');
-        heart.append(organBody, vessels, detail);
-
-        const number = document.createElement('span');
-        number.className = 'page-number';
-        number.textContent = arabicDigits(page);
-        cell.append(heart, number);
-        cell.addEventListener('click', () => {
-          vibrate([18, 20, 34]);
-          togglePage(page);
-        });
-        fragment.append(cell);
+    function generateHeartSegmentCenters() {
+      const outline=[[610,1260],[520,1200],[350,1090],[230,920],[100,740],[65,590],[115,465],[180,390],[280,350],[390,385],[480,450],[560,515],[610,475],[735,385],[850,350],[980,390],[1080,465],[1150,590],[1110,750],[990,920],[870,1090],[700,1200]];
+      const inside=(x,y)=>{
+        let hit=false;
+        for(let i=0,j=outline.length-1;i<outline.length;j=i++){
+          const [xi,yi]=outline[i],[xj,yj]=outline[j];
+          if(((yi>y)!==(yj>y))&&x<((xj-xi)*(y-yi))/(yj-yi)+xi) hit=!hit;
+        }
+        return hit;
+      };
+      const candidates=[];
+      for(let y=360;y<=1240;y+=31){
+        const row=[];
+        for(let x=90;x<=1120;x+=34) if(inside(x,y)) row.push({x,y});
+        row.reverse();
+        candidates.push(...row);
       }
-      grid.append(fragment);
+      if(candidates.length<TOTAL_PAGES) throw new Error('تعذّر إنشاء ٦٠٤ أجزاء داخل شكل القلب.');
+      return Array.from({length:TOTAL_PAGES},(_,i)=>candidates[Math.floor(i*candidates.length/TOTAL_PAGES)]);
+    }
+
+    function buildPageGrid() {
+      const grid=$('pages-grid');
+      if(!grid) return;
+      grid.replaceChildren();
+      grid.className='heart-visualization';
+      const svgNS='http://www.w3.org/2000/svg';
+      const stage=document.createElement('div');
+      stage.className='heart-stage';
+      stage.setAttribute('role','group');
+      stage.setAttribute('aria-label','قلب تشريحي ينبض ومقسّم إلى ٦٠٤ أجزاء');
+
+      const image=document.createElement('img');
+      image.className='heart-anatomy-image';
+      image.src='assets/heart-anatomy.svg';
+      image.alt='قلب تشريحي';
+      image.loading='eager';
+      image.decoding='async';
+      image.draggable=false;
+
+      const svg=document.createElementNS(svgNS,'svg');
+      svg.classList.add('heart-segments-layer');
+      svg.setAttribute('viewBox','0 0 1213 1296');
+      svg.setAttribute('preserveAspectRatio','none');
+      svg.setAttribute('role','group');
+      svg.setAttribute('aria-label','أجزاء صفحات الختمة القرآنية');
+
+      const outlinePath='M610 1260 L520 1200 L350 1090 L230 920 L100 740 L65 590 L115 465 L180 390 L280 350 L390 385 L480 450 L560 515 L610 475 L735 385 L850 350 L980 390 L1080 465 L1150 590 L1110 750 L990 920 L870 1090 L700 1200 Z';
+      const defs=document.createElementNS(svgNS,'defs');
+      const clip=document.createElementNS(svgNS,'clipPath');
+      clip.id='heart-segments-clip';
+      clip.setAttribute('clipPathUnits','userSpaceOnUse');
+      const clipPath=document.createElementNS(svgNS,'path');
+      clipPath.setAttribute('d',outlinePath);
+      clip.append(clipPath);
+      defs.append(clip);
+      svg.append(defs);
+
+      const layer=document.createElementNS(svgNS,'g');
+      layer.setAttribute('clip-path','url(#heart-segments-clip)');
+      const centers=generateHeartSegmentCenters();
+      for(let page=1;page<=TOTAL_PAGES;page++){
+        const {x,y}=centers[page-1];
+        const cell=document.createElementNS(svgNS,'g');
+        cell.classList.add('heart-segment');
+        cell.dataset.page=String(page);
+        cell.setAttribute('role','button');
+        cell.setAttribute('tabindex','0');
+        cell.setAttribute('aria-pressed','false');
+        cell.setAttribute('aria-label','الصفحة '+arabicDigits(page)+' - غير منجزة');
+        const title=document.createElementNS(svgNS,'title');
+        title.textContent='الصفحة '+arabicDigits(page)+' - اضغط لإكمالها';
+        const rect=document.createElementNS(svgNS,'rect');
+        rect.setAttribute('x',String(x-15));rect.setAttribute('y',String(y-13.5));
+        rect.setAttribute('width','30');rect.setAttribute('height','27');rect.setAttribute('rx','3.5');
+        const text=document.createElementNS(svgNS,'text');
+        text.setAttribute('x',String(x));text.setAttribute('y',String(y+.5));
+        text.textContent=arabicDigits(page);
+        cell.append(title,rect,text);
+        const activate=()=>{vibrate([18,20,34]);togglePage(page);};
+        cell.addEventListener('click',activate);
+        cell.addEventListener('keydown',event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+        });
+        layer.append(cell);
+      }
+      svg.append(layer);
+
+      const total=document.createElement('div');
+      total.className='heart-total-mark';
+      total.textContent='٦٠٤';
+      total.setAttribute('aria-hidden','true');
+      stage.append(image,svg,total);
+
+      const progress=document.createElement('div');
+      progress.className='heart-progress-caption';
+      const label=document.createElement('span');
+      label.textContent='الصفحات المكتملة';
+      const count=document.createElement('strong');
+      count.id='heart-progress-count';
+      count.textContent='٠ / ٦٠٤';
+      progress.append(label,count);
+      grid.append(stage,progress);
     }
 
         function openStudent(id, returnScreen = 'students-screen') {
@@ -2174,28 +2234,32 @@
     }
 
     function updatePageStates(student) {
-      const completed = new Set(student.completedPages || []);
-      document.querySelectorAll('.page-cell').forEach((cell) => {
-        const isDone = completed.has(Number(cell.dataset.page));
-        cell.classList.toggle('completed', isDone);
-        cell.setAttribute('aria-pressed', String(isDone));
-        const pageLabel = arabicDigits(Number(cell.dataset.page));
-        cell.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - منجزة، 🫀 أحمر' : ' - غير منجزة، 🫀 أبيض'));
-        cell.title = isDone ? 'الصفحة منجزة - القلب أحمر' : 'اضغط لتحويل القلب الأبيض 🫀 إلى الأحمر';
+      const completed=new Set((student.completedPages||[]).map(Number)
+        .filter(page=>Number.isInteger(page)&&page>=1&&page<=TOTAL_PAGES));
+      document.querySelectorAll('#pages-grid .heart-segment').forEach(cell=>{
+        const page=Number(cell.dataset.page),done=completed.has(page);
+        cell.classList.toggle('completed',done);
+        cell.setAttribute('aria-pressed',String(done));
+        cell.setAttribute('aria-label','الصفحة '+arabicDigits(page)+(done?' - مكتملة، الجزء أحمر':' - غير مكتملة، الجزء شفاف'));
+        const title=cell.querySelector('title');
+        if(title) title.textContent='الصفحة '+arabicDigits(page)+(done?' - مكتملة':' - اضغط لإكمالها');
       });
+      const count=$('heart-progress-count');
+      if(count) count.textContent=arabicDigits(completed.size)+' / '+arabicDigits(TOTAL_PAGES);
+      const grid=$('pages-grid');
+      if(grid) grid.setAttribute('aria-label','قلب الختمة: '+arabicDigits(completed.size)+' من '+arabicDigits(TOTAL_PAGES)+' صفحة مكتملة');
     }
 
     function pulsePageCell(page) {
-      const cell = document.querySelector('.page-cell[data-page="' + String(page) + '"]');
-      if (!cell) return;
-      if (cell._pulseTimer) window.clearTimeout(cell._pulseTimer);
-      cell.classList.remove('heart-pulse');
-      void cell.offsetWidth;
-      cell.classList.add('heart-pulse');
-      cell._pulseTimer = window.setTimeout(() => {
-        cell.classList.remove('heart-pulse');
-        cell._pulseTimer = null;
-      }, 560);
+      const cell=document.querySelector('.heart-segment[data-page="'+String(page)+'"]');
+      if(!cell) return;
+      if(cell._pulseTimer) window.clearTimeout(cell._pulseTimer);
+      cell.classList.remove('segment-press');
+      void cell.getBoundingClientRect().width;
+      cell.classList.add('segment-press');
+      cell._pulseTimer=window.setTimeout(()=>{
+        cell.classList.remove('segment-press');cell._pulseTimer=null;
+      },560);
     }
 
     function togglePage(page) {

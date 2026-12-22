@@ -76,3 +76,9 @@ for relative in ["scripts/generate-android-icons.py", "scripts/install-markazi-t
 if (ROOT / "kam.jpg").exists():
     raise SystemExit("Unused duplicate root kam.jpg remains")
 print("Focused asset audit completed: active images and Markazi fonts are clean.")
+
+heart_svg = ASSETS / "heart-anatomy.svg"
+heart_svg_text = heart_svg.read_text(encoding="utf-8") if heart_svg.is_file() else ""
+if "<svg" not in heart_svg_text or "<path" not in heart_svg_text:
+    raise SystemExit("FAIL: missing or invalid anatomical heart SVG asset")
+print("PASS: anatomical heart SVG asset")

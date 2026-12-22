@@ -116,10 +116,10 @@ check('Application is Arabic RTL and identifies the admin-v4 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
   html.includes('data-design-system="administrative-ledger-v4"') &&
   html.includes('data-admin-layout="admin-v4"'));
-check('The active application contains exactly 604 Quran page cells in its generation logic',
-  html.includes('const TOTAL_PAGES = 604') &&
-  html.includes('function updatePageStates(student)') &&
-  html.includes('student.completedPages'));
+check('The active application generates 604 independently selectable heart segments',
+  html.includes('const TOTAL_PAGES = 604') && html.includes('function generateHeartSegmentCenters()') &&
+  html.includes('function updatePageStates(student)') && html.includes('student.completedPages') &&
+  html.includes('heart-progress-count') && html.includes('assets/heart-anatomy.svg'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -242,19 +242,19 @@ check('The original swipe animation keyframe remains present',
 check('The new admin design layer preserves the home art and anatomical Quran hearts',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.page-cell.completed .heart-shape .organ-main') &&
-  css.includes('.page-cell.heart-pulse{animation:heart-press-pop .56s ease-out 1}') &&
-  css.includes('@keyframes quran-heartbeat') && css.includes('@keyframes heart-press-pop') &&
+  css.includes('.heart-segment.completed rect') &&
+  css.includes('.heart-segment.segment-press') &&
+  css.includes('@keyframes heart-organ-beat') && css.includes('@keyframes heart-segment-pop') &&
   !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
   !adminCss.includes('.heart-shape') &&
   !adminCss.includes('.page-cell{'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=129') &&
+  fontInstaller.includes('design-system.css?v=130') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=129') &&
+  html.includes('assets/design-system.css?v=130') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=129') &&
+  sw.includes('./assets/design-system.css?v=130') && sw.includes('./assets/heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -327,7 +327,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=129"'));
+  html.includes('href="assets/design-system.css?v=130"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1213 1296" role="img" aria-label="قلب بشري تشريحي">
+<defs>
+ <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7770"/><stop offset=".23" stop-color="#e72e35"/><stop offset=".57" stop-color="#a80c22"/><stop offset=".82" stop-color="#f34743"/><stop offset="1" stop-color="#760819"/></linearGradient>
+ <linearGradient id="muscle2" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffaaa0"/><stop offset=".3" stop-color="#e63c42"/><stop offset=".72" stop-color="#a61126"/><stop offset="1" stop-color="#65091b"/></linearGradient>
+ <linearGradient id="artery" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8f071a"/><stop offset=".23" stop-color="#ff8173"/><stop offset=".52" stop-color="#e92b31"/><stop offset=".8" stop-color="#a70b1d"/><stop offset="1" stop-color="#6f0619"/></linearGradient>
+ <linearGradient id="vein" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cbaff"/><stop offset=".38" stop-color="#2869bd"/><stop offset=".75" stop-color="#114078"/><stop offset="1" stop-color="#09264c"/></linearGradient>
+ <radialGradient id="shine" cx=".36" cy=".2" r=".82"><stop stop-color="#fff" stop-opacity=".65"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#35000d" stop-opacity=".38"/></radialGradient>
+ <filter id="depth" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1213" height="1296" fill="#fff"/>
+<g filter="url(#depth)">
+ <path d="M356 430 C284 325 266 210 292 86 C307 16 376 1 420 48 C455 87 423 159 449 215 L492 346 L448 515Z" fill="url(#vein)" stroke="#153f78" stroke-width="12"/>
+ <path d="M794 409 C836 302 885 244 954 224 C1034 201 1089 244 1080 303 C1075 342 1022 365 988 395 L915 534Z" fill="url(#vein)" stroke="#163e78" stroke-width="12"/>
+ <path d="M458 377 C445 268 456 166 502 117 C538 76 605 77 640 116 C685 167 654 235 686 289 C712 339 786 318 813 367 C839 414 801 459 747 468 L512 463Z" fill="url(#artery)" stroke="#850b20" stroke-width="15"/>
+ <path d="M507 170 C480 88 515 28 579 27 C633 26 668 63 662 123 C658 176 635 211 628 277" fill="none" stroke="url(#artery)" stroke-width="86" stroke-linecap="round"/>
+ <path d="M579 85 C573 28 611 1 661 17 C715 35 704 88 689 143" fill="none" stroke="url(#artery)" stroke-width="76" stroke-linecap="round"/>
+ <path d="M702 122 C713 55 764 29 810 52 C849 72 851 129 818 179 L773 252" fill="none" stroke="url(#artery)" stroke-width="69" stroke-linecap="round"/>
+ <path d="M455 317 C398 264 365 254 339 289 C315 322 343 365 397 399" fill="none" stroke="url(#vein)" stroke-width="55" stroke-linecap="round"/>
+ <path d="M755 350 C826 282 892 290 912 332 C931 369 895 404 838 432" fill="none" stroke="url(#vein)" stroke-width="50" stroke-linecap="round"/>
+ <path d="M605 367 C477 294 326 328 221 424 C125 511 76 635 108 778 C145 945 310 1105 500 1210 C553 1240 594 1267 610 1281 C636 1253 691 1225 749 1189 C941 1068 1083 883 1111 709 C1136 548 1043 406 891 350 C787 312 690 333 605 367Z" fill="url(#muscle)" stroke="#790a1b" stroke-width="17"/>
+ <path d="M606 391 C490 341 362 376 271 463 C184 548 143 660 169 789 C199 924 350 1079 516 1175 C551 1195 588 1222 610 1234 C635 1212 682 1187 728 1158 C895 1049 1032 869 1050 711 C1069 572 990 442 865 389 C767 347 687 356 606 391Z" fill="url(#muscle2)" opacity=".72"/>
+ <path d="M610 1280 C545 1174 492 1062 449 954 C399 827 375 699 397 575 C410 495 465 430 535 400" fill="none" stroke="#124c91" stroke-width="18" stroke-linecap="round"/>
+ <path d="M604 1280 C668 1160 725 1068 780 966 C850 836 906 706 900 594 C896 511 842 433 773 400" fill="none" stroke="#1858a1" stroke-width="18" stroke-linecap="round"/>
+ <path d="M604 1260 C545 1150 480 1086 402 1034 C333 987 274 938 240 867 M452 1090 C372 1075 321 1031 289 978 M401 1035 C366 948 359 884 375 810 M288 976 C225 957 186 912 170 856" fill="none" stroke="#3476c4" stroke-width="9" stroke-linecap="round"/>
+ <path d="M613 1260 C672 1150 738 1085 817 1030 C891 978 954 919 982 847 M769 1082 C835 1061 884 1018 917 969 M818 1030 C857 946 863 875 844 808 M918 968 C986 943 1021 899 1039 844" fill="none" stroke="#3476c4" stroke-width="9" stroke-linecap="round"/>
+ <path d="M605 1280 C565 1129 553 1024 541 900 C530 771 529 633 571 500" fill="none" stroke="#f66a61" stroke-width="12" stroke-linecap="round" opacity=".65"/>
+ <path d="M611 1281 C650 1162 673 1073 710 975 C753 861 791 725 783 604" fill="none" stroke="#771023" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+ <path d="M278 539 C345 450 427 430 497 464 M327 614 C399 552 467 544 526 568 M892 493 C824 440 761 439 706 475 M941 599 C870 549 812 549 762 576" fill="none" stroke="#ffb2a5" stroke-width="7" stroke-linecap="round" opacity=".58"/>
+ <path d="M223 743 C278 825 328 861 390 886 M1007 741 C955 819 912 860 844 894" fill="none" stroke="#61091a" stroke-width="12" opacity=".42"/>
+ <path d="M307 446 C379 394 469 386 540 420 M692 417 C770 365 864 379 923 431" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".32"/>
+ <path d="M354 536 C402 490 448 475 491 487 M745 493 C803 465 844 472 884 507" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".26"/>
+ <path d="M605 1280 C483 1188 360 1097 263 981 C155 852 104 709 140 567" fill="none" stroke="url(#shine)" stroke-width="45" opacity=".38"/>
+</g>
+</svg>

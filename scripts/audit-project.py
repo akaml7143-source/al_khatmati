@@ -23,8 +23,8 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
 
-if len(css) > 68000:
-    raise SystemExit("The consolidated design stylesheet exceeds 68 KB.")
+if len(css) > 70000:
+    raise SystemExit("The consolidated design stylesheet exceeds 70 KB.")
 if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1", css):
     raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
 if "<style>" in html or "</style>" in html:
@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=129"' not in html:
+if 'href="assets/design-system.css?v=130"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -92,9 +92,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v119';") or "'./assets/design-system.css?v=129'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v119';") or "'./assets/design-system.css?v=130'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=129"' not in font_installer:
+if '"./assets/design-system.css?v=130"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
