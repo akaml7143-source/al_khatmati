@@ -1,0 +1,179 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'www/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'www/assets/Qu.png'
+      - 'scripts/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install icon generator dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Losslessly optimize app artwork when pixel-identical and smaller
+        run: python scripts/optimize-app-images.py
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium for unified admin-v3 visual regression
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+      - name: Install Markazi Text font for all app screens and offline use
+        run: python scripts/install-markazi-text-font.py
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Set increasing Android app version
+        run: |
+          set -euo pipefail
+          GRADLE_FILE="android/app/build.gradle"
+          test -s "$GRADLE_FILE"
+          sed -i -E "s/^[[:space:]]*versionCode[[:space:]]+[0-9]+/        versionCode ${GITHUB_RUN_NUMBER}/" "$GRADLE_FILE"
+          sed -i -E "s/^[[:space:]]*versionName[[:space:]]+\"[^\"]+\"/        versionName \"1.0.${GITHUB_RUN_NUMBER}\"/" "$GRADLE_FILE"
+          grep -E 'versionCode|versionName' "$GRADLE_FILE"
+      - name: Configure persistent release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then echo "::error::Missing required GitHub Actions secret: $name"; exit 1; fi
+          done
+          mkdir -p "$RUNNER_TEMP/android-signing"
+          KEYSTORE="$RUNNER_TEMP/android-signing/al_khatmati_release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+          if ! keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/keystore-open-check.log" 2>&1; then
+            echo "::error::The JKS file could not be opened. Check ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD."
+            cat "$RUNNER_TEMP/keystore-open-check.log"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KEYSTORE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > "$RUNNER_TEMP/keystore-alias-check.log" 2>&1; then
+            echo "::error::The JKS opens, but ANDROID_KEY_ALIAS was not found. Check that secret."
+            cat "$RUNNER_TEMP/keystore-alias-check.log"
+            exit 1
+          fi
+          echo "ANDROID_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
+      - name: Sync offline web app
+        run: npx cap sync android
+      - name: Prefer Google-hosted Maven Central mirror after Capacitor sync
+        run: python scripts/configure-gradle-mirror.py
+      - name: Apply supplied Qu.png directly to Android manifest and launcher resources
+        run: python scripts/generate-android-icons.py
+      - name: Configure native Android haptics and vibration permission
+        run: |
+          python -m py_compile scripts/configure-android-native.py
+          python scripts/configure-android-native.py
+      - name: Audit supplied image files and Markazi Text font archive
+        run: python scripts/audit-assets.py
+      - name: Audit whole project, source syntax and local references
+        run: |
+          set -euo pipefail
+          python scripts/audit-project.py
+          for source in www/*.js; do node --check "$source"; done
+          python -m py_compile scripts/*.py
+          node --check scripts/verify-notebook-browser.mjs
+      - name: Verify app source, launcher icon and native haptics
+        run: npm test
+      - name: Verify petrol cards, compact student form, matching 34px add/search controls, manual attendance + and edit pen, all 604 Quran hearts in Chromium
+        run: node scripts/verify-notebook-browser.mjs
+      - name: Force a fresh offline cache for every APK build
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import os, re
+          path = Path('www/sw.js')
+          source = path.read_text(encoding='utf-8')
+          updated, count = re.subn(r"const CACHE_NAME = ['\"]al-khatmati-v[0-9]+['\"];",
+              f"const CACHE_NAME = 'al-khatmati-v{os.environ['GITHUB_RUN_NUMBER']}';", source, count=1)
+          if count != 1:
+              raise SystemExit('Could not safely rotate the offline cache version.')
+          path.write_text(updated, encoding='utf-8')
+          print(f"Offline cache version set to build {os.environ['GITHUB_RUN_NUMBER']}")
+          PY
+          grep -n "CACHE_NAME" www/sw.js
+      - name: Copy rotated offline shell into Android assets
+        run: npx cap copy android
+      - name: Build signed release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ env.ANDROID_KEYSTORE_FILE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=2 assembleRelease \
+            -Pandroid.injected.signing.store.file="$ANDROID_KEYSTORE_FILE" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+      - name: Copy APK with requested download name
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/Al-Khatmati.apk
+          test -s android/app/build/outputs/apk/release/Al-Khatmati.apk
+      - name: Verify release APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/Al-Khatmati.apk"
+          test -s "$APK"
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            echo "::error::Android build-tools apksigner was not found at $APKSIGNER"
+            find "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner -type f -print || true
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/apk-certificate-check.txt"
+          cat "$RUNNER_TEMP/apk-certificate-check.txt"
+          ACTUAL_CERT="$(sed -n 's/.*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-certificate-check.txt" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
+          EXPECTED_CERT="c1966683f639c7f4f7d1aa7c3c89037101801c6608067bee610a4bbbf31b72d3"
+          if [ "$ACTUAL_CERT" != "$EXPECTED_CERT" ]; then
+            echo "::error::APK signature fingerprint does not match the persistent release key."
+            exit 1
+          fi
+      - name: Upload signed release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Al-Khatmati-APK
+          path: android/app/build/outputs/apk/release/Al-Khatmati.apk
+          if-no-files-found: error
+          retention-days: 30
+
+# Build 400: petrol/cream/sand admin-v3; 36px buttons, 38px fields; home and 604 hearts preserved.
+
+# Rebuild after correcting the legacy offline-cache regression assertions.

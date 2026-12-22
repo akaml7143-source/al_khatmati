@@ -1,0 +1,428 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const www = resolve(root, 'www');
+const read = (path) => readFileSync(resolve(root, path), 'utf8');
+const readJson = (path) => JSON.parse(read(path));
+const html = read('www/index.html');
+const css = read('www/assets/design-system.css');
+const sw = read('www/sw.js');
+const manifest = readJson('www/manifest.webmanifest');
+const config = readJson('capacitor.config.json');
+const nativeScript = read('scripts/configure-android-native.py');
+const fontInstaller = read('scripts/install-markazi-text-font.py');
+const ranker = require('../www/student-ranking.js');
+const attendanceLinker = require('../www/attendance-student-link.js');
+require('../www/date-utils.js');
+const dateUtils = globalThis.KhatmaDateUtils;
+
+const results = [];
+function check(name, condition, detail = '') {
+  const passed = Boolean(condition);
+  results.push({name, passed, detail});
+  process.stdout.write((passed ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : '') + '\n');
+}
+function section(name, condition) {
+  check(name, condition);
+}
+function scriptBodies() {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter((match) => !/\bsrc\s*=/i.test(match[1]) && match[2].trim());
+}
+function countCssBraces(source) {
+  const clean = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0;
+  for (const char of clean) {
+    if (char === '{') depth++;
+    if (char === '}') depth--;
+    if (depth < 0) return false;
+  }
+  return depth === 0;
+}
+function extractFunctionSource(source, name) {
+  const start=source.indexOf('function '+name+'(');
+  if(start<0)return '';
+  const open=source.indexOf('{',start);
+  if(open<0)return '';
+  let depth=0;
+  for(let i=open;i<source.length;i++){
+   if(source[i]==='{')depth++;
+   else if(source[i]==='}'&&--depth===0)return source.slice(start,i+1);
+  }
+  return '';
+}
+function localReferenceExists(raw) {
+  const value = raw.trim();
+  if (!value || /^(?:#|data:|https?:|mailto:|tel:|javascript:)/i.test(value)) return true;
+  const clean = value.split(/[?#]/, 1)[0].replace(/^\.\/+/, '');
+  if (!clean) return true;
+  const target = resolve(www, clean);
+  const rel = relative(www, target);
+  return rel !== '..' && !rel.startsWith('..' + sep) && existsSync(target);
+}
+
+const totalPages = 604;
+const ranked = ranker.rankStudents([
+  {id:'a',name:'أحمد',completedPages:[1,2,3,3,605,-1]},
+  {id:'b',name:'حسن',completedPages:[1,2]},
+  {id:'c',name:'ثالث',completedPages:[]}
+]);
+const exactMatch = attendanceLinker.matchStudentName(
+  [{id:'student-1',name:'أَحْمَدُ مُحَمَّدٌ عَلِيٌّ'}],
+  'احمد محمد علي'
+);
+const incompleteMatch = attendanceLinker.matchStudentName(
+  [{id:'student-1',name:'أحمد محمد علي'}], 'أحمد'
+);
+const wrongMatch = attendanceLinker.matchStudentName(
+  [{id:'student-1',name:'أحمد محمد علي'}], 'أحمد محمد حسن'
+);
+const ambiguousMatch = attendanceLinker.matchStudentName([
+  {id:'student-1',name:'أحمد محمد علي'},
+  {id:'student-2',name:'احمد محمد علي'}
+], 'احمد محمد علي');
+
+check('Heart totals ignore duplicates and out-of-range page numbers',
+  ranker.completedHeartCount({completedPages:[1,2,2,604,605,0,-1]}) === 3);
+check('Student ranking sorts by completed hearts and keeps stable ties',
+  ranked.map((entry) => entry.student.id).join(',') === 'a,b,c' &&
+  ranked.map((entry) => entry.rank).join(',') === '1,2,3');
+check('Student search normalizes Arabic hamza and finds the correct record',
+  ranker.filterRankedStudents(ranked, 'حسن').length === 1 &&
+  ranker.filterRankedStudents(ranked, 'حسن')[0].student.id === 'b');
+check('Three-part student names are validated after removing Arabic diacritics',
+  attendanceLinker.validateFullName('أَحْمَدُ مُحَمَّدٌ عَلِيٌّ').valid === true &&
+  attendanceLinker.validateFullName('أحمد محمد').status === 'incomplete');
+check('Attendance name matching handles exact, incomplete, wrong and ambiguous names',
+  exactMatch.status === 'matched' &&
+  incompleteMatch.status === 'incomplete' &&
+  wrongMatch.status === 'not-found' &&
+  ambiguousMatch.status === 'ambiguous');
+check('Arabic and Persian date digits normalize correctly',
+  dateUtils.normalize('٢٠٢٦/١٢/٢١') === '2026-12-21' &&
+  dateUtils.normalize('۲۱/۱۲/۲۰۲۶') === '2026-12-21');
+check('Calendar validation rejects impossible dates and accepts leap day',
+  dateUtils.normalize('2024-02-29') === '2024-02-29' &&
+  dateUtils.normalize('2025-02-29') === null &&
+  dateUtils.normalize('2026-13-01') === null);
+check('Date formatter returns Arabic-Indic digits and a consistent date format',
+  dateUtils.formatArabic('2026-12-05') === '٢٠٢٦/١٢/٠٥');
+
+check('Application is Arabic RTL and identifies the admin-v4 design system',
+  /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
+  html.includes('data-design-system="administrative-ledger-v4"') &&
+  html.includes('data-admin-layout="admin-v4"'));
+check('The active application generates 604 independently selectable heart segments',
+  html.includes('const TOTAL_PAGES = 604') && html.includes('function generateHeartSegmentCenters()') &&
+  html.includes('function updatePageStates(student)') && html.includes('student.completedPages') &&
+  html.includes('heart-progress-count') && html.includes('assets/heart-anatomy.svg'));
+check('Student and attendance persistence identifiers remain unchanged',
+  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
+  html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
+  html.includes("student_daily_note_v1_"));
+check('Attendance register retains its search, note, navigation and row-generation functions',
+  ['attendance-search-toggle','attendance-note-toggle','attendance-prev-day','attendance-next-day','attendance-rows']
+    .every((id) => html.includes('id="' + id + '"')) &&
+  ['function saveAttendanceDay()','function buildAttendanceRows()','function initializeAttendanceSearch()',
+   'function positionAttendanceSearchPanel()','function loadAttendanceDay()']
+    .every((name) => html.includes(name)));
+check('Student directory retains add, search, update and delete actions',
+  ['show-add-student','student-search-toggle','student-search-panel','add-student-form','students-list',
+   'manage-students-list']
+    .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
+  html.includes('heart-count-circle') &&
+  ['function renderStudents()','function addStudent(','function saveStudents()','function openSettingsDetail(']
+    .every((name) => html.includes(name)));
+check('Settings subpages and student-manager columns are present',
+  ['settings-detail-manage','settings-detail-about','settings-detail-backup','manage-students-content',
+   'student-manage-headings']
+    .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
+  html.includes("function openSettingsDetail(panel)"));
+check('Home art and swipe entry remain present and unchanged in the HTML structure',
+  html.includes('src="assets/Kh.png"') &&
+  html.includes('class="welcome-hero-image"') &&
+  html.includes('id="swipe-control"') &&
+  html.includes('id="enter-button"'));
+check('Backup creation and restore retain authenticated local encrypted storage',
+  html.includes('function collectBackupPayload()') &&
+  html.includes('function validateBackupPayload(payload)') &&
+  html.includes('function restoreEncryptedBackupText(fileText, password)') &&
+  html.includes("const BACKUP_KDF_ITERATIONS = 310000") &&
+  html.includes("name: 'PBKDF2'") &&
+  html.includes("name: 'AES-GCM'") &&
+  html.includes('crypto.getRandomValues(new Uint8Array(16))') &&
+  html.includes('crypto.getRandomValues(new Uint8Array(12))'));
+check('Backup scope includes student, heart, attendance, note and settings records',
+  html.includes("key.startsWith('student_daily_log_v1_')") &&
+  html.includes("key.startsWith('student_daily_note_v1_')") &&
+  html.includes("key.startsWith('khatma_')") &&
+  html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'"));
+check('Native Android setup retains vibration permission, keyboard handling and backup bridge',
+  nativeScript.includes('VIBRATE') &&
+  nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING') &&
+  nativeScript.includes('KhatmaBackupBridge'));
+check('Capacitor build targets the correct Android application and web directory',
+  config.appId === 'com.akaml7143.alkhatmati' &&
+  config.appName === 'الختمة الفردية' &&
+  config.webDir === 'www');
+
+const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
+const adminAt = css.lastIndexOf(cssMarker);
+const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
+const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
+const preservedVisualCss = adminAt >= 0 ? css.slice(0, adminAt) : '';
+const allowedAdminColors = new Set([
+  '#F3F1EC','#FFFFFF','#F8F7F3','#222629','#656D70','#13465E','#0F374A',
+  '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
+]);
+check('Design stylesheet is compact, balanced and below the size limit',
+  css.length < 70000 && countCssBraces(css));
+check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
+  adminAt >= 0 &&
+  ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-card-soft:#F8F7F3',
+   '--admin-ink:#222629','--admin-muted:#656D70','--admin-petrol:#13465E',
+   '--admin-petrol-deep:#0F374A','--admin-sand:#D8C39E','--admin-line:#E1DED7',
+   '--admin-soft:#EEECE6','--admin-field:#FBFAF7','--admin-success:#16803D',
+   '--admin-danger:#9B4747','--admin-danger-bg:#F7F0ED']
+    .every((token) => adminCss.includes(token)) &&
+  adminColors.every((color) => allowedAdminColors.has(color)));
+check('Unused legacy palette aliases and obsolete note colors are absent',
+ !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
+ !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}') && (css.match(/scaleX\(-1\)/g)||[]).length===2);
+check('The hearts screen keeps its title fixed above an independently scrolling white 604-heart area',
+  html.includes('class="certificate-sticky-header"') &&
+  html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&
+  html.indexOf('class="certificate-sticky-header"') < html.indexOf('class="certificate-scroll"') &&
+  adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
+  adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
+  adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
+  adminCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
+check('All four working screens share the same full-height independent scroll model',
+  ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
+    .every((selector) => adminCss.includes(selector)) &&
+  adminCss.includes('height:100dvh') &&
+  adminCss.includes('overflow-y:auto'));
+check('Buttons, form fields and bottom navigation use one shared size system',
+  adminCss.includes('--admin-control-height:34px') &&
+  adminCss.includes('--admin-field-height:36px') &&
+  ['#attendance-screen button.bottom-nav-btn','#students-screen button.bottom-nav-btn',
+   '#certificate-screen button.bottom-nav-btn','#settings-screen button.bottom-nav-btn']
+    .every((selector) => adminCss.includes(selector)));
+check('Settings and hearts pages share the exact 44px attendance footer and safe-area alignment',
+  adminCss.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;right:0;bottom:env(safe-area-inset-bottom,0px);left:0;transform:none;') &&
+  adminCss.includes('width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}') &&
+  !adminCss.includes('min-height:58px') &&
+  !adminCss.includes('padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))'));
+check('Settings and hearts screens use the same fixed centered viewport frame as attendance and students',
+  adminCss.includes('#students-screen.active,#certificate-screen.active,#settings-screen.active{position:fixed;z-index:10;top:0;bottom:0;left:50%;right:auto;transform:translateX(-50%);') &&
+  adminCss.includes('min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))'));
+check('Student-manager columns align name, information, edit and delete in four tracks',
+  adminCss.includes('grid-template-columns:minmax(66px,.78fr) minmax(0,1.45fr) 48px 48px') &&
+  adminCss.includes('#settings-screen .student-manage-actions{display:contents}'));
+check('Attendance search panel is fixed to measured viewport coordinates rather than pushing layout',
+  adminCss.includes('#attendance-screen .attendance-search-panel{position:fixed;') &&
+  adminCss.includes('top:var(--attendance-search-top') &&
+  adminCss.includes('left:var(--attendance-search-left'));
+check('Touch ripple and button jiggle remain active on inner-page actions',
+  adminCss.includes('@keyframes app-button-jiggle') &&
+  adminCss.includes('@keyframes app-button-wave') &&
+  adminCss.includes('button.app-button-press::after') &&
+  html.includes("button.classList.add('app-button-press')") &&
+  html.includes('vibrate([12, 22, 14])'));
+check('Legacy selectors for attendance, students and settings were removed from the preserved home/heart layer',
+  !['.screen:not(.welcome-screen)','.attendance-topline','.attendance-day-nav-btn','.attendance-search-toggle',
+    '.bottom-nav-btn','.students-header-actions','.student-manage-row','.students-screen-content',
+    '.settings-screen-card'].some((selector) => preservedVisualCss.includes(selector)));
+check('The original swipe animation keyframe remains present',
+  css.includes('@keyframes swipe-wave-pulse') && css.includes('animation:swipe-wave-pulse'));
+check('The new admin design layer preserves the home art and anatomical Quran hearts',
+  css.slice(0, adminAt).includes('.welcome-hero-image') &&
+  css.slice(0, adminAt).includes('.swipe-control') &&
+  css.includes('.heart-segment.completed rect') &&
+  css.includes('.heart-segment.segment-press') &&
+  css.includes('@keyframes heart-organ-beat') && css.includes('@keyframes heart-segment-pop') &&
+  !adminCss.includes('#welcome-screen') && !adminCss.includes('#pages-grid') &&
+  !adminCss.includes('.heart-shape') &&
+  !adminCss.includes('.page-cell{'));
+check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
+  fontInstaller.includes('required_rule not in css') &&
+  fontInstaller.includes('design-system.css?v=130') &&
+  html.includes('assets/markazi-text-fonts/fonts.css') &&
+  html.includes('assets/design-system.css?v=130') &&
+  css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
+  sw.includes('./assets/design-system.css?v=130') && sw.includes('./assets/heart-anatomy.svg') &&
+  /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
+check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
+  css.includes('width:92%;height:92%') &&
+  css.includes('transform:scaleX(-1)!important') &&
+  css.includes('text-align:right!important') &&
+  css.includes('transform:rotate(-45deg) scaleX(-1)!important') &&
+  css.includes('height:16px;min-height:16px;max-height:16px'));
+
+check('PWA application name and launch colours match the app identity',
+  manifest.name === 'الختمة الفردية' &&
+  manifest.short_name === 'الختمة الفردية' &&
+  manifest.background_color === '#F3F1EC' &&
+  manifest.theme_color === '#F3F1EC');
+
+
+check('Attendance uses one CSS contract and measured 10px gaps above and below the paper',
+  css.includes('ATTENDANCE LAYOUT CONTRACT V4') &&
+  css.includes('gap:10px') &&
+  css.includes('padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px)') &&
+  css.includes('calc(44px + env(safe-area-inset-bottom,0px) + 10px)') &&
+  !css.includes('margin-bottom:-12px') &&
+  (css.match(/#attendance-screen \.attendance-shell\{/g)||[]).length===1 &&
+  (css.match(/#attendance-screen \.attendance-paper\{/g)||[]).length===1);
+check('Attendance starts with forty full-size rows and scrolls inside its paper card',
+  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40') &&
+  css.includes('#attendance-screen .attendance-rows{display:block!important;') &&
+  css.includes('overflow-y:auto!important') &&
+  css.includes('#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;') &&
+  css.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
+  css.includes('#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;') &&
+  css.includes('#attendance-screen .attendance-serial{width:36px;height:36px;') &&
+  css.includes('#attendance-screen .attendance-add-rows'));
+check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
+  css.includes('#students-screen.active{position:fixed;') &&
+  css.includes('padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px) var(--admin-gutter) calc(54px + env(safe-area-inset-bottom,0px))') &&
+  css.includes('#students-screen .students-page-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px;height:100%;min-height:0}') &&
+  css.includes('#students-screen .students-header-actions{position:relative;display:flex;flex:0 0 34px;') &&
+  css.includes('#students-screen .students-bottom-nav{position:fixed;z-index:120;right:0;bottom:env(safe-area-inset-bottom,0px);') &&
+  css.includes('height:44px;min-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto;touch-action:manipulation}') &&
+  !css.includes('padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))') &&
+  !css.includes('#students-screen .students-bottom-nav{bottom:calc(10px') &&
+  css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;padding:13px 13px 0;overflow:hidden') &&
+  css.includes('#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}') &&
+  css.includes('#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto') &&
+  css.includes('.heart-count-circle') && css.includes('background:#fff!important') &&
+  html.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"') && html.includes('<span>قرأ</span><span class="student-ranking-check"') &&
+  html.includes("heartCount.className = 'heart-count-circle'"));
+check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
+  css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
+  css.includes('text-decoration:underline') &&
+  html.includes('link.textContent = student.name') &&
+  html.includes("mark.className = 'attendance-edit-name'") &&
+  html.includes('cell.append(link, mark)') &&
+  html.includes("openStudent(linkedId, 'attendance-screen')"));
+
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+check('HTML IDs are unique',
+  duplicateIds.length === 0,
+  duplicateIds.slice(0, 10).join(', '));
+check('All inline application scripts parse as JavaScript',
+  scriptBodies().every(([, source]) => {
+    try { new Function(source); return true; }
+    catch (error) { process.stdout.write('  JavaScript parse error: ' + error.message + '\n'); return false; }
+  }));
+const localRefs = [...html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]);
+const brokenRefs = localRefs.filter((ref) => !localReferenceExists(ref));
+check('All local HTML script, image, stylesheet and manifest references exist',
+  brokenRefs.length === 0,
+  brokenRefs.join(', '));
+check('External styles are not duplicated in inline style blocks',
+  !/<style\b/i.test(html) &&
+  html.includes('href="assets/design-system.css?v=130"'));
+
+
+check('Attendance recovers saved names and IDs, then starts with forty rows',
+ html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40')&&html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'")&&
+ html.includes('function inferSavedAttendanceRowCount(names, studentIds)')&&html.includes('inferSavedAttendanceRowCount(names, studentIds)')&&
+ !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&!html.includes('setAttendanceRowTrackCount'));
+check('Next attendance row appears only when every current name is filled',
+ html.includes('function attendanceNamesAreComplete(names, count)')&&html.includes('function getVisibleAttendanceRowCount(names, capacity)')&&
+ html.includes('attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT)')&&html.includes('syncAttendanceVisibleRows();'));
+const namesFn=extractFunctionSource(html,'attendanceNamesAreComplete'),visibleFn=extractFunctionSource(html,'getVisibleAttendanceRowCount'),inferFn=extractFunctionSource(html,'inferSavedAttendanceRowCount');
+let rowPolicy=false;
+try {
+ const policy=new Function('ATTENDANCE_BASE_ROW_COUNT',namesFn+'\n'+visibleFn+'\n'+inferFn+'\nreturn {complete:attendanceNamesAreComplete,visible:getVisibleAttendanceRowCount,infer:inferSavedAttendanceRowCount};')(40);
+ const names=Array.from({length:40},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[15]='';
+ const blank41=names.concat(''),full41=names.concat('الطالب ٤١');
+ rowPolicy=policy.complete(names,40)&&!policy.complete(missing,40)&&policy.visible(missing,41)===40&&policy.visible(names,41)===41&&
+  policy.visible(blank41,42)===41&&policy.visible(full41,42)===42&&policy.infer(missing.concat(''),[])===40&&policy.infer(blank41,[])===41;
+} catch(e){process.stdout.write('Attendance policy test error: '+e.message+'\n');}
+check('Attendance 40-to-41-to-42 gate and legacy phantom recovery work',rowPolicy);
+check('The student name itself stays visible as a direct hearts link and the pencil is appended after it',
+  html.includes("link.className = 'attendance-name-link'") &&
+  html.includes('link.textContent = student.name') &&
+  html.includes("openStudent(linkedId, 'attendance-screen')") &&
+  html.includes("mark.className = 'attendance-edit-name'") &&
+  html.includes("mark.textContent = '✎'") &&
+  html.includes('cell.append(link, mark)') &&
+  html.includes("field.dataset.attendanceEditing = 'true'") &&
+  !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
+check('A heart tap triggers tactile feedback',
+  html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
+check('Attendance note matches the white ruled RTL reference sheet with black writing',
+ html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
+ html.includes('<h3 id="attendance-note-title">ملاحظة</h3>')&&!html.includes('attendance-note-person')&&
+ !html.includes('<p>في الكميت</p>')&&!html.includes('attendance-note-field-label')&&
+ html.includes('<button id="attendance-note-save" type="button">حفظ تلقائي</button>')&&
+ html.includes('<button id="attendance-note-dismiss" type="button">إغلاق</button>')&&
+ html.includes('id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite" hidden')&&
+ html.includes('note: input.value.slice(0, 3000)')&&!html.includes('studentName: personInput')&&
+ css.includes('#attendance-note-overlay:not([hidden]){display:grid;place-items:center;')&&
+ css.includes('width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1')&&
+ css.includes('transform:rotate(-45deg) scaleX(-1)!important;')&&css.includes('#attendance-note-overlay .attendance-note-input')&&
+ css.includes('repeating-linear-gradient(to bottom')&&css.includes('color:#111!important')&&
+ css.includes('direction:rtl!important')&&css.includes('text-align:right!important')&&css.includes('width:92%;height:92%')&&css.includes('transform:scaleX(-1)!important')&&css.includes('flex:0 0 16px')&&css.includes('height:16px;min-height:16px;max-height:16px')&&css.includes('#attendance-note-overlay #attendance-note-save{min-width:56px}'));
+check('Main cards except welcome use shared 10px top and bottom gutters',
+ css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
+ css.includes('min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))')&&
+ css.includes('.students-page-shell,.certificate-scroll,.settings-screen-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;')&&
+ css.includes('#attendance-screen .attendance-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px'));
+check('Student serial and completion totals use matching circles with a centered name and no prefix',
+  html.includes('row.append(serial, open, heartCount)') && html.includes("heartCount.className = 'heart-count-circle'") && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%') && adminCss.includes('.heart-count-circle') && css.includes('justify-content:center') && css.includes('text-align:center'));
+check('Student read heading has the green check and no legacy hearts label',
+  html.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"') && html.includes('student-ranking-check') && css.includes('.student-ranking-check{color:var(--admin-success)') && !html.includes('عدد القلوب المكتملة'));
+check('Attendance search and notes share a centered top toolbar group',
+  html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
+check('Student registration calendar uses a seven-column RTL grid with 42 cells and today/selection states',
+ html.includes("const trailing = (7 - (offset + count) % 7) % 7")&&html.includes("button.classList.add('today')")&&
+ css.includes('#student-add-overlay .date-picker-days{grid-auto-rows:34px}')&&
+ css.includes('#student-add-overlay .date-picker-days button.selected{color:#fff;background:var(--admin-petrol)')&&
+ css.includes('grid-template-columns:repeat(7,minmax(0,1fr))'));
+check('Student add form is a compact modal with inline labels and a compact calendar',
+  html.includes('id="student-add-overlay"') &&
+  html.includes('student-registration-form') &&
+  html.includes('class="student-form-split"') &&
+  html.includes('document.body.appendChild(studentAddOverlay)') &&
+  css.includes('#student-add-overlay .student-registration-form') &&
+  css.includes('#student-add-overlay .date-picker-days button'));
+check('Attendance column title reads attendee names and is centered',
+  html.includes('<span>التسلسل</span><span>أسماء الحاضرين</span>') &&
+  css.includes('#attendance-screen .attendance-columns span:last-child{text-align:center}'));
+check('Attendance serial handles can be dragged onto both footer navigation buttons',
+  html.includes('serial.draggable = true') &&
+  html.includes('function initializeAttendanceRowDragTargets()') &&
+  html.includes('khatma-attendance-row:') &&
+  html.includes("['attendance-back-home', 'attendance-open-students'].forEach") &&
+  html.includes('button.click();'));
+check('Attendance card is fixed in the viewport while only its inner rows scroll',
+  adminCss.includes('#attendance-screen.active{position:fixed;') &&
+  adminCss.includes('height:100dvh') &&
+  adminCss.includes('overflow:hidden') &&
+  adminCss.includes('#attendance-screen .attendance-rows{') &&
+  adminCss.includes('overflow-y:auto') &&
+  adminCss.includes('#attendance-screen .attendance-bottom-nav{position:fixed'));
+check('Attendance v4 recalculates capacity from saved names and IDs, preserving only one valid open row',
+  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
+  !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)') &&
+  html.includes('function inferSavedAttendanceRowCount(names, studentIds)') &&
+  html.includes('const lastName = nameList.reduce') &&
+  html.includes('const lastId = idList.reduce') &&
+  html.includes('const hasOneValidOpenRow') &&
+  html.includes('attendanceNamesAreComplete(nameList, populatedCount)') &&
+  html.includes('const nextCount = previousCount + 1'));
+const failed = results.filter((result) => !result.passed);
+process.stdout.write('\nSource and functional verification: ' +
+  (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
+if (failed.length) {
+  process.stdout.write('Failed checks:\n' + failed.map((result) => '- ' + result.name).join('\n') + '\n');
+  process.exitCode = 1;
+}

@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Whole-project integrity audit for the consolidated administrative ledger."""
+from pathlib import Path
+import ast
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+WWW = ROOT / "www"
+HTML = WWW / "index.html"
+CSS = WWW / "assets" / "design-system.css"
+SW = WWW / "sw.js"
+MANIFEST = WWW / "manifest.webmanifest"
+REQUIRED = (HTML, CSS, SW, MANIFEST, ROOT / "package.json")
+for path in REQUIRED:
+    if not path.is_file() or path.stat().st_size == 0:
+        raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
+
+html = HTML.read_text(encoding="utf-8")
+css = CSS.read_text(encoding="utf-8")
+sw = SW.read_text(encoding="utf-8")
+manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
+
+if len(css) > 70000:
+    raise SystemExit("The consolidated design stylesheet exceeds 70 KB.")
+if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1", css):
+    raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
+if "<style>" in html or "</style>" in html:
+    raise SystemExit("App styling must remain in the single external stylesheet.")
+if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-layout="admin-v4"' not in html:
+    raise SystemExit("Static administrative-ledger v2 markers are missing.")
+if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
+    raise SystemExit("Runtime admin-v4 marker is missing.")
+if 'href="assets/design-system.css?v=130"' not in html:
+    raise SystemExit("HTML does not link the current CSS v126.")
+if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
+    raise SystemExit("Retired notebook layout is still activated.")
+
+theme_call = html.find("applyAppColorTheme();")
+load_call = html.find("loadStudents();")
+attendance_call = html.find("initializeAttendance();")
+if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
+    raise SystemExit("Theme activation must precede data initialization.")
+
+marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v4"
+if marker not in css:
+    raise SystemExit("The v2 administrative stylesheet block is missing.")
+admin_css = css[css.rfind(marker):]
+palette = {
+    "--admin-canvas": "#F3F1EC",
+    "--admin-paper": "#FFFFFF",
+    "--admin-card-soft": "#F8F7F3",
+    "--admin-ink": "#222629",
+    "--admin-muted": "#656D70",
+    "--admin-petrol": "#13465E",
+    "--admin-petrol-deep": "#0F374A",
+    "--admin-sand": "#D8C39E",
+    "--admin-line": "#E1DED7",
+    "--admin-soft": "#EEECE6",
+    "--admin-field": "#FBFAF7",
+    "--admin-success": "#16803D",
+    "--admin-danger": "#9B4747",
+    "--admin-danger-bg": "#F7F0ED",
+}
+for token, value in palette.items():
+    if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", admin_css, re.I):
+        raise SystemExit(f"Incorrect palette token: {token}={value}")
+allowed = set(palette.values()) | {"#08090B"}  # preserved black canvas token for the original home screen
+final_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", admin_css)}
+if not final_hexes.issubset(allowed):
+    raise SystemExit("Admin stylesheet contains a colour outside the approved palette.")
+
+for required in (
+    "#attendance-screen.active", "#students-screen.active", "#certificate-screen.active",
+    "#settings-screen.active", "height:100dvh", "overflow-y:auto",
+    ".attendance-paper", ".students-screen-content", ".settings-screen-card",
+    ".student-list-table-heading", ".settings-menu-card", ".attendance-note-overlay",
+    ".bottom-nav-btn", "--admin-control-height:34px", "--admin-field-height:36px",
+):
+    if required not in admin_css:
+        raise SystemExit(f"Admin layout contract is incomplete: {required}")
+if not all(token in css for token in (
+    "width:92%;height:92%", "transform:scaleX(-1)!important",
+    "direction:rtl!important;text-align:right!important",
+    "transform:rotate(-45deg) scaleX(-1)!important",
+    "height:16px;min-height:16px;max-height:16px",
+)):
+    raise SystemExit("Attendance note RTL alignment, expanded writing area, paper dimensions or 16px actions are stale.")
+
+if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
+    raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
+
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v119';") or "'./assets/design-system.css?v=130'" not in sw:
+    raise SystemExit("Service worker cache or stylesheet URL is stale.")
+if '"./assets/design-system.css?v=130"' not in font_installer:
+    raise SystemExit("Font installer does not preserve the current stylesheet URL.")
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
+    raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
+if "const TOTAL_PAGES = 604" not in html:
+    raise SystemExit("The 604 Quran pages are not present.")
+if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
+    raise SystemExit("Student persistence key changed.")
+if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
+    raise SystemExit("Attendance storage key changed.")
+if "ATTENDANCE_BASE_ROW_COUNT = 40" not in html or "ATTENDANCE_ROW_INCREMENT = 1" not in html:
+    raise SystemExit("Attendance must start with forty visible rows and add one row at a time.")
+if "const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'" not in html:
+    raise SystemExit("Attendance row-count storage was not migrated to v4.")
+if "ATTENDANCE_LEGACY_ROW_COUNT_KEY" in html or "legacyStored - 1" in html:
+    raise SystemExit("Legacy phantom empty-row counters are still trusted.")
+if "localStorage.key(index)" not in html or "key.startsWith(ATTENDANCE_STORAGE_PREFIX)" not in html:
+    raise SystemExit("Populated rows are not recovered from saved attendance records.")
+if "function inferSavedAttendanceRowCount(names, studentIds)" not in html:
+    raise SystemExit("Attendance recovery must preserve populated names and IDs without phantom counters.")
+if "function attendanceNamesAreComplete(names, count)" not in html or "function getVisibleAttendanceRowCount(names, capacity)" not in html:
+    raise SystemExit("Next row must wait until every preceding name is filled.")
+if "const nextCount = previousCount + 1" not in html or "أُضيفت الخانة" in html:
+    raise SystemExit("Attendance row addition contains the wrong increment or old status announcement.")
+if "#attendance-note-overlay:not([hidden]){display:grid;place-items:center;" not in css or "width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1" not in css or "transform:rotate(-45deg) scaleX(-1)!important;" not in css or "repeating-linear-gradient(to bottom" not in css or "direction:rtl!important;text-align:right!important" not in css or "flex:0 0 16px" not in css or "height:16px;min-height:16px;max-height:16px" not in css or '<h3 id="attendance-note-title">ملاحظة</h3>' not in html or 'id="attendance-note-person"' in html or '<p>في الكميت</p>' in html or '<button id="attendance-note-save" type="button">حفظ تلقائي</button>' not in html or '<button id="attendance-note-dismiss" type="button">إغلاق</button>' not in html:
+    raise SystemExit("Attendance note must contain only the small mirrored ruled popup, a right-aligned Arabic note field, autosave, and close.")
+if not all(token in css for token in ("calc(10px + max(env(safe-area-inset-top,0px),24px))","calc(54px + env(safe-area-inset-bottom,0px))","min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))")):
+    raise SystemExit("Main cards do not share 10px vertical edge spacing.")
+if re.search(r"--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):", css):
+    raise SystemExit("Unused legacy palette aliases remain.")
+if "#attendance-screen .attendance-rows{display:block!important;" not in css or "overflow-y:auto!important" not in css:
+    raise SystemExit("Attendance rows must scroll inside the card.")
+if "#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;" not in css:
+    raise SystemExit("Attendance rows have been reduced below the previous 42px row height.")
+if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;" not in css or "#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;" not in css:
+    raise SystemExit("Attendance name fields must retain the previous 36px size.")
+if "#students-screen.active{position:fixed;" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
+    raise SystemExit("The student directory must use the attendance viewport and scroll only its names list.")
+if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
+    raise SystemExit("Student title and table column headings must stay fixed.")
+student_layout_contract = (
+    "#students-screen.active{position:fixed;" in css
+    and "padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px) var(--admin-gutter) calc(54px + env(safe-area-inset-bottom,0px))" in css
+    and "#students-screen .students-page-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px;height:100%;min-height:0}" in css
+    and "#students-screen .students-header-actions{position:relative;display:flex;flex:0 0 34px;" in css
+    and "#students-screen .students-bottom-nav{position:fixed;z-index:120;right:0;bottom:env(safe-area-inset-bottom,0px);" in css
+    and "height:44px;min-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto;touch-action:manipulation}" in css
+    and "padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))" not in css
+    and "#students-screen .students-bottom-nav{bottom:calc(10px" not in css
+)
+if not student_layout_contract:
+    raise SystemExit("Student page must use the attendance card dimensions and the same 10px footer gap.")
+shared_44_footer_contract = (
+    "#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;right:0;bottom:env(safe-area-inset-bottom,0px);left:0;transform:none;" in css
+    and "width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}" in css
+    and "min-height:58px" not in css
+    and "padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))" not in css
+)
+if not shared_44_footer_contract:
+    raise SystemExit("Settings and hearts footer bars must match the 44px attendance footer without extra safe-area padding.")
+if "#students-screen.active,#certificate-screen.active,#settings-screen.active{position:fixed;z-index:10;top:0;bottom:0;left:50%;right:auto;transform:translateX(-50%);" not in css:
+    raise SystemExit("Settings and hearts must use the same centered fixed viewport frame as attendance and students.")
+if "min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))" not in css:
+    raise SystemExit("Settings card height must account for both safe areas and the 44px footer.")
+if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
+    raise SystemExit("Student rows must display completed-read totals in matching circular counters.")
+if "background:#fff!important" not in css or "student-row-check" in html:
+    raise SystemExit("Student name cells must be white and legacy checkbox squares must be removed.")
+if 'aria-label="التسلسل، الاسم الثلاثي، قرأ"' not in html or 'student-ranking-check' not in html:
+    raise SystemExit("Student reading heading must be «قرأ» with a green check.")
+if 'عدد القلوب المكتملة' in html:
+    raise SystemExit("The student list must not display the old hearts label.")
+
+if "const trailing = (7 - (offset + count) % 7) % 7" not in html or "button.classList.add('today')" not in html:
+    raise SystemExit("The redesigned calendar must fill complete weeks and mark today's date.")
+if "ATTENDANCE LAYOUT CONTRACT V4" not in css:
+    raise SystemExit("The single attendance layout contract is missing.")
+for selector in ("#attendance-screen .attendance-shell{", "#attendance-screen .attendance-paper{"):
+    if css.count(selector) != 1:
+        raise SystemExit(f"Conflicting attendance CSS rules remain for {selector}: {css.count(selector)}")
+if "margin-bottom:-12px" in css or "height:calc(100dvh - 44px" in css:
+    raise SystemExit("A retired negative margin or conflicting viewport-height calculation remains.")
+
+def check_local_ref(raw: str, source: str) -> None:
+    raw = raw.strip()
+    if not raw or raw.startswith(("#", "data:", "http:", "https:", "mailto:", "tel:", "javascript:")):
+        return
+    target = raw.split("?", 1)[0].split("#", 1)[0]
+    if not target or target in ("./", "."):
+        return
+    candidate = (WWW / target.lstrip("./")).resolve()
+    if WWW.resolve() not in candidate.parents and candidate != WWW.resolve():
+        raise SystemExit(f"Reference escapes app directory: {raw} ({source})")
+    if not candidate.exists():
+        raise SystemExit(f"Broken local app reference: {raw} ({source})")
+
+for attribute, raw in re.findall(r'\b(src|href)\s*=\s*["\']([^"\']+)["\']', html, re.I):
+    check_local_ref(raw, f"index.html {attribute}")
+for raw in re.findall(r"url\(\s*['\"]?([^'\")]+)", html + "\n" + css, re.I):
+    check_local_ref(raw, "CSS url()")
+
+shell = re.search(r"const APP_SHELL\s*=\s*\[(.*?)\];", sw, re.S)
+if not shell:
+    raise SystemExit("Could not parse service-worker APP_SHELL.")
+for raw in re.findall(r"""['"]([^'"]+)['"]""", shell.group(1)):
+    check_local_ref(raw, "service-worker APP_SHELL")
+
+depth = 0
+for char in css:
+    if char == "{": depth += 1
+    elif char == "}":
+        depth -= 1
+        if depth < 0:
+            raise SystemExit("Unexpected closing CSS brace.")
+if depth != 0:
+    raise SystemExit("Unbalanced CSS braces.")
+
+for path in sorted((ROOT / "scripts").glob("*.py")):
+    ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    print(f"PASS Python syntax: {path.relative_to(ROOT)}")
+
+suffixes = {".html", ".css", ".js", ".mjs", ".py", ".md", ".json", ".yml", ".yaml", ".webmanifest"}
+roots = (ROOT / "scripts", WWW)
+sources = [ROOT / "README.md", ROOT / "package.json", ROOT / "capacitor.config.json", ROOT / ".github" / "workflows" / "build-apk.yml"]
+for base in roots:
+    if base.exists():
+        sources.extend(p for p in base.rglob("*") if p.is_file() and p.suffix.lower() in suffixes)
+for path in sorted(set(sources)):
+    if not path.is_file():
+        continue
+    content = path.read_text(encoding="utf-8", errors="strict")
+    if "\ufffd" in content or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", content):
+        raise SystemExit(f"Invalid UTF-8 or control character: {path.relative_to(ROOT)}")
+
+ids = re.findall(r'\bid="([^"]+)"', html, re.I)
+duplicates = sorted({item for item in ids if ids.count(item) > 1})
+if duplicates:
+    raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
+
+print(f"PASS admin-v4 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")

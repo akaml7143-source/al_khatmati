@@ -1,0 +1,18 @@
+{
+  "name": "الختمة الفردية",
+  "short_name": "الختمة الفردية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#F3F1EC",
+  "icons": [
+    {
+      "src": "./assets/Qu.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
