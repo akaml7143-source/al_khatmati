@@ -51,6 +51,7 @@ try{
     overflowY:s.overflowY,scrollWidth:el.scrollWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
   });
   const home=await page.evaluate(()=>{
+   document.body.dataset.appTheme='white';
    const image=document.querySelector('.welcome-hero-image'),hero=document.querySelector('.welcome-hero'),swipe=document.querySelector('.swipe-control');
    const emptyCell=document.querySelector('#pages-grid .page-cell:not(.completed)'),doneCell=document.querySelector('#pages-grid .page-cell.completed');
    const empty=emptyCell?.querySelector('.heart-shape path'),done=doneCell?.querySelector('.heart-shape path');
