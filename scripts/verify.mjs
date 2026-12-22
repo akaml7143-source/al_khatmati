@@ -192,7 +192,7 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
   adminColors.every((color) => allowedAdminColors.has(color)));
 check('Unused legacy palette aliases and obsolete note colors are absent',
  !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
- !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&!/scaleX\(-1\)/.test(css));
+ !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)!important;background:#fff}') && (css.match(/scaleX\(-1\)/g)||[]).length===1);
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -301,7 +301,7 @@ check('External styles are not duplicated in inline style blocks',
 check('Attendance recovers saved names and IDs, then starts with forty rows',
  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40')&&html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'")&&
  html.includes('function inferSavedAttendanceRowCount(names, studentIds)')&&html.includes('inferSavedAttendanceRowCount(names, studentIds)')&&
- !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&html.includes('function setAttendanceRowTrackCount(container, count)'));
+ !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&!html.includes('setAttendanceRowTrackCount'));
 check('Next attendance row appears only when every current name is filled',
  html.includes('function attendanceNamesAreComplete(names, count)')&&html.includes('function getVisibleAttendanceRowCount(names, capacity)')&&
  html.includes('attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT)')&&html.includes('syncAttendanceVisibleRows();'));
