@@ -365,7 +365,7 @@ check('Attendance note matches the white ruled RTL reference sheet with black wr
  css.includes('direction:rtl!important')&&css.includes('text-align:right!important')&&css.includes('width:92%;height:92%')&&css.includes('transform:scaleX(-1)!important')&&css.includes('flex:0 0 16px')&&css.includes('height:16px;min-height:16px;max-height:16px')&&css.includes('#attendance-note-overlay #attendance-note-save{min-width:56px}'));
 check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
- css.includes('min-height:calc(100dvh - 88px)')&&
+ css.includes('min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env(safe-area-inset-bottom,0px))')&&
  css.includes('.students-page-shell,.certificate-scroll,.settings-screen-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;')&&
  css.includes('#attendance-screen .attendance-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px'));
 check('Student serial and completion totals use matching circles with a centered name and no prefix',
