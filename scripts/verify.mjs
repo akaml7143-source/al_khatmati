@@ -234,7 +234,7 @@ check('PWA application name and launch colours match the app identity',
 
 check('Attendance paper fills the space above the fixed navigation without leaving a footer gap',
   css.includes('#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;height:0;min-height:0;max-height:none;') &&
-  css.includes('#attendance-screen .attendance-shell{display:flex;flex-direction:column;gap:4px;height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px));'));
+  css.includes('#attendance-screen .attendance-shell{display:flex;flex-direction:column;gap:4px;height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px) + 40px);'));
 check('Attendance rows remain the only vertically scrollable area when additional rows are added',
   css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
