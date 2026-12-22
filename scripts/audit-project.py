@@ -130,8 +130,8 @@ if "#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);
     raise SystemExit("Attendance rows have been reduced below the previous 42px row height.")
 if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;" not in css or "#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;" not in css:
     raise SystemExit("Attendance name fields must retain the previous 36px size.")
-if "#students-screen.active{display:flex;flex-direction:column;overflow:hidden" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
-    raise SystemExit("The student directory must scroll only its names list.")
+if "#students-screen.active{position:fixed;" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
+    raise SystemExit("The student directory must use the attendance viewport and scroll only its names list.")
 if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
     raise SystemExit("Student title and table column headings must stay fixed.")
 student_layout_contract = (
