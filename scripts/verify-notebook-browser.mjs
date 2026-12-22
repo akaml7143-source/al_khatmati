@@ -14,8 +14,8 @@ if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bott
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
 for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-petrol:#13465E','--admin-control-height:34px','--admin-field-height:36px'])
  if(!admin.includes(token))throw new Error('Missing admin token: '+token);
-if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||!base.includes('.page-cell.completed .heart-shape path'))
- throw new Error('The home art, swipe animation or Quran-heart styling was not preserved.');
+if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||!base.includes('.page-cell.completed .heart-shape .organ-main')||!base.includes('@keyframes heart-press-pop'))
+ throw new Error('The home art, swipe animation or anatomical heart styling was not preserved.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
