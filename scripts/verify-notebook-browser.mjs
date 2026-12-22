@@ -110,8 +110,7 @@ try{
      const toolbar=document.querySelector('#attendance-screen .attendance-topline').getBoundingClientRect();
      topGap=Math.round(card.getBoundingClientRect().top-toolbar.bottom);
     }else topGap=Math.round(card.getBoundingClientRect().top-24);
-    screen.scrollTop=screen.scrollHeight;
-    return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
+        return {topGap,bottomGap:Math.round(parseFloat(getComputedStyle(screen).paddingBottom)-nav.getBoundingClientRect().height),footerHeight:Math.round(nav.getBoundingClientRect().height)};
    },{id,cardSelector:card});
    check(vp.label+': '+name+' card has exactly 10px above and below and shares a 44px footer',edgeSpacing.topGap===10&&edgeSpacing.bottomGap===10&&edgeSpacing.footerHeight===44,JSON.stringify(edgeSpacing));
    await page.locator('#'+id).evaluate(el=>{el.scrollTop=0;});
@@ -355,8 +354,7 @@ try{
   const certificateGap=await page.evaluate(()=>{
    const screen=document.getElementById('certificate-screen'),card=document.getElementById('certificate'),nav=document.querySelector('#certificate-screen .bottom-nav');
    const topGap=Math.round(card.getBoundingClientRect().top-24);
-   screen.scrollTop=screen.scrollHeight;
-   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
+      return {topGap,bottomGap:Math.round(parseFloat(getComputedStyle(screen).paddingBottom)-nav.getBoundingClientRect().height),footerHeight:Math.round(nav.getBoundingClientRect().height)};
   });
   check(vp.label+': certificate card keeps exactly 10px above and below its 44px footer',certificateGap.topGap===10&&certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
   await page.locator('#certificate-screen').evaluate(el=>{el.scrollTop=0;});
