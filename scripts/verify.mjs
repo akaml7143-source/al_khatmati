@@ -234,13 +234,13 @@ check('PWA application name and launch colours match the app identity',
 
 check('Attendance paper keeps a measured 14px gap above the fixed lower navigation',
   css.includes('#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;height:0;min-height:0;max-height:none;') &&
-  css.includes('env(safe-area-inset-bottom,0px) + 26px);'));
+  css.includes('height:calc(100dvh - 44px - env(safe-area-inset-bottom,0px) - 14px);'));
 check('Attendance rows remain the only vertically scrollable area when additional rows are added',
   css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
 check('Recognized student name stays unchanged as a direct hearts link with a separate pencil after it',
-  css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;min-width:0;') &&
+  css.includes('#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;width:100%;') &&
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
   html.includes('cell.append(link, mark)') &&
