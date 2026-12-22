@@ -173,6 +173,30 @@ try{
   const defaultRows=await page.locator('#attendance-rows .attendance-row').count();
   const addRowControl=await page.$eval('#attendance-add-rows',el=>({hidden:el.hidden,hasButton:!!el.querySelector('#attendance-add-row')}));
   check(vp.label+': add-one-row + control exists and starts hidden',addRowControl.hidden&&addRowControl.hasButton);
+  const initialRows=await page.evaluate(()=>{
+   const rows=[...document.querySelectorAll('#attendance-rows .attendance-row')];
+   const list=document.getElementById('attendance-rows').getBoundingClientRect();
+   const last=rows[rows.length-1]?.getBoundingClientRect();
+   return {count:rows.length,lastRowBottom:last?.bottom,listBottom:list.bottom};
+  });
+  check(vp.label+': twelve initial attendance rows are not cut at the bottom',
+   initialRows.count===12&&(vp.label!=='phone portrait'||initialRows.lastRowBottom<=initialRows.listBottom+1),JSON.stringify(initialRows));
+  await page.evaluate(()=>{
+   const last=document.querySelector('#attendance-rows .attendance-row:last-child .attendance-name-input');
+   if(last)last.value='اسم مكتمل';
+   document.getElementById('attendance-add-rows').hidden=false;
+  });
+  const plusLayout=await page.evaluate(()=>{
+   const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
+   const list=document.getElementById('attendance-rows').getBoundingClientRect();
+   const wrapper=document.getElementById('attendance-add-rows');
+   const plus=document.getElementById('attendance-add-row').getBoundingClientRect();
+   const last=document.querySelector('#attendance-rows .attendance-row:last-child').getBoundingClientRect();
+   return {visible:!wrapper.hidden,plusTop:plus.top,plusBottom:plus.bottom,cardBottom:card.bottom,lastBottom:last.bottom,listBottom:list.bottom};
+  });
+  check(vp.label+': + appears inside the card after the twelfth row',
+   plusLayout.visible&&plusLayout.plusBottom<=plusLayout.cardBottom+1&&(vp.label!=='phone portrait'||(plusLayout.plusTop>=plusLayout.lastBottom-2&&plusLayout.lastBottom<=plusLayout.listBottom+1)),JSON.stringify(plusLayout));
+  await page.evaluate(()=>{document.getElementById('attendance-add-rows').hidden=true;});
   const nameLink=await page.$eval('#attendance-rows .attendance-name-link',el=>({
    tag:el.tagName,text:el.textContent.trim(),decoration:getComputedStyle(el).textDecorationLine,
    icons:el.querySelectorAll('svg,i,img').length,display:getComputedStyle(el).display,color:getComputedStyle(el).color

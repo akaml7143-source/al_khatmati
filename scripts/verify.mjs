@@ -221,11 +221,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=116') &&
+  fontInstaller.includes('design-system.css?v=117') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=116') &&
+  html.includes('assets/design-system.css?v=117') &&
   css.includes('font-family: "Markazi Text", Tahoma, Arial, sans-serif !important;') &&
-  sw.includes('./assets/design-system.css?v=116') &&
+  sw.includes('./assets/design-system.css?v=117') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -266,7 +266,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=116"'));
+  html.includes('href="assets/design-system.css?v=117"'));
 
 
 check('Attendance starts with 12 rows and shows + only after the last field is filled',
