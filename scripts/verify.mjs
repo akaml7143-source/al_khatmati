@@ -223,7 +223,7 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=114') &&
   html.includes('assets/design-system.css?v=114') &&
-  sw.startsWith("const CACHE_NAME = 'al-khatmati-v106';") &&
+  sw.startsWith("const CACHE_NAME = 'al-khatmati-v107';") &&
   sw.includes('./assets/design-system.css?v=114'));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
