@@ -308,6 +308,7 @@ try{
    attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===36);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
+  const attendanceCardSize=await page.$eval('#attendance-screen .attendance-paper',el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height)}});
   await activate('students-screen');
   const fixedStudents=await page.evaluate(()=>{
    const screen=document.getElementById('students-screen'),card=document.querySelector('.students-screen-content');
@@ -321,21 +322,28 @@ try{
     fixedTitle:Math.abs(titleTop-title.getBoundingClientRect().top)<1&&Math.abs(columnsTop-columns.getBoundingClientRect().top)<1,
     fixedFooter:Math.abs(footerTop-footer.getBoundingClientRect().top)<1,
     topGap:Math.round(cardRect.top-toolbar.bottom),bottomGap:Math.round(footer.getBoundingClientRect().top-cardRect.bottom),
+    cardWidth:Math.round(cardRect.width),cardHeight:Math.round(cardRect.height),footerHeight:Math.round(footer.getBoundingClientRect().height),
     title:title.textContent.trim(),columns:columns.textContent.replace(/\s+/g,' ').trim()};
   });
   check(vp.label+': student names scroll independently under fixed title and column labels',
    fixedStudents.listScrolls&&fixedStudents.pageDoesNotScroll&&fixedStudents.fixedTitle&&fixedStudents.fixedFooter&&
    fixedStudents.topGap===10&&fixedStudents.bottomGap===10&&fixedStudents.title.includes('قائمة')&&
-   fixedStudents.columns.includes('التسلسل')&&fixedStudents.columns.includes('الاسم الثلاثي')&&fixedStudents.columns.includes('القلوب'),
+   fixedStudents.columns.includes('التسلسل')&&fixedStudents.columns.includes('الاسم الثلاثي')&&fixedStudents.columns.includes('قرأ')&&fixedStudents.footerHeight===44,
    JSON.stringify(fixedStudents));
+  check(vp.label+': student card matches attendance card width and height',
+   Math.abs(fixedStudents.cardWidth-attendanceCardSize.width)<=1&&Math.abs(fixedStudents.cardHeight-attendanceCardSize.height)<=1,
+   JSON.stringify({students:{width:fixedStudents.cardWidth,height:fixedStudents.cardHeight},attendance:attendanceCardSize}));
   const studentCells=await page.evaluate(()=>{
    const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle');
    const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect();
    return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
+    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
+    nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
-  check(vp.label+': student rows use matching serial and heart-count circles with white name cells',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34);
+  const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
+  check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
+  check(vp.label+': student rows use matching serial and completion-count circles with white name cells and centered names',
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='center'&&studentCells.nameJustify==='center'&&studentCells.nameChildOnly);
 
   await activate('certificate-screen');
   const certificateGap=await page.evaluate(()=>{

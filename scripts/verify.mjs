@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=126') &&
+  fontInstaller.includes('design-system.css?v=127') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=126') &&
+  html.includes('assets/design-system.css?v=127') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=126') &&
+  sw.includes('./assets/design-system.css?v=127') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -272,13 +272,20 @@ check('Attendance starts with forty full-size rows and scrolls inside its paper 
   css.includes('#attendance-screen .attendance-serial{width:36px;height:36px;') &&
   css.includes('#attendance-screen .attendance-add-rows'));
 check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
-  css.includes('#students-screen.active{display:flex;flex-direction:column;overflow:hidden') &&
+  css.includes('#students-screen.active{position:fixed;') &&
+  css.includes('padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px) var(--admin-gutter) calc(54px + env(safe-area-inset-bottom,0px))') &&
+  css.includes('#students-screen .students-page-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px;height:100%;min-height:0}') &&
+  css.includes('#students-screen .students-header-actions{position:relative;display:flex;flex:0 0 34px;') &&
+  css.includes('#students-screen .students-bottom-nav{position:fixed;z-index:120;right:0;bottom:env(safe-area-inset-bottom,0px);') &&
+  css.includes('height:44px;min-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto;touch-action:manipulation}') &&
+  !css.includes('padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))') &&
+  !css.includes('#students-screen .students-bottom-nav{bottom:calc(10px') &&
   css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;padding:13px 13px 0;overflow:hidden') &&
   css.includes('#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}') &&
   css.includes('#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto') &&
-  css.includes('#students-screen .students-bottom-nav{z-index:120;pointer-events:auto') &&
-   css.includes('bottom:calc(10px + env(safe-area-inset-bottom,0px))') && css.includes('padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))') &&
-   css.includes('.heart-count-circle') && css.includes('background:#fff!important') && html.includes('عدد القلوب المكتملة') && html.includes("heartCount.className = 'heart-count-circle'"));
+  css.includes('.heart-count-circle') && css.includes('background:#fff!important') &&
+  html.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"') && html.includes('<span>قرأ</span><span class="student-ranking-check"') &&
+  html.includes("heartCount.className = 'heart-count-circle'"));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
   css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
   css.includes('text-decoration:underline') &&
@@ -304,7 +311,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=126"'));
+  html.includes('href="assets/design-system.css?v=127"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
@@ -353,8 +360,10 @@ check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('min-height:calc(100dvh - 88px)')&&
  css.includes('.students-page-shell,.certificate-scroll,.settings-screen-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;')&&
  css.includes('#attendance-screen .attendance-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px'));
-check('Student serials are independent white circles beside one-tap name links',
-  html.includes('row.append(serial, open, heartCount)') && html.includes("heartCount.className = 'heart-count-circle'") && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%') && adminCss.includes('.heart-count-circle'));
+check('Student serial and completion totals use matching circles with a centered name and no prefix',
+  html.includes('row.append(serial, open, heartCount)') && html.includes("heartCount.className = 'heart-count-circle'") && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%') && adminCss.includes('.heart-count-circle') && css.includes('justify-content:center') && css.includes('text-align:center'));
+check('Student read heading has the green check and no legacy hearts label',
+  html.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"') && html.includes('student-ranking-check') && css.includes('.student-ranking-check{color:var(--admin-success)') && !html.includes('عدد القلوب المكتملة'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
 check('Student registration calendar uses a seven-column RTL grid with 42 cells and today/selection states',

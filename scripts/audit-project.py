@@ -33,7 +33,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=126"' not in html:
+if 'href="assets/design-system.css?v=127"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -92,9 +92,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v116';") or "'./assets/design-system.css?v=126'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v117';") or "'./assets/design-system.css?v=127'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=126"' not in font_installer:
+if '"./assets/design-system.css?v=127"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -134,12 +134,26 @@ if "#students-screen.active{display:flex;flex-direction:column;overflow:hidden" 
     raise SystemExit("The student directory must scroll only its names list.")
 if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
     raise SystemExit("Student title and table column headings must stay fixed.")
-if "bottom:calc(10px + env(safe-area-inset-bottom,0px))" not in css or "padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))" not in css:
-    raise SystemExit("Student bottom navigation must remain fixed with a 10px gap from the card.")
+student_layout_contract = (
+    "#students-screen.active{position:fixed;" in css
+    and "padding:calc(max(env(safe-area-inset-top,0px),24px) + 10px) var(--admin-gutter) calc(54px + env(safe-area-inset-bottom,0px))" in css
+    and "#students-screen .students-page-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px;height:100%;min-height:0}" in css
+    and "#students-screen .students-header-actions{position:relative;display:flex;flex:0 0 34px;" in css
+    and "#students-screen .students-bottom-nav{position:fixed;z-index:120;right:0;bottom:env(safe-area-inset-bottom,0px);" in css
+    and "height:44px;min-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;pointer-events:auto;touch-action:manipulation}" in css
+    and "padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))" not in css
+    and "#students-screen .students-bottom-nav{bottom:calc(10px" not in css
+)
+if not student_layout_contract:
+    raise SystemExit("Student page must use the attendance card dimensions and the same 10px footer gap.")
 if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
-    raise SystemExit("Student rows must display completed-heart totals in matching circular counters.")
+    raise SystemExit("Student rows must display completed-read totals in matching circular counters.")
 if "background:#fff!important" not in css or "student-row-check" in html:
     raise SystemExit("Student name cells must be white and legacy checkbox squares must be removed.")
+if 'aria-label="التسلسل، الاسم الثلاثي، قرأ"' not in html or 'student-ranking-check' not in html:
+    raise SystemExit("Student reading heading must be «قرأ» with a green check.")
+if 'عدد القلوب المكتملة' in html:
+    raise SystemExit("The student list must not display the old hearts label.")
 
 if "const trailing = (7 - (offset + count) % 7) % 7" not in html or "button.classList.add('today')" not in html:
     raise SystemExit("The redesigned calendar must fill complete weeks and mark today's date.")
