@@ -37,7 +37,7 @@ try{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
-    '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
+    '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><span class="heart-count-circle">'+(i%605)+'</span></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
     '<div class="student-manage-row"><strong class="student-manage-name">طالب تجريبي</strong><div class="student-manage-info"><div>الهاتف</div><div>العنوان</div><div>التحصيل</div></div><div class="student-manage-actions"><button>تعديل</button><button class="delete">حذف</button></div></div>').join('');
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
@@ -326,16 +326,16 @@ try{
   check(vp.label+': student names scroll independently under fixed title and column labels',
    fixedStudents.listScrolls&&fixedStudents.pageDoesNotScroll&&fixedStudents.fixedTitle&&fixedStudents.fixedFooter&&
    fixedStudents.topGap===10&&fixedStudents.bottomGap===10&&fixedStudents.title.includes('قائمة')&&
-   fixedStudents.columns.includes('التسلسل')&&fixedStudents.columns.includes('الاسم الثلاثي')&&fixedStudents.columns.includes('قرأ'),
+   fixedStudents.columns.includes('التسلسل')&&fixedStudents.columns.includes('الاسم الثلاثي')&&fixedStudents.columns.includes('القلوب'),
    JSON.stringify(fixedStudents));
   const studentCells=await page.evaluate(()=>{
-   const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open');
-   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect();
+   const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle');
+   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect();
    return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
+    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
   });
-  check(vp.label+': student rows align serial, bold name button and read check in three columns',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight===34);
+  check(vp.label+': student rows use matching serial and heart-count circles with white name cells',
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34);
 
   await activate('certificate-screen');
   const certificateGap=await page.evaluate(()=>{

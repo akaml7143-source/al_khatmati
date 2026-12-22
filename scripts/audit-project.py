@@ -33,8 +33,8 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=125"' not in html:
-    raise SystemExit("HTML does not link the current CSS v125.")
+if 'href="assets/design-system.css?v=126"' not in html:
+    raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
@@ -92,9 +92,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v115';") or "'./assets/design-system.css?v=125'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v116';") or "'./assets/design-system.css?v=126'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=125"' not in font_installer:
+if '"./assets/design-system.css?v=126"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -134,6 +134,13 @@ if "#students-screen.active{display:flex;flex-direction:column;overflow:hidden" 
     raise SystemExit("The student directory must scroll only its names list.")
 if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
     raise SystemExit("Student title and table column headings must stay fixed.")
+if "bottom:calc(10px + env(safe-area-inset-bottom,0px))" not in css or "padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))" not in css:
+    raise SystemExit("Student bottom navigation must remain fixed with a 10px gap from the card.")
+if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
+    raise SystemExit("Student rows must display completed-heart totals in matching circular counters.")
+if "background:#fff!important" not in css or "student-row-check" in html:
+    raise SystemExit("Student name cells must be white and legacy checkbox squares must be removed.")
+
 if "const trailing = (7 - (offset + count) % 7) % 7" not in html or "button.classList.add('today')" not in html:
     raise SystemExit("The redesigned calendar must fill complete weeks and mark today's date.")
 if "ATTENDANCE LAYOUT CONTRACT V4" not in css:

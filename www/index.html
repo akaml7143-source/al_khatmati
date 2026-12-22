@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=125">
+  <link rel="stylesheet" href="assets/design-system.css?v=126">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -115,7 +115,7 @@
   <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 </form>
 </div>
-<div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، قرأ"><div class="student-list-number-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>التسلسل</span></div><div class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg><span>الاسم الثلاثي</span></div><div class="student-list-read-heading" role="columnheader" aria-label="قرأ وعلامة الصح"><span>قرأ</span><span class="student-ranking-check" role="img" aria-label="تمت القراءة">✔</span></div></div>
+<div class="student-list-table-heading" role="row" aria-label="التسلسل، الاسم الثلاثي، عدد القلوب المكتملة"><div class="student-list-number-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>التسلسل</span></div><div class="student-list-student-heading" role="columnheader"><svg class="students-heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg><span>الاسم الثلاثي</span></div><div class="student-list-read-heading" role="columnheader" aria-label="عدد القلوب المكتملة"><span>القلوب</span><span aria-hidden="true">♥</span></div></div>
 <div id="students-list" class="students-list" aria-live="polite"></div>
 </main></div>
 <nav class="bottom-nav attendance-bottom-nav students-bottom-nav" aria-label="التنقل من قائمة الطلاب">
@@ -1268,23 +1268,13 @@
           const name = document.createElement('span');
           name.className = 'student-name';
           name.textContent = student.name;
-          const check = document.createElement('input');
-          check.type = 'checkbox';
-          check.className = 'student-row-check';
-          check.dataset.heartCount = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));
-          check.checked = student.directoryRead === true;
-          check.setAttribute('aria-label', 'عدد القلوب المكتملة: ' + check.dataset.heartCount + '، قرأ الطالب ' + student.name);
-          check.title = 'عدد القلوب المكتملة: ' + check.dataset.heartCount + '؛ قرأ الطالب ' + student.name;
-          check.addEventListener('change', () => {
-            const previousValue = student.directoryRead === true;
-            student.directoryRead = check.checked;
-            if (!saveStudents()) {
-              student.directoryRead = previousValue;
-              check.checked = previousValue;
-            }
-          });
+          const heartCount = document.createElement('span');
+          heartCount.className = 'heart-count-circle';
+          heartCount.textContent = arabicDigits(window.KhatmaStudentRanking.completedHeartCount(student));
+          heartCount.setAttribute('aria-label', 'عدد القلوب المكتملة: ' + heartCount.textContent);
+          heartCount.title = 'القلوب المكتملة: ' + heartCount.textContent;
           open.append(name);
-          row.append(serial, open, check);
+          row.append(serial, open, heartCount);
           list.append(row);
         });
 

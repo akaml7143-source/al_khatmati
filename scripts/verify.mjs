@@ -134,7 +134,7 @@ check('Student directory retains add, search, update and delete actions',
   ['show-add-student','student-search-toggle','student-search-panel','add-student-form','students-list',
    'manage-students-list']
     .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
-  html.includes('student-row-check') &&
+  html.includes('heart-count-circle') &&
   ['function renderStudents()','function addStudent(','function saveStudents()','function openSettingsDetail(']
     .every((name) => html.includes(name)));
 check('Settings subpages and student-manager columns are present',
@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=125') &&
+  fontInstaller.includes('design-system.css?v=126') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=125') &&
+  html.includes('assets/design-system.css?v=126') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=125') &&
+  sw.includes('./assets/design-system.css?v=126') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -276,7 +276,9 @@ check('Only the student names list scrolls; its title, table headings and bottom
   css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;padding:13px 13px 0;overflow:hidden') &&
   css.includes('#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}') &&
   css.includes('#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto') &&
-  css.includes('#students-screen .students-bottom-nav{z-index:120;pointer-events:auto'));
+  css.includes('#students-screen .students-bottom-nav{z-index:120;pointer-events:auto') &&
+   css.includes('bottom:calc(10px + env(safe-area-inset-bottom,0px))') && css.includes('padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))') &&
+   css.includes('.heart-count-circle') && css.includes('background:#fff!important') && html.includes('عدد القلوب المكتملة') && html.includes("heartCount.className = 'heart-count-circle'"));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
   css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
   css.includes('text-decoration:underline') &&
@@ -302,7 +304,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=125"'));
+  html.includes('href="assets/design-system.css?v=126"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
