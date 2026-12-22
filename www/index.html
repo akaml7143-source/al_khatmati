@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=122">
+  <link rel="stylesheet" href="assets/design-system.css?v=123">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -52,18 +52,12 @@
           <div class="attendance-note-diamond" role="dialog" aria-modal="true" aria-labelledby="attendance-note-title">
             <div class="attendance-note-content">
               <div class="attendance-note-heading">
-                <h3 id="attendance-note-title">طلاب معهد القرآن الكريم</h3>
-                <p>في الكميت</p>
+                <h3 id="attendance-note-title">ملاحظة</h3>
               </div>
-              <div class="attendance-note-person-line">
-                <label for="attendance-note-person">الاسم</label>
-                <input id="attendance-note-person" type="text" maxlength="120" dir="rtl" autocomplete="off" placeholder="اسم الطالب">
-              </div>
-              <label class="attendance-note-field-label" for="attendance-note-input">ملاحظة</label>
               <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب الملاحظة هنا..." aria-label="ملاحظة سجل الحضور"></textarea>
-              <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
+              <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite" hidden>تُحفظ الملاحظة تلقائياً.</p>
               <div class="attendance-note-actions">
-                <button id="attendance-note-save" type="button">حفظ</button>
+                <button id="attendance-note-save" type="button">حفظ تلقائي</button>
                 <button id="attendance-note-dismiss" type="button">إغلاق</button>
               </div>
             </div>
@@ -492,27 +486,22 @@
 
     function loadAttendanceNote() {
       const input = $('attendance-note-input');
-      const personInput = $('attendance-note-person');
       const saveButton = $('attendance-note-save');
-      if (!input || !personInput || !saveButton) return;
+      if (!input || !saveButton) return;
       attendanceNoteLoadFailed = false;
       try {
         const raw = localStorage.getItem(attendanceNoteStorageKey(attendanceSelectedDate));
         if (!raw) {
-          personInput.value = '';
           input.value = '';
         } else {
           const parsed = JSON.parse(raw);
           const note = typeof parsed === 'string'
             ? parsed
             : (parsed && typeof parsed.note === 'string' ? parsed.note : null);
-          const studentName = parsed && typeof parsed === 'object' && typeof parsed.studentName === 'string' ? parsed.studentName : '';
           if (note === null) throw new Error('صيغة الملاحظة المحفوظة غير صالحة.');
-          personInput.value = studentName.slice(0, 120);
           input.value = note.slice(0, 3000);
         }
         const editable = isAttendanceDayEditable();
-        personInput.readOnly = !editable;
         input.readOnly = !editable;
         saveButton.disabled = !editable;
         setAttendanceNoteStatus(editable
@@ -526,9 +515,7 @@
         } catch (readError) {
           console.error('تعذر الوصول إلى الملاحظة الأصلية:', readError);
         }
-        personInput.value = '';
         input.value = '';
-        personInput.readOnly = true;
         input.readOnly = true;
         saveButton.disabled = true;
         setAttendanceNoteStatus('الملاحظة غير مقروءة؛ حُفظت نسخة استرداد وأُوقفت الكتابة لحماية الأصل.', true);
@@ -538,8 +525,7 @@
 
     function saveAttendanceNote() {
       const input = $('attendance-note-input');
-      const personInput = $('attendance-note-person');
-      if (!input || !personInput) return false;
+      if (!input) return false;
       if (attendanceNoteLoadFailed) {
         setAttendanceNoteStatus('الكتابة متوقفة لحماية الملاحظة غير المقروءة.', true);
         return false;
@@ -550,7 +536,6 @@
       }
       try {
         localStorage.setItem(attendanceNoteStorageKey(attendanceSelectedDate), JSON.stringify({
-          studentName: personInput.value.trim().slice(0, 120),
           note: input.value.slice(0, 3000),
           updatedAt: new Date().toISOString()
         }));
@@ -578,7 +563,7 @@
         ? trigger
         : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
-      window.requestAnimationFrame(() => $('attendance-note-person').focus({ preventScroll:true }));
+      window.requestAnimationFrame(() => $('attendance-note-input').focus({ preventScroll:true }));
     }
 
     function closeAttendanceNote(save = true) {
@@ -593,14 +578,12 @@
       const toggle = $('attendance-note-toggle');
       const overlay = $('attendance-note-overlay');
       const input = $('attendance-note-input');
-      const personInput = $('attendance-note-person');
       // Daily notes remain available from the attendance screen only.
       document.body.appendChild(overlay);
       toggle.addEventListener('click', openAttendanceNote);
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
       input.addEventListener('input', saveAttendanceNote);
-      personInput.addEventListener('input', saveAttendanceNote);
       overlay.addEventListener('click', event => {
         if (event.target === overlay) closeAttendanceNote(true);
       });

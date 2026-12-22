@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=122') &&
+  fontInstaller.includes('design-system.css?v=123') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=122') &&
+  html.includes('assets/design-system.css?v=123') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=122') &&
+  sw.includes('./assets/design-system.css?v=123') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -295,7 +295,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=122"'));
+  html.includes('href="assets/design-system.css?v=123"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
@@ -328,8 +328,12 @@ check('A heart tap triggers tactile feedback',
   html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
- html.includes('<h3 id="attendance-note-title">طلاب معهد القرآن الكريم</h3>')&&html.includes('id="attendance-note-person"')&&
- html.includes('attendance-note-field-label')&&html.includes('studentName: personInput.value.trim().slice(0, 120)')&&
+ html.includes('<h3 id="attendance-note-title">ملاحظة</h3>')&&!html.includes('attendance-note-person')&&
+ !html.includes('<p>في الكميت</p>')&&!html.includes('attendance-note-field-label')&&
+ html.includes('<button id="attendance-note-save" type="button">حفظ تلقائي</button>')&&
+ html.includes('<button id="attendance-note-dismiss" type="button">إغلاق</button>')&&
+ html.includes('id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite" hidden')&&
+ html.includes('note: input.value.slice(0, 3000)')&&!html.includes('studentName: personInput')&&
  css.includes('#attendance-note-overlay:not([hidden]){display:grid;place-items:center;')&&
  css.includes('width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1')&&
  css.includes('transform:rotate(-45deg) scaleX(-1)!important;')&&css.includes('#attendance-note-overlay .attendance-note-input')&&

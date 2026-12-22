@@ -170,15 +170,26 @@ try{
    overlay.hidden=true;
    return values;
   });
-  const noteFields=await page.evaluate(()=>({
-   person:!!document.getElementById('attendance-note-person'),
-   title:document.getElementById('attendance-note-title').textContent.trim(),
-   ink:getComputedStyle(document.getElementById('attendance-note-input')).color
-  }));
+  const noteFields=await page.evaluate(()=>{
+   const dialog=document.querySelector('#attendance-note-overlay .attendance-note-diamond');
+   return {
+    person:!!document.getElementById('attendance-note-person'),
+    inputs:dialog.querySelectorAll('input').length,
+    title:document.getElementById('attendance-note-title').textContent.trim(),
+    subtitle:!!dialog.querySelector('.attendance-note-heading p'),
+    fieldLabels:dialog.querySelectorAll('label').length,
+    statusHidden:document.getElementById('attendance-note-status').hidden,
+    save:document.getElementById('attendance-note-save').textContent.trim(),
+    close:document.getElementById('attendance-note-dismiss').textContent.trim(),
+    ink:getComputedStyle(document.getElementById('attendance-note-input')).color
+   };
+  });
   check(vp.label+': attendance note restores the small centered diamond popup and mirrors its writing with it',
    note.display==='grid'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.mirrored&&
    note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
-   noteFields.title==='طلاب معهد القرآن الكريم'&&noteFields.ink==='rgb(17, 17, 17)');
+   !noteFields.person&&noteFields.inputs===0&&noteFields.title==='ملاحظة'&&!noteFields.subtitle&&
+   noteFields.fieldLabels===0&&noteFields.statusHidden&&noteFields.save==='حفظ تلقائي'&&
+   noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)');
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
