@@ -13,3 +13,18 @@
 #attendance-screen a.attendance-name-link:active{color:var(--admin-sand)!important}
 #attendance-screen .attendance-edit-name{flex:0 0 24px;color:var(--admin-sand);font-size:17px}
 @media (max-height:700px){#attendance-screen .attendance-paper{max-height:100%}#attendance-screen .attendance-rows{max-height:none}}
+
+/* Attendance layout correction: the card occupies the available space above the fixed navigation; only the rows list scrolls. */
+#attendance-screen.active{display:block;overflow:hidden;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+#attendance-screen .attendance-shell{display:flex;flex-direction:column;align-items:stretch;gap:4px;height:calc(100dvh - 44px - env(safe-area-inset-bottom,0px));min-height:0;max-height:none;padding:0 0 2px}
+#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;min-height:0;height:0;max-height:none;margin:0;padding:12px 14px 8px;overflow:hidden}
+#attendance-screen .attendance-paper-heading{flex:0 0 auto;margin-bottom:10px;padding:2px 0 9px;gap:3px}
+#attendance-screen .attendance-columns{flex:0 0 36px;min-height:36px;margin-bottom:2px}
+#attendance-screen .attendance-rows{display:block;flex:1 1 0;min-height:0;height:0;max-height:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#attendance-screen .attendance-add-rows{flex:0 0 auto;min-height:32px;display:flex;align-items:center;justify-content:flex-end;padding-top:2px}
+#attendance-screen .attendance-add-rows[hidden]{display:none!important}
+#attendance-screen .attendance-bottom-nav{position:fixed;z-index:100;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(100%,var(--admin-content-width));margin:0}
+#attendance-screen .attendance-name-cell{gap:4px}
+#attendance-screen .attendance-edit-name{width:22px;height:24px;min-height:24px;flex:0 0 22px;font-size:16px;line-height:1}
+#attendance-screen a.attendance-name-link{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-height:560px){#attendance-screen .attendance-paper{padding-top:7px;padding-bottom:5px}#attendance-screen .attendance-paper-heading{margin-bottom:5px;padding-bottom:5px}#attendance-screen .attendance-paper-heading h2{font-size:22px}#attendance-screen .attendance-columns{min-height:30px;flex-basis:30px}}
