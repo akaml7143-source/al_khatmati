@@ -6,9 +6,9 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
-const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
+const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
-if(at<0||css.length>=65000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+if(at<0||css.length>=68000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
@@ -34,8 +34,9 @@ try{
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
   await page.addStyleTag({content:css});
   await page.evaluate(()=>{
-   document.getElementById('attendance-rows').innerHTML=Array.from({length:12},(_,i)=>
+   document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
+   document.getElementById('attendance-rows').style.setProperty('--attendance-visible-rows','40');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
     '<div class="student-entry"><span class="serial">'+(i+1)+'</span><button class="student-open student-open-table" type="button"><span class="student-name">طالب تجريبي طويل لاختبار الالتفاف</span></button><input class="student-row-check" type="checkbox"></div>').join('');
    document.getElementById('manage-students-list').innerHTML=Array.from({length:45},()=>
@@ -128,11 +129,11 @@ try{
   check(vp.label+': attendance controls clear the 24px Android status-bar region',topInset>=24,String(topInset)+'px top inset');
   const rowGate=await page.evaluate(()=>{
    const complete=(names,count)=>Array.from({length:count},(_,i)=>String(names[i]||'').trim()).every(Boolean);
-   const names=Array.from({length:12},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[5]='';
-   const thirteen=names.concat('الطالب ١٣');
-   return !complete(missing,12)&&complete(names,12)&&!complete(thirteen,14)&&complete(thirteen.concat('الطالب ١٤'),14);
+   const names=Array.from({length:40},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[15]='';
+   const fortyOne=names.concat('الطالب ٤١');
+   return !complete(missing,40)&&complete(names,40)&&!complete(fortyOne,42)&&complete(fortyOne.concat('الطالب ٤٢'),42);
   });
-  check(vp.label+': next attendance row waits for all current names',rowGate);
+  check(vp.label+': next attendance row unlocks 41 then 42 only after all current names',rowGate);
   const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>({height:Math.round(x.getBoundingClientRect().height),width:Math.round(x.getBoundingClientRect().width)})));
   check(vp.label+': attendance visible top controls share a 34px height',top.length===4&&top.every(x=>x.height===34),JSON.stringify(top));
   check(vp.label+': previous and next day labels have readable button width',top[0].width>=74&&top[3].width>=74,JSON.stringify([top[0],top[3]]));
@@ -162,8 +163,15 @@ try{
    overlay.hidden=true;
    return values;
   });
-  check(vp.label+': attendance note is unmirrored and writes right-to-left',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&note.writingDirection==='rtl'&&note.textAlign==='right'&&!note.ruled);
+  const noteFields=await page.evaluate(()=>({
+   person:!!document.getElementById('attendance-note-person'),
+   title:document.getElementById('attendance-note-title').textContent.trim(),
+   ink:getComputedStyle(document.getElementById('attendance-note-input')).color
+  }));
+  check(vp.label+': attendance note matches the white ruled RTL reference sheet',
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&
+   note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
+   noteFields.title==='طلاب معهد القرآن الكريم'&&noteFields.ink==='rgb(17, 17, 17)');
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
@@ -180,9 +188,9 @@ try{
    const age=document.getElementById('student-age').getBoundingClientRect(),education=document.getElementById('student-education').getBoundingClientRect();
    const picker=document.getElementById('student-date-picker');picker.hidden=false;
    const calendarDays=document.querySelector('#student-date-picker .date-picker-days');
-   if(!calendarDays.querySelector('button'))calendarDays.innerHTML='<button type="button">١</button>';
+   calendarDays.innerHTML=Array.from({length:42},(_,i)=>i<31?'<button type="button">١</button>':'<span class="calendar-empty"></span>').join('');
    const day=document.querySelector('#student-date-picker .date-picker-days button').getBoundingClientRect();
-   return {width:rect.width,height:rect.height,maxWidth:Math.min(innerWidth*.96,480),nameHeight:name.height,ageWidth:age.width,educationWidth:education.width,dayHeight:day.height};
+   return {width:rect.width,height:rect.height,maxWidth:Math.min(innerWidth*.96,480),nameHeight:name.height,ageWidth:age.width,educationWidth:education.width,dayHeight:day.height,columns:getComputedStyle(calendarDays).gridTemplateColumns.trim().split(/\s+/).length,cells:calendarDays.children.length,direction:getComputedStyle(calendarDays).direction};
   });
   const input=await measure('#student-name');
   const addStyle=await page.evaluate(()=>{
@@ -191,7 +199,7 @@ try{
   });
   check(vp.label+': student add/search controls are matching 34px squares in RTL order',tools.length===2&&tools.every(x=>x===34)&&order&&addStyle.plusHeight===34&&addStyle.searchHeight===34&&addStyle.plusBackground===addStyle.searchBackground);
   check(vp.label+': registration is a compact centered form with inline labels',modalInfo.width<=modalInfo.maxWidth+1&&modalInfo.nameHeight===34&&modalInfo.ageWidth<modalInfo.educationWidth&&input.height===34,JSON.stringify({...modalInfo,inputHeight:input.height}));
-  check(vp.label+': registration calendar uses compact 29px day cells',modalInfo.dayHeight===29);
+  check(vp.label+': registration calendar is a 42-cell RTL seven-column petrol/sand month',modalInfo.dayHeight===34&&modalInfo.columns===7&&modalInfo.cells===42&&modalInfo.direction==='rtl');
 
 
   await activate('attendance-screen');
@@ -204,8 +212,9 @@ try{
    const last=rows[rows.length-1]?.getBoundingClientRect();
    return {count:rows.length,lastRowBottom:last?.bottom,listBottom:list.bottom};
   });
-  check(vp.label+': twelve initial attendance rows are not cut at the bottom',
-   initialRows.count===12&&(!(/phone portrait|Galaxy A23 screenshot viewport/.test(vp.label))||initialRows.lastRowBottom<=initialRows.listBottom+1),JSON.stringify(initialRows));
+  const rowsOverflow=await page.$eval('#attendance-rows',el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,overflow:getComputedStyle(el).overflowY,trackCount:el.style.getPropertyValue('--attendance-visible-rows')}));
+  check(vp.label+': all forty attendance rows fit visibly without inner scrolling',
+   initialRows.count===40&&initialRows.lastRowBottom<=initialRows.listBottom+1&&rowsOverflow.scrollHeight<=rowsOverflow.clientHeight+1&&rowsOverflow.overflow==='hidden'&&rowsOverflow.trackCount==='40',JSON.stringify({...initialRows,...rowsOverflow}));
   await page.evaluate(()=>{
    const last=document.querySelector('#attendance-rows .attendance-row:last-child .attendance-name-input');
    if(last)last.value='اسم مكتمل';
@@ -238,10 +247,6 @@ try{
   check(vp.label+': recognized attendance name has a small edit pen after the unchanged name',editPen.text==='✎'&&editPen.tag==='BUTTON'&&editPen.display!=='none'&&!editPen.hidden&&!editPen.disabled&&nameLink.text==='اسم طالب تجريبي',JSON.stringify(editPen));
   check(vp.label+': attendee column heading is centered',attendanceHeading.text==='أسماء الحاضرين'&&attendanceHeading.align==='center');
   check(vp.label+': serial circle is a visible drag handle',dragHandle.draggable&&dragHandle.cursor==='grab');
-  await page.evaluate(()=>{
-   const container=document.getElementById('attendance-rows');
-   for(let i=12;i<36;i++)container.insertAdjacentHTML('beforeend','<div class="attendance-row"><span class="attendance-serial">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم إضافي" hidden><a class="attendance-name-link" href="#student-hearts">اسم إضافي</a></div></div>');
-  });
   const cardTopBefore=await page.$eval('#attendance-screen .attendance-paper',el=>el.getBoundingClientRect().top);
   const footerGap=await page.evaluate(()=>{
    const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
@@ -255,29 +260,51 @@ try{
   });
   check(vp.label+': attendance paper keeps exactly 10px from upper controls',Math.abs(upperGap-10)<=1,String(upperGap)+'px gap');
   check(vp.label+': attendance paper keeps exactly 10px above lower navigation',Math.abs(footerGap-10)<=1,String(footerGap)+'px gap');
-  const attendanceScroll=await page.evaluate(()=>{
-   const rows=document.getElementById('attendance-rows');rows.scrollTop=Math.min(220,rows.scrollHeight);
-   const card=document.querySelector('#attendance-screen .attendance-paper').getBoundingClientRect();
-   const list=rows.getBoundingClientRect(),serial=document.querySelector('#attendance-screen .attendance-serial').getBoundingClientRect();
-   const action=document.querySelector('#attendance-screen .attendance-name-link').getBoundingClientRect();
-   return {cardTop:card.top,listTop:list.top,listScroll:rows.scrollHeight>rows.clientHeight,
-    serialWidth:serial.width,serialHeight:serial.height,serialRadius:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).borderRadius,serialCursor:getComputedStyle(document.querySelector('#attendance-screen .attendance-serial')).cursor,actionHeight:action.height};
+  const attendanceLayout=await page.evaluate(()=>{
+   const rows=document.getElementById('attendance-rows'),card=document.querySelector('#attendance-screen .attendance-paper');
+   const list=rows.getBoundingClientRect(),last=rows.lastElementChild?.getBoundingClientRect();
+   const serial=document.querySelector('#attendance-screen .attendance-serial'),sr=serial.getBoundingClientRect();
+   const link=document.querySelector('#attendance-screen .attendance-name-link'),lr=link.getBoundingClientRect();
+   return {cardTop:card.getBoundingClientRect().top,listTop:list.top,count:rows.children.length,
+    noScroll:rows.scrollHeight<=rows.clientHeight+1,overflow:getComputedStyle(rows).overflowY,
+    lastVisible:!!last&&last.bottom<=list.bottom+1,serialWidth:sr.width,serialHeight:sr.height,
+    serialRadius:getComputedStyle(serial).borderRadius,linkHeight:lr.height};
   });
-  check(vp.label+': attendance card remains fixed while only its student rows scroll',
-   attendanceScroll.listScroll&&Math.abs(attendanceScroll.cardTop-cardTopBefore)<1&&attendanceScroll.listTop>attendanceScroll.cardTop);
-  check(vp.label+': attendance serial is a 36px white circle and direct name link is 36px',
-   attendanceScroll.serialWidth===36&&attendanceScroll.serialHeight===36&&attendanceScroll.serialRadius==='50%'&&attendanceScroll.serialCursor==='grab'&&attendanceScroll.actionHeight===36);
+  check(vp.label+': forty attendance rows stay inside the fixed card without scrolling',
+   attendanceLayout.count===40&&attendanceLayout.noScroll&&attendanceLayout.overflow==='hidden'&&attendanceLayout.lastVisible&&
+   Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
+  check(vp.label+': compact attendance serials stay circular and name fields remain visible',
+   attendanceLayout.serialWidth>0&&Math.abs(attendanceLayout.serialWidth-attendanceLayout.serialHeight)<=1&&
+   attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight>0);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   await activate('students-screen');
+  const fixedStudents=await page.evaluate(()=>{
+   const screen=document.getElementById('students-screen'),card=document.querySelector('.students-screen-content');
+   const title=document.getElementById('students-title'),columns=document.querySelector('.student-list-table-heading');
+   const list=document.getElementById('students-list'),footer=document.querySelector('.students-bottom-nav');
+   const titleTop=title.getBoundingClientRect().top,columnsTop=columns.getBoundingClientRect().top,footerTop=footer.getBoundingClientRect().top;
+   const toolbar=document.querySelector('.students-header-actions').getBoundingClientRect(),cardRect=card.getBoundingClientRect();
+   list.scrollTop=Math.min(180,list.scrollHeight);
+   return {listScrolls:list.scrollHeight>list.clientHeight&&getComputedStyle(list).overflowY==='auto',
+    pageDoesNotScroll:getComputedStyle(screen).overflowY==='hidden'&&screen.scrollTop===0,
+    fixedTitle:Math.abs(titleTop-title.getBoundingClientRect().top)<1&&Math.abs(columnsTop-columns.getBoundingClientRect().top)<1,
+    fixedFooter:Math.abs(footerTop-footer.getBoundingClientRect().top)<1,
+    topGap:Math.round(cardRect.top-toolbar.bottom),bottomGap:Math.round(footer.getBoundingClientRect().top-cardRect.bottom),
+    title:title.textContent.trim(),columns:columns.textContent.replace(/\s+/g,' ').trim()};
+  });
+  check(vp.label+': student names scroll independently under fixed title and column labels',
+   fixedStudents.listScrolls&&fixedStudents.pageDoesNotScroll&&fixedStudents.fixedTitle&&fixedStudents.fixedFooter&&
+   fixedStudents.topGap===10&&fixedStudents.bottomGap===10&&fixedStudents.title.includes('قائمة')&&
+   fixedStudents.columns.includes('التسلسل')&&fixedStudents.columns.includes('الاسم الثلاثي')&&fixedStudents.columns.includes('قرأ'),
+   JSON.stringify(fixedStudents));
   const studentCells=await page.evaluate(()=>{
    const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open');
    const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect();
-   return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
-    serialWidth:sr.width,serialHeight:sr.height,serialRadius:getComputedStyle(serial).borderRadius,
-    nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
+   return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
+    serialRadius:getComputedStyle(serial).borderRadius,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height};
   });
-  check(vp.label+': student rows align serial, bold name button and check in three columns',
+  check(vp.label+': student rows align serial, bold name button and read check in three columns',
    studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight===34);
 
   await activate('certificate-screen');

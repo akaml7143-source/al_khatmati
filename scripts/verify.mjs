@@ -112,10 +112,10 @@ check('Calendar validation rejects impossible dates and accepts leap day',
 check('Date formatter returns Arabic-Indic digits and a consistent date format',
   dateUtils.formatArabic('2026-12-05') === '٢٠٢٦/١٢/٠٥');
 
-check('Application is Arabic RTL and identifies the admin-v3 design system',
+check('Application is Arabic RTL and identifies the admin-v4 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
-  html.includes('data-design-system="administrative-ledger-v3"') &&
-  html.includes('data-admin-layout="admin-v3"'));
+  html.includes('data-design-system="administrative-ledger-v4"') &&
+  html.includes('data-admin-layout="admin-v4"'));
 check('The active application contains exactly 604 Quran page cells in its generation logic',
   html.includes('const TOTAL_PAGES = 604') &&
   html.includes('function updatePageStates(student)') &&
@@ -170,7 +170,7 @@ check('Capacitor build targets the correct Android application and web directory
   config.appName === 'الختمة الفردية' &&
   config.webDir === 'www');
 
-const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v3';
+const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const adminAt = css.lastIndexOf(cssMarker);
 const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
 const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
@@ -180,7 +180,7 @@ const allowedAdminColors = new Set([
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheet is compact, balanced and below the size limit',
-  css.length < 65000 && countCssBraces(css));
+  css.length < 68000 && countCssBraces(css));
 check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
   adminAt >= 0 &&
   ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-card-soft:#F8F7F3',
@@ -234,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=119') &&
+  fontInstaller.includes('design-system.css?v=120') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=119') &&
+  html.includes('assets/design-system.css?v=120') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=119') &&
+  sw.includes('./assets/design-system.css?v=120') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -255,12 +255,20 @@ check('Attendance uses one CSS contract and measured 10px gaps above and below t
   !css.includes('margin-bottom:-12px') &&
   (css.match(/#attendance-screen \.attendance-shell\{/g)||[]).length===1 &&
   (css.match(/#attendance-screen \.attendance-paper\{/g)||[]).length===1);
-check('Only attendance rows scroll while paper and bottom controls stay fixed',
-  css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;width:100%;height:auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
-  css.includes('touch-action:pan-y') &&
-  css.includes('#attendance-screen .attendance-bottom-nav{position:fixed') &&
-  !css.includes('height:calc(100dvh - 44px') &&
-  html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
+check('Attendance displays all forty rows without an inner scrolling list',
+  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40') &&
+  html.includes('function setAttendanceRowTrackCount(container, count)') &&
+  html.includes('setAttendanceRowTrackCount(container, visibleCount)') &&
+  css.includes('#attendance-screen .attendance-rows{display:grid!important;') &&
+  css.includes('grid-template-rows:repeat(var(--attendance-visible-rows,40),minmax(0,1fr))') &&
+  css.includes('overflow-y:hidden!important') &&
+  css.includes('#attendance-screen .attendance-add-rows'));
+check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
+  css.includes('#students-screen.active{display:flex;flex-direction:column;overflow:hidden') &&
+  css.includes('#students-screen .students-screen-content{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow:hidden}') &&
+  css.includes('#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}') &&
+  css.includes('#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto') &&
+  css.includes('#students-screen .students-bottom-nav{z-index:120;pointer-events:auto'));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
   css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
   css.includes('text-decoration:underline') &&
@@ -286,26 +294,26 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=119"'));
+  html.includes('href="assets/design-system.css?v=120"'));
 
 
-check('Attendance recovers populated rows without trusting legacy phantom counter',
- html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12')&&html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'")&&
- html.includes('function inferSavedAttendanceRowCount(names, studentIds)')&&html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)')&&
- html.includes('inferSavedAttendanceRowCount(names, studentIds)')&&!html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&
- html.includes('const nextCount = previousCount + 1')&&!html.includes('أُضيفت الخانة'));
-check('Next row appears only after all current names are complete',
+check('Attendance recovers saved names and IDs, then starts with forty rows',
+ html.includes('const ATTENDANCE_BASE_ROW_COUNT = 40')&&html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'")&&
+ html.includes('function inferSavedAttendanceRowCount(names, studentIds)')&&html.includes('inferSavedAttendanceRowCount(names, studentIds)')&&
+ !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&html.includes('function setAttendanceRowTrackCount(container, count)'));
+check('Next attendance row appears only when every current name is filled',
  html.includes('function attendanceNamesAreComplete(names, count)')&&html.includes('function getVisibleAttendanceRowCount(names, capacity)')&&
  html.includes('attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT)')&&html.includes('syncAttendanceVisibleRows();'));
 const namesFn=extractFunctionSource(html,'attendanceNamesAreComplete'),visibleFn=extractFunctionSource(html,'getVisibleAttendanceRowCount'),inferFn=extractFunctionSource(html,'inferSavedAttendanceRowCount');
 let rowPolicy=false;
 try {
- const policy=new Function('ATTENDANCE_BASE_ROW_COUNT',namesFn+'\n'+visibleFn+'\n'+inferFn+'\nreturn {complete:attendanceNamesAreComplete,visible:getVisibleAttendanceRowCount,infer:inferSavedAttendanceRowCount};')(12);
- const names=Array.from({length:12},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[5]='';
- const blank13=names.concat(''),full13=names.concat('الطالب ١٣');
- rowPolicy=policy.complete(names,12)&&!policy.complete(missing,12)&&policy.visible(missing,13)===12&&policy.visible(names,13)===13&&policy.visible(blank13,14)===13&&policy.visible(full13,14)===14&&policy.infer(missing.concat(''),[])===12&&policy.infer(blank13,[])===13;
+ const policy=new Function('ATTENDANCE_BASE_ROW_COUNT',namesFn+'\n'+visibleFn+'\n'+inferFn+'\nreturn {complete:attendanceNamesAreComplete,visible:getVisibleAttendanceRowCount,infer:inferSavedAttendanceRowCount};')(40);
+ const names=Array.from({length:40},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[15]='';
+ const blank41=names.concat(''),full41=names.concat('الطالب ٤١');
+ rowPolicy=policy.complete(names,40)&&!policy.complete(missing,40)&&policy.visible(missing,41)===40&&policy.visible(names,41)===41&&
+  policy.visible(blank41,42)===41&&policy.visible(full41,42)===42&&policy.infer(missing.concat(''),[])===40&&policy.infer(blank41,[])===41;
 } catch(e){process.stdout.write('Attendance policy test error: '+e.message+'\n');}
-check('Attendance 12-to-13-to-14 gate and legacy phantom recovery work',rowPolicy);
+check('Attendance 40-to-41-to-42 gate and legacy phantom recovery work',rowPolicy);
 check('The student name itself stays visible as a direct hearts link and the pencil is appended after it',
   html.includes("link.className = 'attendance-name-link'") &&
   html.includes('link.textContent = student.name') &&
@@ -317,11 +325,12 @@ check('The student name itself stays visible as a direct hearts link and the pen
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('A heart tap triggers tactile feedback',
   html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
-check('Attendance note is a body-level unmirrored right-to-left surface',
+check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
- html.includes('<h3 id="attendance-note-title">ملاحظة الحضور</h3>')&&css.includes('.attendance-note-overlay:not([hidden])')&&
- css.includes('direction:rtl;text-align:right;unicode-bidi:plaintext')&&css.includes('background-image:none')&&
- !css.includes('scaleX(-1)')&&!css.includes('repeating-linear-gradient(to bottom'));
+ html.includes('<h3 id="attendance-note-title">طلاب معهد القرآن الكريم</h3>')&&html.includes('id="attendance-note-person"')&&
+ html.includes('attendance-note-field-label')&&html.includes('studentName: personInput.value.trim().slice(0, 120)')&&
+ css.includes('#attendance-note-overlay .attendance-note-input')&&css.includes('repeating-linear-gradient(to bottom')&&
+ css.includes('color:#111!important')&&css.includes('direction:rtl!important')&&css.includes('text-align:right!important')&&!css.includes('scaleX(-1)'));
 check('Main cards except welcome use shared 10px top and bottom gutters',
  css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
  css.includes('min-height:calc(100dvh - 88px)')&&
@@ -331,6 +340,11 @@ check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
   html.includes('class="attendance-topbar-center"') && adminCss.includes('#attendance-screen .attendance-topbar-center'));
+check('Student registration calendar uses a seven-column RTL grid with 42 cells and today/selection states',
+ html.includes("const trailing = (7 - (offset + count) % 7) % 7")&&html.includes("button.classList.add('today')")&&
+ css.includes('#student-add-overlay .date-picker-days{grid-auto-rows:34px}')&&
+ css.includes('#student-add-overlay .date-picker-days button.selected{color:#fff;background:var(--admin-petrol)')&&
+ css.includes('grid-template-columns:repeat(7,minmax(0,1fr))'));
 check('Student add form is a compact modal with inline labels and a compact calendar',
   html.includes('id="student-add-overlay"') &&
   html.includes('student-registration-form') &&

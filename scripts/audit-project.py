@@ -23,17 +23,17 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
 
-if len(css) > 65000:
-    raise SystemExit("The consolidated design stylesheet exceeds 65 KB.")
+if len(css) > 68000:
+    raise SystemExit("The consolidated design stylesheet exceeds 68 KB.")
 if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1", css):
     raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
 if "<style>" in html or "</style>" in html:
     raise SystemExit("App styling must remain in the single external stylesheet.")
-if 'data-design-system="administrative-ledger-v3"' not in html or 'data-admin-layout="admin-v3"' not in html:
+if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-layout="admin-v4"' not in html:
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
-if "document.documentElement.dataset.adminLayout = 'admin-v3'" not in html:
-    raise SystemExit("Runtime admin-v3 marker is missing.")
-if 'href="assets/design-system.css?v=119"' not in html:
+if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
+    raise SystemExit("Runtime admin-v4 marker is missing.")
+if 'href="assets/design-system.css?v=120"' not in html:
     raise SystemExit("HTML does not link the current CSS v119.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -44,7 +44,7 @@ attendance_call = html.find("initializeAttendance();")
 if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_call and theme_call < attendance_call):
     raise SystemExit("Theme activation must precede data initialization.")
 
-marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v3"
+marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v4"
 if marker not in css:
     raise SystemExit("The v2 administrative stylesheet block is missing.")
 admin_css = css[css.rfind(marker):]
@@ -84,9 +84,9 @@ for required in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v110';") or "'./assets/design-system.css?v=119'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v111';") or "'./assets/design-system.css?v=120'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=119"' not in font_installer:
+if '"./assets/design-system.css?v=120"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -96,8 +96,8 @@ if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
     raise SystemExit("Attendance storage key changed.")
-if "ATTENDANCE_BASE_ROW_COUNT = 12" not in html or "ATTENDANCE_ROW_INCREMENT = 1" not in html:
-    raise SystemExit("Attendance must start with 12 rows and add one row at a time.")
+if "ATTENDANCE_BASE_ROW_COUNT = 40" not in html or "ATTENDANCE_ROW_INCREMENT = 1" not in html:
+    raise SystemExit("Attendance must start with forty visible rows and add one row at a time.")
 if "const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'" not in html:
     raise SystemExit("Attendance row-count storage was not migrated to v4.")
 if "ATTENDANCE_LEGACY_ROW_COUNT_KEY" in html or "legacyStored - 1" in html:
@@ -110,12 +110,22 @@ if "function attendanceNamesAreComplete(names, count)" not in html or "function 
     raise SystemExit("Next row must wait until every preceding name is filled.")
 if "const nextCount = previousCount + 1" not in html or "أُضيفت الخانة" in html:
     raise SystemExit("Attendance row addition contains the wrong increment or old status announcement.")
-if "scaleX(-1)" in css or "repeating-linear-gradient(to bottom" in css:
-    raise SystemExit("Attendance note remains mirrored or uses the old ruled-paper design.")
+if "scaleX(-1)" in css or "repeating-linear-gradient(to bottom" not in css or 'id="attendance-note-person"' not in html or "طلاب معهد القرآن الكريم" not in html:
+    raise SystemExit("Attendance note must be a white ruled RTL sheet with the institute heading and name field.")
 if not all(token in css for token in ("calc(10px + max(env(safe-area-inset-top,0px),24px))","calc(54px + env(safe-area-inset-bottom,0px))","min-height:calc(100dvh - 88px)")):
     raise SystemExit("Main cards do not share 10px vertical edge spacing.")
 if re.search(r"--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):", css):
     raise SystemExit("Unused legacy palette aliases remain.")
+if "function setAttendanceRowTrackCount(container, count)" not in html or "setAttendanceRowTrackCount(container, visibleCount)" not in html:
+    raise SystemExit("Attendance row-grid track count is not synchronized.")
+if "overflow-y:hidden!important" not in css or "grid-template-rows:repeat(var(--attendance-visible-rows,40),minmax(0,1fr))" not in css:
+    raise SystemExit("Forty attendance rows must fit without an inner scrolling list.")
+if "#students-screen.active{display:flex;flex-direction:column;overflow:hidden" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
+    raise SystemExit("The student directory must scroll only its names list.")
+if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
+    raise SystemExit("Student title and table column headings must stay fixed.")
+if "const trailing = (7 - (offset + count) % 7) % 7" not in html or "button.classList.add('today')" not in html:
+    raise SystemExit("The redesigned calendar must fill complete weeks and mark today's date.")
 if "ATTENDANCE LAYOUT CONTRACT V4" not in css:
     raise SystemExit("The single attendance layout contract is missing.")
 for selector in ("#attendance-screen .attendance-shell{", "#attendance-screen .attendance-paper{"):
@@ -180,4 +190,4 @@ duplicates = sorted({item for item in ids if ids.count(item) > 1})
 if duplicates:
     raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
 
-print(f"PASS admin-v3 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")
+print(f"PASS admin-v4 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")
