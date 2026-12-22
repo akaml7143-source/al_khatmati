@@ -92,7 +92,7 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v119';") or "'./assets/design-system.css?v=131'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v120';") or "'./assets/design-system.css?v=131'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=131"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
