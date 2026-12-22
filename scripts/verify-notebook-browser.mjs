@@ -186,7 +186,7 @@ try{
   });
   check(vp.label+': attendance note restores the small centered diamond popup and mirrors its writing with it',
    note.display==='grid'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.mirrored&&
-   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
+   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&
    !noteFields.person&&noteFields.inputs===0&&noteFields.title==='ملاحظة'&&!noteFields.subtitle&&
    noteFields.fieldLabels===0&&noteFields.statusHidden&&noteFields.save==='حفظ تلقائي'&&
    noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)');
