@@ -156,8 +156,16 @@ try{
    const dialog=overlay.querySelector('.attendance-note-diamond');
    const writing=overlay.querySelector('.attendance-note-input');
    const style=getComputedStyle(writing);
+   const dialogStyle=getComputedStyle(dialog),matrix=dialogStyle.transform.match(/matrix\\(([^)]+)\\)/);
+   const parts=matrix?matrix[1].split(',').map(Number):[];
+   const rect=dialog.getBoundingClientRect();
    const values={display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
-    background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform,
+    background:dialogStyle.backgroundColor,transform:dialogStyle.transform,
+    width:parseFloat(dialogStyle.width),height:parseFloat(dialogStyle.height),
+    aspect:Math.abs(parseFloat(dialogStyle.width)-parseFloat(dialogStyle.height))<=2,
+    small:parseFloat(dialogStyle.width)<=innerWidth*.70,
+    centered:Math.abs((rect.left+rect.right)/2-innerWidth/2)<=2&&Math.abs((rect.top+rect.bottom)/2-innerHeight/2)<=2,
+    mirrored:parts.length===6&&Math.abs(parts[0]*parts[3]-parts[1]*parts[2]+1)<.02,
     writingDirection:style.direction,textAlign:style.textAlign,ruled:style.backgroundImage.includes('repeating-linear-gradient')};
    overlay.hidden=true;
    return values;
@@ -167,9 +175,9 @@ try{
    title:document.getElementById('attendance-note-title').textContent.trim(),
    ink:getComputedStyle(document.getElementById('attendance-note-input')).color
   }));
-  check(vp.label+': attendance note matches the white ruled RTL reference sheet',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)'&&
-   note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
+  check(vp.label+': attendance note restores the small centered diamond popup and mirrors its writing with it',
+   note.display==='grid'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.mirrored&&
+   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.ruled&&noteFields.person&&
    noteFields.title==='طلاب معهد القرآن الكريم'&&noteFields.ink==='rgb(17, 17, 17)');
 
   await activate('students-screen');

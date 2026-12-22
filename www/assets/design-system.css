@@ -71,15 +71,21 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 #attendance-screen .attendance-paper-heading p{font-size:clamp(9px,1.2vh,12px);line-height:1.1}
 #attendance-screen .attendance-add-rows{flex-basis:32px;height:32px;min-height:32px}
 #attendance-screen .attendance-add-row{width:34px;height:30px;min-height:30px;max-height:30px;font-size:23px}
-#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)!important;background:#fff}
-#attendance-note-overlay .attendance-note-content{direction:rtl;text-align:right}
-#attendance-note-overlay .attendance-note-heading h3{margin:0;color:var(--admin-petrol);font-size:22px;font-weight:900;text-align:center}
-#attendance-note-overlay .attendance-note-heading p{margin:0;color:var(--admin-muted);font-size:14px;font-weight:800;text-align:center}
-#attendance-note-overlay .attendance-note-person-line{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
-#attendance-note-overlay .attendance-note-person-line label,#attendance-note-overlay .attendance-note-field-label{color:var(--admin-ink);font-size:17px;font-weight:900}
-#attendance-note-overlay .attendance-note-person-line input{box-sizing:border-box;width:100%;min-width:0;height:36px;padding:4px 10px;color:#111;background:#fff;border:1px solid var(--admin-line);border-bottom:2px solid var(--admin-petrol);border-radius:6px;direction:rtl;text-align:right}
-#attendance-note-overlay .attendance-note-field-label{margin-top:2px}
-#attendance-note-overlay .attendance-note-input{min-height:clamp(160px,34dvh,340px);max-height:60dvh;padding:0 12px;color:#111!important;background-color:#fff!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(19,70,94,.22) 33px,rgba(19,70,94,.22) 34px)!important;background-size:100% 34px;border:1px solid var(--admin-line);border-radius:8px;font-size:19px;font-weight:600;line-height:34px;direction:rtl!important;text-align:right!important;unicode-bidi:plaintext;caret-color:var(--admin-petrol)}
+/* Historical small note popup restored: diamond card and writing mirror together. */
+#attendance-note-overlay:not([hidden]){display:grid;place-items:center;padding:12px;overflow:hidden;background:rgba(15,31,35,.18);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}
+#attendance-note-overlay .attendance-note-content{box-sizing:border-box;display:flex;flex-direction:column;gap:3px;width:80%;height:80%;min-width:0;min-height:0;padding:0;color:#111;direction:rtl;text-align:right;transform:none}
+#attendance-note-overlay .attendance-note-heading{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0}
+#attendance-note-overlay .attendance-note-heading h3{margin:0;color:var(--admin-petrol);font-size:16px;font-weight:900;line-height:1.05;text-align:center}
+#attendance-note-overlay .attendance-note-heading p{margin:0;color:var(--admin-muted);font-size:10px;font-weight:800;line-height:1.05;text-align:center}
+#attendance-note-overlay .attendance-note-person-line{display:grid;flex:0 0 21px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;min-width:0}
+#attendance-note-overlay .attendance-note-person-line label,#attendance-note-overlay .attendance-note-field-label{margin:0;color:#111;font-size:11px;font-weight:900;line-height:1}
+#attendance-note-overlay .attendance-note-person-line input{box-sizing:border-box;width:100%;min-width:0;height:21px;min-height:21px;padding:1px 5px;color:#111;background:#fff;border:1px solid rgba(19,70,94,.28);border-bottom:1px solid var(--admin-petrol);border-radius:2px;font-size:12px;line-height:1;direction:rtl;text-align:right}
+#attendance-note-overlay .attendance-note-field-label{flex:0 0 auto}
+#attendance-note-overlay .attendance-note-input{display:block;box-sizing:border-box;flex:1 1 auto;width:100%;min-height:0;max-height:none;margin:0;padding:1px 6px;color:#111!important;background-color:#fff!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 19px,rgba(19,70,94,.22) 19px,rgba(19,70,94,.22) 20px)!important;background-size:100% 20px;border:0;border-top:1px solid rgba(19,70,94,.22);border-bottom:1px solid rgba(19,70,94,.22);border-radius:0;font-size:14px;font-weight:700;line-height:20px;direction:rtl!important;text-align:right!important;unicode-bidi:plaintext;resize:none;overflow:auto;caret-color:var(--admin-petrol);transform:none}
+#attendance-note-overlay .attendance-note-status{flex:0 0 auto;margin:0;color:var(--admin-muted);font-size:9px;font-weight:800;line-height:1.05;text-align:center}
+#attendance-note-overlay .attendance-note-actions{display:flex;flex:0 0 20px;justify-content:center;gap:4px;align-items:center}
+#attendance-note-overlay .attendance-note-actions button{min-width:52px;height:20px;min-height:20px;max-height:20px;margin:0;padding:1px 7px;color:#fff;background:var(--admin-petrol);border:1px solid var(--admin-petrol);border-radius:4px;font-size:10px;font-weight:900;line-height:1}
 #student-add-overlay .date-picker{width:min(100%,360px);margin:8px auto;padding:12px;background:var(--admin-paper);border:1px solid var(--admin-line);border-radius:14px;box-shadow:0 10px 24px rgba(15,55,74,.10);direction:rtl}
 #student-add-overlay .date-picker-toolbar{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px;margin:0 0 10px;padding:0 0 9px;border-bottom:1px solid var(--admin-line)}
 #student-add-overlay .date-picker-toolbar strong{color:var(--admin-petrol);font-size:20px;font-weight:900;text-align:center}
