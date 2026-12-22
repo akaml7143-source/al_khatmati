@@ -354,15 +354,14 @@ check('Attendance card is fixed in the viewport while only its inner rows scroll
   adminCss.includes('#attendance-screen .attendance-rows{') &&
   adminCss.includes('overflow-y:auto') &&
   adminCss.includes('#attendance-screen .attendance-bottom-nav{position:fixed'));
-check('Attendance v4 migration removes only the legacy empty tail and preserves every populated name or student ID',
+check('Attendance v4 recalculates capacity from saved names and IDs, preserving only one valid open row',
   html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
-  !html.includes('ATTENDANCE_LEGACY_ROW_COUNT_KEY') &&
-  !html.includes('legacyStored - 1') &&
-  html.includes('localStorage.key(index)') &&
-  html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
-  html.includes('names.reduce((last, value, position)') &&
-  html.includes('studentIds.reduce((last, value, position)') &&
-  html.includes('Math.max(lastName, lastId)') &&
+  !html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)') &&
+  html.includes('function inferSavedAttendanceRowCount(names, studentIds)') &&
+  html.includes('const lastName = nameList.reduce') &&
+  html.includes('const lastId = idList.reduce') &&
+  html.includes('const hasOneValidOpenRow') &&
+  html.includes('attendanceNamesAreComplete(nameList, populatedCount)') &&
   html.includes('const nextCount = previousCount + 1'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
