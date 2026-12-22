@@ -33,8 +33,8 @@ if 'data-design-system="administrative-ledger-v3"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v3'" not in html:
     raise SystemExit("Runtime admin-v3 marker is missing.")
-if 'href="assets/design-system.css?v=118"' not in html:
-    raise SystemExit("HTML does not link the current CSS v118.")
+if 'href="assets/design-system.css?v=119"' not in html:
+    raise SystemExit("HTML does not link the current CSS v119.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
@@ -84,9 +84,9 @@ for required in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v110';") or "'./assets/design-system.css?v=118'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v110';") or "'./assets/design-system.css?v=119'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=118"' not in font_installer:
+if '"./assets/design-system.css?v=119"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -104,10 +104,18 @@ if "ATTENDANCE_LEGACY_ROW_COUNT_KEY" in html or "legacyStored - 1" in html:
     raise SystemExit("Legacy phantom empty-row counters are still trusted.")
 if "localStorage.key(index)" not in html or "key.startsWith(ATTENDANCE_STORAGE_PREFIX)" not in html:
     raise SystemExit("Populated rows are not recovered from saved attendance records.")
-if "lastName = names.reduce" not in html or "lastId = studentIds.reduce" not in html:
-    raise SystemExit("Existing populated attendance names or IDs could be lost.")
-if "const nextCount = previousCount + 1" not in html or "lastName.length > 0" not in html:
-    raise SystemExit("Attendance + must add exactly one row only after the last field is populated.")
+if "function inferSavedAttendanceRowCount(names, studentIds)" not in html:
+    raise SystemExit("Attendance recovery must preserve populated names and IDs without phantom counters.")
+if "function attendanceNamesAreComplete(names, count)" not in html or "function getVisibleAttendanceRowCount(names, capacity)" not in html:
+    raise SystemExit("Next row must wait until every preceding name is filled.")
+if "const nextCount = previousCount + 1" not in html or "أُضيفت الخانة" in html:
+    raise SystemExit("Attendance row addition contains the wrong increment or old status announcement.")
+if "scaleX(-1)" in css or "repeating-linear-gradient(to bottom" in css:
+    raise SystemExit("Attendance note remains mirrored or uses the old ruled-paper design.")
+if not all(token in css for token in ("calc(10px + max(env(safe-area-inset-top,0px),24px))","calc(54px + env(safe-area-inset-bottom,0px))","min-height:calc(100dvh - 88px)")):
+    raise SystemExit("Main cards do not share 10px vertical edge spacing.")
+if re.search(r"--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):", css):
+    raise SystemExit("Unused legacy palette aliases remain.")
 if "ATTENDANCE LAYOUT CONTRACT V4" not in css:
     raise SystemExit("The single attendance layout contract is missing.")
 for selector in ("#attendance-screen .attendance-shell{", "#attendance-screen .attendance-paper{"):

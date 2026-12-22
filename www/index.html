@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=118">
+  <link rel="stylesheet" href="assets/design-system.css?v=119">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -52,9 +52,9 @@
           <div class="attendance-note-diamond" role="dialog" aria-modal="true" aria-labelledby="attendance-note-title">
             <div class="attendance-note-content">
               <div class="attendance-note-heading">
-                <h3 id="attendance-note-title">دفتر ملاحظات الحضور</h3>
+                <h3 id="attendance-note-title">ملاحظة الحضور</h3>
               </div>
-              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="دوّن ملاحظات هذا اليوم على السطور..." aria-label="ملاحظات سجل الحضور"></textarea>
+              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب ملاحظتك هنا..." aria-label="ملاحظات سجل الحضور"></textarea>
               <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
               <div class="attendance-note-actions">
                 <button id="attendance-note-save" type="button">حفظ</button>
@@ -355,31 +355,39 @@
     const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4';
     const ATTENDANCE_BASE_ROW_COUNT = 12;
     const ATTENDANCE_ROW_INCREMENT = 1;
+    function attendanceNamesAreComplete(names, count) {
+      if (!Array.isArray(names) || !Number.isSafeInteger(count) || count < 1) return false;
+      return Array.from({ length: count }, (_, index) => String(names[index] || '').trim()).every(Boolean);
+    }
+    function getVisibleAttendanceRowCount(names, capacity) {
+      let visibleCount = ATTENDANCE_BASE_ROW_COUNT;
+      const maximum = Math.max(ATTENDANCE_BASE_ROW_COUNT, Math.min(10000, Number(capacity) || ATTENDANCE_BASE_ROW_COUNT));
+      while (visibleCount < maximum && attendanceNamesAreComplete(names, visibleCount)) visibleCount += 1;
+      return visibleCount;
+    }
+    function inferSavedAttendanceRowCount(names, studentIds) {
+      const nameList = Array.isArray(names) ? names : [];
+      const idList = Array.isArray(studentIds) ? studentIds : [];
+      const persistedLength = Math.min(10000, Math.max(ATTENDANCE_BASE_ROW_COUNT, nameList.length, idList.length));
+      const lastName = nameList.reduce((last, value, position) => typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+      const lastId = idList.reduce((last, value, position) => typeof value === 'string' && value.trim() ? position + 1 : last, 0);
+      const populatedCount = Math.min(10000, Math.max(ATTENDANCE_BASE_ROW_COUNT, lastName, lastId));
+      const hasOneValidOpenRow = persistedLength === populatedCount + 1 && attendanceNamesAreComplete(nameList, populatedCount);
+      return hasOneValidOpenRow ? persistedLength : populatedCount;
+    }
     function readAttendanceRowCount() {
       let count = ATTENDANCE_BASE_ROW_COUNT;
       try {
-        // Old v2/v3 counters could include an automatically-created empty row.
-        // Trust only the explicit v4 counter, then recover every actually populated row
-        // from all saved attendance dates. Existing attendance records are never deleted.
-        const stored = Number(localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY));
-        if (Number.isSafeInteger(stored) && stored >= ATTENDANCE_BASE_ROW_COUNT && stored <= 10000) {
-          count = Math.max(count, stored);
-        }
+        // Rebuild from saved dates; ignore the legacy counter that could contain phantom rows.
         for (let index = 0; index < localStorage.length; index += 1) {
           const key = localStorage.key(index);
           if (!key || !key.startsWith(ATTENDANCE_STORAGE_PREFIX)) continue;
           try {
             const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-            const names = Array.isArray(parsed) ? parsed
-              : (parsed && Array.isArray(parsed.names) ? parsed.names : null);
-            const studentIds = parsed && !Array.isArray(parsed) && Array.isArray(parsed.studentIds)
-              ? parsed.studentIds : [];
+            const names = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.names) ? parsed.names : null);
+            const studentIds = parsed && !Array.isArray(parsed) && Array.isArray(parsed.studentIds) ? parsed.studentIds : [];
             if (!names) continue;
-            const lastName = names.reduce((last, value, position) =>
-              typeof value === 'string' && value.trim() ? position + 1 : last, 0);
-            const lastId = studentIds.reduce((last, value, position) =>
-              typeof value === 'string' && value.trim() ? position + 1 : last, 0);
-            count = Math.max(count, Math.min(10000, Math.max(lastName, lastId)));
+            count = Math.max(count, inferSavedAttendanceRowCount(names, studentIds));
           } catch (_) {
             // Leave malformed records unchanged; the selected-day loader handles recovery.
           }
@@ -473,7 +481,7 @@
       const status = $('attendance-note-status');
       if (!status) return;
       status.textContent = message;
-      status.style.color = isError ? '#8b2d1d' : '#4f6d2d';
+      status.style.color = isError ? 'var(--admin-danger)' : 'var(--admin-success)';
     }
 
     function loadAttendanceNote() {
@@ -593,7 +601,7 @@
     function setAttendanceSaveState(message, isError = false) {
       const state = $('attendance-save-state');
       state.textContent = message;
-      state.style.color = isError ? '#ffc3b8' : '#f3e5c3';
+      state.style.color = isError ? 'var(--admin-danger-bg)' : 'var(--admin-sand)';
     }
     function updateAttendanceDateLabels() {
       if (!normalizeDateInput(attendanceSelectedDate)) attendanceSelectedDate = attendanceCurrentDay();
@@ -753,10 +761,11 @@
         console.error('تعذر تحميل سجل الحضور:', error);
       }
       updateAttendanceDateLabels();
-      renderAttendanceInputs();
       updateAttendanceNavigation();
       if (!$('attendance-note-overlay').hidden) loadAttendanceNote();
-      if (isAttendanceDayEditable() && !attendanceDayLoadFailed) updateAttendanceAddRowVisibility();
+      buildAttendanceRows();
+      renderAttendanceInputs();
+      updateAttendanceAddRowVisibility();
     }
 
     function saveAttendanceDay() {
@@ -849,6 +858,7 @@
       name.autocomplete = 'off';
       name.spellcheck = false;
       name.dataset.attendanceIndex = String(index);
+      name.value = String(attendanceNames[index] || '');
       name.setAttribute('aria-label', 'اسم الطالب رقم ' + arabicDigits(index + 1));
       name.addEventListener('input', () => {
         if (!isAttendanceDayEditable() || attendanceDayLoadFailed) {
@@ -875,6 +885,10 @@
       container.append(row);
     }
     function increaseAttendanceRows() {
+      if (!isAttendanceDayEditable() || attendanceDayLoadFailed || !attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT)) {
+        updateAttendanceAddRowVisibility();
+        return false;
+      }
       if (ATTENDANCE_ROW_COUNT >= 10000) {
         setAttendanceSaveState('تم بلوغ الحد الأعلى الآمن لعدد الخانات', true);
         return false;
@@ -896,12 +910,8 @@
         return false;
       }
       appendAttendanceRow(previousCount, $('attendance-rows'));
-      const saved = saveAttendanceDay();
+      saveAttendanceDay();
       updateAttendanceAddRowVisibility();
-      setAttendanceSaveState('أُضيفت الخانة ' + arabicDigits(nextCount));
-      if (!saved && isAttendanceDayEditable()) {
-        setAttendanceSaveState('أُضيفت الخانة ' + arabicDigits(nextCount) + '، لكن تعذّر حفظ السجل', true);
-      }
       window.requestAnimationFrame(() => {
         const nextField = $('attendance-rows').querySelector('.attendance-name-input[data-attendance-index="' + previousCount + '"]');
         if (nextField) {
@@ -915,16 +925,31 @@
       const wrapper = $('attendance-add-rows');
       const button = $('attendance-add-row');
       if (!wrapper || !button) return;
-      const lastName = String(attendanceNames[ATTENDANCE_ROW_COUNT - 1] || '').trim();
-      const canAdd = isAttendanceDayEditable() && !attendanceDayLoadFailed
-        && ATTENDANCE_ROW_COUNT < 10000 && lastName.length > 0;
+      syncAttendanceVisibleRows();
+      const canAdd = isAttendanceDayEditable() && !attendanceDayLoadFailed &&
+        ATTENDANCE_ROW_COUNT < 10000 && attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT);
       wrapper.hidden = !canAdd;
       button.disabled = !canAdd;
     }
     function buildAttendanceRows() {
       const container = $('attendance-rows');
       container.replaceChildren();
-      for (let index = 0; index < ATTENDANCE_ROW_COUNT; index += 1) appendAttendanceRow(index, container);
+      const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
+      for (let index = 0; index < visibleCount; index += 1) appendAttendanceRow(index, container);
+    }
+    function syncAttendanceVisibleRows() {
+      const container = $('attendance-rows');
+      if (!container) return;
+      const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
+      let currentCount = container.querySelectorAll('.attendance-row').length;
+      while (currentCount < visibleCount) {
+        appendAttendanceRow(currentCount, container);
+        currentCount += 1;
+      }
+      while (currentCount > visibleCount) {
+        container.lastElementChild.remove();
+        currentCount -= 1;
+      }
     }
     function selectAttendanceDate(date) {
       if (!isValidAttendanceDate(date)) {
@@ -1190,9 +1215,9 @@
     function showFeedback(message, kind = 'info') {
       const box = $('feedback');
       box.textContent = message;
-      box.style.color = kind === 'error' ? '#9b2424' : '';
-      box.style.background = kind === 'error' ? '#fff1f0' : '';
-      box.style.borderColor = kind === 'error' ? '#efc4c1' : '';
+      box.style.color = kind === 'error' ? 'var(--admin-danger)' : '';
+      box.style.background = kind === 'error' ? 'var(--admin-danger-bg)' : '';
+      box.style.borderColor = kind === 'error' ? 'var(--admin-line)' : '';
       box.classList.add('show');
     }
 

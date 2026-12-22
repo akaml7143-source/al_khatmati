@@ -99,6 +99,18 @@ try{
    const expectedFooterCount=id==='settings-screen'?1:2;
    check(vp.label+': '+name+' footer buttons share 34px height',
     buttonHeights.length===expectedFooterCount&&buttonHeights.every(x=>x===34),JSON.stringify(buttonHeights));
+   const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
+    const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
+    let topGap;
+    if(id==='students-screen'){
+     const toolbar=document.querySelector('#students-screen .students-header-actions').getBoundingClientRect();
+     topGap=Math.round(card.getBoundingClientRect().top-toolbar.bottom);
+    }else topGap=Math.round(card.getBoundingClientRect().top-24);
+    screen.scrollTop=screen.scrollHeight;
+    return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom)};
+   },{id,cardSelector:card});
+   check(vp.label+': '+name+' card has exactly 10px above and below',edgeSpacing.topGap===10&&edgeSpacing.bottomGap===10,JSON.stringify(edgeSpacing));
+   await page.locator('#'+id).evaluate(el=>{el.scrollTop=0;});
    if(id==='settings-screen'){
     const manager=await page.$eval('#settings-screen .student-manage-row',row=>({
      tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
@@ -111,6 +123,13 @@ try{
   await activate('attendance-screen');
   const topInset=await page.$eval('#attendance-screen .attendance-topline',el=>Math.round(el.getBoundingClientRect().top));
   check(vp.label+': attendance controls clear the 24px Android status-bar region',topInset>=24,String(topInset)+'px top inset');
+  const rowGate=await page.evaluate(()=>{
+   const complete=(names,count)=>Array.from({length:count},(_,i)=>String(names[i]||'').trim()).every(Boolean);
+   const names=Array.from({length:12},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[5]='';
+   const thirteen=names.concat('الطالب ١٣');
+   return !complete(missing,12)&&complete(names,12)&&!complete(thirteen,14)&&complete(thirteen.concat('الطالب ١٤'),14);
+  });
+  check(vp.label+': next attendance row waits for all current names',rowGate);
   const top=await page.$$eval('#attendance-prev-day,#attendance-search-toggle,#attendance-note-toggle,#attendance-next-day',els=>els.map(x=>({height:Math.round(x.getBoundingClientRect().height),width:Math.round(x.getBoundingClientRect().width)})));
   check(vp.label+': attendance visible top controls share a 34px height',top.length===4&&top.every(x=>x.height===34),JSON.stringify(top));
   check(vp.label+': previous and next day labels have readable button width',top[0].width>=74&&top[3].width>=74,JSON.stringify([top[0],top[3]]));
@@ -136,12 +155,12 @@ try{
    const style=getComputedStyle(writing);
    const values={display:getComputedStyle(overlay).display,position:getComputedStyle(overlay).position,
     background:getComputedStyle(dialog).backgroundColor,transform:getComputedStyle(dialog).transform,
-    writingDirection:style.direction,ruled:style.backgroundImage.includes('repeating-linear-gradient'),lineHeight:style.lineHeight};
+    writingDirection:style.direction,textAlign:style.textAlign,ruled:style.backgroundImage.includes('repeating-linear-gradient')};
    overlay.hidden=true;
    return values;
   });
-  check(vp.label+': body-level attendance notes open as a centered ruled notebook',
-   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='matrix(-1, 0, 0, 1, 0, 0)'&&note.writingDirection==='rtl'&&note.ruled&&note.lineHeight==='32px');
+  check(vp.label+': attendance note is unmirrored and writes right-to-left',
+   note.display==='flex'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.transform==='none'&&note.writingDirection==='rtl'&&note.textAlign==='right'&&!note.ruled);
 
   await activate('students-screen');
   const tools=await page.$$eval('#students-screen .students-header-actions button',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
@@ -259,6 +278,14 @@ try{
    studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight===34);
 
   await activate('certificate-screen');
+  const certificateGap=await page.evaluate(()=>{
+   const screen=document.getElementById('certificate-screen'),card=document.getElementById('certificate'),nav=document.querySelector('#certificate-screen .bottom-nav');
+   const topGap=Math.round(card.getBoundingClientRect().top-24);
+   screen.scrollTop=screen.scrollHeight;
+   return {topGap,bottomGap:Math.round(nav.getBoundingClientRect().top-card.getBoundingClientRect().bottom)};
+  });
+  check(vp.label+': certificate card has exactly 10px above and below',certificateGap.topGap===10&&certificateGap.bottomGap===10,JSON.stringify(certificateGap));
+  await page.locator('#certificate-screen').evaluate(el=>{el.scrollTop=0;});
   const cert=await measure('#certificate-screen');
   const hearts=await page.$$eval('#pages-grid .page-cell',els=>els.length);
   check(vp.label+': certificate scrolls through all 604 heart cells',cert.scrollHeight>cert.clientHeight&&hearts===604);

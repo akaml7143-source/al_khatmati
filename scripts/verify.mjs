@@ -43,6 +43,18 @@ function countCssBraces(source) {
   }
   return depth === 0;
 }
+function extractFunctionSource(source, name) {
+  const start=source.indexOf('function '+name+'(');
+  if(start<0)return '';
+  const open=source.indexOf('{',start);
+  if(open<0)return '';
+  let depth=0;
+  for(let i=open;i<source.length;i++){
+   if(source[i]==='{')depth++;
+   else if(source[i]==='}'&&--depth===0)return source.slice(start,i+1);
+  }
+  return '';
+}
 function localReferenceExists(raw) {
   const value = raw.trim();
   if (!value || /^(?:#|data:|https?:|mailto:|tel:|javascript:)/i.test(value)) return true;
@@ -178,8 +190,9 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
    '--admin-danger:#9B4747','--admin-danger-bg:#F7F0ED']
     .every((token) => adminCss.includes(token)) &&
   adminColors.every((color) => allowedAdminColors.has(color)));
-check('Retired notebook, slate-blue and charcoal-copper visual layers are absent',
-  !/school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1/i.test(css));
+check('Unused legacy palette aliases and obsolete note colors are absent',
+ !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
+ !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&!/scaleX\(-1\)/.test(css));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -221,11 +234,11 @@ check('The new admin design layer does not recolour the home image or 604 Quran 
   adminCss.includes('button:not(.page-cell)'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=118') &&
+  fontInstaller.includes('design-system.css?v=119') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=118') &&
+  html.includes('assets/design-system.css?v=119') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=118') &&
+  sw.includes('./assets/design-system.css?v=119') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
@@ -273,24 +286,26 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=118"'));
+  html.includes('href="assets/design-system.css?v=119"'));
 
 
-check('Attendance starts with 12 rows, removes legacy phantom rows and adds one row only after the last field is filled',
-  html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12') &&
-  html.includes('const ATTENDANCE_ROW_INCREMENT = 1') &&
-  html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'") &&
-  !html.includes('ATTENDANCE_LEGACY_ROW_COUNT_KEY') &&
-  !html.includes('legacyStored - 1') &&
-  html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)') &&
-  html.includes('lastName = names.reduce') &&
-  html.includes('lastId = studentIds.reduce') &&
-  html.includes('id="attendance-add-rows"') &&
-  html.includes('id="attendance-add-row"') &&
-  html.includes('function updateAttendanceAddRowVisibility()') &&
-  html.includes('lastName.length > 0') &&
-  html.includes('const nextCount = previousCount + 1') &&
-  !html.includes('increaseAttendanceRows(true)'));
+check('Attendance recovers populated rows without trusting legacy phantom counter',
+ html.includes('const ATTENDANCE_BASE_ROW_COUNT = 12')&&html.includes("const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4'")&&
+ html.includes('function inferSavedAttendanceRowCount(names, studentIds)')&&html.includes('key.startsWith(ATTENDANCE_STORAGE_PREFIX)')&&
+ html.includes('inferSavedAttendanceRowCount(names, studentIds)')&&!html.includes('localStorage.getItem(ATTENDANCE_ROW_COUNT_KEY)')&&
+ html.includes('const nextCount = previousCount + 1')&&!html.includes('أُضيفت الخانة'));
+check('Next row appears only after all current names are complete',
+ html.includes('function attendanceNamesAreComplete(names, count)')&&html.includes('function getVisibleAttendanceRowCount(names, capacity)')&&
+ html.includes('attendanceNamesAreComplete(attendanceNames, ATTENDANCE_ROW_COUNT)')&&html.includes('syncAttendanceVisibleRows();'));
+const namesFn=extractFunctionSource(html,'attendanceNamesAreComplete'),visibleFn=extractFunctionSource(html,'getVisibleAttendanceRowCount'),inferFn=extractFunctionSource(html,'inferSavedAttendanceRowCount');
+let rowPolicy=false;
+try {
+ const policy=new Function('ATTENDANCE_BASE_ROW_COUNT',namesFn+'\n'+visibleFn+'\n'+inferFn+'\nreturn {complete:attendanceNamesAreComplete,visible:getVisibleAttendanceRowCount,infer:inferSavedAttendanceRowCount};')(12);
+ const names=Array.from({length:12},(_,i)=>'طالب '+(i+1)),missing=names.slice();missing[5]='';
+ const blank13=names.concat(''),full13=names.concat('الطالب ١٣');
+ rowPolicy=policy.complete(names,12)&&!policy.complete(missing,12)&&policy.visible(missing,13)===12&&policy.visible(names,13)===13&&policy.visible(blank13,14)===13&&policy.visible(full13,14)===14&&policy.infer(missing.concat(''),[])===12&&policy.infer(blank13,[])===13;
+} catch(e){process.stdout.write('Attendance policy test error: '+e.message+'\n');}
+check('Attendance 12-to-13-to-14 gate and legacy phantom recovery work',rowPolicy);
 check('The student name itself stays visible as a direct hearts link and the pencil is appended after it',
   html.includes("link.className = 'attendance-name-link'") &&
   html.includes('link.textContent = student.name') &&
@@ -302,12 +317,16 @@ check('The student name itself stays visible as a direct hearts link and the pen
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('A heart tap triggers tactile feedback',
   html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
-check('The notes control opens a body-level ruled-paper notebook',
-  html.includes("toggle.addEventListener('click', openAttendanceNote)") &&
-  html.includes('document.body.appendChild(overlay)') &&
-  css.includes('.attendance-note-overlay:not([hidden])') &&
-  css.includes('repeating-linear-gradient(to bottom') &&
-  css.includes("#attendance-note-overlay .attendance-note-diamond{transform:scaleX(-1)}"));
+check('Attendance note is a body-level unmirrored right-to-left surface',
+ html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
+ html.includes('<h3 id="attendance-note-title">ملاحظة الحضور</h3>')&&css.includes('.attendance-note-overlay:not([hidden])')&&
+ css.includes('direction:rtl;text-align:right;unicode-bidi:plaintext')&&css.includes('background-image:none')&&
+ !css.includes('scaleX(-1)')&&!css.includes('repeating-linear-gradient(to bottom'));
+check('Main cards except welcome use shared 10px top and bottom gutters',
+ css.includes('calc(10px + max(env(safe-area-inset-top,0px),24px))')&&css.includes('calc(54px + env(safe-area-inset-bottom,0px))')&&
+ css.includes('min-height:calc(100dvh - 88px)')&&
+ css.includes('.students-page-shell,.certificate-scroll,.settings-screen-card{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0;')&&
+ css.includes('#attendance-screen .attendance-shell{display:flex;flex:1 1 auto;flex-direction:column;gap:10px'));
 check('Student serials are independent white circles beside one-tap name links',
   html.includes('row.append(serial, open, check)') && adminCss.includes('#students-screen .serial') && adminCss.includes('border-radius:50%'));
 check('Attendance search and notes share a centered top toolbar group',
