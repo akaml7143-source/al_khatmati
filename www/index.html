@@ -654,7 +654,7 @@
           field.focus({ preventScroll:true });
           field.select();
         });
-        cell.insertBefore(mark, link);
+        cell.append(link, mark);
       }
       mark.textContent = '✎';
       mark.hidden = !isAttendanceDayEditable() || attendanceDayLoadFailed;
@@ -2090,6 +2090,10 @@
         cell.type = 'button';
         cell.className = 'page-cell';
         cell.dataset.page = String(page);
+        const heartbeatDuration = 1.28 + ((page * 29) % 121) / 100;
+        const heartbeatDelay = -(((page * 17) % 83) / 100);
+        cell.style.setProperty('--heartbeat-duration', heartbeatDuration.toFixed(2) + 's');
+        cell.style.setProperty('--heartbeat-delay', heartbeatDelay.toFixed(2) + 's');
         cell.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير منجزة');
         cell.setAttribute('aria-pressed', 'false');
 
