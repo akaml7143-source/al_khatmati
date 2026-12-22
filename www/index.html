@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v3" data-admin-layout="admin-v3">
+<html lang="ar" dir="rtl" data-design-system="administrative-ledger-v4" data-admin-layout="admin-v4">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=119">
+  <link rel="stylesheet" href="assets/design-system.css?v=120">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -52,9 +52,15 @@
           <div class="attendance-note-diamond" role="dialog" aria-modal="true" aria-labelledby="attendance-note-title">
             <div class="attendance-note-content">
               <div class="attendance-note-heading">
-                <h3 id="attendance-note-title">ملاحظة الحضور</h3>
+                <h3 id="attendance-note-title">طلاب معهد القرآن الكريم</h3>
+                <p>في الكميت</p>
               </div>
-              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب ملاحظتك هنا..." aria-label="ملاحظات سجل الحضور"></textarea>
+              <div class="attendance-note-person-line">
+                <label for="attendance-note-person">الاسم</label>
+                <input id="attendance-note-person" type="text" maxlength="120" dir="rtl" autocomplete="off" placeholder="اسم الطالب">
+              </div>
+              <label class="attendance-note-field-label" for="attendance-note-input">ملاحظة</label>
+              <textarea id="attendance-note-input" class="attendance-note-input" maxlength="3000" dir="rtl" placeholder="اكتب الملاحظة هنا..." aria-label="ملاحظة سجل الحضور"></textarea>
               <p id="attendance-note-status" class="attendance-note-status" role="status" aria-live="polite">تُحفظ الملاحظات تلقائياً حسب التاريخ.</p>
               <div class="attendance-note-actions">
                 <button id="attendance-note-save" type="button">حفظ</button>
@@ -72,7 +78,7 @@
           <div class="attendance-columns" aria-hidden="true">
             <span>التسلسل</span><span>أسماء الحاضرين</span>
           </div>
-          <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة باثنتي عشرة خانة، ويظهر زر إضافة خانة بعد اكتمال الأخيرة"></div>
+          <div id="attendance-rows" class="attendance-rows" aria-label="تبدأ القائمة بأربعين خانة ظاهرة دون تمرير، وتظهر خانة إضافية بعد اكتمال جميع الخانات"></div>
           <div id="attendance-add-rows" class="attendance-add-rows" hidden>
             <button id="attendance-add-row" class="attendance-add-row" type="button" aria-label="إضافة خانة حضور جديدة" title="إضافة خانة واحدة">+</button>
           </div>
@@ -353,7 +359,7 @@
     const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_';
     const ATTENDANCE_NOTE_STORAGE_PREFIX = 'student_daily_note_v1_';
     const ATTENDANCE_ROW_COUNT_KEY = 'attendance_row_count_v4';
-    const ATTENDANCE_BASE_ROW_COUNT = 12;
+    const ATTENDANCE_BASE_ROW_COUNT = 40;
     const ATTENDANCE_ROW_INCREMENT = 1;
     function attendanceNamesAreComplete(names, count) {
       if (!Array.isArray(names) || !Number.isSafeInteger(count) || count < 1) return false;
@@ -364,6 +370,9 @@
       const maximum = Math.max(ATTENDANCE_BASE_ROW_COUNT, Math.min(10000, Number(capacity) || ATTENDANCE_BASE_ROW_COUNT));
       while (visibleCount < maximum && attendanceNamesAreComplete(names, visibleCount)) visibleCount += 1;
       return visibleCount;
+    }
+    function setAttendanceRowTrackCount(container, count) {
+      if (container) container.style.setProperty('--attendance-visible-rows', String(count));
     }
     function inferSavedAttendanceRowCount(names, studentIds) {
       const nameList = Array.isArray(names) ? names : [];
@@ -486,22 +495,27 @@
 
     function loadAttendanceNote() {
       const input = $('attendance-note-input');
+      const personInput = $('attendance-note-person');
       const saveButton = $('attendance-note-save');
-      if (!input || !saveButton) return;
+      if (!input || !personInput || !saveButton) return;
       attendanceNoteLoadFailed = false;
       try {
         const raw = localStorage.getItem(attendanceNoteStorageKey(attendanceSelectedDate));
         if (!raw) {
+          personInput.value = '';
           input.value = '';
         } else {
           const parsed = JSON.parse(raw);
           const note = typeof parsed === 'string'
             ? parsed
             : (parsed && typeof parsed.note === 'string' ? parsed.note : null);
+          const studentName = parsed && typeof parsed === 'object' && typeof parsed.studentName === 'string' ? parsed.studentName : '';
           if (note === null) throw new Error('صيغة الملاحظة المحفوظة غير صالحة.');
+          personInput.value = studentName.slice(0, 120);
           input.value = note.slice(0, 3000);
         }
         const editable = isAttendanceDayEditable();
+        personInput.readOnly = !editable;
         input.readOnly = !editable;
         saveButton.disabled = !editable;
         setAttendanceNoteStatus(editable
@@ -515,7 +529,9 @@
         } catch (readError) {
           console.error('تعذر الوصول إلى الملاحظة الأصلية:', readError);
         }
+        personInput.value = '';
         input.value = '';
+        personInput.readOnly = true;
         input.readOnly = true;
         saveButton.disabled = true;
         setAttendanceNoteStatus('الملاحظة غير مقروءة؛ حُفظت نسخة استرداد وأُوقفت الكتابة لحماية الأصل.', true);
@@ -525,7 +541,8 @@
 
     function saveAttendanceNote() {
       const input = $('attendance-note-input');
-      if (!input) return false;
+      const personInput = $('attendance-note-person');
+      if (!input || !personInput) return false;
       if (attendanceNoteLoadFailed) {
         setAttendanceNoteStatus('الكتابة متوقفة لحماية الملاحظة غير المقروءة.', true);
         return false;
@@ -536,6 +553,7 @@
       }
       try {
         localStorage.setItem(attendanceNoteStorageKey(attendanceSelectedDate), JSON.stringify({
+          studentName: personInput.value.trim().slice(0, 120),
           note: input.value.slice(0, 3000),
           updatedAt: new Date().toISOString()
         }));
@@ -563,7 +581,7 @@
         ? trigger
         : $('attendance-note-toggle');
       setAttendanceNoteExpanded(true);
-      window.requestAnimationFrame(() => $('attendance-note-input').focus({ preventScroll:true }));
+      window.requestAnimationFrame(() => $('attendance-note-person').focus({ preventScroll:true }));
     }
 
     function closeAttendanceNote(save = true) {
@@ -578,12 +596,14 @@
       const toggle = $('attendance-note-toggle');
       const overlay = $('attendance-note-overlay');
       const input = $('attendance-note-input');
+      const personInput = $('attendance-note-person');
       // Daily notes remain available from the attendance screen only.
       document.body.appendChild(overlay);
       toggle.addEventListener('click', openAttendanceNote);
       $('attendance-note-save').addEventListener('click', saveAttendanceNote);
       $('attendance-note-dismiss').addEventListener('click', () => closeAttendanceNote(true));
       input.addEventListener('input', saveAttendanceNote);
+      personInput.addEventListener('input', saveAttendanceNote);
       overlay.addEventListener('click', event => {
         if (event.target === overlay) closeAttendanceNote(true);
       });
@@ -935,12 +955,14 @@
       const container = $('attendance-rows');
       container.replaceChildren();
       const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
+      setAttendanceRowTrackCount(container, visibleCount);
       for (let index = 0; index < visibleCount; index += 1) appendAttendanceRow(index, container);
     }
     function syncAttendanceVisibleRows() {
       const container = $('attendance-rows');
       if (!container) return;
       const visibleCount = getVisibleAttendanceRowCount(attendanceNames, ATTENDANCE_ROW_COUNT);
+      setAttendanceRowTrackCount(container, visibleCount);
       let currentCount = container.querySelectorAll('.attendance-row').length;
       while (currentCount < visibleCount) {
         appendAttendanceRow(currentCount, container);
@@ -1971,7 +1993,7 @@
       // Fixed v94 brand marker activates the hard-locked petrol/sand layer.
       // Home artwork, swipe control and Quran heart grid remain excluded.
       document.documentElement.dataset.designSystem = 'administrative-ledger-v3';
-      document.documentElement.dataset.adminLayout = 'admin-v3';
+      document.documentElement.dataset.adminLayout = 'admin-v4';
       document.body.dataset.appTheme = 'white';
       try { localStorage.setItem('khatma_color_theme_v1', 'white'); }
       catch (error) { console.warn('تعذر حفظ الثيم الأبيض الافتراضي:', error); }
@@ -2065,25 +2087,51 @@
     }
     function renderStudentCalendar() {
       const year = calendarCursor.getFullYear(), month = calendarCursor.getMonth();
-      $('date-month-label').textContent = calendarMonthNames[month] + ' ' + arabicDigits(year);
-      const days = $('date-picker-days'); days.replaceChildren();
-      const offset = new Date(year, month, 1).getDay(), count = new Date(year, month + 1, 0).getDate();
+      const monthName = calendarMonthNames[month] + ' ' + arabicDigits(year);
+      $('date-month-label').textContent = monthName;
+      const days = $('date-picker-days');
+      days.replaceChildren();
+      days.setAttribute('aria-label', 'أيام ' + monthName);
+      const offset = new Date(year, month, 1).getDay();
+      const count = new Date(year, month + 1, 0).getDate();
       const selected = normalizeDateInput($('student-date').value);
-      for (let i = 0; i < offset; i += 1) days.append(document.createElement('span'));
+      const today = localTodayIso();
+      const cells = document.createDocumentFragment();
+      for (let i = 0; i < offset; i += 1) {
+        const empty = document.createElement('span');
+        empty.className = 'calendar-empty';
+        empty.setAttribute('aria-hidden', 'true');
+        cells.append(empty);
+      }
       for (let day = 1; day <= count; day += 1) {
         const iso = [year, String(month + 1).padStart(2, '0'), String(day).padStart(2, '0')].join('-');
         const button = document.createElement('button');
-        button.type = 'button'; button.textContent = arabicDigits(day);
+        button.type = 'button';
+        button.textContent = arabicDigits(day);
+        button.dataset.date = iso;
         button.setAttribute('aria-label', arabicDigits(day) + ' ' + calendarMonthNames[month] + ' ' + arabicDigits(year));
         button.setAttribute('aria-pressed', String(iso === selected));
         if (iso === selected) button.classList.add('selected');
+        if (iso === today) {
+          button.classList.add('today');
+          button.setAttribute('aria-current', 'date');
+        }
         button.addEventListener('click', () => {
           $('student-date').value = iso;
           $('student-date-trigger').textContent = formatDate(iso);
-          closeStudentCalendar(); hideFeedback();
+          closeStudentCalendar();
+          hideFeedback();
         });
-        days.append(button);
+        cells.append(button);
       }
+      const trailing = (7 - (offset + count) % 7) % 7;
+      for (let i = 0; i < trailing; i += 1) {
+        const empty = document.createElement('span');
+        empty.className = 'calendar-empty';
+        empty.setAttribute('aria-hidden', 'true');
+        cells.append(empty);
+      }
+      days.append(cells);
     }
     function openStudentCalendar() {
       const chosen = dateFromIso($('student-date').value || DEFAULT_REGISTRATION_DATE);
