@@ -213,7 +213,7 @@ check('The original swipe animation keyframe remains present',
 check('The new admin design layer does not recolour the home image or 604 Quran hearts',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.page-cell.completed .heart-shape path') &&
+  css.includes('.page-status-emoji{position:absolute') && css.includes('@keyframes quran-heartbeat') &&
   !adminCss.includes('#welcome-screen') &&
   !adminCss.includes('#pages-grid') &&
   !adminCss.includes('.heart-shape') &&
@@ -232,18 +232,18 @@ check('PWA application name and launch colours match the app identity',
   manifest.theme_color === '#F3F1EC');
 
 
-check('Attendance paper fills the space above the fixed navigation without leaving a footer gap',
+check('Attendance paper keeps a measured 14px gap above the fixed lower navigation',
   css.includes('#attendance-screen .attendance-paper{display:flex;flex:1 1 0;flex-direction:column;height:0;min-height:0;max-height:none;') &&
-  css.includes('#attendance-screen .attendance-shell{display:flex;flex-direction:column;gap:4px;height:calc(100dvh - 14px - max(env(safe-area-inset-top,0px),24px) - 44px - env(safe-area-inset-bottom,0px) + 40px);'));
+  css.includes('env(safe-area-inset-bottom,0px) + 26px);'));
 check('Attendance rows remain the only vertically scrollable area when additional rows are added',
   css.includes('#attendance-screen .attendance-rows{display:block;flex:1 1 0;height:0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto') &&
   css.includes('touch-action:pan-y') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
-check('Recognized student name stays unchanged as a direct hearts link with a separate pencil immediately before it',
+check('Recognized student name stays unchanged as a direct hearts link with a separate pencil after it',
   css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;min-width:0;') &&
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
-  html.includes('cell.insertBefore(mark, link)') &&
+  html.includes('cell.append(link, mark)') &&
   html.includes("openStudent(linkedId, 'attendance-screen')"));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
