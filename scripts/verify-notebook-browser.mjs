@@ -154,6 +154,9 @@ try{
    document.body.appendChild(overlay);
    overlay.hidden=false;
    const dialog=overlay.querySelector('.attendance-note-diamond');
+   const content=dialog.querySelector('.attendance-note-content');
+   const contentStyle=getComputedStyle(content);
+   const contentParts=contentStyle.transform.startsWith('matrix(')?contentStyle.transform.slice(7,-1).split(',').map(Number):[];
    const writing=overlay.querySelector('.attendance-note-input');
    const style=getComputedStyle(writing);
    const dialogStyle=getComputedStyle(dialog),matrix=dialogStyle.transform.match(/matrix\(([^)]+)\)/);
@@ -166,9 +169,13 @@ try{
     small:parseFloat(dialogStyle.width)<=innerWidth*.70,
     centered:Math.abs((rect.left+rect.right)/2-innerWidth/2)<=2&&Math.abs((rect.top+rect.bottom)/2-innerHeight/2)<=2,
     mirrored:parts.length===6&&Math.abs(parts[0]*parts[3]-parts[1]*parts[2]+1)<.02,
+    contentMirrored:contentParts.length===6&&Math.abs(contentParts[0]+1)<.02&&Math.abs(contentParts[1])<.02&&Math.abs(contentParts[2])<.02&&Math.abs(contentParts[3]-1)<.02,
+    contentWidth:parseFloat(contentStyle.width),contentHeight:parseFloat(contentStyle.height),
+    dialogInnerWidth:dialog.clientWidth,dialogInnerHeight:dialog.clientHeight,
+    writingHeight:writing.offsetHeight,
     writingDirection:style.direction,textAlign:style.textAlign,
     headingAlign:getComputedStyle(document.getElementById('attendance-note-title')).textAlign,
-    actionHeight:document.querySelector('.attendance-note-actions').offsetHeight:document.querySelector('.attendance-note-actions').offsetHeight,
+    actionHeight:document.querySelector('.attendance-note-actions').offsetHeight,
     saveHeight:document.getElementById('attendance-note-save').offsetHeight,
     closeHeight:document.getElementById('attendance-note-dismiss').offsetHeight,
     ruled:style.backgroundImage.includes('repeating-linear-gradient')};
@@ -191,7 +198,7 @@ try{
   });
   check(vp.label+': attendance note restores the small centered diamond popup and mirrors its writing with it',
    note.display==='grid'&&note.position==='fixed'&&note.background==='rgb(255, 255, 255)'&&note.mirrored&&
-   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='left'&&note.headingAlign==='left'&&note.offsetHeight===16&&note.saveHeight===16&&note.closeHeight===16&&note.ruled&&
+   note.aspect&&note.small&&note.centered&&note.width>0&&note.writingDirection==='rtl'&&note.textAlign==='right'&&note.headingAlign==='right'&&note.contentMirrored&&note.contentWidth>=note.dialogInnerWidth*.90&&note.contentHeight>=note.dialogInnerHeight*.90&&note.writingHeight>=note.dialogInnerHeight*.68&&note.actionHeight===16&&note.saveHeight===16&&note.closeHeight===16&&note.ruled&&
    !noteFields.person&&noteFields.inputs===0&&noteFields.title==='ملاحظة'&&!noteFields.subtitle&&
    noteFields.fieldLabels===0&&noteFields.statusHidden&&noteFields.save==='حفظ تلقائي'&&
    noteFields.close==='إغلاق'&&noteFields.ink==='rgb(17, 17, 17)',

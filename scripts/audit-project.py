@@ -33,8 +33,8 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=124"' not in html:
-    raise SystemExit("HTML does not link the current CSS v123.")
+if 'href="assets/design-system.css?v=125"' not in html:
+    raise SystemExit("HTML does not link the current CSS v125.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
@@ -81,12 +81,20 @@ for required in (
 ):
     if required not in admin_css:
         raise SystemExit(f"Admin layout contract is incomplete: {required}")
+if not all(token in css for token in (
+    "width:92%;height:92%", "transform:scaleX(-1)!important",
+    "direction:rtl!important;text-align:right!important",
+    "transform:rotate(-45deg) scaleX(-1)!important",
+    "height:16px;min-height:16px;max-height:16px",
+)):
+    raise SystemExit("Attendance note RTL alignment, expanded writing area, paper dimensions or 16px actions are stale.")
+
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v114';") or "'./assets/design-system.css?v=124'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v115';") or "'./assets/design-system.css?v=125'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=124"' not in font_installer:
+if '"./assets/design-system.css?v=125"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
