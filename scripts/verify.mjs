@@ -249,7 +249,8 @@ check('Only attendance rows scroll while paper and bottom controls stay fixed',
   !css.includes('height:calc(100dvh - 44px') &&
   html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
 check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
-  css.includes('#attendance-screen a.attendance-name-link{display:block;box-sizing:border-box;flex:1 1 auto;width:auto;') &&
+  css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
+  css.includes('text-decoration:underline') &&
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
   html.includes('cell.append(link, mark)') &&
