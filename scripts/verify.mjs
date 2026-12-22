@@ -231,6 +231,20 @@ check('PWA application name and launch colours match the app identity',
   manifest.background_color === '#F3F1EC' &&
   manifest.theme_color === '#F3F1EC');
 
+
+check('Attendance card no longer stretches down to the bottom navigation', 
+  css.includes('#attendance-screen .attendance-paper{flex:0 1 auto;max-height:calc(100dvh - 150px);min-height:0}') &&
+  css.includes('#attendance-screen .attendance-shell{gap:8px}'));
+check('Attendance rows remain a touch-scrollable list when additional rows are added',
+  css.includes('#attendance-screen .attendance-rows{flex:0 1 auto;max-height:calc(100dvh - 250px);min-height:0;overflow-y:auto') &&
+  css.includes('touch-action:pan-y') &&
+  html.includes("scrollIntoView({ behavior: 'smooth', block: 'nearest' })"));
+check('Recognized student name is visible in white and stays the direct hearts link beside a separate edit pencil',
+  css.includes('#attendance-screen a.attendance-name-link{display:flex;align-items:center;color:#FFFFFF!important') &&
+  html.includes('link.textContent = student.name') &&
+  html.includes("mark.className = 'attendance-edit-name'") &&
+  html.includes("openStudent(linkedId, 'attendance-screen')"));
+
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 check('HTML IDs are unique',
