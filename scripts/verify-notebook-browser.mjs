@@ -138,7 +138,7 @@ try{
     });
     check(vp.label+': statistics are separate white cards with black heading, values and labels',
      stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===2&&stats.itemBg==='rgb(255, 255, 255)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.titleColor==='rgb(0, 0, 0)'&&stats.valueColor==='rgb(0, 0, 0)'&&stats.labelColor==='rgb(0, 0, 0)',JSON.stringify(stats));
-    const backup=await page.evaluate(()=>{
+    const backup=await page.evaluate((separatorStart)=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
      document.getElementById('settings-detail-backup').hidden=false;
@@ -155,13 +155,13 @@ try{
       rows:workspaceStyle.gridTemplateRows.trim().split(/\s+/).length,
       width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&workspaceStyle.overflowY==='auto',
-      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every((style,i)=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth===(i>=(vp.width<=560?1:2)?'1px':'0px')),
+      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every((style,i)=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth===(i>=separatorStart?'1px':'0px')),
       panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:['backup-create-password','backup-confirm-password','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       panel:!detail.hidden};
-    });
+    },vp.width<=560?1:2);
     const expectedBackupColumns=vp.width<=560?1:2,expectedBackupRows=expectedBackupColumns===1?4:2;
     check(vp.label+': four compact backup sections share one white card and keep the 44px back button',
      backup.columns===expectedBackupColumns&&backup.rows===expectedBackupRows&&backup.singleCard&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
