@@ -244,8 +244,14 @@ public final class KhatmaHapticsBridge {{
 backup_bridge_source = r'''package PACKAGE_NAME;
 
 import android.content.ClipData;
+import android.content.ContentUris;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import androidx.core.content.FileProvider;
@@ -253,6 +259,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.regex.Pattern;
@@ -359,6 +366,69 @@ public final class KhatmaBackupBridge {
     }
 
     @JavascriptInterface
+    public String downloadBackupFile(String fileName) {
+        Uri pendingUri = null;
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return "UNSUPPORTED";
+            File file = backupFile(fileName);
+            if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "ERROR";
+
+            String relativePath = Environment.DIRECTORY_DOWNLOADS + "/Al-Khatmati/";
+            String finalName = "Al-Khatmati-Backup.khatmati";
+            Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+            ContentValues createValues = new ContentValues();
+            createValues.put(MediaStore.MediaColumns.DISPLAY_NAME, finalName + ".pending");
+            createValues.put(MediaStore.MediaColumns.MIME_TYPE, "application/octet-stream");
+            createValues.put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath);
+            createValues.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            pendingUri = activity.getContentResolver().insert(collection, createValues);
+            if (pendingUri == null) throw new IOException("Cannot create Downloads item");
+
+            try (FileInputStream input = new FileInputStream(file);
+                 OutputStream output = activity.getContentResolver().openOutputStream(pendingUri, "w")) {
+                if (output == null) throw new IOException("Cannot open Downloads output");
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.flush();
+            }
+
+            ContentValues publishValues = new ContentValues();
+            publishValues.put(MediaStore.MediaColumns.DISPLAY_NAME, finalName);
+            publishValues.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            if (activity.getContentResolver().update(pendingUri, publishValues, null, null) <= 0) {
+                throw new IOException("Cannot publish downloaded backup");
+            }
+
+            long ownId = ContentUris.parseId(pendingUri);
+            String selection = MediaStore.MediaColumns.DISPLAY_NAME + "=? AND "
+                + MediaStore.MediaColumns.RELATIVE_PATH + "=?";
+            String[] selectionArgs = new String[]{finalName, relativePath};
+            try (Cursor cursor = activity.getContentResolver().query(
+                collection, new String[]{MediaStore.MediaColumns._ID}, selection, selectionArgs, null
+            )) {
+                if (cursor == null) throw new IOException("Cannot verify downloaded backup");
+                while (cursor.moveToNext()) {
+                    long id = cursor.getLong(0);
+                    if (id != ownId) {
+                        Uri oldUri = ContentUris.withAppendedId(collection, id);
+                        if (activity.getContentResolver().delete(oldUri, null, null) <= 0) {
+                            throw new IOException("Cannot replace previous downloaded backup");
+                        }
+                    }
+                }
+            }
+            return "OK";
+        } catch (Exception error) {
+            if (pendingUri != null) {
+                try { activity.getContentResolver().delete(pendingUri, null, null); }
+                catch (Exception ignored) { }
+            }
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
     public String shareBackupFile(String fileName) {
         try {
             File file = backupFile(fileName);
@@ -379,34 +449,6 @@ public final class KhatmaBackupBridge {
                 } catch (RuntimeException ignored) {
                     // The app remains usable if the device has no compatible sharing target.
                 }
-            });
-            return "OK";
-        } catch (Exception error) {
-            return "ERROR";
-        }
-    }
-
-    @JavascriptInterface
-    public String shareBackupFileToEmail(String fileName, String email) {
-        try {
-            if (email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) return "ERROR";
-            File file = backupFile(fileName);
-            if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "ERROR";
-            Uri uri = FileProvider.getUriForFile(activity, "APP_ID.fileprovider", file);
-            Intent send = new Intent(Intent.ACTION_SEND);
-            send.setType("application/octet-stream");
-            send.putExtra(Intent.EXTRA_EMAIL, new String[]{email.trim()});
-            send.putExtra(Intent.EXTRA_SUBJECT, "نسخة الختمة الفردية الاحتياطية");
-            send.putExtra(Intent.EXTRA_TEXT, "أرفقت نسخة احتياطية مشفّرة. أدخل كلمة المرور داخل التطبيق لاستعادتها.");
-            send.putExtra(Intent.EXTRA_STREAM, uri);
-            send.setClipData(ClipData.newUri(activity.getContentResolver(), "النسخة الاحتياطية", uri));
-            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            activity.runOnUiThread(() -> {
-                try {
-                    Intent chooser = Intent.createChooser(send, "إرسال النسخة الاحتياطية بالبريد");
-                    chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    activity.startActivity(chooser);
-                } catch (RuntimeException ignored) { }
             });
             return "OK";
         } catch (Exception error) {
@@ -730,7 +772,7 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
         NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(context.getApplicationInfo().icon)
             .setContentTitle("اكتمل النسخ الاحتياطي")
-            .setContentText("حُفظت نسخة مشفّرة على الجهاز. أرسلها بالبريد عند توفر الإنترنت.")
+            .setContentText("حُفظت نسخة مشفّرة كاملة على الجهاز. يمكن تنزيلها من صفحة النسخ الاحتياطي.")
             .setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT);
         manager.notify(8274, notification.build());
     }

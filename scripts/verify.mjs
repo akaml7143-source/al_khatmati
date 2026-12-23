@@ -165,9 +165,24 @@ check('Settings back uses the fixed 44px footer for every settings subpage',
   !html.includes('class="settings-back"') &&
   css.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav') &&
   css.includes('height:44px;min-height:44px;max-height:44px'));
-check('Email address is saved and inserted into the Android mail composer with encrypted backup attachment',
-  html.includes("localStorage.setItem('khatma_backup_email_v1', email)") &&
-  nativeScript.includes('Intent.EXTRA_EMAIL') && nativeScript.includes('shareBackupFileToEmail'));
+check('Backup removes email and uses a numeric code with a cumulative date range',
+  !html.includes('id="backup-email"') &&
+  !html.includes('sendLatestBackupToEmail') &&
+  html.includes('validateNewBackupCode') &&
+  html.includes("backupStartDate: '2026-12-15'") &&
+  html.includes('backupEndDate') &&
+  html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'") &&
+  !nativeScript.includes('shareBackupFileToEmail') &&
+  !nativeScript.includes('Intent.EXTRA_EMAIL'));
+check('Backup download uses a fixed filename and replaces older Downloads copy',
+  html.includes('backup-download-latest-btn') &&
+  html.includes('khatmati_backup_latest.khatmati') &&
+  html.includes('downloadBackupToDevice') &&
+  nativeScript.includes('downloadBackupFile(String fileName)') &&
+  nativeScript.includes('MediaStore.Downloads.EXTERNAL_CONTENT_URI') &&
+  nativeScript.includes('Al-Khatmati-Backup.khatmati') &&
+  nativeScript.includes('getContentResolver().delete(oldUri') &&
+  nativeScript.includes('IS_PENDING'));
 check('Backup creation and restore retain authenticated local encrypted storage',
   html.includes('function collectBackupPayload()') &&
   html.includes('function validateBackupPayload(payload)') &&

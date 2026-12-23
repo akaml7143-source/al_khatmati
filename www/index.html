@@ -220,26 +220,22 @@
 
         <section id="settings-detail-backup" class="settings-detail" hidden>
           <h3 class="settings-detail-title">النسخ الاحتياطي</h3>
-          <p class="backup-short-note">نسخة مشفّرة لبيانات الطلاب والحضور والإنجاز.</p>
+          <p class="backup-short-note">نسخة مشفّرة شاملة لكل بيانات الطلاب والإنجاز والحضور والملاحظات منذ ١٥/١٢/٢٠٢٦ وحتى وقت النسخ.</p>
           <div class="backup-field">
-            <label for="backup-create-password">كلمة مرور النسخة (٨ أحرف على الأقل)</label>
-            <input id="backup-create-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="كلمة مرور النسخة">
+            <label for="backup-create-password">رمز حماية النسخة (٨ أرقام على الأقل)</label>
+            <input id="backup-create-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أدخل رمز الحماية">
           </div>
           <div class="backup-field">
-            <label for="backup-confirm-password">تأكيد كلمة المرور</label>
-            <input id="backup-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كلمة المرور">
+            <label for="backup-confirm-password">تأكيد رمز الحماية</label>
+            <input id="backup-confirm-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أعد إدخال الرمز">
           </div>
-          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة الآن</button>
-          <div class="backup-email-field">
-            <label for="backup-email">البريد الإلكتروني لاستلام النسخة</label>
-            <input id="backup-email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" dir="ltr">
-            <button id="backup-email-send-btn" class="backup-action secondary" type="button">إرسال أحدث نسخة بالبريد</button>
-            <p class="backup-short-note">يفتح تطبيق البريد مع الملف المشفّر؛ أكّد الإرسال بنفسك.</p>
-          </div>
+          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة مشفّرة الآن</button>
+          <button id="backup-download-latest-btn" class="backup-action secondary" type="button">تنزيل أحدث نسخة إلى الجهاز</button>
+          <p class="backup-short-note">يُحفظ الملف داخل مجلد Download / Al-Khatmati باسم ثابت، ويُستبدل بالنسخة الأحدث عند التنزيل مرة أخرى. لا يظهر تاريخ في اسم الملف.</p>
           <div class="backup-schedule-card">
             <strong>موعد التذكير</strong>
             <p>الإثنين والأربعاء والسبت — ٨:٠٠ مساءً.</p>
-            <p>يصل الإشعار دون إنترنت. عند الموافقة تُحفظ النسخة المشفّرة على الجهاز.</p>
+            <p>يصل الإشعار دون إنترنت. عند الموافقة تُحفظ نسخة مشفّرة كاملة على الجهاز.</p>
           </div>
           <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
           <button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل التذكير</button>
@@ -253,8 +249,8 @@
             <input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream">
           </div>
           <div class="backup-field">
-            <label for="backup-restore-password">كلمة مرور النسخة</label>
-            <input id="backup-restore-password" type="password" autocomplete="current-password" maxlength="128" placeholder="كلمة المرور">
+            <label for="backup-restore-password">رمز حماية النسخة</label>
+            <input id="backup-restore-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="128" placeholder="أدخل الرمز">
           </div>
           <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص واستعادة</button>
         </section>
@@ -1568,10 +1564,22 @@
     const BACKUP_MAX_FILE_BYTES = 25 * 1024 * 1024;
 
     function isBackupStorageKey(key) {
-      return key === STORAGE_KEY
+      return key !== 'khatma_backup_email_v1' && (key === STORAGE_KEY
         || key.startsWith('student_daily_log_v1_')
         || key.startsWith('student_daily_note_v1_')
-        || key.startsWith('khatma_');
+        || key.startsWith('khatma_'));
+    }
+
+    function normalizeBackupCode(value) {
+      return String(value || '')
+        .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
+    }
+
+    function validateNewBackupCode(value) {
+      const code = normalizeBackupCode(value);
+      if (!/^[0-9]{8,16}$/.test(code)) throw new Error('رمز الحماية يجب أن يتكوّن من ٨ إلى ١٦ رقماً.');
+      return code;
     }
 
     function setBackupStatus(message, isError = false) {
@@ -1587,7 +1595,8 @@
       if (!bridge || typeof bridge.saveBackupFile !== 'function'
         || typeof bridge.listBackupFiles !== 'function'
         || typeof bridge.readBackupFile !== 'function'
-        || typeof bridge.shareBackupFile !== 'function') {
+        || typeof bridge.shareBackupFile !== 'function'
+        || typeof bridge.downloadBackupFile !== 'function') {
         throw new Error('خدمة حفظ النسخ المحلية غير متاحة. تأكد من تثبيت إصدار التطبيق المحدّث.');
       }
       return bridge;
@@ -1600,12 +1609,15 @@
         if (key && isBackupStorageKey(key)) storage[key] = localStorage.getItem(key);
       }
       if (!Object.prototype.hasOwnProperty.call(storage, STORAGE_KEY)) storage[STORAGE_KEY] = JSON.stringify(students);
+      const now = new Date();
+      const backupEndDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
       return {
         format: 'AL_KHATMATI_BACKUP_DATA',
         schemaVersion: BACKUP_SCHEMA_VERSION,
         appId: 'com.akaml7143.alkhatmati',
-        createdAt: new Date().toISOString(),
+        createdAt: now.toISOString(),
         backupStartDate: '2026-12-15',
+        backupEndDate,
         backupMode: 'FULL_CUMULATIVE_SNAPSHOT',
         storage
       };
@@ -1720,7 +1732,7 @@
     }
 
     async function restoreEncryptedBackupText(fileText, password) {
-      if (!password || password.length < 8) throw new Error('أدخل كلمة مرور النسخة (٨ أحرف على الأقل).');
+      if (!normalizeBackupCode(password) || normalizeBackupCode(password).length < 8) throw new Error('أدخل رمز حماية النسخة (٨ أرقام على الأقل).');
       let envelope;
       try { envelope = JSON.parse(fileText); }
       catch (_) { throw new Error('الملف المحدد ليس ملف نسخة احتياطية صالحاً.'); }
@@ -1735,18 +1747,27 @@
       }
       let decrypted;
       try {
-        const key = await deriveBackupKey(password, salt);
-        decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
-      } catch (_) { throw new Error('كلمة المرور غير صحيحة أو أن الملف تالف.'); }
+        const enteredCode = String(password || '');
+        const candidates = enteredCode === normalizeBackupCode(enteredCode)
+          ? [enteredCode]
+          : [enteredCode, normalizeBackupCode(enteredCode)];
+        let lastError = null;
+        for (const candidate of candidates) {
+          try {
+            const key = await deriveBackupKey(candidate, salt);
+            decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+            lastError = null;
+            break;
+          } catch (error) { lastError = error; }
+        }
+        if (lastError) throw lastError;
+      } catch (_) { throw new Error('رمز الحماية غير صحيح أو أن الملف تالف.'); }
       let payload;
       try { payload = JSON.parse(new TextDecoder().decode(decrypted)); }
       catch (_) { throw new Error('تعذر قراءة البيانات بعد فك التشفير.'); }
       const validated = validateBackupPayload(payload);
       const summary = summarizeBackup(payload, validated);
-      const date = payload.createdAt ? new Date(payload.createdAt) : null;
-      const dateText = date && !Number.isNaN(date.getTime()) ? date.toLocaleString('ar-IQ') : 'غير محدد';
       const message = 'تم التحقق من النسخة وفك تشفيرها بنجاح.\\n'
-        + 'تاريخ النسخة: ' + dateText + '\\n'
         + 'الطلاب: ' + arabicDigits(summary.students) + '\\n'
         + 'الصفحات المكتملة: ' + arabicDigits(summary.pages) + '\\n'
         + 'أيام الحضور: ' + arabicDigits(summary.attendanceDays) + '\\n'
@@ -1787,16 +1808,19 @@
           const title = document.createElement('strong');
           title.textContent = 'نسخة الختمة القرآنية الفردية';
           const meta = document.createElement('small');
-          meta.textContent = new Date(Number(record.modifiedAt) || 0).toLocaleString('ar-IQ') + ' — ' + formatBackupBytes(record.size);
+          meta.textContent = 'حجم الملف: ' + formatBackupBytes(record.size);
           const actions = document.createElement('div');
           actions.className = 'backup-record-actions';
           const restore = document.createElement('button');
           restore.type = 'button'; restore.className = 'backup-action secondary';
           restore.dataset.backupRestore = record.name; restore.textContent = 'استعادة';
+          const download = document.createElement('button');
+          download.type = 'button'; download.className = 'backup-action';
+          download.dataset.backupDownload = record.name; download.textContent = 'تنزيل للجهاز';
           const share = document.createElement('button');
-          share.type = 'button'; share.className = 'backup-action';
+          share.type = 'button'; share.className = 'backup-action secondary';
           share.dataset.backupShare = record.name; share.textContent = 'مشاركة الملف';
-          actions.append(restore, share);
+          actions.append(restore, download, share);
           row.append(title, meta, actions);
           list.append(row);
         });
@@ -1809,27 +1833,24 @@
     }
 
     async function createLocalBackup() {
-      const password = $('backup-create-password').value;
-      const confirmation = $('backup-confirm-password').value;
-      if (!password || password.length < 8) throw new Error('اختر كلمة مرور لا تقل عن ٨ أحرف.');
-      if (password !== confirmation) throw new Error('كلمتا المرور غير متطابقتين.');
+      const password = validateNewBackupCode($('backup-create-password').value);
+      const confirmation = normalizeBackupCode($('backup-confirm-password').value);
+      if (password !== confirmation) throw new Error('رمزا الحماية غير متطابقين.');
       const bridge = requireBackupBridge();
       setBackupStatus('يجري تشفير بيانات التطبيق وحفظ النسخة على الجهاز…');
       const envelope = await encryptBackupPayload(collectBackupPayload(), password);
       const fileBytes = new TextEncoder().encode(JSON.stringify(envelope));
       if (fileBytes.length > BACKUP_MAX_FILE_BYTES) throw new Error('حجم النسخة أكبر من الحد المسموح.');
-      const stamp = new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14);
-      const suffix = Array.from(crypto.getRandomValues(new Uint8Array(3))).map((byte) => byte.toString(16).padStart(2, '0')).join('');
-      const fileName = 'khatmati_backup_' + stamp + '_' + suffix + '.khatmati';
+      const fileName = 'khatmati_backup_latest.khatmati';
       if (bridge.saveBackupFile(fileName, bytesToBase64(fileBytes)) !== 'OK') throw new Error('تعذر حفظ النسخة داخل مساحة التطبيق الخاصة.');
       $('backup-create-password').value = '';
       $('backup-confirm-password').value = '';
-      setBackupStatus('تم إنشاء نسخة مشفّرة وحفظها داخل الجهاز بنجاح. لا تُرفع أي بيانات إلى الإنترنت.');
+      setBackupStatus('تم إنشاء نسخة مشفّرة كاملة منذ ١٥/١٢/٢٠٢٦ وحفظها على الجهاز.');
       renderBackupList();
     }
 
     async function deriveWeeklyBackupKey(password, salt) {
-      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizeBackupCode(password)), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey(
         { name: 'PBKDF2', salt, iterations: BACKUP_KDF_ITERATIONS, hash: 'SHA-256' },
         material, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
@@ -1858,11 +1879,9 @@
           const notificationText = state.notificationsAllowed === false
             ? ' اسمح بإشعارات التطبيق من إعدادات Android حتى يصلك التنبيه.'
             : '';
-          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً. آخر مزامنة للبيانات: '
-            + (state.snapshotUpdatedAt ? new Date(Number(state.snapshotUpdatedAt)).toLocaleString('ar-IQ') : 'بانتظار فتح التطبيق')
-            + '.' + notificationText;
+          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً. تُحدَّث النسخة الشاملة مع تغيّر بيانات التطبيق.' + notificationText;
         } else {
-          status.textContent = 'التذكير غير مفعّل. أدخل البريد وكلمة مرور النسخة ثم فعّل التذكير.';
+          status.textContent = 'التذكير غير مفعّل. أدخل رمز الحماية وتأكيده ثم فعّل التذكير.';
         }
         status.classList.add('show');
         status.classList.remove('error');
@@ -1914,15 +1933,11 @@
       syncWeeklyBackupSnapshot();
       refreshWeeklyBackupStatus();
       $('backup-weekly-enable-btn').addEventListener('click', async () => {
-        const password = $('backup-create-password').value;
-        const confirmation = $('backup-confirm-password').value;
+        const passwordInput = $('backup-create-password').value;
+        const confirmation = normalizeBackupCode($('backup-confirm-password').value);
         try {
-          const email = $('backup-email').value.trim();
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('أدخل البريد الإلكتروني أولاً.');
-          localStorage.setItem('khatma_backup_email_v1', email);
-          if (!password || password.length < 8) throw new Error('أدخل كلمة مرور لا تقل عن ٨ أحرف لتشفير النسخ.');
-          if (password !== confirmation) throw new Error('كلمتا المرور غير متطابقتين.');
-          if (!window.crypto || !crypto.subtle) throw new Error('التشفير الآمن غير مدعوم على هذا الجهاز.');
+          const password = validateNewBackupCode(passwordInput);
+          if (password !== confirmation) throw new Error('رمزا الحماية غير متطابقين.');
           const bridge = weeklyBackupBridge();
           const storage = collectBackupPayload().storage;
           if (bridge.updateWeeklyBackupSnapshot(JSON.stringify(storage)) !== 'OK') {
@@ -1935,7 +1950,7 @@
           }
           $('backup-create-password').value = '';
           $('backup-confirm-password').value = '';
-          setBackupStatus('تم تفعيل النسخ الأسبوعي المشفّر. ستُنشأ نسخة كاملة كل جمعة قرابة الساعة ٧ مساءً.');
+          setBackupStatus('تم تفعيل النسخ التلقائي المشفّر. سيحافظ على نسخة كاملة من البيانات اليومية.');
           refreshWeeklyBackupStatus();
           renderBackupList();
         } catch (error) {
@@ -1975,23 +1990,23 @@
       await restoreEncryptedBackupText(await file.text(), $('backup-restore-password').value);
     }
 
-    async function sendLatestBackupToEmail() {
-      const email = $('backup-email').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('أدخل بريداً إلكترونياً صحيحاً.');
-      localStorage.setItem('khatma_backup_email_v1', email);
+    function downloadBackupToDevice(fileName) {
       const bridge = requireBackupBridge();
-      if (typeof bridge.shareBackupFileToEmail !== 'function') throw new Error('ميزة البريد غير متاحة في هذا الإصدار.');
-      const records = JSON.parse(bridge.listBackupFiles());
-      if (!Array.isArray(records) || !records.length) throw new Error('أنشئ نسخة احتياطية أولاً.');
-      if (bridge.shareBackupFileToEmail(records[0].name, email) !== 'OK') throw new Error('تعذر فتح تطبيق البريد لإرسال النسخة.');
-      setBackupStatus('أُرفق الملف المشفّر برسالة البريد. اضغط «إرسال» في تطبيق البريد لإتمام الإرسال.');
+      if (typeof bridge.downloadBackupFile !== 'function') throw new Error('ميزة تنزيل النسخة إلى الجهاز غير متاحة في هذا الإصدار.');
+      const result = bridge.downloadBackupFile(fileName);
+      if (result === 'UNSUPPORTED') throw new Error('الحفظ المباشر في مجلد التنزيلات يتطلب Android 10 أو أحدث.');
+      if (result !== 'OK') throw new Error('تعذر حفظ النسخة في مجلد التنزيلات. تحقق من مساحة الجهاز.');
+      setBackupStatus('تم حفظ النسخة المشفّرة باسم Al-Khatmati-Backup.khatmati داخل Download / Al-Khatmati. عند التنزيل التالي سيُستبدل الملف السابق بالنسخة الكاملة الأحدث.');
     }
 
     function initializeBackupControls() {
-      $('backup-email').value = localStorage.getItem('khatma_backup_email_v1') || '';
-      $('backup-email-send-btn').addEventListener('click', async () => {
-        try { await sendLatestBackupToEmail(); }
-        catch (error) { setBackupStatus(error.message || 'تعذر تجهيز رسالة البريد.', true); }
+      localStorage.removeItem('khatma_backup_email_v1');
+      $('backup-download-latest-btn').addEventListener('click', () => {
+        try {
+          const records = JSON.parse(requireBackupBridge().listBackupFiles());
+          if (!Array.isArray(records) || !records.length) throw new Error('أنشئ نسخة احتياطية أولاً.');
+          downloadBackupToDevice(records[0].name);
+        } catch (error) { setBackupStatus(error.message || 'تعذر تنزيل أحدث نسخة.', true); }
       });
       $('backup-create-btn').addEventListener('click', async () => {
         try { await createLocalBackup(); }
@@ -2003,9 +2018,11 @@
       });
       $('backup-list').addEventListener('click', async (event) => {
         const restoreButton = event.target.closest('[data-backup-restore]');
+        const downloadButton = event.target.closest('[data-backup-download]');
         const shareButton = event.target.closest('[data-backup-share]');
         try {
           if (restoreButton) await restoreLocalBackup(restoreButton.dataset.backupRestore);
+          if (downloadButton) downloadBackupToDevice(downloadButton.dataset.backupDownload);
           if (shareButton) {
             if (requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK') throw new Error('تعذر فتح قائمة مشاركة الملف.');
             setBackupStatus('اختَر وجهة خاصة وموثوقة من قائمة المشاركة لإرسال ملف النسخة المشفّر؛ لا تنشره في قناة عامة.');
