@@ -117,27 +117,3 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 .tree-progress-copy span{color:var(--admin-muted);white-space:nowrap}
 .tree-progress-track{width:100%;height:6px;overflow:hidden;border-radius:999px;background:var(--admin-soft)}
 .tree-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgb(39 123 88),rgb(214 178 94));transition:width .45s ease}
-.tree-stage{display:flex;flex:0 0 auto;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:clamp(270px,58dvh,620px);min-height:270px;margin:0 auto;overflow:visible}
-#khatma-tree{display:block;width:auto;height:100%;max-width:100%;max-height:100%;overflow:visible;touch-action:pan-y}
-.tree-branches{filter:drop-shadow(0 2px 1px rgb(90 58 38 / .12))}
-.tree-leaves{isolation:isolate}
-.tree-leaf{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;touch-action:manipulation}
-.tree-leaf-shape{fill:rgb(255 255 255 / .94);stroke:rgb(105 142 113);stroke-width:2.1;stroke-linejoin:round;transition:fill .38s ease,stroke .38s ease,stroke-width .22s ease}
-.tree-leaf-number{fill:rgb(71 87 74);font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:10px;font-weight:900;pointer-events:none}
-.tree-leaf.is-completed.leaf-green .tree-leaf-shape{fill:rgb(49 132 83);stroke:rgb(34 103 64);stroke-width:1.7}
-.tree-leaf.is-completed.leaf-pink .tree-leaf-shape{fill:rgb(218 143 169);stroke:rgb(177 94 124);stroke-width:1.7}
-.tree-leaf.is-completed .tree-leaf-number{fill:rgb(255 255 255);font-size:10.5px}
-.tree-leaf:focus-visible .tree-leaf-shape{stroke:rgb(214 178 94);stroke-width:5}
-.tree-leaf-pulse{animation:tree-leaf-pop .56s ease-out 1}
-.tree-page-feedback{flex:0 0 auto;min-height:22px;margin:0;padding:0 8px 3px;color:var(--admin-muted);font-size:14px;font-weight:700;line-height:1.25;text-align:center}
-.tree-complete .tree-page-feedback{color:var(--admin-success)}
-.tree-water-drop{opacity:0;transform:translateY(-12px);transform-box:fill-box;transform-origin:center}
-#khatma-tree.watering .tree-water-drop{animation:tree-water-drop-fall .72s cubic-bezier(.24,.7,.36,1) 1 both}
-.tree-water-ripple{opacity:0;transform-box:fill-box;transform-origin:center}
-#khatma-tree.watering .tree-water-ripple{animation:tree-water-ripple .55s ease-out .56s 1 both}
-@keyframes tree-leaf-pop{0%{transform:scale(1)}35%{transform:scale(1.34)}70%{transform:scale(.94)}100%{transform:scale(1)}}
-@keyframes tree-water-drop-fall{0%{opacity:0;transform:translateY(-18px) scale(.72)}12%{opacity:1}72%{opacity:1;transform:translateY(88px) scale(1)}100%{opacity:0;transform:translateY(104px) scale(.82)}}
-@keyframes tree-water-ripple{0%{opacity:0;transform:scale(.45)}28%{opacity:.8}100%{opacity:0;transform:scale(3.2)}}
-@media(max-width:560px){.tree-progress{padding-right:5px;padding-left:5px}.tree-progress-copy{font-size:14px}.tree-progress-copy strong{font-size:16px}.tree-page-feedback{font-size:13px}}
-@media(orientation:landscape) and (max-height:600px){.tree-stage{height:clamp(250px,66dvh,420px)}.tree-progress-copy{margin-bottom:2px}}
-@media(prefers-reduced-motion:reduce){.tree-leaf-shape,.tree-progress-fill{transition:none!important}.tree-leaf-pulse,#khatma-tree.watering .tree-water-drop,#khatma-tree.watering .tree-water-ripple{animation:none!important}.tree-leaf-pulse{transform:none!important}}

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=132">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=1">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -125,46 +126,29 @@
 
     <section id="certificate-screen" class="screen certificate-screen" aria-labelledby="certificate-heading-title">
       <header class="certificate-sticky-header">
-        <h2 id="certificate-heading-title" class="certificate-heading-title">شجرة الختمة</h2>
+        <h2 id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>
         <div class="student-meta" dir="rtl">
           <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
           <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
         </div>
       </header>
       <div class="certificate-scroll">
-        <article id="certificate" class="certificate" aria-label="شجرة إنجاز صفحات القرآن الكريم">
+        <article id="certificate" class="certificate" aria-label="قلوب صفحات القرآن الكريم">
           <section class="tree-progress" aria-label="تقدم الختمة">
             <div class="tree-progress-copy">
               <strong id="tree-progress-text">٠ من ٦٠٤ صفحة</strong>
-              <span>كل صفحة تسقي ورقة جديدة</span>
+              <span>كل قلب يمثّل صفحة من القرآن الكريم</span>
             </div>
             <div id="tree-progressbar" class="tree-progress-track" role="progressbar" aria-label="نسبة إكمال صفحات القرآن" aria-valuemin="0" aria-valuemax="604" aria-valuenow="0">
               <span id="tree-progress-fill" class="tree-progress-fill"></span>
             </div>
           </section>
-          <div class="tree-stage">
-            <svg id="khatma-tree" viewBox="0 0 1000 1240" role="img" aria-label="شجرة الختمة، تضم ٦٠٤ أوراق تمثل صفحات القرآن الكريم" preserveAspectRatio="xMidYMid meet">
-              <defs><linearGradient id="tree-bark-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgb(105 68 47)"/><stop offset=".5" stop-color="rgb(166 116 77)"/><stop offset="1" stop-color="rgb(105 68 47)"/></linearGradient></defs>
-              <g class="tree-branches" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path class="tree-trunk-outline" d="M500 1190 C458 1070 535 965 500 835 C468 730 523 645 500 525 C488 450 500 395 500 330" stroke="rgb(103 68 48)" stroke-width="72"/>
-                <path class="tree-trunk" d="M500 1190 C465 1070 523 968 500 835 C480 730 515 645 500 525 C491 455 500 394 500 330" stroke="url(#tree-bark-gradient)" stroke-width="48"/>
-                <path d="M500 820 C426 770 342 687 258 636 C208 605 172 572 132 520" stroke="rgb(122 78 53)" stroke-width="25"/>
-                <path d="M498 785 C575 724 656 674 734 617 C790 575 829 529 868 475" stroke="rgb(122 78 53)" stroke-width="25"/>
-                <path d="M500 690 C419 628 374 552 316 470 C273 409 230 371 178 340" stroke="rgb(139 91 61)" stroke-width="19"/>
-                <path d="M500 655 C584 596 633 510 684 431 C727 364 776 323 834 286" stroke="rgb(139 91 61)" stroke-width="19"/>
-                <path d="M500 590 C452 520 427 442 398 363 C374 299 341 257 300 219" stroke="rgb(146 97 64)" stroke-width="15"/>
-                <path d="M500 565 C552 495 575 414 610 342 C643 274 678 228 721 194" stroke="rgb(146 97 64)" stroke-width="15"/>
-                <path d="M278 646 C260 565 247 500 202 447 M735 620 C755 548 785 492 821 439 M318 470 C310 405 286 353 245 306 M684 431 C697 365 733 309 775 270 M399 363 C382 310 367 273 337 238 M610 342 C626 290 655 249 689 216" stroke="rgb(153 103 68)" stroke-width="10"/>
-                <path d="M500 1190 C409 1177 343 1195 292 1230 M500 1190 C591 1177 657 1195 708 1230" stroke="rgb(122 78 53)" stroke-width="20"/>
-              </g>
-              <g id="tree-leaves" class="tree-leaves" aria-label="الأوراق الـ٦٠٤، كل ورقة مرتبطة بصفحة"></g>
-              <g class="tree-water-effects" aria-hidden="true">
-                <g class="tree-water-drop"><path d="M500 574 C487 592 476 606 476 622 C476 639 486 651 500 651 C514 651 524 639 524 622 C524 606 513 592 500 574 Z" fill="rgb(102 184 218)" stroke="rgb(54 139 180)" stroke-width="4"/><path d="M491 616 C492 605 497 596 502 590" fill="none" stroke="rgb(225 248 255)" stroke-width="5" stroke-linecap="round"/></g>
-                <circle class="tree-water-ripple" cx="500" cy="770" r="16" fill="none" stroke="rgb(91 176 210)" stroke-width="5"/>
-              </g>
-            </svg>
+          <div class="heart-stage">
+            <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="٦٠٤ قلباً تمثل صفحات القرآن الكريم">
+              <div id="heart-pages-grid" class="heart-pages-grid" aria-label="قلوب صفحات القرآن"></div>
+            </div>
           </div>
-          <p id="tree-page-feedback" class="tree-page-feedback" role="status" aria-live="polite">المس ورقة لمعرفة رقم الصفحة وتسجيل إكمالها.</p>
+          <p id="heart-page-feedback" class="heart-page-feedback" role="status" aria-live="polite">المس قلب الصفحة لتسجيل إكمالها.</p>
         </article>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -219,43 +203,37 @@
         </section>
 
         <section id="settings-detail-backup" class="settings-detail" hidden>
-          <h3 class="settings-detail-title">النسخ الاحتياطي</h3>
-          <p class="backup-short-note">نسخة مشفّرة شاملة لكل بيانات الطلاب والإنجاز والحضور والملاحظات منذ ١٥/١٢/٢٠٢٦ وحتى وقت النسخ.</p>
-          <div class="backup-field">
-            <label for="backup-create-password">رمز حماية النسخة (٨ أرقام على الأقل)</label>
-            <input id="backup-create-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أدخل رمز الحماية">
+          <h3 class="settings-detail-title">النسخ الاحتياطي والاستعادة</h3>
+          <p class="backup-summary">نسخة مشفّرة تشمل بيانات الطلاب والإنجاز والحضور والملاحظات.</p>
+          <div class="backup-workspace">
+            <div class="backup-panel backup-create-panel">
+              <h4 class="backup-panel-title">إنشاء وتنزيل</h4>
+              <div class="backup-field-grid">
+                <div class="backup-field"><label for="backup-create-password">رمز الحماية</label><input id="backup-create-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="٨ إلى ١٦ رقماً"></div>
+                <div class="backup-field"><label for="backup-confirm-password">تأكيد الرمز</label><input id="backup-confirm-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أعد إدخال الرمز"></div>
+              </div>
+              <div class="backup-actions"><button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة</button><button id="backup-download-latest-btn" class="backup-action secondary" type="button">تنزيل النسخة</button></div>
+              <p class="backup-help">اسم الملف ثابت، وتُستبدل النسخة السابقة عند التنزيل مجدداً.</p>
+            </div>
+            <div class="backup-panel backup-reminder-panel">
+              <h4 class="backup-panel-title">التذكير التلقائي</h4>
+              <p>الإثنين والأربعاء والسبت · ٨:٠٠ مساءً.</p>
+              <div class="backup-actions"><button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل</button><button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف</button></div>
+              <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
+            </div>
+            <div class="backup-panel backup-saved-panel">
+              <h4 class="backup-panel-title">النسخ المحفوظة</h4>
+              <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ…</div></div>
+            </div>
+            <div class="backup-panel backup-restore-panel">
+              <h4 class="backup-panel-title">استعادة نسخة</h4>
+              <div class="backup-field"><label for="backup-import-file">ملف النسخة</label><input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream"></div>
+              <div class="backup-field"><label for="backup-restore-password">رمز الحماية</label><input id="backup-restore-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="128" placeholder="أدخل الرمز"></div>
+              <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص واستعادة</button>
+            </div>
           </div>
-          <div class="backup-field">
-            <label for="backup-confirm-password">تأكيد رمز الحماية</label>
-            <input id="backup-confirm-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أعد إدخال الرمز">
-          </div>
-          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة مشفّرة الآن</button>
-          <button id="backup-download-latest-btn" class="backup-action secondary" type="button">تنزيل أحدث نسخة إلى الجهاز</button>
-          <p class="backup-short-note">يُحفظ الملف داخل مجلد Download / Al-Khatmati باسم ثابت، ويُستبدل بالنسخة الأحدث عند التنزيل مرة أخرى. لا يظهر تاريخ في اسم الملف.</p>
-          <div class="backup-schedule-card">
-            <strong>موعد التذكير</strong>
-            <p>الإثنين والأربعاء والسبت — ٨:٠٠ مساءً.</p>
-            <p>يصل الإشعار دون إنترنت. عند الموافقة تُحفظ نسخة مشفّرة كاملة على الجهاز.</p>
-          </div>
-          <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
-          <button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل التذكير</button>
-          <button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف التذكير</button>
           <div id="backup-status" class="backup-status" role="status" aria-live="polite"></div>
-          <h4 class="settings-detail-title">النسخ المحفوظة</h4>
-          <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ…</div></div>
-          <h4 class="settings-detail-title">استعادة نسخة</h4>
-          <div class="backup-field">
-            <label for="backup-import-file">اختيار ملف النسخة</label>
-            <input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream">
-          </div>
-          <div class="backup-field">
-            <label for="backup-restore-password">رمز حماية النسخة</label>
-            <input id="backup-restore-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="128" placeholder="أدخل الرمز">
-          </div>
-          <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص واستعادة</button>
         </section>
-
-      </div>
       <nav class="bottom-nav settings-bottom-nav" aria-label="العودة من الإعدادات">
         <button id="close-settings" class="bottom-nav-btn" type="button">رجوع</button>
       </nav>
@@ -2193,52 +2171,34 @@
 
 
     function buildPageGrid() {
-      const grid = $('tree-leaves');
+      const grid = $('heart-pages-grid');
       if (!grid) return;
-      const svgNS = 'http://www.w3.org/2000/svg';
       grid.replaceChildren();
       const fragment = document.createDocumentFragment();
-      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
       for (let page = 1; page <= TOTAL_PAGES; page += 1) {
-        const angle = page * goldenAngle;
-        const radius = Math.sqrt((page - 0.5) / TOTAL_PAGES);
-        const organic = 1 + 0.025 * Math.sin(page * 1.37);
-        const x = 500 + Math.cos(angle) * 386 * radius * organic;
-        const y = 420 + Math.sin(angle) * 320 * radius * organic;
-        const leaf = document.createElementNS(svgNS, 'g');
-        leaf.classList.add('tree-leaf');
-        leaf.dataset.page = String(page);
-        leaf.dataset.tone = page % 5 === 0 ? 'pink' : 'green';
-        leaf.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (angle * 180 / Math.PI + 90).toFixed(1) + ')');
-        leaf.setAttribute('role', 'button');
-        leaf.setAttribute('tabindex', '0');
-        leaf.setAttribute('focusable', 'true');
-        leaf.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير مكتملة');
-        leaf.setAttribute('aria-pressed', 'false');
-        const title = document.createElementNS(svgNS, 'title');
-        title.textContent = 'الصفحة ' + arabicDigits(page);
-        const shape = document.createElementNS(svgNS, 'path');
-        shape.classList.add('tree-leaf-shape');
-        shape.setAttribute('d', 'M0 -14 C9 -12 14 -4 13 0 C10 7 5 12 0 15 C-5 12 -10 7 -13 0 C-14 -4 -9 -12 0 -14 Z');
-        const number = document.createElementNS(svgNS, 'text');
-        number.classList.add('tree-leaf-number');
-        number.setAttribute('x', '0');
-        number.setAttribute('y', '3');
-        number.setAttribute('text-anchor', 'middle');
+        const heart = document.createElement('button');
+        heart.type = 'button';
+        heart.className = 'heart-page';
+        heart.dataset.page = String(page);
+        heart.setAttribute('aria-pressed', 'false');
+        heart.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير مكتملة');
+        heart.title = 'الصفحة ' + arabicDigits(page);
+        heart.style.setProperty('--heart-beat-duration', (2.25 + (page % 7) * 0.19).toFixed(2) + 's');
+        heart.style.setProperty('--heart-beat-delay', (-((page % 9) * 0.17)).toFixed(2) + 's');
+        const glyph = document.createElement('span');
+        glyph.className = 'heart-page-glyph';
+        glyph.setAttribute('aria-hidden', 'true');
+        glyph.textContent = '♡';
+        const number = document.createElement('span');
+        number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
-        leaf.append(title, shape, number);
-        const activateLeaf = () => {
-          vibrate([18, 20, 34]);
-          togglePage(page);
-        };
-        leaf.addEventListener('click', activateLeaf);
-        leaf.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activateLeaf(); }
-        });
-        fragment.append(leaf);
+        heart.append(glyph, number);
+        heart.addEventListener('click', () => { vibrate([18, 20, 34]); togglePage(page); });
+        fragment.append(heart);
       }
       grid.append(fragment);
+      grid.dataset.pageCount = String(TOTAL_PAGES);
     }
 
         function openStudent(id, returnScreen = 'students-screen') {
@@ -2255,55 +2215,47 @@
     function updatePageStates(student) {
       const completed = new Set((student.completedPages || []).map(Number)
         .filter((page) => Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES));
-      document.querySelectorAll('#tree-leaves .tree-leaf').forEach((leaf) => {
-        const page = Number(leaf.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
-        leaf.classList.toggle('is-completed', isDone);
-        leaf.classList.toggle('leaf-green', isDone && leaf.dataset.tone === 'green');
-        leaf.classList.toggle('leaf-pink', isDone && leaf.dataset.tone === 'pink');
-        leaf.setAttribute('aria-pressed', String(isDone));
-        leaf.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
-        const title = leaf.querySelector('title');
-        if (title) title.textContent = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
+      document.querySelectorAll('#heart-pages-grid .heart-page').forEach((heart) => {
+        const page = Number(heart.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
+        const glyph = heart.querySelector('.heart-page-glyph');
+        heart.classList.toggle('is-completed', isDone);
+        if (glyph) glyph.textContent = isDone ? '❤️‍🩹' : '♡';
+        heart.setAttribute('aria-pressed', String(isDone));
+        heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
+        heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
       });
       const count = completed.size, progress = $('tree-progress-text'), bar = $('tree-progressbar'), fill = $('tree-progress-fill');
       if (progress) progress.textContent = arabicDigits(count) + ' من ' + arabicDigits(TOTAL_PAGES) + ' صفحة';
       if (bar) bar.setAttribute('aria-valuenow', String(count));
       if (fill) fill.style.width = (count / TOTAL_PAGES * 100).toFixed(2) + '%';
       const certificate = $('certificate');
-      if (certificate) certificate.classList.toggle('tree-complete', count === TOTAL_PAGES);
-      const feedback = $('tree-page-feedback');
-      if (feedback && count === TOTAL_PAGES) feedback.textContent = 'اكتملت صفحات القرآن، وأزهرت شجرة الختمة بفضل الله.';
+      if (certificate) certificate.classList.toggle('hearts-complete', count === TOTAL_PAGES);
+      const feedback = $('heart-page-feedback');
+      if (feedback && count === TOTAL_PAGES) feedback.textContent = 'اكتملت الصفحات الـ٦٠٤، واكتملت القلوب بفضل الله.';
     }
 
     function pulsePageCell(page) {
-      const leaf = document.querySelector('.tree-leaf[data-page="' + String(page) + '"]');
-      if (!leaf) return;
-      if (leaf._pulseTimer) window.clearTimeout(leaf._pulseTimer);
-      leaf.classList.remove('tree-leaf-pulse');
-      void leaf.getBBox();
-      leaf.classList.add('tree-leaf-pulse');
-      leaf._pulseTimer = window.setTimeout(() => { leaf.classList.remove('tree-leaf-pulse'); leaf._pulseTimer = null; }, 560);
-    }
-
-    function animateTreeWatering() {
-      const tree = $('khatma-tree');
-      if (!tree) return;
-      if (tree._waterTimer) window.clearTimeout(tree._waterTimer);
-      tree.classList.remove('watering');
-      void tree.getBBox();
-      tree.classList.add('watering');
-      tree._waterTimer = window.setTimeout(() => { tree.classList.remove('watering'); tree._waterTimer = null; }, 1200);
+      const heart = document.querySelector('.heart-page[data-page="' + String(page) + '"]');
+      if (!heart) return;
+      if (heart._pulseTimer) window.clearTimeout(heart._pulseTimer);
+      heart.classList.remove('heart-page-pulse');
+      void heart.offsetWidth;
+      heart.classList.add('heart-page-pulse');
+      heart._pulseTimer = window.setTimeout(() => {
+        heart.classList.remove('heart-page-pulse');
+        heart._pulseTimer = null;
+      }, 680);
     }
 
     function togglePage(page) {
       const student = students.find((item) => item.id === activeStudentId);
       if (!student || !Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
       pulsePageCell(page);
-      // A completed page leaf stays filled permanently; tapping it only gives visual feedback.
+      // A completed page heart stays marked permanently; tapping it only gives visual feedback.
       const alreadyCompleted = (student.completedPages || []).some((rawPage) => Number(rawPage) === page);
-      const feedback = $('tree-page-feedback');
+      const feedback = $('heart-page-feedback');
       if (alreadyCompleted) {
-        if (feedback) feedback.textContent = 'الصفحة ' + arabicDigits(page) + ' مكتملة، وورقتها مزهرة بالفعل.';
+        if (feedback) feedback.textContent = 'الصفحة ' + arabicDigits(page) + ' مكتملة وقلبها معلّم بالفعل.';
         return;
       }
       if (feedback) feedback.textContent = 'الصفحة ' + arabicDigits(page) + ' بانتظار إكمال القراءة.';
@@ -2328,9 +2280,9 @@
         return;
       }
       updatePageStates(student);
-      animateTreeWatering();
-      const feedback = $('tree-page-feedback');
-      if (feedback) feedback.textContent = 'سُقيت الشجرة وأزهرت ورقة الصفحة ' + arabicDigits(page) + '.';
+      pulsePageCell(page);
+      const feedback = $('heart-page-feedback');
+      if (feedback) feedback.textContent = 'اكتملت الصفحة ' + arabicDigits(page) + ' وتحول قلبها إلى ❤️‍🩹.';
       renderStudents();
     }
 

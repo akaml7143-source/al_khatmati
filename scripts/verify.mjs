@@ -10,6 +10,7 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
+const heartCss = read('www/assets/heart-backup-ui.css');
 const sw = read('www/sw.js');
 const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
@@ -116,17 +117,17 @@ check('Application is Arabic RTL and identifies the admin-v4 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
   html.includes('data-design-system="administrative-ledger-v4"') &&
   html.includes('data-admin-layout="admin-v4"'));
-check('The active application creates 604 individually addressable tree leaves, preserves page mapping and waters the tree on successful completion',
+check('The application creates 604 numbered hearts, retains page-state mapping and animates completed hearts',
   html.includes('const TOTAL_PAGES = 604') && html.includes('function buildPageGrid()') &&
-  html.includes("const grid = $('tree-leaves')") &&
-  html.includes("leaf.classList.add('tree-leaf')") &&
-  html.includes("leaf.dataset.tone = page % 5 === 0 ? 'pink' : 'green'") &&
-  html.includes('number.textContent = arabicDigits(page)') &&
-  html.includes('function animateTreeWatering()') &&
-  html.includes("tree.classList.add('watering')") &&
+  html.includes("const grid = $('heart-pages-grid')") &&
+  html.includes("heart.className = 'heart-page'") &&
+  html.includes("number.textContent = arabicDigits(page)") &&
+  html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '♡'") &&
+  html.includes('function pulsePageCell(page)') &&
   html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
-  html.includes('id="khatma-tree"') && html.includes('id="tree-progressbar"') &&
-  !html.includes('id="pages-grid"') && !html.includes('page-heart-glyph'));
+  html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
+  heartCss.includes('@keyframes khatma-heart-beat') && heartCss.includes('@keyframes khatma-heart-pop') &&
+  !html.includes('tree-leaf') && !html.includes('شجرة الختمة'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -154,17 +155,25 @@ check('Home art and swipe entry remain present and unchanged in the HTML structu
   html.includes('class="welcome-hero-image"') &&
   html.includes('id="swipe-control"') &&
   html.includes('id="enter-button"'));
+check('Backup create, download, reminder and restore are arranged in one responsive page',
+  html.includes('class="backup-workspace"') && html.includes('class="backup-panel backup-create-panel"') &&
+  html.includes('id="backup-create-password"') && html.includes('id="backup-download-latest-btn"') &&
+  html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
+  html.includes('id="backup-restore-file-btn"') &&
+  heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
   nativeScript.includes('Calendar.MONDAY') && nativeScript.includes('Calendar.WEDNESDAY') &&
   nativeScript.includes('Calendar.SATURDAY') && nativeScript.includes('set(Calendar.HOUR_OF_DAY, 20)') &&
   nativeScript.includes('هل تريد نسخة احتياطية؟') && nativeScript.includes('ACTION_ACCEPT') && nativeScript.includes('ACTION_LATER'));
-check('Settings back uses the fixed 44px footer for every settings subpage',
+check('Settings back remains fixed at 44px on the home and all settings subpages',
   html.includes("panel === 'home' ? 'رجوع' : 'رجوع للإعدادات'") &&
   html.includes("if ($('settings-screen').classList.contains('settings-subpage-open')) showSettingsPanel('home')") &&
+  html.includes('id="close-settings"') &&
   !html.includes('class="settings-back"') &&
   css.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav') &&
-  css.includes('height:44px;min-height:44px;max-height:44px'));
+  css.includes('height:44px;min-height:44px;max-height:44px') &&
+  heartCss.includes('#settings-screen .settings-bottom-nav{height:44px'));
 check('Backup removes email and uses a numeric code with a cumulative date range',
   !html.includes('id="backup-email"') &&
   !html.includes('sendLatestBackupToEmail') &&

@@ -20,7 +20,7 @@ SUPPORTED = {
 }
 if not ARCHIVE.is_file():
     raise SystemExit("Missing Markazi Text archive: scripts/markazi-text.zip")
-if not HTML.is_file() or not CSS.is_file() or not SW.is_file():
+if not HTML.is_file() or not CSS.is_file() or not (ASSETS / "heart-backup-ui.css").is_file() or not SW.is_file():
     raise SystemExit("Application HTML, consolidated design stylesheet or service worker is missing")
 
 # Clean any output left by the previous font before extracting the new family.
@@ -109,7 +109,7 @@ if "Vahid" in html or "vahid-fonts" in html:
 sw = SW.read_text(encoding="utf-8")
 # Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
-    "./", "./index.html", "./assets/design-system.css?v=132", "./date-utils.js", "./student-ranking.js",
+    "./", "./index.html", "./assets/design-system.css?v=132", "./assets/heart-backup-ui.css?v=1", "./date-utils.js", "./student-ranking.js",
     "./attendance-student-link.js", "./manifest.webmanifest", "./assets/Qu.png", "./assets/Kh.png",
     "./assets/markazi-text-fonts/fonts.css"
 ]

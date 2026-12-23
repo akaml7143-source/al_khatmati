@@ -6,6 +6,8 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
+const heartCss=await readFile(resolve(root,'www/assets/heart-backup-ui.css'),'utf8');
+const allCss=css+'\n'+heartCss;
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
 if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
@@ -17,9 +19,11 @@ for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-pe
 if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||
  base.includes('.page-cell')||base.includes('.pages-grid')||base.includes('.heart-anatomy-image'))
  throw new Error('Legacy heart-grid styling remains in the preserved home layer.');
-if(!admin.includes('.tree-leaf-shape')||!admin.includes('@keyframes tree-water-drop-fall')||
- !admin.includes('@keyframes tree-water-ripple'))
- throw new Error('The 604-leaf tree and watering animations are missing.');
+if(!heartCss.includes('.heart-pages-grid{display:grid;')||
+ !heartCss.includes('.heart-page.is-completed .heart-page-glyph')||
+ !heartCss.includes('@keyframes khatma-heart-beat')||
+ !heartCss.includes('@keyframes khatma-heart-pop'))
+ throw new Error('The 604 numbered hearts or differentiated heartbeat animations are missing.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
@@ -36,7 +40,7 @@ try{
  for(const vp of viewports){
   const page=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
-  await page.addStyleTag({content:css});
+  await page.addStyleTag({content:allCss});
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
@@ -46,11 +50,12 @@ try{
     '<div class="student-manage-row"><strong class="student-manage-name">طالب تجريبي</strong><div class="student-manage-info"><div>الهاتف</div><div>العنوان</div><div>التحصيل</div></div><div class="student-manage-actions"><button>تعديل</button><button class="delete">حذف</button></div></div>').join('');
    const form=document.getElementById('add-student-form');if(form)form.hidden=false;
    const detail=document.getElementById('settings-detail-manage');if(detail)detail.hidden=false;
-   document.getElementById('tree-leaves').innerHTML=Array.from({length:604},(_,i)=>{
-    const page=i+1,tone=page%5===0?'pink':'green',completed=i===0||i===4;
-    const arabicPage=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
-    return '<g class="tree-leaf '+(completed?'is-completed leaf-'+tone:'')+'" data-page="'+page+'" data-tone="'+tone+'" role="button" tabindex="0" aria-label="الصفحة '+arabicPage+' - '+(completed?'مكتملة':'غير مكتملة')+'" aria-pressed="'+completed+'"><title>الصفحة '+arabicPage+'</title><path class="tree-leaf-shape" d="M0 -14 C9 -12 14 -4 13 0 C10 7 5 12 0 15 C-5 12 -10 7 -13 0 C-14 -4 -9 -12 0 -14 Z"></path><text class="tree-leaf-number" x="0" y="3" text-anchor="middle">'+page+'</text></g>';
-   }).join('');
+   document.getElementById('heart-pages-grid').innerHTML=Array.from({length:604},(_,i)=>{
+ const page=i+1,done=i===0||i===4;
+ const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+ const duration=(2.25+(page%7)*0.19).toFixed(2),delay=(-((page%9)*0.17)).toFixed(2);
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'♡')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+}).join('');
    document.getElementById('tree-progress-text').textContent='٢ من ٦٠٤ صفحة';
    document.getElementById('tree-progressbar').setAttribute('aria-valuenow','2');
    document.getElementById('tree-progress-fill').style.width=(2/604*100)+'%';
@@ -117,8 +122,24 @@ try{
      tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
      actions:getComputedStyle(row.querySelector('.student-manage-actions')).display
     }));
-    check(vp.label+': management columns align name, details, edit and delete',
-     manager.tracks===4&&manager.actions==='contents');
+    check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
+    const backup=await page.evaluate(()=>{
+     document.getElementById('settings-home').hidden=true;
+     document.getElementById('settings-detail-backup').hidden=false;
+     document.getElementById('settings-screen').classList.add('settings-subpage-open');
+     const workspace=document.querySelector('#settings-screen .backup-workspace');
+     const nav=document.querySelector('#settings-screen .settings-bottom-nav');
+     const back=document.getElementById('close-settings');
+     return {columns:getComputedStyle(workspace).gridTemplateColumns.trim().split(/\s+/).length,
+      width:document.getElementById('settings-screen').clientWidth,scrollWidth:document.getElementById('settings-screen').scrollWidth,
+      footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
+      backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
+      controls:['backup-create-password','backup-confirm-password','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
+      panel:!document.getElementById('settings-detail-backup').hidden};
+    });
+    check(vp.label+': backup page adapts with a fixed 44px back button',
+     backup.columns===(vp.width<=560?1:2)&&backup.scrollWidth<=backup.width+1&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
+     JSON.stringify(backup));
    }
   }
   await activate('attendance-screen');
@@ -353,75 +374,66 @@ try{
    const scroller=document.querySelector('#certificate-screen .certificate-scroll'),nav=document.querySelector('#certificate-screen .bottom-nav');
    return {bottomGap:Math.round(nav.getBoundingClientRect().top-scroller.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
   });
-  check(vp.label+': tree scene keeps exactly 10px above the 44px footer',
+  check(vp.label+': heart grid keeps exactly 10px above the 44px footer',
    certificateGap.bottomGap===10&&certificateGap.footerHeight===44,JSON.stringify(certificateGap));
-  const treeMetrics=await page.evaluate(()=>{
-   const screen=document.getElementById('certificate-screen'),scroller=screen.querySelector('.certificate-scroll'),
-    header=screen.querySelector('.certificate-sticky-header'),stage=document.querySelector('.tree-stage'),
-    svg=document.getElementById('khatma-tree'),leaves=document.querySelectorAll('#tree-leaves .tree-leaf'),
-    first=leaves[0],fifth=leaves[4],last=leaves[603],empty=leaves[1],nav=screen.querySelector('.bottom-nav');
-   const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
-   const firstFill=getComputedStyle(first.querySelector('.tree-leaf-shape')).fill;
-   const fifthFill=getComputedStyle(fifth.querySelector('.tree-leaf-shape')).fill;
-   const emptyFill=getComputedStyle(empty.querySelector('.tree-leaf-shape')).fill;
-   const pageSet=new Set([...leaves].map(x=>Number(x.dataset.page)));
-   const svgRect=svg.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
-   svg.classList.add('watering');
-   const waterAnimation=getComputedStyle(svg.querySelector('.tree-water-drop')).animationName;
-   const rippleAnimation=getComputedStyle(svg.querySelector('.tree-water-ripple')).animationName;
-   scroller.scrollTop=Math.min(120,scroller.scrollHeight-scroller.clientHeight);
-   return {count:leaves.length,uniquePages:pageSet.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
-    firstCompleted:first.classList.contains('is-completed'),firstTone:first.classList.contains('leaf-green'),
-    fifthCompleted:fifth.classList.contains('is-completed'),fifthTone:fifth.classList.contains('leaf-pink'),
-    emptyUncompleted:!empty.classList.contains('is-completed'),firstFill,fifthFill,emptyFill,
-    firstLabel:first.getAttribute('aria-label'),number:first.querySelector('.tree-leaf-number').textContent.trim(),
-    trunk:!!svg.querySelector('.tree-trunk'),branches:svg.querySelectorAll('.tree-branches path').length,
-    waterAnimation,rippleAnimation,headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,
-    footerAfter:nav.getBoundingClientRect().top,screenScrollTop:screen.scrollTop,scrollTop:scroller.scrollTop,
-    background:getComputedStyle(scroller).backgroundColor,title:header.querySelector('h2')?.textContent.trim(),
-    progress:document.getElementById('tree-progressbar').getAttribute('aria-valuenow'),
-    progressFill:document.getElementById('tree-progress-fill').style.width,
-    svgWidth:Math.round(svgRect.width),svgHeight:Math.round(svgRect.height),
-    stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
-    horizontalOverflow:scroller.scrollWidth>scroller.clientWidth+1};
-  });
-  const leafCount=await page.$$eval('#tree-leaves .tree-leaf',els=>els.length);
-  check(vp.label+': the tree contains exactly 604 individual SVG page leaves',
-   leafCount===604&&treeMetrics.uniquePages===604&&treeMetrics.firstPage==='1'&&treeMetrics.lastPage==='604',
-   JSON.stringify({leafCount,uniquePages:treeMetrics.uniquePages,first:treeMetrics.firstPage,last:treeMetrics.lastPage}));
-  check(vp.label+': completed leaves fill green and pink while unread leaves remain outlined',
-   treeMetrics.firstCompleted&&treeMetrics.firstTone&&treeMetrics.fifthCompleted&&treeMetrics.fifthTone&&treeMetrics.emptyUncompleted&&
-   treeMetrics.firstFill!==treeMetrics.emptyFill&&treeMetrics.fifthFill!==treeMetrics.emptyFill,
-   JSON.stringify({green:treeMetrics.firstFill,pink:treeMetrics.fifthFill,empty:treeMetrics.emptyFill}));
-  check(vp.label+': leaves expose their page number and accessible completion label',
-   treeMetrics.number==='1'&&treeMetrics.firstLabel.includes('الصفحة ١')&&treeMetrics.branches>=8&&treeMetrics.trunk,
-   JSON.stringify({number:treeMetrics.number,label:treeMetrics.firstLabel,branches:treeMetrics.branches,trunk:treeMetrics.trunk}));
-  check(vp.label+': a completed leaf starts the falling water drop and watering ripple',
-   treeMetrics.waterAnimation==='tree-water-drop-fall'&&treeMetrics.rippleAnimation==='tree-water-ripple',
-   JSON.stringify({drop:treeMetrics.waterAnimation,ripple:treeMetrics.rippleAnimation}));
-  check(vp.label+': the full tree stays within viewport width as a large illustration',
-   !treeMetrics.horizontalOverflow&&treeMetrics.svgWidth>=Math.min(180,Math.round(vp.width/3))&&treeMetrics.svgHeight>=Math.min(210,Math.round(vp.height*.45)),
-   JSON.stringify({svgWidth:treeMetrics.svgWidth,svgHeight:treeMetrics.svgHeight,stageWidth:treeMetrics.stageWidth,stageHeight:treeMetrics.stageHeight}));
-  check(vp.label+': the progress bar reflects the count of completed pages',
-   treeMetrics.progress==='2'&&treeMetrics.progressFill!=='0%'&&treeMetrics.progressFill!=='',
-   JSON.stringify({progress:treeMetrics.progress,fill:treeMetrics.progressFill}));
-  check(vp.label+': only the tree scene scrolls while the title and footer stay fixed on white',
-   treeMetrics.screenScrollTop===0&&Math.abs(treeMetrics.headerTop-treeMetrics.headerAfter)<1&&
-   Math.abs(treeMetrics.footerTop-treeMetrics.footerAfter)<1&&treeMetrics.title==='شجرة الختمة'&&
-   treeMetrics.background==='rgb(255, 255, 255)',
-   JSON.stringify(treeMetrics));
-  await page.emulateMedia({reducedMotion:'reduce'});
-  const firstLeaf=await page.$('#tree-leaves .tree-leaf:first-child');
-  await firstLeaf.evaluate(el=>el.classList.add('tree-leaf-pulse'));
-  const reducedMotion=await page.$eval('#tree-leaves .tree-leaf:first-child',el=>getComputedStyle(el).animationName);
-  check(vp.label+': reduced-motion preference disables the leaf press animation',reducedMotion==='none',reducedMotion);
+  const heartMetrics=await page.evaluate(()=>{
+ const screen=document.getElementById('certificate-screen');
+ const scroll=document.getElementById('heart-pages-scroll');
+ const header=screen.querySelector('.certificate-sticky-header');
+ const stage=document.querySelector('.heart-stage');
+ const grid=document.getElementById('heart-pages-grid');
+ const hearts=[...grid.querySelectorAll('.heart-page')];
+ const first=hearts[0],fifth=hearts[4],last=hearts[603],empty=hearts[1];
+ const nav=screen.querySelector('.bottom-nav');
+ const firstGlyph=first.querySelector('.heart-page-glyph');
+ const emptyGlyph=empty.querySelector('.heart-page-glyph');
+ const firstNumber=first.querySelector('.heart-page-number');
+ const firstStyle=getComputedStyle(firstGlyph),emptyStyle=getComputedStyle(emptyGlyph);
+ const numberStyle=getComputedStyle(firstNumber);
+ const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
+ const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
+ const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
+ const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect();
+ scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
+ return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
+  firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
+  empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
+  glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
+  number:firstNumber.textContent.trim(),numberColor:numberStyle.color,animation:firstStyle.animationName,
+  varied:durations.size>1,label:first.getAttribute('aria-label'),
+  headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+  screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
+  title:header.querySelector('h2')?.textContent.trim(),progress:document.getElementById('tree-progressbar').getAttribute('aria-valuenow'),
+  fill:document.getElementById('tree-progress-fill').style.width,gridWidth:Math.round(gridRect.width),
+  stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
+  overflow:scroll.scrollWidth>scroll.clientWidth+1};
+});
+const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
+check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
+ count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
+check(vp.label+': completed hearts become larger healing hearts while empty hearts stay outlined',
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='♡'&&heartMetrics.glyphSize>heartMetrics.emptySize,JSON.stringify(heartMetrics));
+check(vp.label+': black page number and accessible label stay inside the heart',
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(17, 17, 17)'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+check(vp.label+': completed hearts have varied heartbeat timings',
+ heartMetrics.animation==='khatma-heart-beat'&&heartMetrics.varied,JSON.stringify(heartMetrics));
+check(vp.label+': heart grid stays within the screen and scrolls internally',
+ !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=220,JSON.stringify(heartMetrics));
+check(vp.label+': progress, header and footer remain fixed while hearts scroll',
+ heartMetrics.progress==='2'&&heartMetrics.fill!=='0%'&&heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.title==='قلوب الختمة'&&heartMetrics.bg==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
+await page.emulateMedia({reducedMotion:'reduce'});
+const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
+await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));
+const reducedMotion=await page.$eval('#heart-pages-grid .heart-page:first-child .heart-page-glyph',el=>getComputedStyle(el).animationName);
+check(vp.label+': reduced-motion disables heart pulse',reducedMotion==='none',reducedMotion);
+
   await page.close();
  }
 } finally {
  await browser.close();
 }
 const failed=results.filter(x=>!x.ok);
-process.stdout.write('\nAdmin-v5 responsive regression: '+(results.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
+process.stdout.write('\n604-heart and admin responsive regression: '+(results.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
 if(failed.length){
  process.stdout.write('Failures:\n'+failed.map(x=>'- '+x.label).join('\n')+'\n');
  process.exitCode=1;

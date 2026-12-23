@@ -109,7 +109,7 @@ jobs:
           node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
-      - name: Verify petrol cards, compact student form, matching 34px add/search controls, manual attendance + and edit pen, all 604 Quran tree leaves and water-drop animation in Chromium
+      - name: Verify petrol cards, fixed 44px settings footer, responsive backup page, 604 numbered hearts and varied heartbeat animation in Chromium
         run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |

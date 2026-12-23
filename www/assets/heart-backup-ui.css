@@ -1,0 +1,37 @@
+/* Responsive 604-heart grid and compact backup settings page. */
+#certificate-screen .heart-stage{display:flex;flex:0 0 auto;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:clamp(270px,58dvh,620px);min-height:270px;margin:0 auto;overflow:hidden}
+#certificate-screen .heart-pages-scroll{display:block;box-sizing:border-box;width:100%;height:100%;min-height:0;padding:4px 2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#fff}
+#certificate-screen .heart-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));grid-auto-rows:43px;align-items:center;justify-items:center;gap:2px;width:100%;min-height:100%;margin:0 auto}
+#certificate-screen button.heart-page{position:relative;display:grid;grid-template:1fr/1fr;place-items:center;box-sizing:border-box;width:100%;height:41px;min-width:0;min-height:41px;max-height:41px;margin:0;padding:0;color:#111;background:transparent;border:0;border-radius:9px;box-shadow:none;touch-action:manipulation;overflow:visible}
+#certificate-screen button.heart-page:focus-visible{outline:2px solid #D8C39E;outline-offset:0}
+#certificate-screen .heart-page-glyph{grid-area:1/1;display:block;color:#7C898C;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:30px;font-weight:400;line-height:1;transform-origin:center;transition:font-size .2s ease,transform .2s ease}
+#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#111;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:11px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:0 0 2px #fff,0 0 4px #fff}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:37px;animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
+#certificate-screen .heart-page-pulse .heart-page-glyph{animation:khatma-heart-pop .68s ease-out 1!important}
+#certificate-screen .heart-page-feedback{flex:0 0 auto;min-height:22px;margin:0;padding:2px 8px 4px;color:#656D70;font-size:14px;font-weight:700;line-height:1.25;text-align:center}
+#certificate-screen .hearts-complete .heart-page-feedback{color:#16803D}
+@keyframes khatma-heart-beat{0%,100%{transform:scale(1)}7%{transform:scale(1.10)}14%{transform:scale(1)}20%{transform:scale(1.13)}27%{transform:scale(1)}}
+@keyframes khatma-heart-pop{0%{transform:scale(1)}34%{transform:scale(1.38)}72%{transform:scale(.94)}100%{transform:scale(1)}}
+#settings-screen #settings-detail-backup{box-sizing:border-box;width:100%;max-width:100%;margin:10px 0 0;padding:12px}
+#settings-screen .backup-summary{margin:0 0 10px;padding:8px 10px;color:#656D70;background:#F8F7F3;border:1px solid #E1DED7;border-radius:9px;font-size:13px;line-height:1.45}
+#settings-screen .backup-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px;width:100%;min-width:0}
+#settings-screen .backup-panel{box-sizing:border-box;min-width:0;margin:0;padding:10px;background:#fff;border:1px solid #E1DED7;border-radius:10px}
+#settings-screen .backup-panel-title{margin:0 0 7px;color:#13465E;font-size:15px;font-weight:900}
+#settings-screen .backup-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+#settings-screen .backup-panel .backup-field{gap:4px;min-width:0;margin:0 0 7px}
+#settings-screen .backup-panel .backup-field label{font-size:12px}
+#settings-screen .backup-panel input:not([type=checkbox]){height:36px;min-height:36px;padding:6px 8px;font-size:13px}
+#settings-screen .backup-panel input[type=file]{height:auto;min-height:36px;padding:5px;font-size:11px}
+#settings-screen .backup-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#settings-screen .backup-actions .backup-action{flex:1 1 105px;width:auto;min-width:0;min-height:36px;margin:0;padding:6px 8px;font-size:13px}
+#settings-screen .backup-help{margin:6px 0 0!important;color:#656D70;font-size:11px;line-height:1.35}
+#settings-screen .backup-reminder-panel>p{margin:0 0 8px!important;color:#222629;font-size:13px;line-height:1.5}
+#settings-screen .backup-status{margin:7px 0 0;padding:7px 8px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#settings-screen .backup-list{max-height:118px;overflow-y:auto;overscroll-behavior:contain}
+#settings-screen .backup-record{gap:6px;padding:7px}
+#settings-screen .backup-record-actions button{min-height:32px;padding:5px 7px;font-size:12px}
+#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
+@media(max-width:560px){#settings-screen .backup-workspace{grid-template-columns:minmax(0,1fr);gap:7px}#settings-screen .backup-panel{padding:9px}#settings-screen .backup-list{max-height:92px}#certificate-screen .heart-pages-grid{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));grid-auto-rows:41px}#certificate-screen button.heart-page{height:39px;min-height:39px;max-height:39px}#certificate-screen .heart-page-glyph{font-size:29px}#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:35px}}
+@media(max-width:360px){#settings-screen .backup-field-grid{grid-template-columns:minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:600px){#certificate-screen .heart-stage{height:clamp(250px,66dvh,420px)}#settings-screen .backup-panel{padding:7px}#settings-screen .backup-summary{margin-bottom:6px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page-glyph,#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important;transition:none!important}}
