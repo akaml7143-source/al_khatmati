@@ -126,6 +126,9 @@ try{
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
     const backup=await page.evaluate(()=>{
+     document.getElementById('settings-home').hidden=true;
+     document.getElementById('settings-detail-backup').hidden=false;
+     document.getElementById('settings-screen').classList.add('settings-subpage-open','backup-dashboard-open');
      const workspace=document.querySelector('#settings-screen .backup-workspace');
      const nav=document.querySelector('#settings-screen .settings-bottom-nav');
      const back=document.getElementById('close-settings');

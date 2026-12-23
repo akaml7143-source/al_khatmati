@@ -1513,7 +1513,7 @@
       }
       const settingsScreen = $('settings-screen');
       settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
-      settingsScreen.classList.toggle('settings-backup-open', panel === 'backup');
+      settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup');
       $('settings-home').hidden = panel !== 'home';
       document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
       document.querySelectorAll('[data-settings-panel]').forEach((button) => button.setAttribute('aria-expanded', String(button.dataset.settingsPanel === panel)));

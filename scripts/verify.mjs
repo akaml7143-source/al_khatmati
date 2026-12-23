@@ -164,10 +164,10 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
 check('Backup page is a compact two-row no-scroll dashboard',
-  html.includes("settingsScreen.classList.toggle('settings-backup-open', panel === 'backup')") &&
-  heartCss.includes("#settings-screen.settings-backup-open{overflow:hidden!important") &&
+  html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
   heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))") &&
-  heartCss.includes("#settings-screen.settings-backup-open .settings-screen-card") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen .settings-bottom-nav{height:44px"));
 check('White and healing hearts, black page number and petrol fixed header are configured',
   html.includes("glyph.textContent = '🤍'") &&
