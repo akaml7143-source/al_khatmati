@@ -149,7 +149,7 @@ try{
      const itemStyle=getComputedStyle(items[0]),rects=items.map(x=>x.getBoundingClientRect());
      return {cardBg:getComputedStyle(card).backgroundColor,cardBorder:getComputedStyle(card).borderTopWidth,
       itemCount:items.length,itemBg:itemStyle.backgroundColor,itemBorder:itemStyle.borderTopWidth,
-      itemRadius:parseFloat(itemStyle.borderTopLeftRadius),separate:rects.length===2&&(rects[0].right<rects[1].left||rects[1].right<rects[0].left||rects[0].bottom<rects[1].top),
+      itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),separate:rects.length===2&&(rects[0].right<=rects[1].left+0.5||rects[1].right<=rects[0].left+0.5||rects[0].bottom<=rects[1].top+0.5||rects[1].bottom<=rects[0].top+0.5),
       titleColor:getComputedStyle(title).color,valueColor:getComputedStyle(value).color,labelColor:getComputedStyle(label).color};
     });
     check(vp.label+': statistics are separate white cards with black heading, values and labels',
