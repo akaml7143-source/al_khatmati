@@ -6,11 +6,11 @@
 #certificate-screen button.heart-page{overflow:hidden}
 #certificate-screen button.heart-page:focus-visible{outline:2px solid #D8C39E;outline-offset:0}
 #certificate-screen .heart-page-glyph{grid-area:1/1;display:block;color:#7C898C;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:30px;font-weight:400;line-height:1;transform-origin:center;transition:font-size .2s ease,transform .2s ease}
-#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#111;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:11px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:0 0 2px #fff,0 0 4px #fff}
+#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#000;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:11px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:0 0 2px #fff,0 0 4px #fff}
 #certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:37px;animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
 #certificate-screen .heart-page-pulse .heart-page-glyph{animation:khatma-heart-pop .68s ease-out 1!important}
-#certificate-screen .heart-page-feedback{flex:0 0 auto;min-height:22px;margin:0;padding:2px 8px 4px;color:#656D70;font-size:14px;font-weight:700;line-height:1.25;text-align:center}
-#certificate-screen .hearts-complete .heart-page-feedback{color:#16803D}
+
+
 @keyframes khatma-heart-beat{0%,100%{transform:scale(1)}7%{transform:scale(1.10)}14%{transform:scale(1)}20%{transform:scale(1.13)}27%{transform:scale(1)}}
 @keyframes khatma-heart-pop{0%{transform:scale(1)}34%{transform:scale(1.38)}72%{transform:scale(.94)}100%{transform:scale(1)}}
 #settings-screen #settings-detail-backup{box-sizing:border-box;width:100%;max-width:100%;margin:10px 0 0;padding:12px}
@@ -40,24 +40,24 @@
 
 /* Build 538: fixed petrol name/date card, borderless hearts and compact backup. */
 #certificate-screen .certificate-sticky-header{position:relative;z-index:8;display:flex;flex:0 0 auto;flex-direction:column;gap:4px;box-sizing:border-box;width:min(100%,1000px);margin:0 auto;padding:7px 10px;color:#fff;background:#13465E;border:1px solid #13465E;border-radius:12px;box-shadow:none}
-#certificate-screen .certificate-heading-title{margin:0 0 2px!important;color:#fff!important;font-size:18px;line-height:1.1;text-align:center}
+
 #certificate-screen .student-meta.student-meta-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;margin:0;padding:0;color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;font-size:14px;font-weight:800}
 #certificate-screen .student-meta-card .meta-name,#certificate-screen .student-meta-card .meta-date{min-width:0;color:#fff;overflow-wrap:anywhere}
 #certificate-screen .student-meta-card .meta-date{text-align:left;white-space:nowrap}
 #certificate-screen .student-meta-card .meta-name span,#certificate-screen .student-meta-card .meta-date span{color:#fff!important;font-weight:900}
 #certificate-screen .certificate-scroll{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;margin:7px auto 0;padding:0;overflow:hidden;background:#fff;border:0;box-shadow:none}
 #certificate-screen #certificate{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;height:100%;margin:0;padding:0;overflow:hidden;background:#fff;border:0;border-radius:0;box-shadow:none}
-#certificate-screen .tree-progress{flex:0 0 auto;margin:0 0 5px;padding:5px 4px;background:#fff;border:0;border-radius:0;box-shadow:none}
+
 #certificate-screen .heart-stage{display:flex;flex:1 1 0;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:auto;min-height:130px;margin:0 auto;overflow:hidden;background:#fff;border:0}
 #certificate-screen .heart-pages-scroll{display:block;flex:1 1 auto;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:4px 2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#fff;border:0}
 #certificate-screen .heart-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));grid-auto-rows:46px;align-items:center;justify-items:center;gap:1px;width:100%;min-height:100%;margin:0 auto;padding:0;background:#fff}
 #certificate-screen button.heart-page{position:relative;display:grid;grid-template:1fr/1fr;place-items:center;box-sizing:border-box;width:100%;height:44px;min-width:0;min-height:44px;max-height:44px;margin:0;padding:0;color:#111;background:transparent;border:0;border-width:0;border-radius:0;box-shadow:none;touch-action:manipulation;overflow:visible}
 #certificate-screen button.heart-page:focus-visible{outline:1px solid #D8C39E;outline-offset:0;border-radius:10px}
 #certificate-screen .heart-page-glyph{grid-area:1/1;display:block;color:#fff;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:32px;font-weight:400;line-height:1;transform-origin:center;transition:font-size .2s ease,transform .2s ease;filter:drop-shadow(0 0 1px #7C898C)}
-#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#111!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:12px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:none}
+#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#000!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:12px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:none}
 #certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:42px;animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s);filter:none}
 #certificate-screen .heart-page-pulse .heart-page-glyph{animation:khatma-heart-pop .68s ease-out 1!important}
-#certificate-screen .heart-page-feedback{flex:0 0 auto;min-height:20px;margin:0;padding:2px 8px 4px;color:#656D70;font-size:13px;font-weight:700;line-height:1.2;text-align:center}
+
 #certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
 #settings-screen.backup-dashboard-open{overflow:hidden!important;overscroll-behavior:none}
 #settings-screen.backup-dashboard-open .settings-screen-card{display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:100%;margin:0 auto;padding:7px 8px 0;overflow:hidden}
@@ -91,12 +91,12 @@
 @media(max-width:360px){#settings-screen.backup-dashboard-open .backup-create-panel .backup-field-grid{grid-template-columns:minmax(0,1fr)}#certificate-screen .heart-pages-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));grid-auto-rows:44px}#certificate-screen button.heart-page{height:42px;min-height:42px;max-height:42px}#certificate-screen .heart-page-glyph{font-size:29px}#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:38px}}
 @media(orientation:landscape) and (max-height:600px){
 #certificate-screen .certificate-sticky-header{gap:2px;padding:4px 8px}
-#certificate-screen .certificate-heading-title{font-size:14px}
+
 #certificate-screen .student-meta.student-meta-card{font-size:12px}
 #certificate-screen .certificate-scroll{margin-top:4px}
-#certificate-screen .tree-progress{margin-bottom:3px;padding:2px 4px}
+
 #certificate-screen .heart-stage{min-height:100px}
-#certificate-screen .heart-page-feedback{min-height:16px;padding:1px 6px;font-size:11px}
+
 #certificate-screen .heart-pages-grid{grid-auto-rows:40px}
 #certificate-screen button.heart-page{height:38px;min-height:38px;max-height:38px}
 #certificate-screen .heart-page-glyph{font-size:27px}

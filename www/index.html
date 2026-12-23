@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=133">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=3">
+  <link rel="stylesheet" href="assets/design-system.css?v=134">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=4">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -124,31 +124,20 @@
 <button id="students-settings-button" class="bottom-nav-btn" type="button" data-open-settings aria-label="الإعدادات"><span>الإعدادات</span></button>
 </nav></section>
 
-    <section id="certificate-screen" class="screen certificate-screen" aria-labelledby="certificate-heading-title">
+    <section id="certificate-screen" class="screen certificate-screen" aria-label="متابعة صفحات القراءة">
       <header class="certificate-sticky-header">
-        <h2 id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>
         <div class="student-meta student-meta-card" dir="rtl">
           <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
           <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
         </div>
       </header>
       <div class="certificate-scroll">
-        <article id="certificate" class="certificate" aria-label="قلوب صفحات القرآن الكريم">
-          <section class="tree-progress" aria-label="تقدم الختمة">
-            <div class="tree-progress-copy">
-              <strong id="tree-progress-text">٠ من ٦٠٤ صفحة</strong>
-              <span>كل قلب يمثّل صفحة من القرآن الكريم</span>
-            </div>
-            <div id="tree-progressbar" class="tree-progress-track" role="progressbar" aria-label="نسبة إكمال صفحات القرآن" aria-valuemin="0" aria-valuemax="604" aria-valuenow="0">
-              <span id="tree-progress-fill" class="tree-progress-fill"></span>
-            </div>
-          </section>
+        <article id="certificate" class="certificate" aria-label="صفحات القراءة">
           <div class="heart-stage">
-            <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="٦٠٤ قلباً تمثل صفحات القرآن الكريم">
-              <div id="heart-pages-grid" class="heart-pages-grid" aria-label="قلوب صفحات القرآن"></div>
+            <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="قائمة الصفحات">
+              <div id="heart-pages-grid" class="heart-pages-grid" aria-label="صفحات القراءة"></div>
             </div>
           </div>
-          <p id="heart-page-feedback" class="heart-page-feedback" role="status" aria-live="polite">المس قلب الصفحة لتسجيل إكمالها.</p>
         </article>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -156,7 +145,7 @@
         <button class="bottom-nav-btn settings" type="button" data-open-settings>الإعدادات</button>
       </nav>
     </section>
-    <section id="settings-screen" class="screen settings-screen" aria-labelledby="settings-title">
+        <section id="settings-screen" class="screen settings-screen" aria-labelledby="settings-title">
       <div class="panel-card settings-screen-card">
         <header class="settings-page-heading">
           <h2 id="settings-title">إعدادات التطبيق</h2>
@@ -2225,14 +2214,6 @@
         heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
         heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
       });
-      const count = completed.size, progress = $('tree-progress-text'), bar = $('tree-progressbar'), fill = $('tree-progress-fill');
-      if (progress) progress.textContent = arabicDigits(count) + ' من ' + arabicDigits(TOTAL_PAGES) + ' صفحة';
-      if (bar) bar.setAttribute('aria-valuenow', String(count));
-      if (fill) fill.style.width = (count / TOTAL_PAGES * 100).toFixed(2) + '%';
-      const certificate = $('certificate');
-      if (certificate) certificate.classList.toggle('hearts-complete', count === TOTAL_PAGES);
-      const feedback = $('heart-page-feedback');
-      if (feedback && count === TOTAL_PAGES) feedback.textContent = 'اكتملت الصفحات الـ٦٠٤، واكتملت القلوب بفضل الله.';
     }
 
     function pulsePageCell(page) {
@@ -2254,12 +2235,7 @@
       pulsePageCell(page);
       // A completed page heart stays marked permanently; tapping it only gives visual feedback.
       const alreadyCompleted = (student.completedPages || []).some((rawPage) => Number(rawPage) === page);
-      const feedback = $('heart-page-feedback');
-      if (alreadyCompleted) {
-        if (feedback) feedback.textContent = 'الصفحة ' + arabicDigits(page) + ' مكتملة وقلبها معلّم بالفعل.';
-        return;
-      }
-      if (feedback) feedback.textContent = 'الصفحة ' + arabicDigits(page) + ' بانتظار إكمال القراءة.';
+      if (alreadyCompleted) return;
       if (!adminAccessGranted) { requestPin('heart', { page }); return; }
       completePageToggle(page);
     }
@@ -2282,8 +2258,6 @@
       }
       updatePageStates(student);
       pulsePageCell(page);
-      const feedback = $('heart-page-feedback');
-      if (feedback) feedback.textContent = 'اكتملت الصفحة ' + arabicDigits(page) + ' وتحول قلبها إلى ❤️‍🩹.';
       renderStudents();
     }
 

@@ -111,9 +111,12 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 /* QURAN KHATMA PROGRESS — shared 604-page completion bar */
 #certificate-screen .certificate-scroll{display:flex;flex-direction:column;align-items:stretch}
 #certificate-screen .certificate{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;gap:5px;box-sizing:border-box;width:100%;min-height:100%;margin:0;padding:0 0 6px;background:#fff}
-.tree-progress{flex:0 0 auto;width:min(100%,700px);margin:0 auto;padding:3px 10px 2px;color:var(--admin-ink)}
-.tree-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:15px;line-height:1.2}
 .tree-progress-copy strong{color:var(--admin-petrol);font-size:17px;font-weight:900}
 .tree-progress-copy span{color:var(--admin-muted);white-space:nowrap}
-.tree-progress-track{width:100%;height:6px;overflow:hidden;border-radius:999px;background:var(--admin-soft)}
-.tree-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgb(39 123 88),rgb(214 178 94));transition:width .45s ease}
+/* Settings contrast: white statistics rectangles with pure-black labels and student names. */
+#settings-screen .settings-statistics-card{background:#fff!important}
+#settings-screen .settings-statistics-item{background:#fff!important}
+#settings-screen .settings-statistics-title,
+#settings-screen .settings-statistics-value,
+#settings-screen .settings-statistics-label,
+#settings-screen .student-manage-name{color:#000!important}

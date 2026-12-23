@@ -58,9 +58,6 @@ try{
  const duration=(2.25+(page%7)*0.19).toFixed(2),delay=(-((page%9)*0.17)).toFixed(2);
  return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
-   document.getElementById('tree-progress-text').textContent='٢ من ٦٠٤ صفحة';
-   document.getElementById('tree-progressbar').setAttribute('aria-valuenow','2');
-   document.getElementById('tree-progress-fill').style.width=(2/604*100)+'%';
   });
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -122,9 +119,21 @@ try{
    if(id==='settings-screen'){
     const manager=await page.$eval('#settings-screen .student-manage-row',row=>({
      tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
-     actions:getComputedStyle(row.querySelector('.student-manage-actions')).display
+     actions:getComputedStyle(row.querySelector('.student-manage-actions')).display,
+     nameColor:getComputedStyle(row.querySelector('.student-manage-name')).color
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
+    check(vp.label+': student names are black',manager.nameColor==='rgb(0, 0, 0)',JSON.stringify(manager));
+    const stats=await page.evaluate(()=>{
+     const card=document.querySelector('#settings-screen .settings-statistics-card');
+     const title=card.querySelector('.settings-statistics-title');
+     const value=card.querySelector('.settings-statistics-value');
+     const label=card.querySelector('.settings-statistics-label');
+     const item=card.querySelector('.settings-statistics-item');
+     return {cardBg:getComputedStyle(card).backgroundColor,itemBg:getComputedStyle(item).backgroundColor,
+      titleColor:getComputedStyle(title).color,valueColor:getComputedStyle(value).color,labelColor:getComputedStyle(label).color};
+    });
+    check(vp.label+': statistics use white cards and black text',stats.cardBg==='rgb(255, 255, 255)'&&stats.itemBg==='rgb(255, 255, 255)'&&stats.titleColor==='rgb(0, 0, 0)'&&stats.valueColor==='rgb(0, 0, 0)'&&stats.labelColor==='rgb(0, 0, 0)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
@@ -405,18 +414,19 @@ try{
  const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect();
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
-  firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
-  empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
-  glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
-  number:firstNumber.textContent.trim(),numberColor:numberStyle.color,animation:firstStyle.animationName,
-  varied:durations.size>1,label:first.getAttribute('aria-label'),
-  headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
-  screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
-  title:header.querySelector('h2')?.textContent.trim(),progress:document.getElementById('tree-progressbar').getAttribute('aria-valuenow'),
-  fill:document.getElementById('tree-progress-fill').style.width,gridWidth:Math.round(gridRect.width),
-  stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
-  headerBg:getComputedStyle(header).backgroundColor,headerTitleColor:getComputedStyle(header.querySelector('h2')).color,headerRadius:getComputedStyle(header).borderRadius,buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
-  overflow:scroll.scrollWidth>scroll.clientWidth+1};
+   firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
+   empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
+   glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,animation:firstStyle.animationName,
+   varied:durations.size>1,label:first.getAttribute('aria-label'),
+   headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+   screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
+   hasHeading:!!header.querySelector('h2'),hasProgress:!!screen.querySelector('.tree-progress'),
+   hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!header.querySelector('.student-meta-card'),
+   gridWidth:Math.round(gridRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
+   headerBg:getComputedStyle(header).backgroundColor,headerRadius:getComputedStyle(header).borderRadius,
+   buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
+   overflow:scroll.scrollWidth>scroll.clientWidth+1};
 });
 const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
@@ -424,13 +434,17 @@ check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
 check(vp.label+': completed hearts become larger healing hearts while empty hearts stay outlined',
  heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize>heartMetrics.emptySize,JSON.stringify(heartMetrics));
 check(vp.label+': black page number and accessible label stay inside the heart',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(17, 17, 17)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat'&&heartMetrics.varied,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': progress, header and footer remain fixed while hearts scroll',
- heartMetrics.progress==='2'&&heartMetrics.fill!=='0%'&&heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.title==='قلوب الختمة'&&heartMetrics.bg==='rgb(255, 255, 255)'&&heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerTitleColor==='rgb(255, 255, 255)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',JSON.stringify(heartMetrics));
+check(vp.label+': student/date header and footer stay fixed without title/progress labels',
+  !heartMetrics.hasHeading&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
+  heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&
+  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(255, 255, 255)'&&
+  heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
+  JSON.stringify(heartMetrics));
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));

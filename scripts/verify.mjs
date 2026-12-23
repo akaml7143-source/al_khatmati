@@ -172,7 +172,7 @@ check('Backup page is a compact two-row no-scroll dashboard',
 check('White and healing hearts, black page number and petrol fixed header are configured',
   html.includes("glyph.textContent = '🤍'") &&
   html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '🤍'") &&
-  heartCss.includes("font-size:42px") && heartCss.includes("color:#111!important") &&
+  heartCss.includes("font-size:42px") && heartCss.includes("color:#000!important") &&
   html.includes('class="student-meta student-meta-card"'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
@@ -274,16 +274,23 @@ check('Legacy CSS palettes and retired selectors are absent',
   css.includes('#certificate-screen button:not(.heart-page)') &&
   css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center') &&
   (css.match(/scaleX\(-1\)/g)||[]).length===2);
-check('The 604-heart page keeps the student heading fixed above the white scrollable grid',
+check('Student/date card stays above the white grid with no title, progress or feedback',
   html.includes('class="certificate-sticky-header"') &&
-  html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&
+  html.includes('class="student-meta student-meta-card"') &&
+  html.includes('aria-label="متابعة صفحات القراءة"') &&
   html.indexOf('class="certificate-sticky-header"') < html.indexOf('class="certificate-scroll"') &&
   html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
-  html.includes('id="heart-page-feedback"') &&
+  !html.includes('certificate-heading-title') && !html.includes('tree-progress') &&
+  !html.includes('heart-page-feedback') && !html.includes('قلوب الختمة') &&
   adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
   heartCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
+check('Student names and statistics use black text on white statistic panels',
+  css.includes('#settings-screen .settings-statistics-card{background:#fff!important}') &&
+  css.includes('#settings-screen .settings-statistics-item{background:#fff!important}') &&
+  css.includes('#settings-screen .settings-statistics-title,') &&
+  css.includes('#settings-screen .student-manage-name{color:#000!important}'));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -335,11 +342,11 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=133') &&
+  fontInstaller.includes('design-system.css?v=134') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=133') &&
+  html.includes('assets/design-system.css?v=134') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=133') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=134') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -412,7 +419,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=133"'));
+  html.includes('href="assets/design-system.css?v=134"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
