@@ -106,8 +106,8 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function pulsePageCell(page)")):
-    raise SystemExit("Heart creation, page-state mapping or tap animation is incomplete.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html:
+    raise SystemExit("Heart creation, immediate page-state update or durable pending save is incomplete.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
