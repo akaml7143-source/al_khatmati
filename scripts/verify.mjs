@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { Script } from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -16,6 +17,7 @@ const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
 const nativeScript = read('scripts/configure-android-native.py');
 const fontInstaller = read('scripts/install-markazi-text-font.py');
+const assetAudit = read('scripts/audit-assets.py');
 const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
 require('../www/date-utils.js');
@@ -224,8 +226,27 @@ const allowedAdminColors = new Set([
   '#F3F1EC','#FFFFFF','#F8F7F3','#222629','#656D70','#13465E','#0F374A',
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
-check('Design stylesheet is compact, balanced and below the size limit',
-  css.length < 70000 && countCssBraces(css));
+check('Design stylesheets are compact and CSS braces are balanced',
+  css.length < 70000 && heartCss.length < 6500 && countCssBraces(css) && countCssBraces(heartCss));
+const inlineScripts = scriptBodies();
+let inlineSyntaxError = '';
+try {
+  inlineScripts.forEach((match, index) => new Script(match[2], { filename: `www/index.html:inline-${index + 1}` }));
+} catch (error) {
+  inlineSyntaxError = error.message;
+}
+check('Inline application JavaScript parses without syntax errors',
+  inlineScripts.length === 1 && !inlineSyntaxError,
+  inlineSyntaxError || `inline scripts: ${inlineScripts.length}`);
+check('Original Markazi ZIP remains preserved; APK uses four Arabic web weights and one Latin fallback',
+  fontInstaller.includes('SELECTED_FONT_PATHS') && assetAudit.includes('4 Arabic WOFF2 + 1 Latin fallback') &&
+  [
+    'markazi-text/desktop/markazi-text.ttf',
+    'markazi-text/web/markazi-text-arabic.woff2',
+    'markazi-text/web/markazi-text-500-arabic.woff2',
+    'markazi-text/web/markazi-text-600-arabic.woff2',
+    'markazi-text/web/markazi-text-700-arabic.woff2'
+  ].every((path) => fontInstaller.includes(path)));
 check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
   adminAt >= 0 &&
   ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-card-soft:#F8F7F3',
@@ -235,9 +256,13 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
    '--admin-danger:#9B4747','--admin-danger-bg:#F7F0ED']
     .every((token) => adminCss.includes(token)) &&
   adminColors.every((color) => allowedAdminColors.has(color)));
-check('Unused legacy palette aliases and obsolete note colors are absent',
- !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
- !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}') && (css.match(/scaleX\(-1\)/g)||[]).length===2);
+check('Legacy CSS palettes and retired selectors are absent',
+  !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
+  !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
+  !/\.page-cell|\.settings-back|\.backup-notice|QURAN KHATMA TREE/.test(css+heartCss) &&
+  css.includes('#certificate-screen button:not(.heart-page)') &&
+  css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center') &&
+  (css.match(/scaleX\(-1\)/g)||[]).length===2);
 check('The 604-heart page keeps the student heading fixed above the white scrollable grid',
   html.includes('class="certificate-sticky-header"') &&
   html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&

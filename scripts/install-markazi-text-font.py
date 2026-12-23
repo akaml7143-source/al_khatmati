@@ -18,6 +18,13 @@ SUPPORTED = {
     ".woff": ("woff", b"wOFF"),
     ".woff2": ("woff2", b"wOF2"),
 }
+SELECTED_FONT_PATHS = {
+    "markazi-text/desktop/markazi-text.ttf",
+    "markazi-text/web/markazi-text-arabic.woff2",
+    "markazi-text/web/markazi-text-500-arabic.woff2",
+    "markazi-text/web/markazi-text-600-arabic.woff2",
+    "markazi-text/web/markazi-text-700-arabic.woff2",
+}
 if not ARCHIVE.is_file():
     raise SystemExit("Missing Markazi Text archive: scripts/markazi-text.zip")
 if not HTML.is_file() or not CSS.is_file() or not (ASSETS / "heart-backup-ui.css").is_file() or not SW.is_file():
@@ -47,9 +54,12 @@ try:
                 continue
             if info.file_size <= 0 or info.file_size > 30 * 1024 * 1024:
                 raise SystemExit(f"Invalid font file size in archive: {info.filename} ({info.file_size})")
-            candidates.append((info, relative, suffix))
-        if not candidates:
-            raise SystemExit("Markazi ZIP contains no supported TTF, OTF, WOFF or WOFF2 font files")
+            if relative.as_posix() in SELECTED_FONT_PATHS:
+                candidates.append((info, relative, suffix))
+        found = {relative.as_posix() for _, relative, _ in candidates}
+        if found != SELECTED_FONT_PATHS or len(candidates) != 5:
+            missing = sorted(SELECTED_FONT_PATHS - found)
+            raise SystemExit("Required Markazi web fonts or Latin fallback are missing: " + ", ".join(missing))
         candidates.sort(key=lambda item: (
             0 if any(term in item[1].name.lower() for term in ("variable", "[wght]", "wght")) else 1,
             item[1].name.lower()
@@ -121,4 +131,5 @@ SW.write_text(sw, encoding="utf-8")
 print("Markazi Text extracted and selected as the only app font.")
 for filename, fmt, original, digest in generated:
     print(f"FONT {original} -> {filename} sha256={digest}")
-print(f"OFFLINE CACHE includes {len(generated)} Markazi font file(s).")
+print(f"OFFLINE CACHE includes {len(generated)} selected Markazi font file(s); the complete original ZIP remains untouched.")
+print(f"PACKAGED_FONT_BYTES {sum((OUTPUT / item[0]).stat().st_size for item in generated):,}")

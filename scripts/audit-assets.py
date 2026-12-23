@@ -9,6 +9,13 @@ ASSETS = WWW / "assets"
 FONT_ARCHIVE = ROOT / "scripts" / "markazi-text.zip"
 FONT_OUTPUT = ASSETS / "markazi-text-fonts"
 DESIGN_CSS = ASSETS / "design-system.css"
+SELECTED_FONT_PATHS = {
+    "markazi-text/desktop/markazi-text.ttf",
+    "markazi-text/web/markazi-text-arabic.woff2",
+    "markazi-text/web/markazi-text-500-arabic.woff2",
+    "markazi-text/web/markazi-text-600-arabic.woff2",
+    "markazi-text/web/markazi-text-700-arabic.woff2",
+}
 
 def check_image(path: Path, expected_format: str, minimum: int):
     if not path.is_file():
@@ -37,16 +44,18 @@ try:
         damaged = bundle.testzip()
         if damaged:
             raise SystemExit(f"Corrupt member in Markazi archive: {damaged}")
-        font_files = [entry for entry in bundle.infolist()
-                      if not entry.is_dir() and Path(entry.filename).suffix.lower()
-                      in {".ttf", ".otf", ".woff", ".woff2"}]
-        if not font_files:
-            raise SystemExit("Markazi archive has no supported font files")
-        for entry in font_files:
+        all_font_files = [entry for entry in bundle.infolist()
+                          if not entry.is_dir() and Path(entry.filename).suffix.lower()
+                          in {".ttf", ".otf", ".woff", ".woff2"}]
+        for entry in all_font_files:
             if entry.file_size <= 0 or entry.file_size > 30 * 1024 * 1024:
                 raise SystemExit(f"Invalid Markazi font size: {entry.filename}")
-        print("PASS Markazi Text archive integrity")
-        print("PASS Markazi fonts: " + ", ".join(Path(entry.filename).name for entry in font_files))
+        font_files = [entry for entry in all_font_files if entry.filename in SELECTED_FONT_PATHS]
+        selected_found = {entry.filename for entry in font_files}
+        if selected_found != SELECTED_FONT_PATHS or len(font_files) != 5:
+            raise SystemExit("Original Markazi archive is missing a selected web font or Latin fallback")
+        print(f"PASS complete Markazi archive: {len(all_font_files)} original font files preserved")
+        print("PASS selected app fonts: " + ", ".join(Path(entry.filename).name for entry in font_files))
 except BadZipFile as error:
     raise SystemExit(f"Markazi archive cannot be opened: {error}")
 
@@ -54,8 +63,13 @@ if not (FONT_OUTPUT / "fonts.css").is_file():
     raise SystemExit("Markazi font stylesheet was not generated")
 extracted = [path for path in FONT_OUTPUT.iterdir()
              if path.is_file() and path.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"}]
-if len(extracted) != len(font_files):
-    raise SystemExit("Not all Markazi font files were extracted")
+if len(extracted) != 5:
+    raise SystemExit(f"Expected 5 packaged Markazi fonts (4 Arabic WOFF2 + 1 Latin fallback), found {len(extracted)}")
+font_css = (FONT_OUTPUT / "fonts.css").read_text(encoding="utf-8")
+if font_css.count("@font-face") != 5 or font_css.count("unicode-range:U+0600-06FF") != 4:
+    raise SystemExit("Packaged fonts must include four Arabic weights and one Latin fallback")
+font_bytes = sum(path.stat().st_size for path in extracted)
+print(f"PACKAGED_FONT_TOTAL {font_bytes:,} bytes across {len(extracted)} files")
 index = (WWW / "index.html").read_text(encoding="utf-8")
 design_css = DESIGN_CSS.read_text(encoding="utf-8")
 if 'assets/markazi-text-fonts/fonts.css' not in index or 'font-family: "Markazi Text"' not in design_css:

@@ -40,7 +40,9 @@ try{
  for(const vp of viewports){
   const page=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
-  await page.addStyleTag({content:allCss});
+  const appStyleTag=await page.addStyleTag({content:allCss});
+  const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
+  check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');

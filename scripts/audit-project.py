@@ -110,6 +110,13 @@ if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", "
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
     raise SystemExit("Retired tree/leaf/watering CSS remains in the active stylesheet.")
+for retired in (".page-cell", ".settings-back", ".backup-notice", "QURAN KHATMA TREE"):
+    if retired in css or retired in heart_css:
+        raise SystemExit(f"Retired CSS layer or selector remains: {retired}")
+if "#certificate-screen button:not(.heart-page)" not in css:
+    raise SystemExit("Shared button styles must exclude the active heart controls, not retired page-cell styles.")
+if "SELECTED_FONT_PATHS" not in font_installer or "markazi-text/web/markazi-text-700-arabic.woff2" not in font_installer:
+    raise SystemExit("Selected Markazi Arabic weights and Latin fallback are not configured.")
 backup_start = html.find('<section id="settings-detail-backup"')
 backup_end = html.find('</section>', backup_start)
 backup_html = html[backup_start:backup_end] if backup_start >= 0 and backup_end > backup_start else ""
@@ -209,7 +216,7 @@ def check_local_ref(raw: str, source: str) -> None:
 
 for attribute, raw in re.findall(r'\b(src|href)\s*=\s*["\']([^"\']+)["\']', html, re.I):
     check_local_ref(raw, f"index.html {attribute}")
-for raw in re.findall(r"url\(\s*['\"]?([^'\")]+)", html + "\n" + css, re.I):
+for raw in re.findall(r"url\(\s*['\"]?([^'\")]+)", html + "\n" + css + "\n" + heart_css, re.I):
     check_local_ref(raw, "CSS url()")
 
 shell = re.search(r"const APP_SHELL\s*=\s*\[(.*?)\];", sw, re.S)
@@ -219,7 +226,7 @@ for raw in re.findall(r"""['"]([^'"]+)['"]""", shell.group(1)):
     check_local_ref(raw, "service-worker APP_SHELL")
 
 depth = 0
-for char in css:
+for char in css + "\n" + heart_css:
     if char == "{": depth += 1
     elif char == "}":
         depth -= 1
@@ -244,6 +251,12 @@ for path in sorted(set(sources)):
     content = path.read_text(encoding="utf-8", errors="strict")
     if "\ufffd" in content or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", content):
         raise SystemExit(f"Invalid UTF-8 or control character: {path.relative_to(ROOT)}")
+    if re.search(r"(?:[ØÙ][\u00a0-\u00ff]|[ÃÂ][\u0080-\u00ff])", content):
+        raise SystemExit(f"Possible UTF-8 mojibake: {path.relative_to(ROOT)}")
+    if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
+        raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
+    if "\u200d" in content.replace("❤️‍🩹", ""):
+        raise SystemExit(f"Zero-width joiner outside the required healing-heart emoji: {path.relative_to(ROOT)}")
 
 ids = re.findall(r'\bid="([^"]+)"', html, re.I)
 duplicates = sorted({item for item in ids if ids.count(item) > 1})
