@@ -124,7 +124,7 @@ check('The application creates 604 numbered hearts, retains page-state mapping a
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '♡'") &&
+  html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '🤍'") &&
   html.includes('function pulsePageCell(page)') &&
   html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
@@ -163,6 +163,17 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
+check('Backup page is a compact two-row no-scroll dashboard',
+  html.includes("settingsScreen.classList.toggle('settings-backup-open', panel === 'backup')") &&
+  heartCss.includes("#settings-screen.settings-backup-open{overflow:hidden!important") &&
+  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))") &&
+  heartCss.includes("#settings-screen.settings-backup-open .settings-screen-card") &&
+  heartCss.includes("#settings-screen .settings-bottom-nav{height:44px"));
+check('White and healing hearts, black page number and petrol fixed header are configured',
+  html.includes("glyph.textContent = '🤍'") &&
+  html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '🤍'") &&
+  heartCss.includes("font-size:42px") && heartCss.includes("color:#111!important") &&
+  html.includes('class="student-meta student-meta-card"'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
   nativeScript.includes('Calendar.MONDAY') && nativeScript.includes('Calendar.WEDNESDAY') &&
@@ -324,11 +335,11 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=132') &&
+  fontInstaller.includes('design-system.css?v=133') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=132') &&
+  html.includes('assets/design-system.css?v=133') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=132') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=133') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -401,7 +412,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=132"'));
+  html.includes('href="assets/design-system.css?v=133"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

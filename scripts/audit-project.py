@@ -35,7 +35,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=132"' not in html or 'href="assets/heart-backup-ui.css?v=2"' not in html:
+if 'href="assets/design-system.css?v=133"' not in html or 'href="assets/heart-backup-ui.css?v=3"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -94,9 +94,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v122';") or "'./assets/design-system.css?v=132'" not in sw or "'./assets/heart-backup-ui.css?v=2'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v123';") or "'./assets/design-system.css?v=133'" not in sw or "'./assets/heart-backup-ui.css?v=3'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=132"' not in font_installer or '"./assets/heart-backup-ui.css?v=2"' not in font_installer:
+if '"./assets/design-system.css?v=133"' not in font_installer or '"./assets/heart-backup-ui.css?v=3"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -104,7 +104,7 @@ if "const TOTAL_PAGES = 604" not in html:
     raise SystemExit("The 604 Quran pages are not present.")
 if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html or 'id="tree-progressbar"' not in html:
     raise SystemExit("The numbered 604-heart grid or progress bar is missing.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '♡'", "function pulsePageCell(page)")):
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function pulsePageCell(page)")):
     raise SystemExit("Heart creation, page-state mapping or tap animation is incomplete.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")

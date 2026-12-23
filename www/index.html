@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=132">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=2">
+  <link rel="stylesheet" href="assets/design-system.css?v=133">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=3">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -127,7 +127,7 @@
     <section id="certificate-screen" class="screen certificate-screen" aria-labelledby="certificate-heading-title">
       <header class="certificate-sticky-header">
         <h2 id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>
-        <div class="student-meta" dir="rtl">
+        <div class="student-meta student-meta-card" dir="rtl">
           <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
           <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
         </div>
@@ -204,7 +204,7 @@
 
         <section id="settings-detail-backup" class="settings-detail" hidden>
           <h3 class="settings-detail-title">النسخ الاحتياطي والاستعادة</h3>
-          <p class="backup-summary">نسخة مشفّرة تشمل بيانات الطلاب والإنجاز والحضور والملاحظات.</p>
+          <p class="backup-summary">نسخة مشفّرة تجمع بيانات الطلاب والإنجاز والحضور والملاحظات.</p>
           <div class="backup-workspace">
             <div class="backup-panel backup-create-panel">
               <h4 class="backup-panel-title">إنشاء وتنزيل</h4>
@@ -213,11 +213,11 @@
                 <div class="backup-field"><label for="backup-confirm-password">تأكيد الرمز</label><input id="backup-confirm-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أعد إدخال الرمز"></div>
               </div>
               <div class="backup-actions"><button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة</button><button id="backup-download-latest-btn" class="backup-action secondary" type="button">تنزيل النسخة</button></div>
-              <p class="backup-help">اسم الملف ثابت، وتُستبدل النسخة السابقة عند التنزيل مجدداً.</p>
+              <p class="backup-help">كل تنزيل يحدّث الملف نفسه ويستبدل النسخة السابقة.</p>
             </div>
             <div class="backup-panel backup-reminder-panel">
               <h4 class="backup-panel-title">التذكير التلقائي</h4>
-              <p>الإثنين والأربعاء والسبت · ٨:٠٠ مساءً.</p>
+              <p>الإثنين والأربعاء والسبت · ٨ مساءً.</p>
               <div class="backup-actions"><button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل</button><button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف</button></div>
               <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
             </div>
@@ -1513,6 +1513,7 @@
       }
       const settingsScreen = $('settings-screen');
       settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
+      settingsScreen.classList.toggle('settings-backup-open', panel === 'backup');
       $('settings-home').hidden = panel !== 'home';
       document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
       document.querySelectorAll('[data-settings-panel]').forEach((button) => button.setAttribute('aria-expanded', String(button.dataset.settingsPanel === panel)));
@@ -1532,7 +1533,7 @@
       if (panel === 'manage') renderManageStudents();
       if (panel === 'backup') renderBackupList();
       const detail = $('settings-detail-' + panel);
-      if (detail && typeof detail.scrollIntoView === 'function') detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (panel !== 'backup' && detail && typeof detail.scrollIntoView === 'function') detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
 
@@ -2188,7 +2189,7 @@
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '♡';
+        glyph.textContent = '🤍';
         const number = document.createElement('span');
         number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
@@ -2219,7 +2220,7 @@
         const page = Number(heart.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
         const glyph = heart.querySelector('.heart-page-glyph');
         heart.classList.toggle('is-completed', isDone);
-        if (glyph) glyph.textContent = isDone ? '❤️‍🩹' : '♡';
+        if (glyph) glyph.textContent = isDone ? '❤️‍🩹' : '🤍';
         heart.setAttribute('aria-pressed', String(isDone));
         heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
         heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');

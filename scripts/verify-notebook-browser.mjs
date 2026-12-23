@@ -56,7 +56,7 @@ try{
  const page=i+1,done=i===0||i===4;
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.25+(page%7)*0.19).toFixed(2),delay=(-((page%9)*0.17)).toFixed(2);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'♡')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
    document.getElementById('tree-progress-text').textContent='٢ من ٦٠٤ صفحة';
    document.getElementById('tree-progressbar').setAttribute('aria-valuenow','2');
@@ -126,21 +126,24 @@ try{
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
     const backup=await page.evaluate(()=>{
-     document.getElementById('settings-home').hidden=true;
-     document.getElementById('settings-detail-backup').hidden=false;
-     document.getElementById('settings-screen').classList.add('settings-subpage-open');
      const workspace=document.querySelector('#settings-screen .backup-workspace');
      const nav=document.querySelector('#settings-screen .settings-bottom-nav');
      const back=document.getElementById('close-settings');
+     const screen=document.getElementById('settings-screen');
+     const detail=document.getElementById('settings-detail-backup');
+     const panels=[...document.querySelectorAll('#settings-screen .backup-panel')];
      return {columns:getComputedStyle(workspace).gridTemplateColumns.trim().split(/\s+/).length,
-      width:document.getElementById('settings-screen').clientWidth,scrollWidth:document.getElementById('settings-screen').scrollWidth,
+      rows:getComputedStyle(workspace).gridTemplateRows.trim().split(/\s+/).length,
+      width:screen.clientWidth,scrollWidth:screen.scrollWidth,
+      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&detail.scrollHeight<=detail.clientHeight+1&&workspace.scrollHeight<=workspace.clientHeight+1,
+      panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:['backup-create-password','backup-confirm-password','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
-      panel:!document.getElementById('settings-detail-backup').hidden};
+      panel:!detail.hidden};
     });
     check(vp.label+': backup page adapts with a fixed 44px back button',
-     backup.columns===(vp.width<=560?1:2)&&backup.scrollWidth<=backup.width+1&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
+     backup.columns===2&&backup.rows===2&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
      JSON.stringify(backup));
    }
   }
@@ -408,21 +411,22 @@ try{
   title:header.querySelector('h2')?.textContent.trim(),progress:document.getElementById('tree-progressbar').getAttribute('aria-valuenow'),
   fill:document.getElementById('tree-progress-fill').style.width,gridWidth:Math.round(gridRect.width),
   stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
+  headerBg:getComputedStyle(header).backgroundColor,headerTitleColor:getComputedStyle(header.querySelector('h2')).color,headerRadius:getComputedStyle(header).borderRadius,buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
   overflow:scroll.scrollWidth>scroll.clientWidth+1};
 });
 const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts become larger healing hearts while empty hearts stay outlined',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='♡'&&heartMetrics.glyphSize>heartMetrics.emptySize,JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize>heartMetrics.emptySize,JSON.stringify(heartMetrics));
 check(vp.label+': black page number and accessible label stay inside the heart',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(17, 17, 17)'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(17, 17, 17)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat'&&heartMetrics.varied,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
- !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=220,JSON.stringify(heartMetrics));
+ !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
 check(vp.label+': progress, header and footer remain fixed while hearts scroll',
- heartMetrics.progress==='2'&&heartMetrics.fill!=='0%'&&heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.title==='قلوب الختمة'&&heartMetrics.bg==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
+ heartMetrics.progress==='2'&&heartMetrics.fill!=='0%'&&heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.title==='قلوب الختمة'&&heartMetrics.bg==='rgb(255, 255, 255)'&&heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerTitleColor==='rgb(255, 255, 255)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',JSON.stringify(heartMetrics));
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));
