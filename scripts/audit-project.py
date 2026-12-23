@@ -251,7 +251,7 @@ for path in sorted(set(sources)):
     content = path.read_text(encoding="utf-8", errors="strict")
     if "\ufffd" in content or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", content):
         raise SystemExit(f"Invalid UTF-8 or control character: {path.relative_to(ROOT)}")
-    if re.search(r"(?:[ØÙ][\u00a0-\u00ff]|[ÃÂ][\u0080-\u00ff])", content):
+    if re.search(r"(?:[\u00d8\u00d9][\u00a0-\u00ff]|[\u00c3\u00c2][\u0080-\u00ff])", content):
         raise SystemExit(f"Possible UTF-8 mojibake: {path.relative_to(ROOT)}")
     if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
         raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
