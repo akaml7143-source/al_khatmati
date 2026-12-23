@@ -9,15 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 WWW = ROOT / "www"
 HTML = WWW / "index.html"
 CSS = WWW / "assets" / "design-system.css"
+HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
-REQUIRED = (HTML, CSS, SW, MANIFEST, ROOT / "package.json")
+REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
 
 html = HTML.read_text(encoding="utf-8")
 css = CSS.read_text(encoding="utf-8")
+heart_css = HEART_CSS.read_text(encoding="utf-8")
 sw = SW.read_text(encoding="utf-8")
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
@@ -33,7 +35,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=132"' not in html:
+if 'href="assets/design-system.css?v=132"' not in html or 'href="assets/heart-backup-ui.css?v=1"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -92,18 +94,29 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v121';") or "'./assets/design-system.css?v=132'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v121';") or "'./assets/design-system.css?v=132'" not in sw or "'./assets/heart-backup-ui.css?v=1'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=132"' not in font_installer:
+if '"./assets/design-system.css?v=132"' not in font_installer or '"./assets/heart-backup-ui.css?v=1"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 if "const TOTAL_PAGES = 604" not in html:
     raise SystemExit("The 604 Quran pages are not present.")
-if 'id="khatma-tree"' not in html or 'id="tree-leaves"' not in html or 'id="tree-progressbar"' not in html:
-    raise SystemExit("The 604-page khatma tree, leaf group or progress bar is missing.")
-if ".tree-leaf.is-completed.leaf-green" not in css or ".tree-leaf.is-completed.leaf-pink" not in css or "@keyframes tree-water-drop-fall" not in css:
-    raise SystemExit("The tree leaf colours or page-watering animation are missing.")
+if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html or 'id="tree-progressbar"' not in html:
+    raise SystemExit("The numbered 604-heart grid or progress bar is missing.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '♡'", "function pulsePageCell(page)")):
+    raise SystemExit("Heart creation, page-state mapping or tap animation is incomplete.")
+if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)")):
+    raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
+if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
+    raise SystemExit("Retired tree/leaf/watering CSS remains in the active stylesheet.")
+backup_start = html.find('<section id="settings-detail-backup"')
+backup_end = html.find('</section>', backup_start)
+backup_html = html[backup_start:backup_end] if backup_start >= 0 and backup_end > backup_start else ""
+if not backup_html or any(token not in backup_html for token in ('class="backup-workspace"', 'id="backup-create-password"', 'id="backup-download-latest-btn"', 'id="backup-weekly-enable-btn"', 'id="backup-list"', 'id="backup-import-file"', 'id="backup-restore-file-btn"')):
+    raise SystemExit("The one-page backup, reminder, download and restore controls are incomplete.")
+if any(token not in heart_css for token in (".backup-workspace{display:grid;", ".backup-panel{", "@media(max-width:560px)", "#settings-screen .settings-bottom-nav{height:44px")):
+    raise SystemExit("The backup page responsive layout or fixed 44px footer is missing.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
@@ -237,4 +250,4 @@ duplicates = sorted({item for item in ids if ids.count(item) > 1})
 if duplicates:
     raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
 
-print(f"PASS admin-v4 palette ({len(palette)} tokens), local references, CSS integrity, 604-page and storage invariants; package={package.get('name')}")
+print(f"PASS admin-v4 palette ({len(palette)} tokens), local references, CSS integrity, 604-heart, backup and storage invariants; package={package.get('name')}")

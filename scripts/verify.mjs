@@ -238,15 +238,16 @@ check('Admin pages use only the approved ivory, white, petrol, sand and status c
 check('Unused legacy palette aliases and obsolete note colors are absent',
  !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css)&&
  !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css)&&css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center}') && (css.match(/scaleX\(-1\)/g)||[]).length===2);
-check('The tree page keeps its student heading fixed above the white 604-leaf scene',
+check('The 604-heart page keeps the student heading fixed above the white scrollable grid',
   html.includes('class="certificate-sticky-header"') &&
-  html.includes('id="certificate-heading-title" class="certificate-heading-title">شجرة الختمة</h2>') &&
+  html.includes('id="certificate-heading-title" class="certificate-heading-title">قلوب الختمة</h2>') &&
   html.indexOf('class="certificate-sticky-header"') < html.indexOf('class="certificate-scroll"') &&
-  html.includes('id="tree-leaves"') && html.includes('id="tree-page-feedback"') &&
+  html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
+  html.includes('id="heart-page-feedback"') &&
   adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
-  adminCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
+  heartCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -285,15 +286,17 @@ check('Legacy selectors for attendance, students and settings were removed from 
     '.settings-screen-card'].some((selector) => preservedVisualCss.includes(selector)));
 check('The original swipe animation keyframe remains present',
   css.includes('@keyframes swipe-wave-pulse') && css.includes('animation:swipe-wave-pulse'));
-check('The unified stylesheet preserves the home artwork and contains the 604-leaf tree with watering animations',
+check('The home artwork and dedicated 604-heart stylesheet remain intact',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  css.includes('.tree-leaf-shape') && css.includes('.tree-leaf.is-completed.leaf-green') &&
-  css.includes('.tree-leaf.is-completed.leaf-pink') &&
-  css.includes('@keyframes tree-water-drop-fall') && css.includes('@keyframes tree-water-ripple') &&
-  !css.includes('.page-cell{') && !css.includes('.pages-grid{') &&
-  !css.includes('.page-heart-glyph') &&
-  !adminCss.includes('#welcome-screen') && !adminCss.includes('#tree-leaves'));
+  heartCss.includes('.heart-pages-grid{display:grid;') &&
+  heartCss.includes('.heart-page-number') &&
+  heartCss.includes('.heart-page.is-completed .heart-page-glyph') &&
+  heartCss.includes('@keyframes khatma-heart-beat') &&
+  heartCss.includes('@keyframes khatma-heart-pop') &&
+  !css.includes('.tree-leaf-shape') &&
+  !css.includes('@keyframes tree-water-drop-fall') &&
+  !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=132') &&
@@ -402,8 +405,10 @@ check('The student name itself stays visible as a direct hearts link and the pen
   html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
-check('A tree-leaf tap triggers tactile feedback',
-  html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);'));
+check('Tapping a numbered page heart triggers tactile feedback',
+  html.includes("heart.className = 'heart-page'") &&
+  html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);') &&
+  html.includes('function pulsePageCell(page)'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
  html.includes('<h3 id="attendance-note-title">ملاحظة</h3>')&&!html.includes('attendance-note-person')&&
