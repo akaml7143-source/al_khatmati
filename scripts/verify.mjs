@@ -119,16 +119,19 @@ check('Application is Arabic RTL and identifies the admin-v4 design system',
   /<html[^>]+lang="ar"[^>]+dir="rtl"/i.test(html) &&
   html.includes('data-design-system="administrative-ledger-v4"') &&
   html.includes('data-admin-layout="admin-v4"'));
-check('The application creates 604 numbered hearts, retains page-state mapping and animates completed hearts',
+check('The application creates 604 hearts with immediate colour updates and durable page-state mapping',
   html.includes('const TOTAL_PAGES = 604') && html.includes('function buildPageGrid()') &&
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
   html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '🤍'") &&
-  html.includes('function pulsePageCell(page)') &&
+  html.includes('function flushPendingHeartSave()') &&
+  html.includes('function queuePendingHeartSave(student, before)') &&
+  html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
   html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
-  heartCss.includes('@keyframes khatma-heart-beat') && heartCss.includes('@keyframes khatma-heart-pop') &&
+  heartCss.includes('@keyframes khatma-heart-beat') &&
+  !html.includes('function pulsePageCell(page)') &&
   !html.includes('tree-leaf') && !html.includes('شجرة الختمة'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
@@ -163,13 +166,14 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
-check('Backup page fills the screen as four vertical sections without page or workspace scrolling',
+check('Backup page fills the screen as four separate vertical cards without page or workspace scrolling',
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
   heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
   heartCss.includes("grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important") &&
   heartCss.includes("flex:1 1 0!important") &&
-  heartCss.includes("overflow:hidden!important;background:#fff!important") &&
+  heartCss.includes("background:transparent!important;border:0!important;border-radius:0!important") &&
+  heartCss.includes("background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
@@ -476,10 +480,11 @@ check('The student name itself stays visible as a direct hearts link and the pen
   html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
-check('Tapping a numbered page heart triggers tactile feedback',
+check('Tapping a numbered page heart triggers immediate update and light tactile feedback',
   html.includes("heart.className = 'heart-page'") &&
-  html.includes('vibrate([18, 20, 34])') && html.includes('togglePage(page);') &&
-  html.includes('function pulsePageCell(page)'));
+  html.includes('vibrate(14)') && html.includes('togglePage(page);') &&
+  html.includes('function flushPendingHeartSave()') &&
+  !html.includes('function pulsePageCell(page)'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
  html.includes('<h3 id="attendance-note-title">ملاحظة</h3>')&&!html.includes('attendance-note-person')&&
