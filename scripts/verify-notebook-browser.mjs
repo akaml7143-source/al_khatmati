@@ -155,7 +155,7 @@ try{
       rows:workspaceStyle.gridTemplateRows.trim().split(/\s+/).length,
       width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&workspaceStyle.overflowY==='auto',
-      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every(style=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth==='0px'),
+      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every((style,i)=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth===(i>=(vp.width<=560?1:2)?'1px':'0px')),
       panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
@@ -387,8 +387,8 @@ try{
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
   check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
-  check(vp.label+': student rows use matching serial and completion-count circles with white name cells and centered names',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&studentCells.nameJustify==='flex-start'&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly);
+  check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&studentCells.nameJustify==='flex-start'&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
