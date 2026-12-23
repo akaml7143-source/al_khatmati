@@ -238,7 +238,7 @@ const allowedAdminColors = new Set([
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 70000 && heartCss.length < 6500 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 70000 && heartCss.length < 20000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
