@@ -195,7 +195,7 @@
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong>٣. النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
                   </div>
         <section id="settings-detail-manage" class="settings-detail" hidden>
-          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          
           <div class="manage-students-toolbar">
             <h3 class="settings-detail-title">١. معلومات الطلاب</h3>
             <button id="manage-student-search-toggle" class="attendance-search-toggle manage-student-search-toggle" type="button" aria-label="بحث في معلومات الطلاب" aria-expanded="false" aria-controls="manage-student-search-panel" title="بحث في معلومات الطلاب">
@@ -212,49 +212,51 @@
         </section>
 
         <section id="settings-detail-about" class="settings-detail" hidden>
-          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
+          
           <h3 class="settings-detail-title">٢. حول التطبيق</h3>
           <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
           <p><strong>تصميم: كامل الكميتي</strong></p>
         </section>
 
         <section id="settings-detail-backup" class="settings-detail" hidden>
-          <button class="settings-back" type="button" data-settings-home>رجوع إلى الإعدادات</button>
-          <h3 class="settings-detail-title">٣. النسخ الاحتياطي والاستعادة</h3>
-          <div class="backup-notice">
-            <strong>حماية بياناتك محلياً</strong><br>
-            تُنشأ النسخة داخل مساحة التطبيق الخاصة على هذا الجهاز فقط، ولا تُرسل إلى أي خادم، كما يُعطّل النسخ السحابي التلقائي للنظام. الملف مشفّر بكلمة مرور تختارها. يمكنك مشاركته يدوياً عبر قائمة المشاركة، لكن لا تنشره في قناة عامة لأنه يحتوي بيانات طلاب؛ استخدم محادثة خاصة للمسؤولين المصرّح لهم ولا ترسل كلمة المرور مع الملف. احتفظ بنسخة خارج التطبيق لأن حذف التطبيق قد يحذف النسخ الداخلية.
-          </div>
+          <h3 class="settings-detail-title">النسخ الاحتياطي</h3>
+          <p class="backup-short-note">نسخة مشفّرة لبيانات الطلاب والحضور والإنجاز.</p>
           <div class="backup-field">
-            <label for="backup-create-password">كلمة مرور تشفير النسخة (٨ أحرف على الأقل)</label>
-            <input id="backup-create-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أدخل كلمة مرور قوية">
+            <label for="backup-create-password">كلمة مرور النسخة (٨ أحرف على الأقل)</label>
+            <input id="backup-create-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="كلمة مرور النسخة">
           </div>
           <div class="backup-field">
             <label for="backup-confirm-password">تأكيد كلمة المرور</label>
-            <input id="backup-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+            <input id="backup-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="أعد كلمة المرور">
           </div>
-          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة احتياطية مشفّرة على الجهاز</button>
-          <div class="backup-notice" style="margin-top:16px">
-            <strong>النسخ الاحتياطي الأسبوعي التلقائي</strong><br>
-            بعد التفعيل، ينشئ التطبيق نسخة كاملة ومشفّرة كل يوم جمعة قرابة الساعة ٧:٠٠ مساءً حسب توقيت الجهاز، حتى لو كان التطبيق مغلقاً. تشمل كل البيانات المحفوظة منذ ١٥/١٢/٢٠٢٦ حتى لحظة النسخ، وليست مجرد التغييرات الجديدة. تبقى المشاركة يدوية إلى وجهة خاصة وموثوقة؛ لا تنشر ملف النسخة في قناة عامة.
+          <button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة الآن</button>
+          <div class="backup-email-field">
+            <label for="backup-email">البريد الإلكتروني لاستلام النسخة</label>
+            <input id="backup-email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" dir="ltr">
+            <button id="backup-email-send-btn" class="backup-action secondary" type="button">إرسال أحدث نسخة بالبريد</button>
+            <p class="backup-short-note">يفتح تطبيق البريد مع الملف المشفّر؛ أكّد الإرسال بنفسك.</p>
           </div>
-          <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">النسخ الأسبوعي غير مفعّل.</div>
-          <button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل النسخ الأسبوعي كل جمعة</button>
-          <button id="backup-weekly-disable-btn" class="backup-action secondary" type="button" style="margin-top:8px">إيقاف النسخ الأسبوعي</button>
+          <div class="backup-schedule-card">
+            <strong>موعد التذكير</strong>
+            <p>الإثنين والأربعاء والسبت — ٨:٠٠ مساءً.</p>
+            <p>يصل الإشعار دون إنترنت. عند الموافقة تُحفظ النسخة المشفّرة على الجهاز.</p>
+          </div>
+          <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
+          <button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل التذكير</button>
+          <button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف التذكير</button>
           <div id="backup-status" class="backup-status" role="status" aria-live="polite"></div>
-          <h4 class="settings-detail-title">النسخ المحفوظة على هذا الجهاز</h4>
-          <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ المحفوظة…</div></div>
-          <h4 class="settings-detail-title">استعادة نسخة مستلمة عبر واتساب أو من ملف</h4>
+          <h4 class="settings-detail-title">النسخ المحفوظة</h4>
+          <div id="backup-list" class="backup-list"><div class="backup-empty">جارٍ قراءة النسخ…</div></div>
+          <h4 class="settings-detail-title">استعادة نسخة</h4>
           <div class="backup-field">
-            <label for="backup-import-file">اختيار ملف النسخة الاحتياطية</label>
+            <label for="backup-import-file">اختيار ملف النسخة</label>
             <input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream">
           </div>
           <div class="backup-field">
-            <label for="backup-restore-password">كلمة مرور النسخة المراد استعادتها</label>
-            <input id="backup-restore-password" type="password" autocomplete="current-password" maxlength="128" placeholder="أدخل كلمة المرور">
+            <label for="backup-restore-password">كلمة مرور النسخة</label>
+            <input id="backup-restore-password" type="password" autocomplete="current-password" maxlength="128" placeholder="كلمة المرور">
           </div>
-          <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص الملف واستعادة البيانات</button>
-          <p class="subtle" style="margin-top:10px;line-height:1.8">قبل الاستعادة، سيفحص التطبيق كلمة المرور وسلامة الملف ويعرض ملخص البيانات. لن تُستبدل البيانات الحالية إلا بعد تأكيدك.</p>
+          <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص واستعادة</button>
         </section>
 
       </div>
@@ -1524,6 +1526,11 @@
     function showSettingsPanel(panel) {
       const allowedPanels = ['home', 'manage', 'about', 'backup'];
       if (!allowedPanels.includes(panel)) panel = 'home';
+      const backButton = $('close-settings');
+      if (backButton) {
+        backButton.textContent = panel === 'home' ? 'رجوع' : 'رجوع للإعدادات';
+        backButton.setAttribute('aria-label', panel === 'home' ? 'العودة إلى الصفحة السابقة' : 'العودة إلى إعدادات التطبيق');
+      }
       if (panel !== 'manage' && $('manage-student-search-panel')) {
         $('manage-student-search-panel').hidden = true;
         $('manage-student-search-toggle').setAttribute('aria-expanded', 'false');
@@ -1851,11 +1858,11 @@
           const notificationText = state.notificationsAllowed === false
             ? ' اسمح بإشعارات التطبيق من إعدادات Android حتى يصلك التنبيه.'
             : '';
-          status.textContent = 'النسخ الأسبوعي مفعّل: كل جمعة قرابة ٧:٠٠ مساءً. آخر مزامنة للبيانات: '
+          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً. آخر مزامنة للبيانات: '
             + (state.snapshotUpdatedAt ? new Date(Number(state.snapshotUpdatedAt)).toLocaleString('ar-IQ') : 'بانتظار فتح التطبيق')
             + '.' + notificationText;
         } else {
-          status.textContent = 'النسخ الأسبوعي غير مفعّل. أدخل كلمة مرور النسخة أعلاه ثم اضغط تفعيل.';
+          status.textContent = 'التذكير غير مفعّل. أدخل البريد وكلمة مرور النسخة ثم فعّل التذكير.';
         }
         status.classList.add('show');
         status.classList.remove('error');
@@ -1910,7 +1917,10 @@
         const password = $('backup-create-password').value;
         const confirmation = $('backup-confirm-password').value;
         try {
-          if (!password || password.length < 8) throw new Error('أدخل كلمة مرور لا تقل عن ٨ أحرف لتشفير النسخ الأسبوعية.');
+          const email = $('backup-email').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('أدخل البريد الإلكتروني أولاً.');
+          localStorage.setItem('khatma_backup_email_v1', email);
+          if (!password || password.length < 8) throw new Error('أدخل كلمة مرور لا تقل عن ٨ أحرف لتشفير النسخ.');
           if (password !== confirmation) throw new Error('كلمتا المرور غير متطابقتين.');
           if (!window.crypto || !crypto.subtle) throw new Error('التشفير الآمن غير مدعوم على هذا الجهاز.');
           const bridge = weeklyBackupBridge();
@@ -1935,7 +1945,7 @@
       $('backup-weekly-disable-btn').addEventListener('click', () => {
         try {
           if (weeklyBackupBridge().disableWeeklyBackup() !== 'OK') throw new Error('تعذر إيقاف النسخ الأسبوعي.');
-          setBackupStatus('تم إيقاف الجدولة الأسبوعية. النسخ التي أُنشئت سابقاً لم تُحذف.');
+          setBackupStatus('تم إيقاف التذكير. النسخ المحفوظة سابقاً لم تُحذف.');
           refreshWeeklyBackupStatus();
         } catch (error) {
           setBackupStatus(error.message || 'تعذر إيقاف النسخ الأسبوعي.', true);
@@ -1965,7 +1975,24 @@
       await restoreEncryptedBackupText(await file.text(), $('backup-restore-password').value);
     }
 
+    async function sendLatestBackupToEmail() {
+      const email = $('backup-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('أدخل بريداً إلكترونياً صحيحاً.');
+      localStorage.setItem('khatma_backup_email_v1', email);
+      const bridge = requireBackupBridge();
+      if (typeof bridge.shareBackupFileToEmail !== 'function') throw new Error('ميزة البريد غير متاحة في هذا الإصدار.');
+      const records = JSON.parse(bridge.listBackupFiles());
+      if (!Array.isArray(records) || !records.length) throw new Error('أنشئ نسخة احتياطية أولاً.');
+      if (bridge.shareBackupFileToEmail(records[0].name, email) !== 'OK') throw new Error('تعذر فتح تطبيق البريد لإرسال النسخة.');
+      setBackupStatus('أُرفق الملف المشفّر برسالة البريد. اضغط «إرسال» في تطبيق البريد لإتمام الإرسال.');
+    }
+
     function initializeBackupControls() {
+      $('backup-email').value = localStorage.getItem('khatma_backup_email_v1') || '';
+      $('backup-email-send-btn').addEventListener('click', async () => {
+        try { await sendLatestBackupToEmail(); }
+        catch (error) { setBackupStatus(error.message || 'تعذر تجهيز رسالة البريد.', true); }
+      });
       $('backup-create-btn').addEventListener('click', async () => {
         try { await createLocalBackup(); }
         catch (error) { setBackupStatus(error.message || 'تعذر إنشاء النسخة الاحتياطية.', true); }
@@ -2530,7 +2557,10 @@
     });
 
     document.querySelectorAll('[data-open-settings]').forEach((button) => button.addEventListener('click', openSettings));
-    $('close-settings').addEventListener('click', closeSettings);
+    $('close-settings').addEventListener('click', () => {
+      if ($('settings-screen').classList.contains('settings-subpage-open')) showSettingsPanel('home');
+      else closeSettings();
+    });
     document.querySelectorAll('[data-settings-panel]').forEach((button) => button.addEventListener('click', () => openSettingsDetail(button.dataset.settingsPanel)));
     document.querySelectorAll('[data-settings-home]').forEach((button) => button.addEventListener('click', () => showSettingsPanel('home')));
     initializeBackupControls();
