@@ -129,11 +129,15 @@ try{
      const title=card.querySelector('.settings-statistics-title');
      const value=card.querySelector('.settings-statistics-value');
      const label=card.querySelector('.settings-statistics-label');
-     const item=card.querySelector('.settings-statistics-item');
-     return {cardBg:getComputedStyle(card).backgroundColor,itemBg:getComputedStyle(item).backgroundColor,
+     const items=[...card.querySelectorAll('.settings-statistics-item')];
+     const itemStyle=getComputedStyle(items[0]),rects=items.map(x=>x.getBoundingClientRect());
+     return {cardBg:getComputedStyle(card).backgroundColor,cardBorder:getComputedStyle(card).borderTopWidth,
+      itemCount:items.length,itemBg:itemStyle.backgroundColor,itemBorder:itemStyle.borderTopWidth,
+      itemRadius:parseFloat(itemStyle.borderTopLeftRadius),separate:rects.length===2&&(rects[0].right<rects[1].left||rects[1].right<rects[0].left||rects[0].bottom<rects[1].top),
       titleColor:getComputedStyle(title).color,valueColor:getComputedStyle(value).color,labelColor:getComputedStyle(label).color};
     });
-    check(vp.label+': statistics use white cards and black text',stats.cardBg==='rgb(255, 255, 255)'&&stats.itemBg==='rgb(255, 255, 255)'&&stats.titleColor==='rgb(0, 0, 0)'&&stats.valueColor==='rgb(0, 0, 0)'&&stats.labelColor==='rgb(0, 0, 0)',JSON.stringify(stats));
+    check(vp.label+': statistics are separate white cards with black heading, values and labels',
+     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===2&&stats.itemBg==='rgb(255, 255, 255)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.titleColor==='rgb(0, 0, 0)'&&stats.valueColor==='rgb(0, 0, 0)'&&stats.labelColor==='rgb(0, 0, 0)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
@@ -145,18 +149,22 @@ try{
      const screen=document.getElementById('settings-screen');
      const detail=document.getElementById('settings-detail-backup');
      const panels=[...document.querySelectorAll('#settings-screen .backup-panel')];
-     return {columns:getComputedStyle(workspace).gridTemplateColumns.trim().split(/\s+/).length,
-      rows:getComputedStyle(workspace).gridTemplateRows.trim().split(/\s+/).length,
+     const workspaceStyle=getComputedStyle(workspace);
+     const panelStyles=panels.map(panel=>getComputedStyle(panel));
+     return {columns:workspaceStyle.gridTemplateColumns.trim().split(/\s+/).length,
+      rows:workspaceStyle.gridTemplateRows.trim().split(/\s+/).length,
       width:screen.clientWidth,scrollWidth:screen.scrollWidth,
-      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&detail.scrollHeight<=detail.clientHeight+1&&workspace.scrollHeight<=workspace.clientHeight+1,
+      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&workspaceStyle.overflowY==='auto',
+      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every(style=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth==='0px'),
       panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:['backup-create-password','backup-confirm-password','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       panel:!detail.hidden};
     });
-    check(vp.label+': backup page adapts with a fixed 44px back button',
-     backup.columns===2&&backup.rows===2&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
+    const expectedBackupColumns=vp.width<=560?1:2,expectedBackupRows=expectedBackupColumns===1?4:2;
+    check(vp.label+': four compact backup sections share one white card and keep the 44px back button',
+     backup.columns===expectedBackupColumns&&backup.rows===expectedBackupRows&&backup.singleCard&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
      JSON.stringify(backup));
    }
   }
@@ -375,12 +383,12 @@ try{
    const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect();
    return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
     serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
-    nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
+    nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
   check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
   check(vp.label+': student rows use matching serial and completion-count circles with white name cells and centered names',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='center'&&studentCells.nameJustify==='center'&&studentCells.nameChildOnly);
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&studentCells.nameJustify==='flex-start'&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly);
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
@@ -423,6 +431,7 @@ try{
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
    hasHeading:!!header.querySelector('h2'),hasProgress:!!screen.querySelector('.tree-progress'),
    hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!header.querySelector('.student-meta-card'),
+   glyphTransform:firstStyle.transform,emptyTransform:getComputedStyle(emptyGlyph).transform,
    gridWidth:Math.round(gridRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
    headerBg:getComputedStyle(header).backgroundColor,headerRadius:getComputedStyle(header).borderRadius,
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
@@ -431,8 +440,8 @@ try{
 const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
-check(vp.label+': completed hearts become larger healing hearts while empty hearts stay outlined',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize>heartMetrics.emptySize,JSON.stringify(heartMetrics));
+check(vp.label+': red healing hearts match white heart size and do not scale while animated',
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===31&&heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
 check(vp.label+': black page number and accessible label stay inside the heart',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',

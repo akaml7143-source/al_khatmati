@@ -286,11 +286,23 @@ check('Student/date card stays above the white grid with no title, progress or f
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
   heartCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
-check('Student names and statistics use black text on white statistic panels',
-  css.includes('#settings-screen .settings-statistics-card{background:#fff!important}') &&
-  css.includes('#settings-screen .settings-statistics-item{background:#fff!important}') &&
-  css.includes('#settings-screen .settings-statistics-title,') &&
+check('Statistics are two separate white cards with black headings, values and labels',
+  css.includes('#settings-screen .settings-statistics-card{background:transparent!important;') &&
+  css.includes('#settings-screen .settings-statistics-item{background:#fff!important;') &&
+  css.includes('border:1px solid var(--admin-line)!important;') &&
+  css.includes('#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value') &&
   css.includes('#settings-screen .student-manage-name{color:#000!important}'));
+check('Student list names begin at the right edge of their RTL cells',
+  css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
+  css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
+check('Backup sections share one compact white outer card instead of four stretched panels',
+  heartCss.includes('grid-template-rows:repeat(2,auto)!important;') &&
+  heartCss.includes('background:#fff!important;border:1px solid #E1DED7!important;border-radius:12px!important') &&
+  heartCss.includes('background:transparent!important;border:0!important;border-radius:0!important'));
+check('Completed and empty heart glyphs keep the same fixed size without scale animation',
+  heartCss.includes('font-size:31px!important;transform:none!important') &&
+  heartCss.includes('@keyframes khatma-heart-beat{0%,100%{opacity:1}50%{opacity:.86}}') &&
+  heartCss.includes('@keyframes khatma-heart-pop{0%{opacity:.8}100%{opacity:1}}'));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -342,11 +354,11 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=134') &&
+  fontInstaller.includes('design-system.css?v=135') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=134') &&
+  html.includes('assets/design-system.css?v=135') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=134') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=135') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -419,7 +431,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=134"'));
+  html.includes('href="assets/design-system.css?v=135"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
