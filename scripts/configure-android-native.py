@@ -104,7 +104,7 @@ metadata.set(f"{{{ANDROID_NS}}}name", "android.support.FILE_PROVIDER_PATHS")
 metadata.set(f"{{{ANDROID_NS}}}resource", "@xml/khatma_backup_paths")
 
 receiver_name = f"{APP_ID}.KhatmaBackupActionReceiver"
-receiver = next((
+receiver = next(
     (item for item in list(application)
      if item.tag.endswith("receiver")
      and item.attrib.get(f"{{{ANDROID_NS}}}name") == receiver_name),
