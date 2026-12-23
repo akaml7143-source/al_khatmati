@@ -154,6 +154,20 @@ check('Home art and swipe entry remain present and unchanged in the HTML structu
   html.includes('class="welcome-hero-image"') &&
   html.includes('id="swipe-control"') &&
   html.includes('id="enter-button"'));
+check('Backup reminder days/time and offline notification actions are configured',
+  html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
+  nativeScript.includes('Calendar.MONDAY') && nativeScript.includes('Calendar.WEDNESDAY') &&
+  nativeScript.includes('Calendar.SATURDAY') && nativeScript.includes('set(Calendar.HOUR_OF_DAY, 20)') &&
+  nativeScript.includes('هل تريد نسخة احتياطية؟') && nativeScript.includes('ACTION_ACCEPT') && nativeScript.includes('ACTION_LATER'));
+check('Settings back uses the fixed 44px footer for every settings subpage',
+  html.includes("panel === 'home' ? 'رجوع' : 'رجوع للإعدادات'") &&
+  html.includes("if ($('settings-screen').classList.contains('settings-subpage-open')) showSettingsPanel('home')") &&
+  !html.includes('class="settings-back"') &&
+  css.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav') &&
+  css.includes('height:44px;min-height:44px;max-height:44px'));
+check('Email address is saved and inserted into the Android mail composer with encrypted backup attachment',
+  html.includes("localStorage.setItem('khatma_backup_email_v1', email)") &&
+  nativeScript.includes('Intent.EXTRA_EMAIL') && nativeScript.includes('shareBackupFileToEmail'));
 check('Backup creation and restore retain authenticated local encrypted storage',
   html.includes('function collectBackupPayload()') &&
   html.includes('function validateBackupPayload(payload)') &&

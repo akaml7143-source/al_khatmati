@@ -103,6 +103,19 @@ metadata = ET.SubElement(provider, "meta-data")
 metadata.set(f"{{{ANDROID_NS}}}name", "android.support.FILE_PROVIDER_PATHS")
 metadata.set(f"{{{ANDROID_NS}}}resource", "@xml/khatma_backup_paths")
 
+receiver_name = f"{APP_ID}.KhatmaBackupActionReceiver"
+receiver = next((
+    (item for item in list(application)
+     if item.tag.endswith("receiver")
+     and item.attrib.get(f"{{{ANDROID_NS}}}name") == receiver_name),
+    None
+)
+if receiver is None:
+    receiver = ET.SubElement(application, "receiver")
+receiver.set(f"{{{ANDROID_NS}}}name", receiver_name)
+receiver.set(f"{{{ANDROID_NS}}}enabled", "true")
+receiver.set(f"{{{ANDROID_NS}}}exported", "false")
+
 resources = ANDROID / "res" / "xml"
 resources.mkdir(parents=True, exist_ok=True)
 paths_xml = resources / "khatma_backup_paths.xml"
@@ -374,6 +387,34 @@ public final class KhatmaBackupBridge {
     }
 
     @JavascriptInterface
+    public String shareBackupFileToEmail(String fileName, String email) {
+        try {
+            if (email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) return "ERROR";
+            File file = backupFile(fileName);
+            if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "ERROR";
+            Uri uri = FileProvider.getUriForFile(activity, "APP_ID.fileprovider", file);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/octet-stream");
+            send.putExtra(Intent.EXTRA_EMAIL, new String[]{email.trim()});
+            send.putExtra(Intent.EXTRA_SUBJECT, "نسخة الختمة الفردية الاحتياطية");
+            send.putExtra(Intent.EXTRA_TEXT, "أرفقت نسخة احتياطية مشفّرة. أدخل كلمة المرور داخل التطبيق لاستعادتها.");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.setClipData(ClipData.newUri(activity.getContentResolver(), "النسخة الاحتياطية", uri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.runOnUiThread(() -> {
+                try {
+                    Intent chooser = Intent.createChooser(send, "إرسال النسخة الاحتياطية بالبريد");
+                    chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    activity.startActivity(chooser);
+                } catch (RuntimeException ignored) { }
+            });
+            return "OK";
+        } catch (Exception error) {
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
     public String updateWeeklyBackupSnapshot(String storageJson) {
         try {
             return KhatmaWeeklyBackupWorker.saveSnapshot(activity, storageJson) ? "OK" : "ERROR";
@@ -432,8 +473,9 @@ import android.security.keystore.KeyProperties;
 import android.util.Base64;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
-import androidx.work.ExistingPeriodicWorkPolicy;
-import androidx.work.PeriodicWorkRequest;
+import androidx.work.Data;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
@@ -560,6 +602,8 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
             byte[] key = Base64.decode(keyBase64, Base64.DEFAULT);
             if (salt.length != 16 || key.length != 32) return false;
             writeAtomic(privateFile(context, WRAPPED_KEY_FILE), protect(key));
+            WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME);
+            WorkManager.getInstance(context).cancelAllWorkByTag("khatma_backup_prompt");
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putString("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
                 .putBoolean("enabled", true)
@@ -592,6 +636,7 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
 
     public static void disable(Context context) {
         WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME);
+        WorkManager.getInstance(context).cancelAllWorkByTag("khatma_backup_prompt");
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply();
         privateFile(context, SNAPSHOT_FILE).delete();
         privateFile(context, WRAPPED_KEY_FILE).delete();
@@ -599,20 +644,30 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
 
     private static void schedule(Context context) {
         Calendar now = Calendar.getInstance();
-        Calendar next = (Calendar) now.clone();
-        next.set(Calendar.DAY_OF_WEEK, Calendar.FRIDAY);
-        next.set(Calendar.HOUR_OF_DAY, 19);
-        next.set(Calendar.MINUTE, 0);
-        next.set(Calendar.SECOND, 0);
-        next.set(Calendar.MILLISECOND, 0);
-        if (!next.after(now)) next.add(Calendar.DAY_OF_YEAR, 7);
+        Calendar next = null;
+        int[] days = new int[] { Calendar.MONDAY, Calendar.WEDNESDAY, Calendar.SATURDAY };
+        for (int offset = 0; offset <= 7 && next == null; offset++) {
+            Calendar candidate = (Calendar) now.clone();
+            candidate.add(Calendar.DAY_OF_YEAR, offset);
+            candidate.set(Calendar.HOUR_OF_DAY, 20);
+            candidate.set(Calendar.MINUTE, 0);
+            candidate.set(Calendar.SECOND, 0);
+            candidate.set(Calendar.MILLISECOND, 0);
+            for (int day : days) {
+                if (candidate.get(Calendar.DAY_OF_WEEK) == day && candidate.after(now)) {
+                    next = candidate;
+                    break;
+                }
+            }
+        }
+        if (next == null) return;
         long delay = Math.max(1000L, next.getTimeInMillis() - now.getTimeInMillis());
-        PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
-            KhatmaWeeklyBackupWorker.class, 7, TimeUnit.DAYS, 15, TimeUnit.MINUTES
-        ).setInitialDelay(delay, TimeUnit.MILLISECONDS).build();
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-            WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request
-        );
+        String name = WORK_NAME + "_" + new java.text.SimpleDateFormat("yyyyMMdd", Locale.US).format(next.getTime());
+        Data input = new Data.Builder().putString("mode", "prompt").build();
+        OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(KhatmaWeeklyBackupWorker.class)
+            .setInputData(input).setInitialDelay(delay, TimeUnit.MILLISECONDS)
+            .addTag("khatma_backup_prompt").build();
+        WorkManager.getInstance(context).enqueueUniqueWork(name, ExistingWorkPolicy.REPLACE, request);
     }
 
     private static File backupDirectory(Context context) throws Exception {
@@ -634,43 +689,62 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
         return format.format(new Date());
     }
 
-    private static void showCompletedNotification(Context context) {
-        if (Build.VERSION.SDK_INT >= 33
-            && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+    private static PendingIntent promptAction(Context context, String action, int requestCode) {
+        Intent intent = new Intent(context, KhatmaBackupActionReceiver.class).setAction(action);
+        return PendingIntent.getBroadcast(context, requestCode, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+    }
+
+    private static void ensureNotificationChannel(Context context) {
+        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, "النسخ الاحتياطي الأسبوعي", NotificationManager.IMPORTANCE_DEFAULT
-            );
-            channel.setDescription("إشعار عند إنشاء النسخة الاحتياطية الأسبوعية المشفّرة.");
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "تذكير النسخ الاحتياطي", NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription("تنبيه النسخ الاحتياطي للختمة الفردية.");
             manager.createNotificationChannel(channel);
         }
-        Intent open = new Intent(context, MainActivity.class);
-        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pending = PendingIntent.getActivity(
-            context, 8271, open,
-            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
-        );
+    }
+
+    private static void showBackupPromptNotification(Context context) {
+        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+        ensureNotificationChannel(context);
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
         NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(context.getApplicationInfo().icon)
-            .setContentTitle("اكتمل النسخ الاحتياطي الأسبوعي")
-            .setContentText("تم حفظ نسخة كاملة ومشفّرة. افتح التطبيق لمشاركتها مع مسؤول مخوّل عبر وجهة خاصة وآمنة.")
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(
-                "تم إنشاء النسخة الأسبوعية الكاملة وحفظها بأمان على الجهاز. افتح الختمة، ثم الإعدادات والنسخ الاحتياطي، واختر مشاركة الملف وحدد قناة واتساب."
-            ))
-            .setContentIntent(pending)
-            .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT);
+            .setContentTitle("هل تريد نسخة احتياطية؟")
+            .setContentText("الختمة الفردية — اضغط «نسخ الآن» لحفظ نسخة مشفّرة.")
+            .setStyle(new NotificationCompat.BigTextStyle().bigText("حان موعد النسخ الاحتياطي. يمكن حفظ النسخة على الجهاز دون الحاجة إلى الإنترنت."))
+            .addAction(0, "نسخ الآن", promptAction(context, KhatmaBackupActionReceiver.ACTION_ACCEPT, 8272))
+            .addAction(0, "لاحقاً", promptAction(context, KhatmaBackupActionReceiver.ACTION_LATER, 8273))
+            .setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_HIGH);
         manager.notify(8271, notification.build());
     }
 
+    private static void showCompletedNotification(Context context) {
+        if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+        ensureNotificationChannel(context);
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
+        NotificationCompat.Builder notification = new NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(context.getApplicationInfo().icon)
+            .setContentTitle("اكتمل النسخ الاحتياطي")
+            .setContentText("حُفظت نسخة مشفّرة على الجهاز. أرسلها بالبريد عند توفر الإنترنت.")
+            .setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT);
+        manager.notify(8274, notification.build());
+    }
     @NonNull
     @Override
     public Result doWork() {
         Context context = getApplicationContext();
         try {
             if (!isEnabled(context)) return Result.success();
+            if ("prompt".equals(getInputData().getString("mode"))) {
+                showBackupPromptNotification(context);
+                schedule(context);
+                return Result.success();
+            }
             byte[] storageBytes = unprotect(read(privateFile(context, SNAPSHOT_FILE)));
             JSONObject storage = new JSONObject(new String(storageBytes, StandardCharsets.UTF_8));
             if (!storage.has("khatma_students_cards_v1")) return Result.retry();
@@ -720,6 +794,32 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
 weekly_worker_source = weekly_worker_source.replace("PACKAGE_NAME", package_name)
 (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").write_text(weekly_worker_source, encoding="utf-8")
 
+receiver_source = r'''package PACKAGE_NAME;
+
+import android.app.NotificationManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import androidx.work.Data;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
+
+public final class KhatmaBackupActionReceiver extends BroadcastReceiver {
+    public static final String ACTION_ACCEPT = "com.akhatmati.backup.ACCEPT";
+    public static final String ACTION_LATER = "com.akhatmati.backup.LATER";
+    @Override public void onReceive(Context context, Intent intent) {
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(8271);
+        if (intent == null || !ACTION_ACCEPT.equals(intent.getAction())) return;
+        Data input = new Data.Builder().putString("mode", "backup").build();
+        OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(KhatmaWeeklyBackupWorker.class).setInputData(input).addTag("khatma_backup_accepted").build();
+        WorkManager.getInstance(context).enqueueUniqueWork("khatma_backup_accepted_" + System.currentTimeMillis(), ExistingWorkPolicy.REPLACE, request);
+    }
+}
+''' .replace("PACKAGE_NAME", package_name)
+(JAVA_ROOT / "KhatmaBackupActionReceiver.java").write_text(receiver_source, encoding="utf-8")
+
 
 # Read back manifest and generated sources to catch missing native wiring before Gradle.
 check_root = ET.parse(MANIFEST).getroot()
@@ -743,6 +843,13 @@ if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
 if not (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").is_file():
     raise SystemExit("Khatma weekly backup worker was not generated")
+if not (JAVA_ROOT / "KhatmaBackupActionReceiver.java").is_file():
+    raise SystemExit("Khatma backup notification receiver was not generated")
+if not any(item.tag.endswith("receiver") and item.attrib.get(f"{{{ANDROID_NS}}}name") == receiver_name for item in list(check_root.find("application"))):
+    raise SystemExit("Khatma backup notification receiver is not registered")
+worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").read_text(encoding="utf-8")
+if not all(token in worker_check for token in ["Calendar.MONDAY", "Calendar.WEDNESDAY", "Calendar.SATURDAY", "set(Calendar.HOUR_OF_DAY, 20)", "هل تريد نسخة احتياطية؟", "نسخ الآن"]):
+    raise SystemExit("Backup reminder schedule or actions are missing")
 if "androidx.work:work-runtime:2.9.1" not in gradle_app.read_text(encoding="utf-8"):
     raise SystemExit("Android WorkManager dependency was not installed")
 if not any(
