@@ -35,7 +35,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=135"' not in html or 'href="assets/heart-backup-ui.css?v=5"' not in html:
+if 'href="assets/design-system.css?v=135"' not in html or 'href="assets/heart-backup-ui.css?v=6"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -94,7 +94,7 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v125';") or "'./assets/design-system.css?v=135'" not in sw or "'./assets/heart-backup-ui.css?v=5'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v126';") or "'./assets/design-system.css?v=135'" not in sw or "'./assets/heart-backup-ui.css?v=6'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=135"' not in font_installer or '"./assets/heart-backup-ui.css?v=5"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
@@ -124,8 +124,8 @@ backup_end = html.find('</section>', backup_start)
 backup_html = html[backup_start:backup_end] if backup_start >= 0 and backup_end > backup_start else ""
 if not backup_html or any(token not in backup_html for token in ('class="backup-workspace"', 'id="backup-create-password"', 'id="backup-download-latest-btn"', 'id="backup-weekly-enable-btn"', 'id="backup-list"', 'id="backup-import-file"', 'id="backup-restore-file-btn"')):
     raise SystemExit("The one-page backup, reminder, download and restore controls are incomplete.")
-if any(token not in heart_css for token in (".backup-workspace{display:grid;", ".backup-panel{", "@media(max-width:560px)", "#settings-screen .settings-bottom-nav{height:44px", "grid-template-rows:repeat(2,auto)!important;", "background:#fff!important;border:1px solid #E1DED7!important;border-radius:12px!important", "background:transparent!important;border:0!important;border-radius:0!important", "font-size:31px!important;transform:none!important")):
-    raise SystemExit("The single compact backup card, borderless inner sections, fixed-size hearts or footer layout is missing.")
+if any(token not in heart_css for token in (".backup-workspace{display:grid;", ".backup-panel{", "@media(orientation:landscape) and (max-height:560px)", "#settings-screen .settings-bottom-nav{height:44px", "grid-template-columns:minmax(0,1fr)!important;", "grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;", "flex:1 1 0!important", "overflow:hidden!important;background:#fff!important;border:1px solid #E1DED7!important;border-radius:12px!important", ".backup-panel+.backup-panel{border-top:1px solid #E5E1D9!important}", "font-size:31px!important;transform:none!important")):
+    raise SystemExit("The full-height vertical backup card, equal heart size or fixed footer layout is missing.")
 if "#students-screen button.student-open.student-open-table{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;text-align:right!important;" not in css:
     raise SystemExit("Student names must begin at the right edge of the RTL name cell.")
 if "#settings-screen .settings-statistics-card{background:transparent!important;" not in css or "#settings-screen .settings-statistics-item{background:#fff!important;" not in css:

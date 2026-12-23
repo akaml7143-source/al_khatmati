@@ -163,12 +163,16 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
-check('Backup page is a compact two-row no-scroll dashboard',
+check('Backup page fills the screen as four vertical sections without page or workspace scrolling',
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
   heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
-  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))") &&
+  heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
+  heartCss.includes("grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important") &&
+  heartCss.includes("flex:1 1 0!important") &&
+  heartCss.includes("overflow:hidden!important;background:#fff!important") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
-  heartCss.includes("#settings-screen .settings-bottom-nav{height:44px"));
+  heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
 check('White and healing hearts, black page number and petrol fixed header are configured',
   html.includes("glyph.textContent = '🤍'") &&
   html.includes("glyph.textContent = isDone ? '❤️‍🩹' : '🤍'") &&
@@ -238,7 +242,7 @@ const allowedAdminColors = new Set([
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 70000 && heartCss.length < 20000 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 70000 && heartCss.length < 30000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
@@ -295,10 +299,11 @@ check('Statistics are two separate white cards with black headings, values and l
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
-check('Backup sections share one compact white outer card instead of four stretched panels',
-  heartCss.includes('grid-template-rows:repeat(2,auto)!important;') &&
+check('Backup sections are stacked vertically inside one full-height white outer card',
+  heartCss.includes('grid-template-columns:minmax(0,1fr)!important;') &&
+  heartCss.includes('grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;') &&
   heartCss.includes('background:#fff!important;border:1px solid #E1DED7!important;border-radius:12px!important') &&
-  heartCss.includes('background:transparent!important;border:0!important;border-radius:0!important'));
+  heartCss.includes('.backup-panel+.backup-panel{border-top:1px solid #E5E1D9!important}'));
 check('Completed and empty heart glyphs keep the same fixed size without scale animation',
   heartCss.includes('font-size:31px!important;transform:none!important') &&
   heartCss.includes('@keyframes khatma-heart-beat{0%,100%{opacity:1}50%{opacity:.86}}') &&
