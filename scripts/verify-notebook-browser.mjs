@@ -124,6 +124,22 @@ try{
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
     check(vp.label+': student names are black',manager.nameColor==='rgb(0, 0, 0)',JSON.stringify(manager));
+    const manageFooter=await page.evaluate(()=>{
+     const screen=document.getElementById('settings-screen'),detail=document.getElementById('settings-detail-manage');
+     document.getElementById('settings-home').hidden=true;
+     document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
+     detail.hidden=false;screen.classList.add('settings-subpage-open','manage-dashboard-open');
+     screen.classList.remove('backup-dashboard-open');
+     const content=document.getElementById('manage-students-content'),nav=screen.querySelector('.settings-bottom-nav');
+     const before=nav.getBoundingClientRect();content.scrollTop=120;const after=nav.getBoundingClientRect();
+     return {position:getComputedStyle(nav).position,bottom:getComputedStyle(nav).bottom,height:Math.round(after.height),
+      samePlace:Math.abs(before.top-after.top)<1&&Math.abs(before.bottom-after.bottom)<1,
+      listScrolls:content.scrollHeight>content.clientHeight&&getComputedStyle(content).overflowY==='auto'&&content.scrollTop>0,
+      screenDoesNotScroll:screen.scrollTop===0,visible:!detail.hidden};
+    });
+    check(vp.label+': student information page keeps the bottom button fixed while only the list scrolls',
+     manageFooter.position==='fixed'&&manageFooter.bottom==='0px'&&manageFooter.height===44&&manageFooter.samePlace&&manageFooter.listScrolls&&manageFooter.screenDoesNotScroll&&manageFooter.visible,
+     JSON.stringify(manageFooter));
     const stats=await page.evaluate(()=>{
      const card=document.querySelector('#settings-screen .settings-statistics-card');
      const title=card.querySelector('.settings-statistics-title');
@@ -143,6 +159,7 @@ try{
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
      document.getElementById('settings-detail-backup').hidden=false;
      document.getElementById('settings-screen').classList.add('settings-subpage-open','backup-dashboard-open');
+     document.getElementById('settings-screen').classList.remove('manage-dashboard-open');
      const workspace=document.querySelector('#settings-screen .backup-workspace');
      const nav=document.querySelector('#settings-screen .settings-bottom-nav');
      const back=document.getElementById('close-settings');
@@ -155,7 +172,7 @@ try{
       rows:workspaceStyle.gridTemplateRows.trim().split(/\s+/).length,
       width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&workspaceStyle.overflowY==='hidden'&&workspace.scrollHeight<=workspace.clientHeight+1,
-      singleCard:workspaceStyle.backgroundColor==='rgb(255, 255, 255)'&&workspaceStyle.borderTopWidth==='1px'&&parseFloat(workspaceStyle.borderTopLeftRadius)>=10&&panels.length===4&&panelStyles.every((style,i)=>style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderTopWidth===(i===0?'0px':'1px')),
+      separateCards:workspaceStyle.backgroundColor==='rgba(0, 0, 0, 0)'&&workspaceStyle.borderTopWidth==='0px'&&panels.length===4&&panelStyles.every(style=>style.backgroundColor==='rgb(255, 255, 255)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=8),
       vertical:panels.length===4&&panels.every((panel,i)=>{const rect=panel.getBoundingClientRect();return rect.width>=workspace.clientWidth-20&&(!i||rect.top>=panels[i-1].getBoundingClientRect().bottom-1)}),
       fillsAvailableHeight:workspace.getBoundingClientRect().height>=detail.clientHeight*.72,
       panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
@@ -166,7 +183,7 @@ try{
     });
     const expectedBackupColumns=1,expectedBackupRows=4;
     check(vp.label+': four backup sections stack vertically in one full-height card without scrolling',
-     backup.columns===expectedBackupColumns&&backup.rows===expectedBackupRows&&backup.vertical&&backup.fillsAvailableHeight&&backup.singleCard&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
+     backup.columns===expectedBackupColumns&&backup.rows===expectedBackupRows&&backup.vertical&&backup.fillsAvailableHeight&&backup.separateCards&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
      JSON.stringify(backup));
    }
   }

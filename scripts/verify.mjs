@@ -299,15 +299,26 @@ check('Statistics are two separate white cards with black headings, values and l
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
-check('Backup sections are stacked vertically inside one full-height white outer card',
+check('Four separate backup cards stack vertically at full available height',
   heartCss.includes('grid-template-columns:minmax(0,1fr)!important;') &&
   heartCss.includes('grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;') &&
-  heartCss.includes('background:#fff!important;border:1px solid #E1DED7!important;border-radius:12px!important') &&
-  heartCss.includes('.backup-panel+.backup-panel{border-top:1px solid #E5E1D9!important}'));
-check('Completed and empty heart glyphs keep the same fixed size without scale animation',
+  heartCss.includes('background:transparent!important;border:0!important;border-radius:0!important') &&
+  heartCss.includes('background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important'));
+check('Student information rows scroll independently while the bottom button stays fixed',
+  html.includes("settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')") &&
+  css.includes('#settings-screen.manage-dashboard-open #settings-detail-manage{display:flex!important;') &&
+  css.includes('#settings-screen.manage-dashboard-open .manage-students-content{display:block;flex:1 1 0;') &&
+  css.includes('#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important'));
+check('Heart colouring updates immediately and pending page data is flushed durably',
+  html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
+  html.includes('function flushPendingHeartSave()') &&
+  html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
+  !html.includes('pulsePageCell(') &&
+  heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}'));
+check('Completed and empty heart glyphs keep the same fixed size without tap animation delay',
   heartCss.includes('font-size:31px!important;transform:none!important') &&
-  heartCss.includes('@keyframes khatma-heart-beat{0%,100%{opacity:1}50%{opacity:.86}}') &&
-  heartCss.includes('@keyframes khatma-heart-pop{0%{opacity:.8}100%{opacity:1}}'));
+  heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}') &&
+  html.includes("heart.addEventListener('click', () => { togglePage(page); vibrate(14); });"));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -359,11 +370,11 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=135') &&
+  fontInstaller.includes('design-system.css?v=136') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=135') &&
+  html.includes('assets/design-system.css?v=136') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=135') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=136') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -436,7 +447,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=135"'));
+  html.includes('href="assets/design-system.css?v=136"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

@@ -9,8 +9,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=135">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=6">
+  <link rel="stylesheet" href="assets/design-system.css?v=136">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=7">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -266,6 +266,8 @@
     let activeStudentId = null;
     let pendingPinAction = null;
     let adminAccessGranted = false;
+    const pendingHeartSaveRollbacks = new Map();
+    let pendingHeartSaveTimer = null;
     let editingStudentId = null;
     const THEME_KEY = 'khatma_theme_v1';
     let manageAccessUntil = 0;
@@ -1503,6 +1505,7 @@
       const settingsScreen = $('settings-screen');
       settingsScreen.classList.toggle('settings-subpage-open', panel !== 'home');
       settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup');
+      settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage');
       $('settings-home').hidden = panel !== 'home';
       document.querySelectorAll('.settings-detail').forEach((section) => { section.hidden = true; });
       document.querySelectorAll('[data-settings-panel]').forEach((button) => button.setAttribute('aria-expanded', String(button.dataset.settingsPanel === panel)));
@@ -2184,7 +2187,7 @@
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
         heart.append(glyph, number);
-        heart.addEventListener('click', () => { vibrate([18, 20, 34]); togglePage(page); });
+        heart.addEventListener('click', () => { togglePage(page); vibrate(14); });
         fragment.append(heart);
       }
       grid.append(fragment);
@@ -2216,24 +2219,42 @@
       });
     }
 
-    function pulsePageCell(page) {
-      const heart = document.querySelector('.heart-page[data-page="' + String(page) + '"]');
-      if (!heart) return;
-      if (heart._pulseTimer) window.clearTimeout(heart._pulseTimer);
-      heart.classList.remove('heart-page-pulse');
-      void heart.offsetWidth;
-      heart.classList.add('heart-page-pulse');
-      heart._pulseTimer = window.setTimeout(() => {
-        heart.classList.remove('heart-page-pulse');
-        heart._pulseTimer = null;
-      }, 680);
+    function flushPendingHeartSave() {
+      if (pendingHeartSaveTimer !== null) {
+        window.clearTimeout(pendingHeartSaveTimer);
+        pendingHeartSaveTimer = null;
+      }
+      if (!pendingHeartSaveRollbacks.size) return true;
+      const snapshots = [...pendingHeartSaveRollbacks.entries()];
+      if (saveStudents()) {
+        pendingHeartSaveRollbacks.clear();
+        return true;
+      }
+      snapshots.forEach(([studentId, pages]) => {
+        const record = students.find((item) => item.id === studentId);
+        if (record) record.completedPages = [...pages];
+      });
+      pendingHeartSaveRollbacks.clear();
+      const activeStudent = students.find((item) => item.id === activeStudentId);
+      if (activeStudent) updatePageStates(activeStudent);
+      renderStudents();
+      return false;
+    }
+
+    function queuePendingHeartSave(student, before) {
+      if (!pendingHeartSaveRollbacks.has(student.id)) {
+        pendingHeartSaveRollbacks.set(student.id, [...before]);
+      }
+      if (pendingHeartSaveTimer !== null) window.clearTimeout(pendingHeartSaveTimer);
+      pendingHeartSaveTimer = window.setTimeout(() => {
+        pendingHeartSaveTimer = null;
+        flushPendingHeartSave();
+      }, 0);
     }
 
     function togglePage(page) {
       const student = students.find((item) => item.id === activeStudentId);
       if (!student || !Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
-      pulsePageCell(page);
-      // A completed page heart stays marked permanently; tapping it only gives visual feedback.
       const alreadyCompleted = (student.completedPages || []).some((rawPage) => Number(rawPage) === page);
       if (alreadyCompleted) return;
       if (!adminAccessGranted) { requestPin('heart', { page }); return; }
@@ -2244,21 +2265,13 @@
       if (!student || !adminAccessGranted) return;
       const before = [...(student.completedPages || [])];
       const next = new Set(before);
-      // Never remove an already completed heart, even if this function is called twice.
-      if (next.has(page)) {
-        updatePageStates(student);
-        return;
-      }
+      if (next.has(page)) return;
       next.add(page);
       student.completedPages = [...next].sort((a, b) => a - b);
-      if (!saveStudents()) {
-        student.completedPages = before;
-        updatePageStates(student);
-        return;
-      }
+      // Paint the new red heart immediately; write the data right after this frame.
       updatePageStates(student);
-      pulsePageCell(page);
       renderStudents();
+      queuePendingHeartSave(student, before);
     }
 
     const swipeControl = $('swipe-control');
@@ -2519,19 +2532,22 @@
     $('pin-modal').addEventListener('click', (event) => { if (event.target === $('pin-modal')) closePinModal(); });
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        refreshAttendanceDayBoundary();
-        closeSettings();
-        closePinModal();
-        closeEditName();
-        resetRegistrationForm();
-        adminAccessGranted = false;
-        manageAccessUntil = 0;
-        if (manageAccessTimer !== null) window.clearTimeout(manageAccessTimer);
-        manageAccessTimer = null;
-        showScreen('welcome-screen');
+      if (document.hidden) {
+        flushPendingHeartSave();
+        return;
       }
+      refreshAttendanceDayBoundary();
+      closeSettings();
+      closePinModal();
+      closeEditName();
+      resetRegistrationForm();
+      adminAccessGranted = false;
+      manageAccessUntil = 0;
+      if (manageAccessTimer !== null) window.clearTimeout(manageAccessTimer);
+      manageAccessTimer = null;
+      showScreen('welcome-screen');
     });
+    window.addEventListener('pagehide', flushPendingHeartSave);
     window.addEventListener('pageshow', () => {
       refreshAttendanceDayBoundary();
       resetSwipe();
