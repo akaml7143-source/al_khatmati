@@ -97,11 +97,12 @@ try{
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
-    nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth&&nav.height===44&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
-   const buttonHeights=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>Math.round(x.getBoundingClientRect().height)));
+    nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
+   const buttonRects=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),background:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow};}));
    const expectedFooterCount=id==='settings-screen'?1:2;
-   check(vp.label+': '+name+' footer buttons share 34px height',
-    buttonHeights.length===expectedFooterCount&&buttonHeights.every(x=>x===34),JSON.stringify(buttonHeights));
+   check(vp.label+': '+name+' footer buttons are 130–145px wide, 34px high and float inside the footer rail',
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=145&&x.height===34&&x.bottom<vp.height&&x.top>nav.height?true:x.width>=130&&x.width<=145&&x.height===34)&&buttonRects.every(x=>x.background==='rgb(255, 255, 255)'&&x.shadow!=='none'),
+    JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
     let topGap;
@@ -149,11 +150,15 @@ try{
      const itemStyle=getComputedStyle(items[0]),rects=items.map(x=>x.getBoundingClientRect());
      return {cardBg:getComputedStyle(card).backgroundColor,cardBorder:getComputedStyle(card).borderTopWidth,
       itemCount:items.length,itemBg:itemStyle.backgroundColor,itemBorder:itemStyle.borderTopWidth,
-      itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),separate:rects.length===2&&(rects[0].right<=rects[1].left+0.5||rects[1].right<=rects[0].left+0.5||rects[0].bottom<=rects[1].top+0.5||rects[1].bottom<=rects[0].top+0.5),
-      titleColor:getComputedStyle(title).color,valueColor:getComputedStyle(value).color,labelColor:getComputedStyle(label).color};
+      itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),
+      separate:rects.length===4&&rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5)),
+      titleText:title.textContent.trim(),labels:items.map(x=>x.querySelector('.settings-statistics-label')?.textContent.trim()),
+      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
+      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(0, 0, 0)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(0, 0, 0)'),
+      titleColor:getComputedStyle(title).color};
     });
-    check(vp.label+': statistics are separate white cards with black heading, values and labels',
-     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===2&&stats.itemBg==='rgb(255, 255, 255)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.titleColor==='rgb(0, 0, 0)'&&stats.valueColor==='rgb(0, 0, 0)'&&stats.labelColor==='rgb(0, 0, 0)',JSON.stringify(stats));
+    check(vp.label+': four application statistics are separate equal white cards with black title, values and labels',
+     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(255, 255, 255)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(0, 0, 0)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);

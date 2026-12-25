@@ -294,12 +294,58 @@ check('Student/date card stays above the white grid with no title, progress or f
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
   heartCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
-check('Statistics are two separate white cards with black headings, values and labels',
+check('Application statistics provide four equal white tiles with black text',
+  html.includes('إحصائيات التطبيق') && !html.includes('إحصائيات الختمة') &&
+  ['total-students-stat','total-pages-stat','work-days-stat','completed-khatmas-stat'].every(id => html.includes('id="' + id + '"')) &&
   css.includes('#settings-screen .settings-statistics-card{background:transparent!important;') &&
   css.includes('#settings-screen .settings-statistics-item{background:#fff!important;') &&
   css.includes('border:1px solid var(--admin-line)!important;') &&
   css.includes('#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value') &&
-  css.includes('#settings-screen .student-manage-name{color:#000!important}'));
+  css.includes('#settings-screen .student-manage-name{color:#000!important}') &&
+  html.includes('طلاب أتمّوا الختمة'));
+const workdayFn = extractFunctionSource(html,'countRecordedWorkDays');
+const studentStatsFn = extractFunctionSource(html,'calculateStudentStatistics');
+let workdayStatisticsCorrect = false;
+try {
+  const calculate = new Function('ATTENDANCE_STORAGE_PREFIX','TOTAL_PAGES',
+    workdayFn + '\\n' + studentStatsFn + '\\nreturn calculateStudentStatistics;'
+  )('student_daily_log_v1_',604);
+  const entries = new Map([
+    ['student_daily_log_v1_2026-12-14',JSON.stringify({names:['قبل البداية']})],
+    ['student_daily_log_v1_2026-12-15',JSON.stringify({names:['طالب حاضر','']})],
+    ['student_daily_log_v1_2026-12-16',JSON.stringify({names:['  ','']})],
+    ['student_daily_log_v1_2026-12-17',JSON.stringify(['طالب حاضر'])],
+    ['student_daily_log_v1_2026-12-18','{corrupt'],
+    ['student_daily_log_v1_2026-12-30',JSON.stringify({names:['تاريخ لاحق']})],
+    ['student_daily_note_v1_2026-12-15',JSON.stringify({note:'ملاحظة فقط'})]
+  ]);
+  const storage = {
+    get length(){return entries.size;},
+    key(index){return [...entries.keys()][index] ?? null;},
+    getItem(key){return entries.has(key) ? entries.get(key) : null;}
+  };
+  const stats = calculate([
+    {completedPages:Array.from({length:604},(_,index)=>index+1)},
+    {completedPages:[1,1,2]}
+  ],storage,'2026-12-15','2026-12-17');
+  workdayStatisticsCorrect = stats.totalStudents===2 && stats.totalPagesRead===606 &&
+    stats.workDays===2 && stats.completedStudents===1;
+} catch (error) {
+  process.stdout.write('Workday statistics test error: '+String(error)+'\\n');
+}
+check('Workdays count only unique dates with saved attendance names from 15/12/2026 to today, and completed khatmas count unique 604-page students',
+  workdayStatisticsCorrect);
+check('Application resumes its last live page; a fresh WebView still starts on the swipe welcome page',
+  html.includes("let activeScreenId = 'welcome-screen'") &&
+  html.includes('Returning from Android\'s background must not navigate away from the current screen.') &&
+  !html.includes("showScreen('welcome-screen');") &&
+  html.includes("if (activeScreenId === 'welcome-screen') resetSwipe();"));
+check('All footer controls are compact, centered and slightly floating while the home swipe remains unchanged',
+  heartCss.includes('right:8px!important;') &&
+  heartCss.includes('width:clamp(130px,38vw,145px)!important;') &&
+  heartCss.includes('height:34px!important;') &&
+  heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
+  !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));

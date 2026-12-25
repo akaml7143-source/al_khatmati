@@ -178,3 +178,67 @@
 #settings-screen.backup-dashboard-open #backup-weekly-status{max-height:12px;margin:1px 0 0;padding:1px 3px;font-size:8px;line-height:1}
 #settings-screen.backup-dashboard-open .backup-record-actions button{height:18px;min-height:18px;max-height:18px;font-size:8px}
 }
+
+
+/* Build 558: compact floating footer buttons and four responsive application statistics. */
+#attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav{
+  position:fixed!important;
+  right:8px!important;
+  left:8px!important;
+  bottom:env(safe-area-inset-bottom,0px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  box-sizing:border-box!important;
+  width:auto!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+  padding:0 4px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#settings-screen .settings-bottom-nav{justify-content:center!important}
+#attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn{
+  display:inline-flex!important;
+  flex:0 1 145px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:clamp(130px,38vw,145px)!important;
+  min-width:130px!important;
+  max-width:145px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:#13465E!important;
+  background:#FFFFFF!important;
+  border:1px solid rgba(19,70,94,.24)!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(15,55,74,.13)!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  #attendance-screen .attendance-bottom-nav,
+  #students-screen .students-bottom-nav,
+  #certificate-screen > .bottom-nav,
+  #settings-screen .settings-bottom-nav{gap:6px!important;padding-inline:3px!important}
+  #attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+  #students-screen .students-bottom-nav > .bottom-nav-btn,
+  #certificate-screen > .bottom-nav > .bottom-nav-btn,
+  #settings-screen .settings-bottom-nav > .bottom-nav-btn{width:130px!important;min-width:130px!important;padding-inline:5px!important;font-size:12px!important}
+}
