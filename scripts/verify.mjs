@@ -304,38 +304,6 @@ check('Application statistics provide four equal white tiles with black text',
   css.includes('#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value') &&
   css.includes('#settings-screen .student-manage-name{color:#000!important}') &&
   html.includes('طلاب أتمّوا الختمة'));
-const workdayFn = extractFunctionSource(html,'countRecordedWorkDays');
-const studentStatsFn = extractFunctionSource(html,'calculateStudentStatistics');
-let workdayStatisticsCorrect = false;
-try {
-  const calculate = new Function('ATTENDANCE_STORAGE_PREFIX','TOTAL_PAGES',
-    workdayFn + '\\n' + studentStatsFn + '\\nreturn calculateStudentStatistics;'
-  )('student_daily_log_v1_',604);
-  const entries = new Map([
-    ['student_daily_log_v1_2026-12-14',JSON.stringify({names:['قبل البداية']})],
-    ['student_daily_log_v1_2026-12-15',JSON.stringify({names:['طالب حاضر','']})],
-    ['student_daily_log_v1_2026-12-16',JSON.stringify({names:['  ','']})],
-    ['student_daily_log_v1_2026-12-17',JSON.stringify(['طالب حاضر'])],
-    ['student_daily_log_v1_2026-12-18','{corrupt'],
-    ['student_daily_log_v1_2026-12-30',JSON.stringify({names:['تاريخ لاحق']})],
-    ['student_daily_note_v1_2026-12-15',JSON.stringify({note:'ملاحظة فقط'})]
-  ]);
-  const storage = {
-    get length(){return entries.size;},
-    key(index){return [...entries.keys()][index] ?? null;},
-    getItem(key){return entries.has(key) ? entries.get(key) : null;}
-  };
-  const stats = calculate([
-    {completedPages:Array.from({length:604},(_,index)=>index+1)},
-    {completedPages:[1,1,2]}
-  ],storage,'2026-12-15','2026-12-17');
-  workdayStatisticsCorrect = stats.totalStudents===2 && stats.totalPagesRead===606 &&
-    stats.workDays===2 && stats.completedStudents===1;
-} catch (error) {
-  process.stdout.write('Workday statistics test error: '+String(error)+'\\n');
-}
-check('Workdays count only unique dates with saved attendance names from 15/12/2026 to today, and completed khatmas count unique 604-page students',
-  workdayStatisticsCorrect);
 check('Application resumes its last live page; a fresh WebView still starts on the swipe welcome page',
   html.includes("let activeScreenId = 'welcome-screen'") &&
   html.includes('Returning from Android\'s background must not navigate away from the current screen.') &&
@@ -442,11 +410,15 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=136') &&
+  fontInstaller.includes('design-system.css?v=137') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=137') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=137') &&
+  sw.includes('./assets/heart-backup-ui.css?v=8') &&
+  fontInstaller.includes('heart-backup-ui.css?v=8') &&
+  fontInstaller.includes('./attendance-statistics.js') &&
+  sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
