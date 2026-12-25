@@ -98,10 +98,10 @@ try{
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
-   const buttonRects=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),background:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow};}));
+   const buttonRects=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow};}));
    const expectedFooterCount=id==='settings-screen'?1:2;
-   check(vp.label+': '+name+' footer buttons are 130–145px wide, 34px high and float inside the footer rail',
-    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=145&&x.height===34&&x.bottom<vp.height&&x.top>nav.height?true:x.width>=130&&x.width<=145&&x.height===34)&&buttonRects.every(x=>x.background==='rgb(255, 255, 255)'&&x.shadow!=='none'),
+   check(vp.label+': '+name+' footer buttons are 130–145px wide, 34px high and float evenly inside the footer rail',
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=145&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgb(255, 255, 255)'&&x.shadow!=='none'),
     JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');

@@ -242,3 +242,20 @@
   #certificate-screen > .bottom-nav > .bottom-nav-btn,
   #settings-screen .settings-bottom-nav > .bottom-nav-btn{width:130px!important;min-width:130px!important;padding-inline:5px!important;font-size:12px!important}
 }
+
+
+/* Keep settings subpage navigation the same compact floating width as other footers. */
+#settings-screen.manage-dashboard-open .settings-bottom-nav,
+#settings-screen.backup-dashboard-open .settings-bottom-nav{
+  right:8px!important;left:8px!important;width:auto!important;padding:0 4px!important;
+  bottom:env(safe-area-inset-bottom,0px)!important;
+}
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+  flex:0 1 145px!important;width:clamp(130px,38vw,145px)!important;
+  min-width:130px!important;max-width:145px!important;height:34px!important;
+  min-height:34px!important;max-height:34px!important;margin:0!important;
+  color:#13465E!important;background:#FFFFFF!important;
+  border:1px solid rgba(19,70,94,.24)!important;border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(15,55,74,.13)!important;font-size:13px!important;
+}

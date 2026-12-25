@@ -20,6 +20,7 @@ const fontInstaller = read('scripts/install-markazi-text-font.py');
 const assetAudit = read('scripts/audit-assets.py');
 const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
+const appStatistics = require('../www/attendance-statistics.js');
 require('../www/date-utils.js');
 const dateUtils = globalThis.KhatmaDateUtils;
 
@@ -346,6 +347,27 @@ check('All footer controls are compact, centered and slightly floating while the
   heartCss.includes('height:34px!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
+const entries = new Map([
+  ['student_daily_log_v1_2026-12-14',JSON.stringify({names:['قبل البداية']})],
+  ['student_daily_log_v1_2026-12-15',JSON.stringify({names:['طالب حاضر','']})],
+  ['student_daily_log_v1_2026-12-16',JSON.stringify({names:['  ','']})],
+  ['student_daily_log_v1_2026-12-17',JSON.stringify(['طالب حاضر'])],
+  ['student_daily_log_v1_2026-12-18','{corrupt'],
+  ['student_daily_log_v1_2026-12-30',JSON.stringify({names:['تاريخ لاحق']})],
+  ['student_daily_note_v1_2026-12-15',JSON.stringify({note:'ملاحظة فقط'})]
+]);
+const testAttendanceStorage = {
+  get length(){return entries.size;},
+  key(index){return [...entries.keys()][index] ?? null;},
+  getItem(key){return entries.has(key) ? entries.get(key) : null;}
+};
+const workdayTotals = appStatistics.calculateStudentStatistics([
+  {completedPages:Array.from({length:604},(_,index)=>index+1)},
+  {completedPages:[1,1,2]}
+],testAttendanceStorage,'student_daily_log_v1_','2026-12-15','2026-12-17',604);
+check('Workdays count unique dates with at least one saved attendance name since 15/12/2026, and completed khatmas count unique 604-page students',
+  workdayTotals.totalStudents===2&&workdayTotals.totalPagesRead===606&&workdayTotals.workDays===2&&workdayTotals.completedStudents===1,
+  JSON.stringify(workdayTotals));
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));

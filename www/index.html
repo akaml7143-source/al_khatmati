@@ -264,6 +264,7 @@
   <script src="date-utils.js"></script>
   <script src="student-ranking.js"></script>
   <script src="attendance-student-link.js"></script>
+  <script src="attendance-statistics.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
@@ -1149,58 +1150,6 @@
       }
     }
 
-    function countRecordedWorkDays(storage, firstDay, lastDay) {
-      if (!storage || typeof storage.key !== 'function' || typeof storage.getItem !== 'function') return 0;
-      const countedDays = new Set();
-      const storageLength = Number(storage.length);
-      if (!Number.isSafeInteger(storageLength) || storageLength < 1) return 0;
-      for (let index = 0; index < storageLength; index += 1) {
-        let key = '';
-        try { key = storage.key(index) || ''; } catch (_) { continue; }
-        if (!key.startsWith(ATTENDANCE_STORAGE_PREFIX)) continue;
-        const date = key.slice(ATTENDANCE_STORAGE_PREFIX.length);
-        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || date < firstDay || date > lastDay) continue;
-        const [year, month, day] = date.split('-').map(Number);
-        const validDate = new Date(Date.UTC(year, month - 1, day));
-        if (validDate.toISOString().slice(0, 10) !== date) continue;
-        try {
-          const raw = storage.getItem(key);
-          if (typeof raw !== 'string' || !raw) continue;
-          const parsed = JSON.parse(raw);
-          const names = Array.isArray(parsed)
-            ? parsed
-            : (parsed && Array.isArray(parsed.names) ? parsed.names : []);
-          if (names.some((name) => typeof name === 'string' && name.trim().length > 0)) {
-            countedDays.add(date);
-          }
-        } catch (_) {
-          // Ignore unreadable or malformed attendance entries; they are not a valid workday.
-        }
-      }
-      return countedDays.size;
-    }
-
-    function calculateStudentStatistics(sourceStudents, attendanceStorage, firstDay, lastDay) {
-      const records = Array.isArray(sourceStudents) ? sourceStudents : [];
-      let totalPagesRead = 0;
-      let completedStudents = 0;
-      for (const student of records) {
-        const pages = Array.isArray(student && student.completedPages)
-          ? new Set(student.completedPages.map(Number).filter(page =>
-              Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES
-            ))
-          : new Set();
-        totalPagesRead += pages.size;
-        if (pages.size === TOTAL_PAGES) completedStudents += 1;
-      }
-      return {
-        totalStudents: records.length,
-        totalPagesRead,
-        workDays: countRecordedWorkDays(attendanceStorage, firstDay, lastDay),
-        completedStudents
-      };
-    }
-
     function animateStatisticValue(element, target, animate) {
       if (!element) return;
       if (element._statAnimationFrame) window.cancelAnimationFrame(element._statAnimationFrame);
@@ -1238,8 +1187,9 @@
       const workDaysValue = $('work-days-stat');
       const completedKhatmasValue = $('completed-khatmas-stat');
       if (!studentsValue || !pagesValue || !workDaysValue || !completedKhatmasValue) return;
-      const totals = calculateStudentStatistics(
-        students, window.localStorage, ATTENDANCE_FIRST_DAY, attendanceCurrentDay()
+      const totals = window.KhatmaAttendanceStatistics.calculateStudentStatistics(
+        students, window.localStorage, ATTENDANCE_STORAGE_PREFIX,
+        ATTENDANCE_FIRST_DAY, attendanceCurrentDay(), TOTAL_PAGES
       );
       const shouldAnimate = Boolean(animate && activeScreenId === 'settings-screen');
       animateStatisticValue(studentsValue, totals.totalStudents, shouldAnimate);
