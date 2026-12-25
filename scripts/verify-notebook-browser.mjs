@@ -62,7 +62,7 @@ try{
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
-    border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),position:s.position,top:s.top,bottom:s.bottom,
+    border:s.borderTopWidth,radius:parseFloat(s.borderTopLeftRadius),position:s.position,top:s.top,bottom:s.bottom,left:s.left,right:s.right,
     paddingTop:s.paddingTop,paddingBottom:s.paddingBottom,
     overflowY:s.overflowY,scrollWidth:el.scrollWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight};
   });
@@ -419,7 +419,7 @@ try{
   check(vp.label+': hearts page shares the fixed centered viewport frame',
    certificateScreen.position==='fixed'&&certificateScreen.width===expectedWidth&&certificateScreen.height===vp.height&&certificateScreen.top==='0px'&&certificateScreen.bottom==='0px'&&certificateScreen.overflowY==='hidden');
   check(vp.label+': hearts footer is exactly 44px at the safe-area edge with no added padding',
-   certificateNav.position==='fixed'&&certificateNav.height===44&&certificateNav.width===expectedWidth&&certificateNav.bottom==='0px'&&certificateNav.paddingTop==='0px'&&certificateNav.paddingBottom==='0px');
+   certificateNav.position==='fixed'&&certificateNav.height===44&&certificateNav.width===expectedWidth-16&&certificateNav.left==='8px'&&certificateNav.right==='8px'&&certificateNav.bottom==='0px'&&certificateNav.paddingTop==='0px'&&certificateNav.paddingBottom==='0px');
   const certificateGap=await page.evaluate(()=>{
    const scroller=document.querySelector('#certificate-screen .certificate-scroll'),nav=document.querySelector('#certificate-screen .bottom-nav');
    return {bottomGap:Math.round(nav.getBoundingClientRect().top-scroller.getBoundingClientRect().bottom),footerHeight:Math.round(nav.getBoundingClientRect().height)};
