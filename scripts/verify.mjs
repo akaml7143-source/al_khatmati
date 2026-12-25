@@ -444,9 +444,9 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   fontInstaller.includes('required_rule not in css') &&
   fontInstaller.includes('design-system.css?v=136') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=136') &&
+  html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=136') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes('./assets/design-system.css?v=137') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -519,7 +519,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=136"'));
+  html.includes('href="assets/design-system.css?v=137"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
