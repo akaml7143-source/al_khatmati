@@ -373,7 +373,6 @@
 #students-screen .students-list,
 #attendance-screen .attendance-rows,
 #settings-screen .manage-students-content{
-  scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
 }
