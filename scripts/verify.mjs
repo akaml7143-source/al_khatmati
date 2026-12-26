@@ -532,9 +532,11 @@ check('The student name itself stays visible as a direct hearts link and the pen
   html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
-check('Tapping a numbered page heart triggers immediate update and light tactile feedback',
+check('Tapping a numbered page heart opens the matching in-place Mushaf page with light tactile feedback',
   html.includes("heart.className = 'heart-page'") &&
-  html.includes('vibrate(14)') && html.includes('togglePage(page);') &&
+  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
+  html.includes("$('mushaf-complete-button').addEventListener('click', () => togglePage(currentMushafPage));") &&
+  html.includes('function completePageToggle(page)') &&
   html.includes('function flushPendingHeartSave()') &&
   !html.includes('function pulsePageCell(page)'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
