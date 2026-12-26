@@ -120,8 +120,8 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html:
-    raise SystemExit("Heart creation, immediate page-state update or durable pending save is incomplete.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '♥' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html or "❤️‍🩹" in html:
+    raise SystemExit("Heart creation, blood-red completed heart, immediate page-state update or durable pending save is incomplete.")
 if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
     raise SystemExit("The 604 hearts or native Mushaf bridge is incomplete.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
@@ -380,8 +380,8 @@ for path in sorted(set(sources)):
     if content:
         if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
             raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
-        if "\u200d" in content.replace("❤️‍🩹", ""):
-            raise SystemExit(f"Zero-width joiner outside the required healing-heart emoji: {path.relative_to(ROOT)}")
+        if "\u200d" in content:
+            raise SystemExit(f"Unexpected zero-width joiner remains: {path.relative_to(ROOT)}")
 
 ids = re.findall(r'\bid="([^"]+)"', html, re.I)
 duplicates = sorted({item for item in ids if ids.count(item) > 1})
