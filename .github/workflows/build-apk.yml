@@ -125,6 +125,27 @@ jobs:
         run: |
           python -m py_compile scripts/configure-mushaf-compose.py
           python scripts/configure-mushaf-compose.py
+      - name: Install Arabeyes Thuluth font for the pen inscription
+        run: |
+          set -euo pipefail
+          FONT_ARCHIVE="$RUNNER_TEMP/ae_fonts_2.0.tar.bz2"
+          FONT_ROOT="$RUNNER_TEMP/ae-fonts-2.0"
+          curl --fail --location --silent --show-error \
+            "https://sourceforge.net/projects/arabeyes/files/Fonts/ae_fonts/ae_fonts_2.0.tar.bz2/download" \
+            -o "$FONT_ARCHIVE"
+          echo "a274dcbe4f24ba930261b131c50de806a60f6145bc9cdd9227e749cd0d2cf63a  $FONT_ARCHIVE" | sha256sum --check -
+          mkdir -p "$FONT_ROOT"
+          tar -xjf "$FONT_ARCHIVE" -C "$FONT_ROOT"
+          THULUTH_FONT="$(find "$FONT_ROOT" -type f -iname 'ae_Tholoth.ttf' -print -quit)"
+          THULUTH_LICENSE="$(find "$FONT_ROOT" -type f \\( -iname 'COPYING' -o -iname 'COPYING.*' -o -iname 'LICENSE*' \\) -print -quit)"
+          test -s "$THULUTH_FONT"
+          test -s "$THULUTH_LICENSE"
+          mkdir -p android/app/src/main/res/font android/app/src/main/assets/fonts
+          cp "$THULUTH_FONT" android/app/src/main/res/font/khatma_thuluth.ttf
+          cp "$THULUTH_LICENSE" android/app/src/main/assets/fonts/THOLOTH-COPYING.txt
+          test -s android/app/src/main/res/font/khatma_thuluth.ttf
+          test -s android/app/src/main/assets/fonts/THOLOTH-COPYING.txt
+          sha256sum android/app/src/main/res/font/khatma_thuluth.ttf
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
       - name: Audit whole project, source syntax and local references
