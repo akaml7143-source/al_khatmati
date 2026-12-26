@@ -40,6 +40,13 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  !heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation')||
  heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'))
  throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
+if(!nativeMushaf.includes('var penPosition by remember')||
+ !nativeMushaf.includes('var penAngle by remember')||
+ !nativeMushaf.includes('penPosition = change.position')||
+ !nativeMushaf.includes('A floating chisel-tip highlighter follows the touching finger')||
+ !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF087A35))')||
+ !nativeMushaf.includes('penPosition = null'))
+ throw new Error('The finger-following highlighter cursor is incomplete.');
 if(!nativeMushaf.includes('quranAyahsByPageCache')||
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
  !nativeMushaf.includes('withContext(Dispatchers.IO)')||
