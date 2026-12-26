@@ -166,7 +166,7 @@ try{
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
-   const buttonRects=await page.$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
+   const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
    const expectedFooterCount=id==='settings-screen'?1:2;
    const orderedRects=[...buttonRects].sort((a,b)=>a.left-b.left);
    const interButtonGap=orderedRects.length>1?orderedRects[1].left-orderedRects[0].right:0;
