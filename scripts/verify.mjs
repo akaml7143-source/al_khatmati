@@ -177,7 +177,7 @@ check('The requested Mushaf page controls are removed and the paper-toned floati
   !mushafNative.includes('أتممت القراءة') &&
   mushafNative.includes('.background(MushafColors.Light.paper)') &&
   mushafNative.includes('text = "الجزء " + juzArabicOrdinal(juz)') &&
-  mushafNative.indexOf('text = "الجزء "') < mushafNative.indexOf('Modifier.align(Alignment.BottomCenter)') &&
+  mushafNative.indexOf('text = "الجزء "') < mushafNative.indexOf('.align(Alignment.BottomCenter)') &&
   mushafNative.includes('IconButton(') &&
   mushafNative.includes('Icons.Outlined.Check') &&
   mushafNative.includes('.size(48.dp)') &&
