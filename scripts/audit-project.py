@@ -104,14 +104,14 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v132';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=12'" not in sw or "'./assets/Oki.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v132';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=12'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=12"' not in font_installer or '"./assets/Ak.jpg"' not in font_installer or '"./assets/Oki.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=12"' not in font_installer or '"./assets/Ak.jpg"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/Ak.jpg"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use Ak.jpg consistently.")
-if not any(item.get("src") == "./assets/Oki.jpg" and item.get("type") == "image/jpeg" for item in manifest.get("icons", [])):
-    raise SystemExit("PWA launcher icon must use Oki.jpg.")
+if not any(item.get("src") == "./assets/1798325656825.jpg" and item.get("type") == "image/jpeg" for item in manifest.get("icons", [])):
+    raise SystemExit("PWA launcher icon must use 1798325656825.jpg.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 if "const TOTAL_PAGES = 604" not in html:
@@ -170,8 +170,8 @@ if "enabled = true" not in native_mushaf or "enabled = !isPageCompleted" in nati
     raise SystemExit("A completed page must keep an active next-page action.")
 if "quranAyahsByPageCache" not in native_mushaf or "groupBy { ayah -> ayah.page }" not in native_mushaf or "Quran.load(context).filter" in native_mushaf:
     raise SystemExit("Quran page data must be cached and indexed once off the UI thread.")
-if 'SOURCE = ROOT / "www" / "assets" / "Oki.jpg"' not in icon_generator:
-    raise SystemExit("Android launcher generator must use Oki.jpg.")
+if 'SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"' not in icon_generator:
+    raise SystemExit("Android launcher generator must use 1798325656825.jpg.")
 if not all(token in native_mushaf for token in (
     "MushafPager(", "tajweed = false", "MushafColors.Light",
     "rememberMushafPagerState", "Quran.PAGE_COUNT", "juzArabicOrdinal(juz)",
