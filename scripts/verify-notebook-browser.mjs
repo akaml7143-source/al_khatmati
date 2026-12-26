@@ -36,15 +36,19 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeBridge.includes('setDone')||
  !nativeBridge.includes('setBookmarks')||
  !nativeConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') ||
- !nativeConfig.includes('material-icons-extended') ||
  !nativeConfig.includes('sana_alexandria.ttf') ||
- !nativeConfig.includes('mushaf_logo.png') ||
- !nativeMushaf.includes('Icons.Outlined.BookmarkAdd') ||
- !nativeMushaf.includes('Icons.Outlined.MoreVert') ||
- !nativeMushaf.includes('.height(44.dp)') ||
- !nativeMushaf.includes('.size(66.dp)') ||
  !nativeMushaf.includes('juzArabicOrdinal(juz)') ||
- !nativeMushaf.includes('.padding(top = 44.dp, bottom = 35.dp)'))
+ !nativeMushaf.includes('.background(MushafColors.Light.paper)') ||
+ !nativeMushaf.includes('text = "الجزء " + juzArabicOrdinal(juz)') ||
+ !nativeMushaf.includes('Icons.Outlined.Check') ||
+ !nativeMushaf.includes('.size(48.dp)') ||
+ !nativeMushaf.includes('Toast.makeText(context, "تمت قراءة الصفحة"') ||
+ !nativeMushaf.includes('.height(56.dp)') ||
+ nativeMushaf.includes('R.drawable.mushaf_logo') ||
+ nativeMushaf.includes('Icons.Outlined.MoreVert') ||
+ nativeMushaf.includes('Icons.Outlined.Bookmark') ||
+ nativeMushaf.includes('Slider(') ||
+ nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
 if(!html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")||
  !html.includes('window.KhatmaMushafNative')||
@@ -534,6 +538,16 @@ check(vp.label+': native renderer uses the exact source engine with Tajweed colo
  nativeMushaf.includes('MushafColors.Light')&&nativeBridge.includes('KhatmaMushafComposeOverlay.show')&&
  nativeBridge.includes('public void setDone(boolean done)')&&nativeConfig.includes('mushaf-text:1.4.1'),
  'native Compose Mushaf / original layout and font / Tajweed disabled');
+check(vp.label+': no logo, ellipsis, bookmarks or slider; the paper-colored 48dp transparent check action remains',
+ !nativeMushaf.includes('R.drawable.mushaf_logo')&&
+ !nativeMushaf.includes('Icons.Outlined.MoreVert')&&
+ !nativeMushaf.includes('Icons.Outlined.Bookmark')&&
+ !nativeMushaf.includes('Slider(')&&
+ nativeMushaf.includes('MushafColors.Light.paper')&&
+ nativeMushaf.includes('.size(48.dp)')&&
+ nativeMushaf.includes('Icons.Outlined.Check')&&
+ nativeMushaf.includes('Toast.makeText(context, "تمت قراءة الصفحة"'),
+ '48dp IconButton / transparent material icon / Arabic Toast');
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));

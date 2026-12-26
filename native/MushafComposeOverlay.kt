@@ -1,9 +1,6 @@
 package PACKAGE_NAME
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.MoreVert
 import android.app.Activity
 import android.os.Looper
 import android.view.ViewGroup
@@ -13,7 +10,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,15 +28,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
@@ -50,7 +42,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -59,13 +50,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import android.widget.Toast
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -84,7 +76,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
-private val MushafNight = Color(0xFF171411)
 private val MushafGold = Color(0xFFB99A5E)
 private val MushafPetrol = Color(0xFF13465E)
 private val MushafInk = Color(0xFF29241D)
@@ -127,9 +118,7 @@ object KhatmaMushafComposeOverlay {
                 NativeMushafScreen(
                     initialPage = page.coerceIn(1, Quran.PAGE_COUNT),
                     isDone = completedState.value,
-                    bookmarks = bookmarksState.value,
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
-                    onBookmark = { pageNumber -> sendEvent("bookmark", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
                         removeCurrentView()
@@ -210,9 +199,7 @@ object KhatmaMushafComposeOverlay {
 private fun NativeMushafScreen(
     initialPage: Int,
     isDone: Boolean,
-    bookmarks: Set<Int>,
     onPageChanged: (Int) -> Unit,
-    onBookmark: (Int) -> Unit,
     onComplete: (Int) -> Unit,
     onClose: (Int) -> Unit
 ) {
@@ -227,7 +214,6 @@ private fun NativeMushafScreen(
         value = Quran.load(context).filter { it.page == currentPage }
     }
 
-    var sliderValue by remember { mutableFloatStateOf(initialPage.toFloat()) }
     var menuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
     var pageInput by remember { mutableStateOf(initialPage.toString()) }
@@ -236,7 +222,6 @@ private fun NativeMushafScreen(
     var searchBusy by remember { mutableStateOf(false) }
 
     LaunchedEffect(currentPage) {
-        sliderValue = currentPage.toFloat()
         onPageChanged(currentPage)
     }
     BackHandler { onClose(currentPage) }
@@ -244,12 +229,11 @@ private fun NativeMushafScreen(
     val firstAyah = pageAyahs.firstOrNull()
     val surahName = firstAyah?.let { Quran.surah(it.surah).nameArabic } ?: ""
     val juz = firstAyah?.juz ?: 1
-    val isBookmarked = currentPage in bookmarks
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MushafNight)
+            .background(MushafColors.Light.paper)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(horizontal = 7.dp, vertical = 3.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -279,67 +263,18 @@ private fun NativeMushafScreen(
                         .align(Alignment.TopCenter)
                         .fillMaxWidth()
                         .height(44.dp)
-                        .padding(horizontal = 7.dp),
+                        .padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Start
-                    ) {
-                        IconButton(onClick = { onBookmark(currentPage) }) {
-                            androidx.compose.material3.Icon(
-                                imageVector = if (isBookmarked) {
-                                    androidx.compose.material.icons.Icons.Outlined.Bookmark
-                                } else {
-                                    androidx.compose.material.icons.Icons.Outlined.BookmarkAdd
-                                },
-                                contentDescription = "علامة الصفحة",
-                                tint = if (isBookmarked) MushafGold else MushafInk,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
-                        Box {
-                            IconButton(onClick = { menuExpanded = true }) {
-                                androidx.compose.material3.Icon(
-                                    imageVector = androidx.compose.material.icons.Icons.Outlined.MoreVert,
-                                    contentDescription = "القائمة",
-                                    tint = MushafInk,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = menuExpanded,
-                                onDismissRequest = { menuExpanded = false }
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text("فهرس السور", fontFamily = SanaArabicFont) },
-                                    onClick = { menuExpanded = false; dialog = "surahs" }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("الانتقال إلى صفحة", fontFamily = SanaArabicFont) },
-                                    onClick = {
-                                        menuExpanded = false
-                                        pageInput = currentPage.toString()
-                                        dialog = "jump"
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("العلامات المرجعية", fontFamily = SanaArabicFont) },
-                                    onClick = { menuExpanded = false; dialog = "bookmarks" }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("البحث في القرآن الكريم", fontFamily = SanaArabicFont) },
-                                    onClick = {
-                                        menuExpanded = false
-                                        searchStatus = ""
-                                        dialog = "search"
-                                    }
-                                )
-                            }
-                        }
-                    }
-
+                    Text(
+                        text = "الجزء " + juzArabicOrdinal(juz),
+                        color = Color(0xFF5A472D),
+                        fontFamily = SanaArabicFont,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.weight(1f)
+                    )
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.CenterEnd
@@ -351,123 +286,89 @@ private fun NativeMushafScreen(
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.End,
-                            maxLines = 1
+                            maxLines = 1,
+                            modifier = Modifier.clickable { menuExpanded = true }
                         )
+                        DropdownMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { menuExpanded = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("فهرس السور", fontFamily = SanaArabicFont) },
+                                onClick = { menuExpanded = false; dialog = "surahs" }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("الانتقال إلى صفحة", fontFamily = SanaArabicFont) },
+                                onClick = {
+                                    menuExpanded = false
+                                    pageInput = currentPage.toString()
+                                    dialog = "jump"
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("البحث في القرآن الكريم", fontFamily = SanaArabicFont) },
+                                onClick = {
+                                    menuExpanded = false
+                                    searchStatus = ""
+                                    dialog = "search"
+                                }
+                            )
+                        }
                     }
                 }
             }
 
             Box(
                 modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .offset(y = (-25).dp)
-                    .size(66.dp)
-                    .clip(CircleShape)
-                    .background(MushafColors.Light.paper)
-                    .border(2.dp, MushafGold, CircleShape)
-                    .padding(3.dp),
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(35.dp),
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.foundation.Image(
-                    painter = painterResource(id = R.drawable.mushaf_logo),
-                    contentDescription = "القرآن الكريم",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape),
-                    contentScale = ContentScale.Crop
-                )
-            }
-
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .height(35.dp)
-                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                        .clip(CircleShape)
+                        .border(1.dp, MushafGold, CircleShape)
+                        .background(MushafColors.Light.paper)
+                        .padding(horizontal = 14.dp, vertical = 2.dp),
+                    contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "الجزء " + juzArabicOrdinal(juz),
-                        color = Color(0xFF5A472D),
+                        text = toArabicDigits(currentPage),
+                        color = MushafInk,
                         fontFamily = SanaArabicFont,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.align(Alignment.CenterStart)
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
                     )
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .clip(CircleShape)
-                            .border(1.dp, MushafGold, CircleShape)
-                            .background(MushafColors.Light.paper)
-                            .padding(horizontal = 14.dp, vertical = 2.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = toArabicDigits(currentPage),
-                            color = MushafInk,
-                            fontFamily = SanaArabicFont,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
                 }
             }
         }
 
         androidx.compose.foundation.layout.Spacer(Modifier.height(5.dp))
 
-        Button(
-            onClick = { onComplete(currentPage) },
-            enabled = !isDone,
-            modifier = Modifier.height(43.dp),
-            shape = CircleShape,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MushafPetrol,
-                disabledContainerColor = Color(0xFF385D59),
-                contentColor = Color.White,
-                disabledContentColor = Color.White
-            ),
-            contentPadding = PaddingValues(horizontal = 19.dp, vertical = 5.dp)
-        ) {
-            Text(
-                text = if (isDone) "تم إنجاز الصفحة" else "أتممت القراءة",
-                fontFamily = SanaArabicFont,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold
-            )
-            androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .border(2.dp, Color.White, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("✓", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-
-        Slider(
-            value = sliderValue.coerceIn(1f, Quran.PAGE_COUNT.toFloat()),
-            onValueChange = { sliderValue = it },
-            onValueChangeFinished = {
-                scope.launch {
-                    pagerState.animateScrollToPage(
-                        sliderValue.toInt().coerceIn(1, Quran.PAGE_COUNT) - 1
-                    )
-                }
-            },
-            valueRange = 1f..Quran.PAGE_COUNT.toFloat(),
-            colors = SliderDefaults.colors(
-                thumbColor = MushafPetrol,
-                activeTrackColor = MushafGold,
-                inactiveTrackColor = Color(0xFFE5E1D7)
-            ),
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .height(30.dp)
-        )
+                .height(56.dp)
+                .background(MushafColors.Light.paper),
+            contentAlignment = Alignment.Center
+        ) {
+            IconButton(
+                onClick = {
+                    Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
+                    onComplete(currentPage)
+                },
+                enabled = !isDone,
+                modifier = Modifier.size(48.dp)
+            ) {
+                androidx.compose.material3.Icon(
+                    imageVector = androidx.compose.material.icons.Icons.Outlined.Check,
+                    contentDescription = "تمت قراءة الصفحة",
+                    tint = MushafPetrol,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+        }
     }
 
     when (dialog) {
@@ -515,38 +416,6 @@ private fun NativeMushafScreen(
                                 textAlign = TextAlign.Right,
                                 color = MushafInk
                             )
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { dialog = "" }) { Text("إغلاق", fontFamily = SanaArabicFont) }
-            }
-        )
-        "bookmarks" -> AlertDialog(
-            onDismissRequest = { dialog = "" },
-            title = { Text("العلامات المرجعية", fontFamily = SanaArabicFont) },
-            text = {
-                if (bookmarks.isEmpty()) {
-                    Text("لا توجد صفحات محفوظة.", fontFamily = SanaArabicFont)
-                } else {
-                    LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
-                        items(bookmarks.sorted()) { page ->
-                            TextButton(
-                                onClick = {
-                                    dialog = ""
-                                    scope.launch { pagerState.animateScrollToPage(page - 1) }
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = "الصفحة " + toArabicDigits(page),
-                                    fontFamily = SanaArabicFont,
-                                    modifier = Modifier.fillMaxWidth(),
-                                    textAlign = TextAlign.Right,
-                                    color = MushafInk
-                                )
-                            }
                         }
                     }
                 }

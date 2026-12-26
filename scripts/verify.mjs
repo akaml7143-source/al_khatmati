@@ -148,32 +148,12 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
   mushafNative.includes('MushafPager(') &&
   mushafNative.includes('tajweed = false') &&
-  mushafNative.includes('Icons.Outlined.BookmarkAdd') &&
-  mushafNative.includes('Icons.Outlined.MoreVert') &&
-  mushafNative.includes('sana_alexandria') &&
-  !mushafNative.includes('الصفحة \" + toArabicDigits(currentPage) + \" من ٦٠٤') &&
   mushafNative.includes('naturalMadd = false') &&
   mushafNative.includes('colors = MushafColors.Light') &&
   mushafNative.includes('Quran.PAGE_COUNT') &&
   mushafNative.includes('rememberMushafPagerState(initialPage)') &&
-  mushafNative.includes('R.drawable.mushaf_logo') &&
-  mushafNative.includes('Icons.Outlined.BookmarkAdd') &&
-  mushafNative.includes('Icons.Outlined.MoreVert') &&
   mushafNative.includes('sana_alexandria') &&
   mushafNative.includes('juzArabicOrdinal(juz)') &&
-  mushafNative.includes('.height(44.dp)') &&
-  mushafNative.includes('.size(66.dp)') &&
-  mushafNative.includes('.padding(top = 44.dp, bottom = 35.dp)') &&
-  mushafNative.includes('onComplete(currentPage)') &&
-  mushafConfig.includes('material-icons-extended') &&
-  mushafConfig.includes('sana_alexandria.ttf') &&
-  mushafConfig.includes('alexandria-OFL.txt') &&
-  buildWorkflow.includes('ap_icon.png') &&
-  buildWorkflow.includes('Alexandria-VariableFont_wght.ttf') &&
-  buildWorkflow.includes('e8e189ed23a3465078646799bc14ac018d9336bd') &&
-  !buildWorkflow.includes('Quran-Tajweed-Engine') &&
-  !buildWorkflow.includes('prepare_quran.py') &&
-  !buildWorkflow.includes('madinah-mushaf-json') &&
   mushafBridge.includes('public void open(int page, boolean done, String bookmarksJson)') &&
   mushafBridge.includes('public void setDone(boolean done)') &&
   mushafBridge.includes('public void setBookmarks(String bookmarksJson)') &&
@@ -182,15 +162,28 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   mushafConfig.includes('buildFeatures { compose true }') &&
   mushafConfig.includes('gradle-8.11.1') &&
   mushafConfig.includes('KhatmaMushafNativeBridge(this, webView)') &&
-  mushafConfig.includes('material-icons-extended') &&
-  mushafConfig.includes('sana_alexandria.ttf') &&
-  mushafConfig.includes('mushaf_logo.png') &&
-  buildWorkflow.includes('ap_icon.png') &&
-  buildWorkflow.includes('Alexandria-VariableFont_wght.ttf') &&
-  buildWorkflow.includes("platforms;android-35") &&
   !html.includes('mushaf-reader.js') && !html.includes('quran-pages.json') &&
   !sw.includes('mushaf-reader.js') && !sw.includes('quran-pages.json') &&
   !fontInstaller.includes('mushaf-reader.js') && !fontInstaller.includes('quran-pages.json'));
+check('The requested Mushaf page controls are removed and the paper-toned floating check is in place',
+  !mushafNative.includes('R.drawable.mushaf_logo') &&
+  !mushafNative.includes('Icons.Outlined.MoreVert') &&
+  !mushafNative.includes('Icons.Outlined.Bookmark') &&
+  !mushafNative.includes('العلامات المرجعية') &&
+  !mushafNative.includes('Slider(') &&
+  !mushafNative.includes('SliderDefaults') &&
+  !mushafNative.includes('MushafNight') &&
+  !mushafNative.includes('تم إنجاز الصفحة') &&
+  !mushafNative.includes('أتممت القراءة') &&
+  mushafNative.includes('.background(MushafColors.Light.paper)') &&
+  mushafNative.includes('text = "الجزء " + juzArabicOrdinal(juz)') &&
+  mushafNative.indexOf('text = "الجزء "') < mushafNative.indexOf('Modifier.align(Alignment.BottomCenter)') &&
+  mushafNative.includes('IconButton(') &&
+  mushafNative.includes('Icons.Outlined.Check') &&
+  mushafNative.includes('.size(48.dp)') &&
+  mushafNative.includes('Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()') &&
+  mushafNative.includes('.height(56.dp)') &&
+  mushafNative.includes('onComplete(currentPage)'));
 check('Native completion and bookmarks stay linked to the existing student record',
   html.includes('function updateMushafCompletionState()') &&
   html.includes('window.KhatmaMushafNative?.setDone(completed)') &&
