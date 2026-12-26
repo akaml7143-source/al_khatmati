@@ -97,6 +97,11 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
+required_offline_scripts = ("./date-utils.js", "./student-ranking.js", "./attendance-student-link.js", "./attendance-statistics.js")
+if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in required_offline_scripts):
+    raise SystemExit("The service-worker cache is missing an application JavaScript module.")
+if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
+    raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
 if not sw.startswith("const CACHE_NAME = 'al-khatmati-v132';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=12'" not in sw or "'./assets/Oki.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=12"' not in font_installer or '"./assets/Ak.jpg"' not in font_installer or '"./assets/Oki.jpg"' not in font_installer:
@@ -123,8 +128,15 @@ mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
 if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" not in html or "eventName === 'marks'" not in html:
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
-if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" not in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
+if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state button, top ق pen control, highlighter or eraser is incomplete.")
+if not all(token in native_mushaf for token in (
+    "var markMenuExpanded by remember", "DropdownMenu(expanded = markMenuExpanded",
+    'Text("قلم التظليل"', 'Text("الممحاة"',
+    "activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser",
+    "activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter"
+)):
+    raise SystemExit("The ق menu must contain both pen and eraser options, without a separate eraser button.")
 if not all(token in native_mushaf for token in (
     "var penPosition by remember", "var penAngle by remember",
     "penPosition = offset", "penPosition = change.position",
