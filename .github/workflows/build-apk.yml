@@ -49,6 +49,8 @@ jobs:
           mkdir -p www/assets
           cp /tmp/sana-alayat/app/build/generated/quranAssets/quran-pages.json www/assets/quran-pages.json
           cp /tmp/sana-alayat/uthmanic-hafs-v22.ttf www/assets/uthmanic-hafs-v22.ttf
+          cp /tmp/sana-alayat/quran-uthmani-kitab.txt www/assets/quran-uthmani-kitab.txt
+          python scripts/enrich-mushaf-data.py --layout /tmp/madinah-layout/pages --engine-data /tmp/quran-tajweed/data
           python scripts/audit-quran.py
       - name: Install icon generator dependency
         run: python -m pip install --disable-pip-version-check Pillow

@@ -13,9 +13,10 @@ HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
 MUSHAF_JS = WWW / "mushaf-reader.js"
 QURAN_DATA = WWW / "assets" / "quran-pages.json"
 QURAN_FONT = WWW / "assets" / "uthmanic-hafs-v22.ttf"
+QURAN_TEXT = WWW / "assets" / "quran-uthmani-kitab.txt"
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
-REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, MUSHAF_JS, QURAN_DATA, QURAN_FONT, ROOT / "package.json")
+REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, MUSHAF_JS, QURAN_DATA, QURAN_FONT, QURAN_TEXT, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
@@ -38,7 +39,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=9"' not in html:
+if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=10"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -97,9 +98,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v128';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=9'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v129';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=10'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=9"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=10"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -277,7 +278,7 @@ for path in sorted(set(sources)):
     # The imported Sana Al-Ayat Mushaf preserves Arabic shaping and bidirectional
     # marks from its exact source data. Validate its JSON structure separately in
     # audit-quran.py; keep the strict zero-width/bidi policy for every other file.
-    if path.resolve() != QURAN_DATA.resolve():
+    if path.resolve() not in (QURAN_DATA.resolve(), QURAN_TEXT.resolve()):
         if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
             raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
         if "\u200d" in content.replace("❤️‍🩹", ""):

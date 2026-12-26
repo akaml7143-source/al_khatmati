@@ -144,8 +144,31 @@ check('Sana Al-Ayat Mushaf is embedded in-place and uses its local renderer/asse
   mushafReader.includes('word.endVerse') &&
   sw.includes('./mushaf-reader.js') && sw.includes('./assets/quran-pages.json') &&
   sw.includes('./assets/uthmanic-hafs-v22.ttf') &&
+  html.includes("fetch('./assets/quran-uthmani-kitab.txt')") &&
+  sw.includes('./assets/quran-uthmani-kitab.txt') &&
+  fontInstaller.includes('./assets/quran-uthmani-kitab.txt') &&
+  heartCss.includes('#certificate-screen .mushaf-line{display:block;') &&
+  heartCss.includes('font-family:"KFGQPC Uthmanic Hafs V22",serif!important') &&
+  html.includes('id="mushaf-page-slider"') && html.includes('id="mushaf-bookmark-toggle"') &&
+  html.includes('id="mushaf-menu-button"') && html.includes('id="mushaf-surahs-open"') &&
+  html.includes('id="mushaf-tajweed-open"') && html.includes('id="mushaf-search-apply"') &&
   fontInstaller.includes('./assets/quran-pages.json') &&
   fontInstaller.includes('./assets/uthmanic-hafs-v22.ttf'));
+check('Reader uses the original 604-page line layout with page metadata and full reader controls',
+  html.includes('id="mushaf-page-lines"') && html.includes('id="mushaf-page-slider"') &&
+  html.includes('id="mushaf-bookmark-toggle"') && html.includes('id="mushaf-menu-button"') &&
+  html.includes('id="mushaf-jump-apply"') && html.includes('id="mushaf-search-apply"') &&
+  html.includes('id="mushaf-surahs-open"') && html.includes('id="mushaf-bookmarks-open"') &&
+  html.includes('id="mushaf-tajweed-open"') &&
+  html.includes('function handleMushafTouchStart(event)') &&
+  html.includes('function handleMushafTouchMove(event)') &&
+  html.includes('function handleMushafTouchEnd(event)') &&
+  html.includes('khatma_mushaf_bookmarks_v1') &&
+  mushafReader.includes("row.className = 'mushaf-line mushaf-line-' + line.type") &&
+  mushafReader.includes("marker.textContent = ' ۝'") &&
+  heartCss.includes('#certificate-screen .mushaf-page-head') &&
+  heartCss.includes('#certificate-screen .mushaf-page-slider') &&
+  sw.includes('./assets/quran-uthmani-kitab.txt'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -259,7 +282,7 @@ const allowedAdminColors = new Set([
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 70000 && heartCss.length < 36000 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 70000 && heartCss.length < 50000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
@@ -427,8 +450,8 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=9') &&
-  fontInstaller.includes('heart-backup-ui.css?v=9') &&
+  sw.includes('./assets/heart-backup-ui.css?v=10') &&
+  fontInstaller.includes('heart-backup-ui.css?v=10') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
