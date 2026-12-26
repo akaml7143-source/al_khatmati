@@ -5,25 +5,25 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "www" / "assets" / "Oki.jpg"
+SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"
 ANDROID = ROOT / "android" / "app" / "src" / "main"
 RES = ANDROID / "res"
 MANIFEST = ANDROID / "AndroidManifest.xml"
 
 if not SOURCE.is_file():
-    raise SystemExit("Missing supplied icon: www/assets/Oki.jpg")
+    raise SystemExit("Missing supplied icon: www/assets/1798325656825.jpg")
 
 try:
     probe = Image.open(SOURCE)
     if probe.format != "JPEG":
-        raise SystemExit("The supplied Oki.jpg file is not a JPEG image")
+        raise SystemExit("The supplied 1798325656825.jpg file is not a JPEG image")
     probe.verify()
     image = Image.open(SOURCE).convert("RGBA")
 except Exception as error:
-    raise SystemExit(f"The supplied Oki.jpg image is damaged or unreadable: {error}")
+    raise SystemExit(f"The supplied 1798325656825.jpg image is damaged or unreadable: {error}")
 
 if image.width < 512 or image.height < 512:
-    raise SystemExit(f"Oki.jpg resolution is too small for a launcher icon: {image.size}")
+    raise SystemExit(f"1798325656825.jpg resolution is too small for a launcher icon: {image.size}")
 
 def fit(source, size):
     return ImageOps.contain(source, (size, size), method=Image.Resampling.LANCZOS)
@@ -46,7 +46,7 @@ for density, size in {
 
 # Android adaptive icon: preserve the complete logo inside the central mask-safe region.
 adaptive_size = 432
-# Center Oki.jpg on a white canvas so the full supplied artwork stays visible in Android masks.
+# Center 1798325656825.jpg on a white canvas so the full supplied artwork stays visible in Android masks.
 foreground = white_square(image, adaptive_size)
 drawable = RES / "drawable"
 drawable.mkdir(parents=True, exist_ok=True)
@@ -89,9 +89,9 @@ check_application = next((item for item in list(check_root) if item.tag.endswith
 if check_application is None:
     raise SystemExit("Android application element disappeared after icon configuration")
 if check_application.attrib.get(f"{{{android_ns}}}icon") != "@mipmap/khatma_launcher":
-    raise SystemExit("Android application icon is not linked to Oki.jpg")
+    raise SystemExit("Android application icon is not linked to 1798325656825.jpg")
 if check_application.attrib.get(f"{{{android_ns}}}roundIcon") != "@mipmap/khatma_launcher_round":
-    raise SystemExit("Android round icon is not linked to Oki.jpg")
+    raise SystemExit("Android round icon is not linked to 1798325656825.jpg")
 if not (adaptive_folder / "khatma_launcher.xml").is_file():
     raise SystemExit("Adaptive launcher icon resource is missing")
 
@@ -112,4 +112,4 @@ for density in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
     with Image.open(check_path) as check_image:
         check_image.verify()
 
-print("Verified Oki.jpg and wired khatma_launcher resources into AndroidManifest.xml.")
+print("Verified 1798325656825.jpg and wired khatma_launcher resources into AndroidManifest.xml.")
