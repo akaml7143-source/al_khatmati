@@ -498,8 +498,11 @@ private fun NativeMushafScreen(
                                         )
                                         val nibPoint = if (penMode == MushafTool.Eraser) previousContact - direction else previousContact
                                         val eraserPoint = if (penMode == MushafTool.Eraser) previousContact else previousContact + direction
-                                        fun distance(a: Offset, b: Offset) =
-                                            kotlin.math.hypot(a.x - b.x, a.y - b.y)
+                                        fun distance(a: Offset, b: Offset): Float =
+                                            kotlin.math.hypot(
+                                                (a.x - b.x).toDouble(),
+                                                (a.y - b.y).toDouble()
+                                            ).toFloat()
                                         val radius = 40.dp.toPx()
                                         val grabsNib = distance(offset, nibPoint) <= radius
                                         val grabsEraser = distance(offset, eraserPoint) <= radius
