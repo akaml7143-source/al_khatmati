@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "www" / "assets"
-TARGETS = ("Qu.png", "Kh.png")
+TARGETS = ("Qu.png",)
 
 def optimize_losslessly(path: Path) -> tuple[int, int, bool]:
     if not path.is_file():

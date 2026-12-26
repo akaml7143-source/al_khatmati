@@ -10,13 +10,13 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=11">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=12">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
     <section id="welcome-screen" class="screen active welcome-screen" aria-label="الصفحة الرئيسية">
       <div class="welcome-hero">
-        <img class="welcome-hero-image" src="assets/Kh.png" alt="الصفحة الرئيسية للختمة القرآنية">
+        <img class="welcome-hero-image" src="assets/Ak.jpg" alt="الصفحة الرئيسية للختمة القرآنية">
         <div class="home-action-space">
           <div id="swipe-control" class="swipe-control" role="group" aria-label="اسحب للدخول">
             <div id="swipe-wave" class="swipe-wave" aria-hidden="true"></div>
@@ -2183,8 +2183,11 @@
         heart.setAttribute('aria-pressed', 'false');
         heart.setAttribute('aria-label', 'الصفحة ' + arabicDigits(page) + ' - غير مكتملة');
         heart.title = 'الصفحة ' + arabicDigits(page);
-        heart.style.setProperty('--heart-beat-duration', (2.25 + (page % 7) * 0.19).toFixed(2) + 's');
-        heart.style.setProperty('--heart-beat-delay', (-((page % 9) * 0.17)).toFixed(2) + 's');
+        heart.style.setProperty('--heart-beat-duration', (2.10 + (page % 11) * 0.21).toFixed(2) + 's');
+        heart.style.setProperty('--heart-beat-delay', (-((page % 13) * 0.19)).toFixed(2) + 's');
+        const beatStrength = 1.08 + (page % 6) * 0.012;
+        heart.style.setProperty('--heart-beat-peak-one', beatStrength.toFixed(3));
+        heart.style.setProperty('--heart-beat-peak-two', (beatStrength + 0.025).toFixed(3));
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
