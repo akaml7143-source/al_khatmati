@@ -166,12 +166,12 @@ try{
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
-   const buttonRects=await page.$$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect();return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:getComputedStyle(x).backgroundColor,shadow:getComputedStyle(x).boxShadow};}));
+   const buttonRects=await page.$eval('#'+id+' .bottom-nav-btn',els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
    const expectedFooterCount=id==='settings-screen'?1:2;
    const orderedRects=[...buttonRects].sort((a,b)=>a.left-b.left);
    const interButtonGap=orderedRects.length>1?orderedRects[1].left-orderedRects[0].right:0;
    check(vp.label+': '+name+' footer buttons are 155–170px wide, exactly 12px apart, 34px high and evenly floated',
-    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=155&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgb(255, 255, 255)'&&x.shadow!=='none')&&(expectedFooterCount===1||interButtonGap===12),
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=155&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop==='blur(12px) saturate(145%)'&&x.shadow!=='none')&&(expectedFooterCount===1||interButtonGap===12),
     JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
@@ -474,15 +474,15 @@ try{
    JSON.stringify({students:{width:fixedStudents.cardWidth,height:fixedStudents.cardHeight},attendance:attendanceCardSize}));
   const studentCells=await page.evaluate(()=>{
    const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle');
-   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect();
+   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect(),openStyle=getComputedStyle(open);
    return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:getComputedStyle(open).backgroundColor,nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
+    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:openStyle.backgroundColor,nameGlass:openStyle.backdropFilter==='blur(12px) saturate(145%)',nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
     nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
   check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
   check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgba(255, 255, 255, 0.58)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
