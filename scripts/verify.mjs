@@ -240,6 +240,7 @@ check('Quran page metadata is indexed once off the UI thread',
 check('Application controls use the glass treatment without animating all 604 hearts',
   heartCss.includes('backdrop-filter:blur(12px) saturate(145%)') &&
   heartCss.includes('#attendance-screen button:not(.attendance-serial)') &&
+  heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'));
 check('Oki.jpg is the validated Android and PWA icon and is cached offline',
