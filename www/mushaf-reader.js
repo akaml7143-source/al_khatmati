@@ -51,6 +51,23 @@
     }
 
     linesTarget.replaceChildren(fragment);
+    const fittedLines = [];
+    for (const row of linesTarget.querySelectorAll('.mushaf-line-ayah-line')) {
+      let size = Number.parseFloat(getComputedStyle(row).fontSize) || 16;
+      const initial = size;
+      while (row.scrollWidth > row.clientWidth + 1 && size > 12) {
+        size = Math.max(12, size - 0.5);
+        row.style.fontSize = size + 'px';
+      }
+      if (row.scrollWidth > row.clientWidth + 1) {
+        row.style.letterSpacing = '-0.35px';
+        while (row.scrollWidth > row.clientWidth + 1 && size > 11) {
+          size = Math.max(11, size - 0.5);
+          row.style.fontSize = size + 'px';
+        }
+      }
+      fittedLines.push({ baseSize: initial, finalSize: size, width: row.clientWidth, scrollWidth: row.scrollWidth });
+    }
     const surahName = String(page.surahName || (page.lines.find((item) => item.type === 'header')?.text || 'الفاتحة')).replace(/^سورة\s*/,'').trim();
     surahTitle.textContent = 'سورة ' + surahName;
     const juz = Number(page.juzNumber || 1);
@@ -61,7 +78,7 @@
     target.dataset.page = String(page.page || '');
     target.setAttribute('aria-label', 'صفحة المصحف ' + digitFormatter(page.page || ''));
     linesTarget.dataset.lineCount = String(renderedLines);
-    return { page: Number(page.page) || 0, renderedLines, renderedWords, surahName, juzNumber: juz };
+    return { page: Number(page.page) || 0, renderedLines, renderedWords, surahName, juzNumber: juz, fittedLines };
   }
 
   global.KhatmaMushaf = Object.freeze({ renderPage });

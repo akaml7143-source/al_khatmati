@@ -59,6 +59,12 @@ try{
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
   await page.addScriptTag({path:resolve(root,'www/mushaf-reader.js')});
   const appStyleTag=await page.addStyleTag({content:allCss.replace('url("/assets/uthmanic-hafs-v22.ttf")','url("'+mushafFontUrl+'")')});
+  await page.evaluate(async () => {
+    if (document.fonts && typeof document.fonts.load === 'function') {
+      await document.fonts.load('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ');
+      await document.fonts.ready;
+    }
+  });
   const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
   check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
   await page.evaluate(()=>{
@@ -521,6 +527,7 @@ const renderResult=await page.evaluate((page8)=>{
   number:document.getElementById('mushaf-page-number').textContent,
   pageLabel:document.getElementById('mushaf-page-label').textContent,
   fontLoaded:document.fonts.check('16px "KFGQPC Uthmanic Hafs V22"'),
+  fittedLines:result.fittedLines,
   sliderVisible:document.getElementById('mushaf-page-slider').getBoundingClientRect().width>100,
   completionVisible:document.getElementById('mushaf-complete-button').getBoundingClientRect().width>100
  };
@@ -533,7 +540,7 @@ check(vp.label+': full reader fills the same hearts screen without an independen
 check(vp.label+': exact Sana page 8 renders as 15 original block lines in Uthmanic Hafs font',
  renderResult.result.page===8&&renderResult.result.renderedLines===15&&renderResult.lines===15&&
  renderResult.surah.includes('البَقَرَة')&&renderResult.juz==='الجزء الأول'&&renderResult.number==='٨'&&
- renderResult.lineMetrics.every(x=>x.display==='block'&&x.wordDisplay==='inline'&&x.font.includes('KFGQPC Uthmanic Hafs V22')&&x.scroll<=x.width+1),
+ renderResult.fontLoaded&&renderResult.lineMetrics.every(x=>x.display==='block'&&x.wordDisplay==='inline'&&x.font.includes('KFGQPC Uthmanic Hafs V22')&&x.scroll<=x.width+1),
  JSON.stringify({surah:renderResult.surah,juz:renderResult.juz,page:renderResult.number,lineCount:renderResult.lines,
   fontLoaded:renderResult.fontLoaded,overflowingLines:renderResult.lineMetrics.filter(x=>x.scroll>x.width+1).length}));
 check(vp.label+': completion button and bottom page slider are visible',

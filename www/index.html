@@ -2408,6 +2408,13 @@
           throw new Error('تخطيط الصفحة غير مطابق لمصدر المصحف.');
         }
         updateMushafPageControls(requestedPage);
+        if (document.fonts && typeof document.fonts.load === 'function') {
+          const loadedFonts = await document.fonts.load('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ');
+          await document.fonts.ready;
+          if (!loadedFonts.length || !document.fonts.check('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ')) {
+            throw new Error('تعذّر تحميل خط المصحف العثماني حفص V22.');
+          }
+        }
         window.KhatmaMushaf.renderPage($('mushaf-page-content'), pageData, arabicDigits);
         applyMushafZoom(mushafZoom);
         try { localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage)); } catch (_) {}
