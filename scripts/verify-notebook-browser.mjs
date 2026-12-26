@@ -45,8 +45,18 @@ if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('penPosition = change.position')||
  !nativeMushaf.includes('Open neon-green chisel highlighter follows the finger')||
  !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF218B32))')||
- !nativeMushaf.includes('penPosition = null'))
- throw new Error('The finger-following highlighter cursor is incomplete.');
+ !nativeMushaf.includes('Keep penPosition so the pen remains resting on the page.')||
+ nativeMushaf.includes('penPosition = null'))
+ throw new Error('The pen must remain resting on the page after touch is released.');
+if(!nativeMushaf.includes('var penMode by remember')||
+ !nativeMushaf.includes('gestureTool = MushafTool.Eraser')||
+ !nativeMushaf.includes('gestureTool = MushafTool.Highlighter')||
+ !nativeMushaf.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()')||
+ !nativeMushaf.includes('val phrase = "كامل الكميتي"')||
+ !nativeMushaf.includes('R.font.khatma_thuluth')||
+ !nativeMushaf.includes('TextDirectionHeuristics.RTL')||
+ !nativeMushaf.includes('markerInscriptionLayout.draw(inscriptionCanvas)'))
+ throw new Error('Thuluth pen inscription or reversible built-in eraser is incomplete.');
 if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "🖍"')||!nativeMushaf.includes('var markMenuExpanded by remember')||!nativeMushaf.includes('expanded = markMenuExpanded')||!nativeMushaf.includes('Text("الممحاة"')||!nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('markerHeight = 27.dp.toPx()')||
  !nativeMushaf.includes('Color(0xFFD9FF16)')||!nativeMushaf.includes('Color(0xFF071D4B)')||
  !nativeMushaf.includes('quranAyahsByPageCache')||
