@@ -33,6 +33,20 @@ if(!heartCss.includes('.heart-pages-grid{display:grid;')||
  !heartCss.includes('@keyframes khatma-heart-beat')||
  !heartCss.includes('@keyframes khatma-heart-pop'))
  throw new Error('The 604 hearts or heartbeat animation is missing.');
+if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
+ !heartCss.includes('#attendance-screen button:not(.attendance-serial)')||
+ !heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation')||
+ heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'))
+ throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
+if(!nativeMushaf.includes('quranAyahsByPageCache')||
+ !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
+ !nativeMushaf.includes('withContext(Dispatchers.IO)')||
+ nativeMushaf.includes('Quran.load(context).filter'))
+ throw new Error('Quran page metadata must be cached and indexed off the UI thread.');
+if(!nativeMushaf.includes('enabled = true')||
+ nativeMushaf.includes('enabled = !isPageCompleted'))
+ throw new Error('A previously completed Mushaf page must retain an active action.');
+
 if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('tajweed = false')||
  !nativeMushaf.includes('colors = MushafColors.Light')||
