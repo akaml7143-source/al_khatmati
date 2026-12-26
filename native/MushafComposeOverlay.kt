@@ -102,6 +102,21 @@ private val SanaArabicFont = FontFamily(
     Font(R.font.sana_alexandria, weight = FontWeight.Bold)
 )
 
+private val quranAyahsCacheLock = Any()
+@Volatile
+private var quranAyahsByPageCache: Map<Int, List<Ayah>>? = null
+
+private suspend fun loadQuranAyahsByPage(context: android.content.Context): Map<Int, List<Ayah>> {
+    quranAyahsByPageCache?.let { return it }
+    return withContext(Dispatchers.IO) {
+        quranAyahsByPageCache ?: synchronized(quranAyahsCacheLock) {
+            quranAyahsByPageCache ?: Quran.load(context.applicationContext)
+                .groupBy { ayah -> ayah.page }
+                .also { quranAyahsByPageCache = it }
+        }
+    }
+}
+
 
 private data class MushafMarkPoint(val x: Float, val y: Float)
 private data class MushafMarkStroke(
@@ -191,8 +206,8 @@ private fun MushafToolButton(
         modifier = Modifier
             .size(35.dp)
             .clip(CircleShape)
-            .background(if (selected) Color(0xFFE7F4E9) else Color.White)
-            .border(1.dp, if (selected) Color(0xFF16803D) else MushafGold, CircleShape)
+            .background(if (selected) Color(0xBFE7F4E9) else Color.White.copy(alpha = 0.66f))
+            .border(1.dp, if (selected) Color(0xFF16803D) else Color.White.copy(alpha = 0.82f), CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -284,11 +299,11 @@ object KhatmaMushafComposeOverlay {
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
-                        removeCurrentView()
+                        dismissCurrentViewAfterNavigation()
                     },
                     onClose = { pageNumber ->
                         sendEvent("close", pageNumber)
-                        removeCurrentView()
+                        dismissCurrentViewAfterNavigation()
                     }
                 )
             }
@@ -321,7 +336,7 @@ object KhatmaMushafComposeOverlay {
     @JvmStatic
     fun closeFromWeb() {
         val activity = activeActivity ?: return
-        activity.runOnUiThread { removeCurrentView() }
+        activity.runOnUiThread { dismissCurrentViewAfterNavigation() }
     }
 
     private fun parseBookmarks(json: String): Set<Int> {
@@ -366,6 +381,15 @@ object KhatmaMushafComposeOverlay {
         }
     }
 
+    private fun dismissCurrentViewAfterNavigation() {
+        val old = currentView ?: return
+        old.isClickable = false
+        old.visibility = android.view.View.INVISIBLE
+        old.postOnAnimation {
+            if (currentView === old) removeCurrentView()
+        }
+    }
+
     private fun removeCurrentView() {
         val old = currentView
         (old?.parent as? ViewGroup)?.removeView(old)
@@ -391,12 +415,13 @@ private fun NativeMushafScreen(
     val pagerState = rememberMushafPagerState(initialPage)
     val currentPage by remember { derivedStateOf { pagerState.currentPage + 1 } }
     val scope = rememberCoroutineScope()
-    val pageAyahs by produceState(
-        initialValue = emptyList<Ayah>(),
-        key1 = currentPage
+    val ayahsByPage by produceState(
+        initialValue = emptyMap<Int, List<Ayah>>(),
+        key1 = context.applicationContext
     ) {
-        value = Quran.load(context).filter { it.page == currentPage }
+        value = loadQuranAyahsByPage(context)
     }
+    val pageAyahs = ayahsByPage[currentPage].orEmpty()
 
     var menuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
@@ -655,9 +680,9 @@ private fun NativeMushafScreen(
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color(0x3D13465E)),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.82f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
+                            containerColor = Color.White.copy(alpha = 0.68f),
                             contentColor = MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
@@ -676,23 +701,21 @@ private fun NativeMushafScreen(
                     }
 
                     Button(
-                        enabled = !isPageCompleted,
+                        enabled = true,
                         onClick = {
                             if (!isPageCompleted) {
                                 Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
-                                onComplete(currentPage)
                             }
+                            onComplete(currentPage)
                         },
                         modifier = Modifier
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color(0x3D13465E)),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.82f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = MushafPetrol,
-                            disabledContainerColor = Color.White,
-                            disabledContentColor = Color(0xFF16803D)
+                            containerColor = Color.White.copy(alpha = 0.68f),
+                            contentColor = if (isPageCompleted) Color(0xFF16803D) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 3.dp,
