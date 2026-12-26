@@ -132,7 +132,7 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
-if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}' not in heart_css or 'color:#8B0000;font-size:30px' not in heart_css or 'color:#000' not in heart_css:
+if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:31px!important' not in heart_css or 'color:#000!important' not in heart_css:
     raise SystemExit("White numbers on completed red hearts and black numbers on white hearts are not configured.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "✎"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, direct black pen button, highlighter or built-in eraser is incomplete.")
