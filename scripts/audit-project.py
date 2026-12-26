@@ -274,10 +274,14 @@ for path in sorted(set(sources)):
         raise SystemExit(f"Invalid UTF-8 or control character: {path.relative_to(ROOT)}")
     if re.search(r"(?:[\u00d8\u00d9][\u00a0-\u00ff]|[\u00c3\u00c2][\u0080-\u00ff])", content):
         raise SystemExit(f"Possible UTF-8 mojibake: {path.relative_to(ROOT)}")
-    if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
-        raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
-    if "\u200d" in content.replace("❤️‍🩹", ""):
-        raise SystemExit(f"Zero-width joiner outside the required healing-heart emoji: {path.relative_to(ROOT)}")
+    # The imported Sana Al-Ayat Mushaf preserves Arabic shaping and bidirectional
+    # marks from its exact source data. Validate its JSON structure separately in
+    # audit-quran.py; keep the strict zero-width/bidi policy for every other file.
+    if path.resolve() != QURAN_DATA.resolve():
+        if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
+            raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
+        if "\u200d" in content.replace("❤️‍🩹", ""):
+            raise SystemExit(f"Zero-width joiner outside the required healing-heart emoji: {path.relative_to(ROOT)}")
 
 ids = re.findall(r'\bid="([^"]+)"', html, re.I)
 duplicates = sorted({item for item in ids if ids.count(item) > 1})
