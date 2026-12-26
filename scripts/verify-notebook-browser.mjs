@@ -47,7 +47,7 @@ if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF087A35))')||
  !nativeMushaf.includes('penPosition = null'))
  throw new Error('The finger-following highlighter cursor is incomplete.');
-if(!nativeMushaf.includes('MushafQButton(')||!nativeMushaf.includes('text = "ق"')||!nativeMushaf.includes('markerLength = 86.dp.toPx()')||
+if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "ق"')||!nativeMushaf.includes('var markMenuExpanded by remember')||!nativeMushaf.includes('Text("الممحاة"')||!nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('markerLength = 86.dp.toPx()')||
  !nativeMushaf.includes('quranAyahsByPageCache')||
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
  !nativeMushaf.includes('withContext(Dispatchers.IO)')||
