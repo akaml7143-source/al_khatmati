@@ -241,11 +241,27 @@ check('The Mushaf highlighter marker follows finger position and drawing directi
   mushafNative.includes('Math.toDegrees(kotlin.math.atan2') &&
   mushafNative.includes('Open neon-green chisel highlighter follows the finger') &&
   mushafNative.includes('drawPath(chiselTip, color = Color(0xFF218B32))') &&
-  mushafNative.includes('if (activeTool == MushafTool.Highlighter && markerTip != null)'));
-check('The moving marker cursor disappears after touch end or cancellation',
-  mushafNative.includes('penPosition = null') &&
-  mushafNative.includes('onDragCancel = {') &&
-  mushafNative.includes('MushafTool.Highlighter'));
+  mushafNative.includes('if (penMode != null && markerTip != null)'));
+check('The pen stays resting on the Quran page after the finger is lifted',
+  mushafNative.includes('Keep penPosition so the pen remains resting on the page.') &&
+  !mushafNative.includes('penPosition = null') &&
+  mushafNative.includes('onDragEnd = {') &&
+  mushafNative.includes('onDragCancel = {'));
+check('The marker is reversible by gripping the nib or its built-in eraser end',
+  mushafNative.includes('var penMode by remember') &&
+  mushafNative.includes('gestureTool = MushafTool.Eraser') &&
+  mushafNative.includes('gestureTool = MushafTool.Highlighter') &&
+  mushafNative.includes('val markerLengthPx = 136.dp.toPx()') &&
+  mushafNative.includes('if (eraserMode)') &&
+  mushafNative.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()'));
+check('كامل الكميتي is printed on the pen with the embedded Thuluth font',
+  mushafNative.includes('val phrase = "كامل الكميتي"') &&
+  mushafNative.includes('R.font.khatma_thuluth') &&
+  mushafNative.includes('TextDirectionHeuristics.RTL') &&
+  mushafNative.includes('markerInscriptionLayout.draw(inscriptionCanvas)') &&
+  buildWorkflow.includes('Install Arabeyes Thuluth font for the pen inscription') &&
+  buildWorkflow.includes('ae_fonts_2.0.tar.bz2') &&
+  buildWorkflow.includes('THOLOTH-COPYING.txt'));
 check('Student-owned highlight color and page-keyed marks remain persisted',
   html.includes('student.mushafHighlightColor') &&
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
