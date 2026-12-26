@@ -264,6 +264,30 @@ private fun MushafToolButton(
     }
 }
 
+@Composable
+private fun MushafQButton(
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(35.dp)
+            .clip(CircleShape)
+            .background(if (selected) Color(0xFFDDF1E2) else Color.White.copy(alpha = 0.66f))
+            .border(1.dp, if (selected) Color(0xFF16803D) else Color.White.copy(alpha = 0.82f), CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "ق",
+            color = if (selected) Color(0xFF087A35) else MushafPetrol,
+            fontFamily = SanaArabicFont,
+            fontSize = 21.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
 object KhatmaMushafComposeOverlay {
     private var currentView: ComposeView? = null
     private var activeWebView: WebView? = null
@@ -583,52 +607,61 @@ private fun NativeMushafScreen(
                 val markerTip = penPosition
                 if (activeTool == MushafTool.Highlighter && markerTip != null) {
                     rotate(degrees = penAngle, pivot = markerTip) {
-                        val bodyTopLeft = Offset(markerTip.x + 13.dp.toPx(), markerTip.y - 9.dp.toPx())
-                        val bodySize = Size(68.dp.toPx(), 18.dp.toPx())
+                        val markerLength = 86.dp.toPx()
+                        val markerHeight = 23.dp.toPx()
+                        val bodyTopLeft = Offset(markerTip.x + 16.dp.toPx(), markerTip.y - markerHeight / 2f)
+                        val bodySize = Size(markerLength, markerHeight)
                         drawRoundRect(
                             color = Color(0xFF064D28).copy(alpha = 0.24f),
                             topLeft = Offset(bodyTopLeft.x + 1.dp.toPx(), bodyTopLeft.y + 2.dp.toPx()),
                             size = bodySize,
-                            cornerRadius = CornerRadius(5.dp.toPx())
+                            cornerRadius = CornerRadius(6.dp.toPx())
                         )
                         drawRoundRect(
                             color = penColor,
                             topLeft = bodyTopLeft,
                             size = bodySize,
-                            cornerRadius = CornerRadius(5.dp.toPx())
+                            cornerRadius = CornerRadius(6.dp.toPx())
                         )
                         drawRoundRect(
-                            color = Color(0xFF075A2B).copy(alpha = 0.72f),
+                            color = Color(0xFF075A2B).copy(alpha = 0.78f),
                             topLeft = bodyTopLeft,
                             size = bodySize,
-                            cornerRadius = CornerRadius(5.dp.toPx()),
-                            style = Stroke(width = 1.dp.toPx())
+                            cornerRadius = CornerRadius(6.dp.toPx()),
+                            style = Stroke(width = 1.1.dp.toPx())
                         )
+                        // Broad chisel nib and a long green barrel, matching a real desk highlighter.
                         val chiselTip = Path().apply {
                             moveTo(markerTip.x, markerTip.y)
-                            lineTo(markerTip.x + 15.dp.toPx(), markerTip.y - 9.dp.toPx())
-                            lineTo(markerTip.x + 15.dp.toPx(), markerTip.y + 9.dp.toPx())
+                            lineTo(markerTip.x + 17.dp.toPx(), markerTip.y - markerHeight / 2f)
+                            lineTo(markerTip.x + 17.dp.toPx(), markerTip.y + markerHeight / 2f)
                             close()
                         }
                         drawPath(chiselTip, color = Color(0xFF087A35))
                         drawLine(
                             color = Color(0xFF064D28),
-                            start = Offset(markerTip.x + 14.dp.toPx(), markerTip.y - 8.dp.toPx()),
-                            end = Offset(markerTip.x + 14.dp.toPx(), markerTip.y + 8.dp.toPx()),
-                            strokeWidth = 1.2.dp.toPx()
+                            start = Offset(markerTip.x + 16.dp.toPx(), markerTip.y - markerHeight / 2f + 1.dp.toPx()),
+                            end = Offset(markerTip.x + 16.dp.toPx(), markerTip.y + markerHeight / 2f - 1.dp.toPx()),
+                            strokeWidth = 1.4.dp.toPx()
                         )
                         drawLine(
-                            color = Color.White.copy(alpha = 0.74f),
-                            start = Offset(markerTip.x + 23.dp.toPx(), markerTip.y - 5.dp.toPx()),
-                            end = Offset(markerTip.x + 67.dp.toPx(), markerTip.y - 5.dp.toPx()),
-                            strokeWidth = 1.8.dp.toPx(),
+                            color = Color.White.copy(alpha = 0.78f),
+                            start = Offset(markerTip.x + 25.dp.toPx(), markerTip.y - 7.dp.toPx()),
+                            end = Offset(markerTip.x + 83.dp.toPx(), markerTip.y - 7.dp.toPx()),
+                            strokeWidth = 2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
                         drawRoundRect(
-                            color = Color(0xFF064D28).copy(alpha = 0.48f),
-                            topLeft = Offset(markerTip.x + 70.dp.toPx(), markerTip.y - 8.dp.toPx()),
-                            size = Size(7.dp.toPx(), 16.dp.toPx()),
+                            color = Color(0xFF064D28).copy(alpha = 0.62f),
+                            topLeft = Offset(markerTip.x + 102.dp.toPx(), markerTip.y - 10.dp.toPx()),
+                            size = Size(9.dp.toPx(), 20.dp.toPx()),
                             cornerRadius = CornerRadius(3.dp.toPx())
+                        )
+                        drawLine(
+                            color = Color(0xFFB8F0C6).copy(alpha = 0.72f),
+                            start = Offset(markerTip.x + 92.dp.toPx(), markerTip.y - 8.dp.toPx()),
+                            end = Offset(markerTip.x + 92.dp.toPx(), markerTip.y + 8.dp.toPx()),
+                            strokeWidth = 1.5.dp.toPx()
                         )
                     }
                 }
@@ -656,10 +689,8 @@ private fun NativeMushafScreen(
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        MushafToolButton(
-                            eraser = false,
+                        MushafQButton(
                             selected = activeTool == MushafTool.Highlighter,
-                            tint = penColor,
                             onClick = {
                                 activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
                             }
