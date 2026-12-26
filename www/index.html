@@ -2185,9 +2185,9 @@
         heart.title = 'الصفحة ' + arabicDigits(page);
         heart.style.setProperty('--heart-beat-duration', (2.10 + (page % 11) * 0.21).toFixed(2) + 's');
         heart.style.setProperty('--heart-beat-delay', (-((page % 13) * 0.19)).toFixed(2) + 's');
-        const beatStrength = 1.08 + (page % 6) * 0.012;
+        const beatStrength = 1.025 + (page % 6) * 0.004;
         heart.style.setProperty('--heart-beat-peak-one', beatStrength.toFixed(3));
-        heart.style.setProperty('--heart-beat-peak-two', (beatStrength + 0.025).toFixed(3));
+        heart.style.setProperty('--heart-beat-peak-two', (beatStrength + 0.012).toFixed(3));
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');

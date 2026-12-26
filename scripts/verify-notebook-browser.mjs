@@ -106,8 +106,9 @@ try{
    document.getElementById('heart-pages-grid').innerHTML=Array.from({length:604},(_,i)=>{
  const page=i+1,done=i===0||i===4;
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
- const duration=(2.25+(page%7)*0.19).toFixed(2),delay=(-((page%9)*0.17)).toFixed(2);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+ const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
+ const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
