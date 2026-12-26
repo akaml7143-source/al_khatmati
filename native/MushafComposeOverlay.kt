@@ -253,7 +253,7 @@ object KhatmaMushafComposeOverlay {
         marksJson: String
     ) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson) }
+            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson) }
             return
         }
 
@@ -350,6 +350,7 @@ object KhatmaMushafComposeOverlay {
     }
 
     private fun sendMarksEvent(studentId: String, marksJson: String) {
+        if (activeStudentId != studentId) return
         val webView = activeWebView ?: return
         val payload = JSONObject()
             .put("studentId", studentId)
@@ -449,7 +450,7 @@ private fun NativeMushafScreen(
                     .fillMaxSize()
                     .padding(top = 44.dp, bottom = 44.dp)
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                    .pointerInput(activeTool, currentPage) {
+                    .pointerInput(activeTool, currentPage, mushafMarks) {
                         val selectedTool = activeTool
                         if (selectedTool != null) {
                             detectDragGestures(
