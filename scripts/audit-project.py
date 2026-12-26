@@ -158,8 +158,8 @@ if not all(token in native_mushaf for token in (
     "R.font.khatma_thuluth",
     "markerInscriptionLayout.draw(inscriptionCanvas)",
     "val markerLengthPx = 136.dp.toPx()",
-    "gestureTool = MushafTool.Eraser",
-    "gestureTool = MushafTool.Highlighter",
+    "grabsEraser && !grabsNib -> MushafTool.Eraser",
+    "grabsNib && !grabsEraser -> MushafTool.Highlighter",
     "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()",
     "if (eraserMode)"
 )):
