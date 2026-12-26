@@ -49,8 +49,8 @@ if(!nativeMushaf.includes('var penPosition by remember')||
  nativeMushaf.includes('penPosition = null'))
  throw new Error('The pen must remain resting on the page after touch is released.');
 if(!nativeMushaf.includes('var penMode by remember')||
- !nativeMushaf.includes('gestureTool = MushafTool.Eraser')||
- !nativeMushaf.includes('gestureTool = MushafTool.Highlighter')||
+ !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
+ !nativeMushaf.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter')||
  !nativeMushaf.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()')||
  !nativeMushaf.includes('val phrase = "كامل الكميتي"')||
  !nativeMushaf.includes('R.font.khatma_thuluth')||
