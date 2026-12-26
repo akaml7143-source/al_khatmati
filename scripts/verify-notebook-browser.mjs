@@ -43,8 +43,8 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
 if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('var penAngle by remember')||
  !nativeMushaf.includes('penPosition = change.position')||
- !nativeMushaf.includes('A floating chisel-tip highlighter follows the touching finger')||
- !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF087A35))')||
+ !nativeMushaf.includes('Open neon-green chisel highlighter follows the finger')||
+ !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF218B32))')||
  !nativeMushaf.includes('penPosition = null'))
  throw new Error('The finger-following highlighter cursor is incomplete.');
 if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "🖍"')||!nativeMushaf.includes('var markMenuExpanded by remember')||!nativeMushaf.includes('expanded = markMenuExpanded')||!nativeMushaf.includes('Text("الممحاة"')||!nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('markerHeight = 27.dp.toPx()')||
