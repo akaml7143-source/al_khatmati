@@ -219,8 +219,8 @@ private fun MushafToolButton(
     ) {
         Canvas(Modifier.size(22.dp)) {
             rotate(38f, pivot = center) {
-                val bodyWidth = size.width * 0.34f
-                val bodyHeight = size.height * 0.72f
+                val bodyWidth = size.width * 0.66f
+                val bodyHeight = size.height * 0.34f
                 val left = (size.width - bodyWidth) / 2f
                 val top = (size.height - bodyHeight) / 2f
                 val bodyColor = if (eraser) Color(0xFFE69AAE) else tint
@@ -228,25 +228,35 @@ private fun MushafToolButton(
                     color = bodyColor,
                     topLeft = Offset(left, top),
                     size = Size(bodyWidth, bodyHeight),
-                    cornerRadius = CornerRadius(bodyWidth * 0.28f)
+                    cornerRadius = CornerRadius(bodyHeight * 0.28f)
                 )
                 if (eraser) {
                     drawLine(
                         color = Color.White.copy(alpha = 0.95f),
-                        start = Offset(left + 1.dp.toPx(), size.height * 0.58f),
-                        end = Offset(left + bodyWidth - 1.dp.toPx(), size.height * 0.58f),
+                        start = Offset(left + 2.dp.toPx(), center.y),
+                        end = Offset(left + bodyWidth - 2.dp.toPx(), center.y),
                         strokeWidth = 2.dp.toPx()
                     )
                 } else {
-                    drawRect(
-                        color = Color.White.copy(alpha = 0.78f),
-                        topLeft = Offset(left + 1.dp.toPx(), size.height * 0.25f),
-                        size = Size(bodyWidth - 2.dp.toPx(), 2.dp.toPx())
+                    val nib = Path().apply {
+                        moveTo(left - 6.dp.toPx(), center.y)
+                        lineTo(left + 1.dp.toPx(), top + 1.dp.toPx())
+                        lineTo(left + 1.dp.toPx(), top + bodyHeight - 1.dp.toPx())
+                        close()
+                    }
+                    drawPath(nib, color = Color(0xFF087A35))
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.86f),
+                        start = Offset(left + 7.dp.toPx(), top + 3.dp.toPx()),
+                        end = Offset(left + bodyWidth - 5.dp.toPx(), top + 3.dp.toPx()),
+                        strokeWidth = 1.5.dp.toPx(),
+                        cap = StrokeCap.Round
                     )
-                    drawRect(
-                        color = Color(0xFF16803D).copy(alpha = 0.70f),
-                        topLeft = Offset(left + 1.dp.toPx(), top + bodyHeight - 3.dp.toPx()),
-                        size = Size(bodyWidth - 2.dp.toPx(), 2.dp.toPx())
+                    drawRoundRect(
+                        color = Color(0xFF064D28).copy(alpha = 0.72f),
+                        topLeft = Offset(left + bodyWidth - 5.dp.toPx(), top + 1.dp.toPx()),
+                        size = Size(5.dp.toPx(), bodyHeight - 2.dp.toPx()),
+                        cornerRadius = CornerRadius(2.dp.toPx())
                     )
                 }
             }
@@ -573,7 +583,6 @@ private fun NativeMushafScreen(
                 val markerTip = penPosition
                 if (activeTool == MushafTool.Highlighter && markerTip != null) {
                     rotate(degrees = penAngle, pivot = markerTip) {
-                        val unit = density
                         val bodyTopLeft = Offset(markerTip.x + 13.dp.toPx(), markerTip.y - 9.dp.toPx())
                         val bodySize = Size(68.dp.toPx(), 18.dp.toPx())
                         drawRoundRect(
