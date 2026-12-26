@@ -226,6 +226,25 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
+check('The Mushaf highlighter marker follows finger position and drawing direction',
+  mushafNative.includes('var penPosition by remember') &&
+  mushafNative.includes('var penAngle by remember') &&
+  mushafNative.includes('penPosition = offset') &&
+  mushafNative.includes('penPosition = change.position') &&
+  mushafNative.includes('Math.toDegrees(kotlin.math.atan2') &&
+  mushafNative.includes('A floating chisel-tip highlighter follows the touching finger') &&
+  mushafNative.includes('drawPath(chiselTip, color = Color(0xFF087A35))') &&
+  mushafNative.includes('if (activeTool == MushafTool.Highlighter && markerTip != null)'));
+check('The moving marker cursor disappears after touch end or cancellation',
+  mushafNative.includes('penPosition = null') &&
+  mushafNative.includes('onDragCancel = {') &&
+  mushafNative.includes('MushafTool.Highlighter'));
+check('Student-owned highlight color and page-keyed marks remain persisted',
+  html.includes('student.mushafHighlightColor') &&
+  html.includes('student.mushafMarks = normalizeMushafMarks') &&
+  mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
+  mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
+  mushafNative.includes('String studentId'));
 check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
   mushafNative.includes('enabled = true') &&
   !mushafNative.includes('enabled = !isPageCompleted') &&
