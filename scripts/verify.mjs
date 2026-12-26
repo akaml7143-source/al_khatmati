@@ -221,8 +221,12 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   html.includes('function ensureStudentMushafColor(student)') &&
   html.includes("eventName === 'marks'") &&
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
-  mushafNative.includes('MushafToolButton(') &&
-  mushafNative.includes('MushafQButton(') && mushafNative.includes('text = "ق"') &&
+  !mushafNative.includes('MushafToolButton(') &&
+  mushafNative.includes('MushafQButton(') &&
+  mushafNative.includes('var markMenuExpanded by remember') &&
+  mushafNative.includes('DropdownMenu(expanded = markMenuExpanded') &&
+  mushafNative.includes('Text("قلم التظليل"') &&
+  mushafNative.includes('Text("الممحاة"') && mushafNative.includes('text = "ق"') &&
   mushafNative.includes('markerLength = 86.dp.toPx()') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
