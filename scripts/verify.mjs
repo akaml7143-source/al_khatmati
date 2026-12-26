@@ -223,12 +223,15 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   !mushafNative.includes('MushafToolButton(') &&
   mushafNative.includes('MushafQButton(') &&
-  mushafNative.includes('var markMenuExpanded by remember') &&
-  mushafNative.includes('expanded = markMenuExpanded') &&
-  mushafNative.includes('Text("قلم التظليل"') &&
-  mushafNative.includes('Text("الممحاة"') && mushafNative.includes('text = "🖍"') &&
+  !mushafNative.includes('markMenuExpanded') &&
+  !mushafNative.includes('Text("الممحاة"') &&
+  mushafNative.includes('text = "✎"') &&
+  mushafNative.includes('.background(Color.Black)') &&
   mushafNative.includes('markerHeight = 27.dp.toPx()') &&
-  mushafNative.includes('Color(0xFFD9FF16)') && mushafNative.includes('Color(0xFF071D4B)') &&
+  mushafNative.includes('Color(0xFF151515)') &&
+  mushafNative.includes('color = android.graphics.Color.WHITE') &&
+  mushafNative.includes('MushafHighlightRedHex = "#F08080"') &&
+  mushafNative.includes('MushafHighlightRed.copy(alpha = 0.48f)') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
@@ -239,8 +242,8 @@ check('The Mushaf highlighter marker follows finger position and drawing directi
   mushafNative.includes('penPosition = offset') &&
   mushafNative.includes('penPosition = change.position') &&
   mushafNative.includes('Math.toDegrees(kotlin.math.atan2') &&
-  mushafNative.includes('Open neon-green chisel highlighter follows the finger') &&
-  mushafNative.includes('drawPath(chiselTip, color = Color(0xFF218B32))') &&
+  mushafNative.includes('Matte-black highlighter pen follows the finger') &&
+  mushafNative.includes('drawPath(chiselTip, color = Color(0xFF050505))') &&
   mushafNative.includes('if (penMode != null && markerTip != null)'));
 check('The pen stays resting on the Quran page after the finger is lifted',
   mushafNative.includes('Keep penPosition so the pen remains resting on the page.') &&
