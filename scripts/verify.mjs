@@ -585,12 +585,16 @@ check('The student name itself stays visible as a direct hearts link and the pen
   html.includes('cell.append(link, mark)') &&
   html.includes("field.dataset.attendanceEditing = 'true'") &&
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
-check('Tapping a numbered page heart opens the matching in-place Mushaf page with light tactile feedback',
+check('Tapping a numbered heart opens the original native Mushaf with tactile feedback and preserves student completion',
   html.includes("heart.className = 'heart-page'") &&
   html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
-  html.includes("$('mushaf-complete-button').addEventListener('click', () => togglePage(currentMushafPage));") &&
+  html.includes('window.KhatmaMushafNative') &&
+  html.includes('bridge.open(requestedPage, completed, JSON.stringify(bookmarks))') &&
+  html.includes("eventName === 'complete'") &&
+  html.includes('function togglePage(page)') &&
   html.includes('function completePageToggle(page)') &&
   html.includes('function flushPendingHeartSave()') &&
+  html.includes("requestPin('heart', { page })") &&
   !html.includes('function pulsePageCell(page)'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
