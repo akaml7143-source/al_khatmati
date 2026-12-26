@@ -261,7 +261,7 @@
 }
 
 /* Complete Madinah Mushaf reader, embedded in the student's existing hearts screen. */
-@font-face{font-family:"KFGQPC Uthmanic Hafs V22";src:url("./uthmanic-hafs-v22.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:"KFGQPC Uthmanic Hafs V22";src:url("/assets/uthmanic-hafs-v22.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
 #certificate-screen #mushaf-panel{display:flex;flex:1 1 0;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;overflow:hidden;background:#171411}
 #certificate-screen #mushaf-panel[hidden]{display:none!important}
 #certificate-screen .mushaf-page-scroll{display:flex;flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 0;background:#171411;align-items:stretch;justify-content:center;touch-action:pan-y}

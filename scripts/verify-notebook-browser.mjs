@@ -58,7 +58,7 @@ try{
   const page=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
   await page.addScriptTag({path:resolve(root,'www/mushaf-reader.js')});
-  const appStyleTag=await page.addStyleTag({content:allCss.replace('url("./uthmanic-hafs-v22.ttf")','url("'+mushafFontUrl+'")')});
+  const appStyleTag=await page.addStyleTag({content:allCss.replace('url("/assets/uthmanic-hafs-v22.ttf")','url("'+mushafFontUrl+'")')});
   const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
   check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
   await page.evaluate(()=>{
