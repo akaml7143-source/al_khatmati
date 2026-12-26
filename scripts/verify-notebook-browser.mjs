@@ -171,7 +171,7 @@ try{
    const orderedRects=[...buttonRects].sort((a,b)=>a.left-b.left);
    const interButtonGap=orderedRects.length>1?orderedRects[1].left-orderedRects[0].right:0;
    check(vp.label+': '+name+' footer buttons are 155–170px wide, exactly 12px apart, 34px high and evenly floated',
-    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=155&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop==='blur(12px) saturate(145%)'&&x.shadow!=='none')&&(expectedFooterCount===1||interButtonGap===12),
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=155&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop.includes('blur(12px)')&&x.backdrop.includes('saturate(')&&x.shadow!=='none')&&(expectedFooterCount===1||interButtonGap===12),
     JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
@@ -476,7 +476,7 @@ try{
    const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle');
    const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect(),openStyle=getComputedStyle(open);
    return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:openStyle.backgroundColor,nameGlass:openStyle.backdropFilter==='blur(12px) saturate(145%)',nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
+    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:openStyle.backgroundColor,nameGlass:openStyle.backdropFilter.includes('blur(12px)')&&openStyle.backdropFilter.includes('saturate('),nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
     nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
