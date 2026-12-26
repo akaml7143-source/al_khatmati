@@ -204,17 +204,8 @@ private fun serializeMushafMarks(marks: Map<Int, List<MushafMarkStroke>>): Strin
     return root.toString()
 }
 
-private fun parseMushafColor(value: String): Color {
-    return try {
-        Color(android.graphics.Color.parseColor(value))
-    } catch (_: Exception) {
-        Color(0xFF35A853)
-    }
-}
-
 @Composable
 private fun MushafQButton(
-    selected: Boolean,
     onClick: () -> Unit
 ) {
     Box(
@@ -423,7 +414,6 @@ private fun NativeMushafScreen(
     // Keep the cursor in its last position after the finger is lifted.
     var penPosition by remember { mutableStateOf<Offset?>(null) }
     var penAngle by remember { mutableStateOf(38f) }
-    val penColor = remember(highlightColor) { parseMushafColor(highlightColor) }
     val density = LocalDensity.current
     val markerInscriptionLayout = remember(context, density) {
         val phrase = "كامل الكميتي"
@@ -596,8 +586,8 @@ private fun NativeMushafScreen(
                     }
                 }
 
-                // Open neon-green chisel highlighter follows the finger, with its blue rear cap.
-                // The felt nib touches the pointer; the barrel and cap trail in the drag direction.
+                // Matte-black highlighter pen follows the finger; the light-red chisel nib paints the page.
+                // The nib touches the pointer; the barrel and built-in rear eraser trail behind it.
                 val markerContact = penPosition
                 val eraserMode = penMode == MushafTool.Eraser
                 val markerLengthPx = 136.dp.toPx()
@@ -689,7 +679,7 @@ private fun NativeMushafScreen(
                             cap = StrokeCap.Round
                         )
 
-                        // Dark-blue removable rear cap with the raised grip ribs from the reference.
+                        // Black removable rear cap with raised grip ribs.
                         drawRoundRect(
                             color = Color(0xFF050505),
                             topLeft = Offset(markerTip.x + capStart, markerTip.y - markerHeight / 2f - 1.dp.toPx()),
@@ -719,7 +709,7 @@ private fun NativeMushafScreen(
                             strokeWidth = 1.dp.toPx(),
                             cap = StrokeCap.Round
                         )
-                        // Integrated rubber end on the blue cap: it faces the page when flipped.
+                        // Integrated rubber end on the black cap: it faces the page when flipped.
                         if (eraserMode) {
                             val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()
                             drawRoundRect(
@@ -759,7 +749,6 @@ private fun NativeMushafScreen(
                         modifier = Modifier.weight(1f)
                     )
                     MushafQButton(
-                        selected = activeTool == MushafTool.Highlighter,
                         onClick = {
                             val nextTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
                             activeTool = nextTool
