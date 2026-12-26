@@ -376,3 +376,22 @@
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
 }
+
+/* Higher-specificity glass overrides for primary navigation and card-like buttons. */
+#attendance-screen .attendance-bottom-nav > button.bottom-nav-btn,
+#students-screen .students-bottom-nav > button.bottom-nav-btn,
+#certificate-screen > .bottom-nav > button.bottom-nav-btn,
+#settings-screen .settings-bottom-nav > button.bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav > button.bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav > button.bottom-nav-btn,
+#students-screen button.student-open.student-open-table,
+#students-screen .students-header-actions button.students-add-btn,
+#students-screen button.student-search-toggle,
+#settings-screen button.settings-menu-card{
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+  background-color:rgba(255,255,255,.58)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.16))!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
+}
