@@ -438,6 +438,8 @@ private fun NativeMushafScreen(
     var activeTool by remember { mutableStateOf<MushafTool?>(null) }
     var mushafMarks by remember { mutableStateOf(parseMushafMarks(initialMarksJson)) }
     var liveStroke by remember { mutableStateOf<MushafMarkStroke?>(null) }
+    var penPosition by remember { mutableStateOf<Offset?>(null) }
+    var penAngle by remember { mutableStateOf(38f) }
     val penColor = remember(highlightColor) { parseMushafColor(highlightColor) }
 
     LaunchedEffect(currentPage) {
@@ -486,6 +488,8 @@ private fun NativeMushafScreen(
                         if (selectedTool != null) {
                             detectDragGestures(
                                 onDragStart = { offset ->
+                                    penPosition = offset
+                                    penAngle = 38f
                                     val x = (offset.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     val y = (offset.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     liveStroke = MushafMarkStroke(
@@ -497,6 +501,13 @@ private fun NativeMushafScreen(
                                 },
                                 onDrag = { change, _ ->
                                     change.consume()
+                                    val previousPen = penPosition ?: change.position
+                                    val angleX = previousPen.x - change.position.x
+                                    val angleY = previousPen.y - change.position.y
+                                    if (kotlin.math.abs(angleX) + kotlin.math.abs(angleY) > 1f) {
+                                        penAngle = Math.toDegrees(kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())).toFloat()
+                                    }
+                                    penPosition = change.position
                                     val x = (change.position.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     val y = (change.position.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     val current = liveStroke
@@ -516,8 +527,12 @@ private fun NativeMushafScreen(
                                         onMarksChanged(serializeMushafMarks(updated))
                                     }
                                     liveStroke = null
+                                    penPosition = null
                                 },
-                                onDragCancel = { liveStroke = null }
+                                onDragCancel = {
+                                    liveStroke = null
+                                    penPosition = null
+                                }
                             )
                         }
                     }
@@ -549,6 +564,62 @@ private fun NativeMushafScreen(
                             color = color,
                             style = Stroke(width = lineWidth, cap = StrokeCap.Round, join = StrokeJoin.Round),
                             blendMode = blend
+                        )
+                    }
+                }
+
+                // A floating chisel-tip highlighter follows the touching finger.
+                // Its tip sits on the exact pointer coordinate; the barrel trails the drag direction.
+                val markerTip = penPosition
+                if (activeTool == MushafTool.Highlighter && markerTip != null) {
+                    rotate(degrees = penAngle, pivot = markerTip) {
+                        val unit = density
+                        val bodyTopLeft = Offset(markerTip.x + 13.dp.toPx(), markerTip.y - 9.dp.toPx())
+                        val bodySize = Size(68.dp.toPx(), 18.dp.toPx())
+                        drawRoundRect(
+                            color = Color(0xFF064D28).copy(alpha = 0.24f),
+                            topLeft = Offset(bodyTopLeft.x + 1.dp.toPx(), bodyTopLeft.y + 2.dp.toPx()),
+                            size = bodySize,
+                            cornerRadius = CornerRadius(5.dp.toPx())
+                        )
+                        drawRoundRect(
+                            color = penColor,
+                            topLeft = bodyTopLeft,
+                            size = bodySize,
+                            cornerRadius = CornerRadius(5.dp.toPx())
+                        )
+                        drawRoundRect(
+                            color = Color(0xFF075A2B).copy(alpha = 0.72f),
+                            topLeft = bodyTopLeft,
+                            size = bodySize,
+                            cornerRadius = CornerRadius(5.dp.toPx()),
+                            style = Stroke(width = 1.dp.toPx())
+                        )
+                        val chiselTip = Path().apply {
+                            moveTo(markerTip.x, markerTip.y)
+                            lineTo(markerTip.x + 15.dp.toPx(), markerTip.y - 9.dp.toPx())
+                            lineTo(markerTip.x + 15.dp.toPx(), markerTip.y + 9.dp.toPx())
+                            close()
+                        }
+                        drawPath(chiselTip, color = Color(0xFF087A35))
+                        drawLine(
+                            color = Color(0xFF064D28),
+                            start = Offset(markerTip.x + 14.dp.toPx(), markerTip.y - 8.dp.toPx()),
+                            end = Offset(markerTip.x + 14.dp.toPx(), markerTip.y + 8.dp.toPx()),
+                            strokeWidth = 1.2.dp.toPx()
+                        )
+                        drawLine(
+                            color = Color.White.copy(alpha = 0.74f),
+                            start = Offset(markerTip.x + 23.dp.toPx(), markerTip.y - 5.dp.toPx()),
+                            end = Offset(markerTip.x + 67.dp.toPx(), markerTip.y - 5.dp.toPx()),
+                            strokeWidth = 1.8.dp.toPx(),
+                            cap = StrokeCap.Round
+                        )
+                        drawRoundRect(
+                            color = Color(0xFF064D28).copy(alpha = 0.48f),
+                            topLeft = Offset(markerTip.x + 70.dp.toPx(), markerTip.y - 8.dp.toPx()),
+                            size = Size(7.dp.toPx(), 16.dp.toPx()),
+                            cornerRadius = CornerRadius(3.dp.toPx())
                         )
                     }
                 }
