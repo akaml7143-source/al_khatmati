@@ -36,6 +36,7 @@ if(!heartCss.includes('.heart-pages-grid{display:grid;')||
 if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  !heartCss.includes('#attendance-screen button:not(.attendance-serial)')||
  !heartCss.includes('#welcome-screen .swipe-thumb')||
+ !heartCss.includes('#edit-name-modal button')||
  !heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation')||
  heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'))
  throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
