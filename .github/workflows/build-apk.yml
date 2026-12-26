@@ -137,7 +137,7 @@ jobs:
           mkdir -p "$FONT_ROOT"
           tar -xjf "$FONT_ARCHIVE" -C "$FONT_ROOT"
           THULUTH_FONT="$(find "$FONT_ROOT" -type f -iname 'ae_Tholoth.ttf' -print -quit)"
-          THULUTH_LICENSE="$(find "$FONT_ROOT" -type f \\( -iname 'COPYING' -o -iname 'COPYING.*' -o -iname 'LICENSE*' \\) -print -quit)"
+          THULUTH_LICENSE="$(find "$FONT_ROOT" -type f -iname 'COPYING*' -print -quit)"
           test -s "$THULUTH_FONT"
           test -s "$THULUTH_LICENSE"
           mkdir -p android/app/src/main/res/font android/app/src/main/assets/fonts
