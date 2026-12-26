@@ -35,7 +35,7 @@ def check_image(path: Path, expected_format: str, minimum: int):
     print(f"PASS {path.relative_to(ROOT)} ({width}x{height}, {expected_format})")
 
 check_image(ASSETS / "Ak.jpg", "JPEG", 512)
-check_image(ASSETS / "Oki.jpg", "JPEG", 512)
+check_image(ASSETS / "1798325656825.jpg", "JPEG", 512)
 
 if not FONT_ARCHIVE.is_file():
     raise SystemExit("Missing scripts/markazi-text.zip")
@@ -81,9 +81,9 @@ if "markazi-text-fonts/" not in sw or "vahid-fonts/" in sw:
     raise SystemExit("Service worker does not cache Markazi fonts or retains Vahid cache references")
 
 manifest_data = json.loads((WWW / "manifest.webmanifest").read_text(encoding="utf-8"))
-if not any(item.get("src") == "./assets/Oki.jpg" and item.get("type") == "image/jpeg"
+if not any(item.get("src") == "./assets/1798325656825.jpg" and item.get("type") == "image/jpeg"
            for item in manifest_data.get("icons", [])):
-    raise SystemExit("PWA manifest is not linked to the validated Oki.jpg icon")
+    raise SystemExit("PWA manifest is not linked to the validated 1798325656825.jpg icon")
 for relative in ["scripts/generate-android-icons.py", "scripts/install-markazi-text-font.py",
                  "scripts/configure-android-native.py", "scripts/configure-gradle-mirror.py"]:
     if not (ROOT / relative).is_file():
