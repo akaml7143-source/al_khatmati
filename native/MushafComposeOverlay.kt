@@ -216,10 +216,9 @@ private fun MushafQButton(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "ق",
+            text = "🖍",
             color = if (selected) Color(0xFF087A35) else MushafPetrol,
-            fontFamily = SanaArabicFont,
-            fontSize = 21.sp,
+            fontSize = 22.sp,
             fontWeight = FontWeight.Bold
         )
     }
@@ -540,66 +539,126 @@ private fun NativeMushafScreen(
                     }
                 }
 
-                // A floating chisel-tip highlighter follows the touching finger.
-                // Its tip sits on the exact pointer coordinate; the barrel trails the drag direction.
+                // Open neon-green chisel highlighter follows the finger, with its blue rear cap.
+                // The felt nib touches the pointer; the barrel and cap trail in the drag direction.
                 val markerTip = penPosition
                 if (activeTool == MushafTool.Highlighter && markerTip != null) {
                     rotate(degrees = penAngle, pivot = markerTip) {
-                        val markerLength = 86.dp.toPx()
-                        val markerHeight = 23.dp.toPx()
-                        val bodyTopLeft = Offset(markerTip.x + 16.dp.toPx(), markerTip.y - markerHeight / 2f)
-                        val bodySize = Size(markerLength, markerHeight)
+                        val markerHeight = 27.dp.toPx()
+                        val barrelStart = 14.dp.toPx()
+                        val barrelLength = 91.dp.toPx()
+                        val capStart = barrelStart + barrelLength - 2.dp.toPx()
+                        val capLength = 25.dp.toPx()
+                        val barrel = Rect(
+                            markerTip.x + barrelStart,
+                            markerTip.y - markerHeight / 2f,
+                            markerTip.x + barrelStart + barrelLength,
+                            markerTip.y + markerHeight / 2f
+                        )
+                        val barrelTopLeft = Offset(barrel.left, barrel.top)
+                        val barrelSize = Size(barrel.width, barrel.height)
+
+                        // Soft shadow underneath the marker body.
                         drawRoundRect(
-                            color = Color(0xFF064D28).copy(alpha = 0.24f),
-                            topLeft = Offset(bodyTopLeft.x + 1.dp.toPx(), bodyTopLeft.y + 2.dp.toPx()),
-                            size = bodySize,
-                            cornerRadius = CornerRadius(6.dp.toPx())
+                            color = Color(0xFF09234D).copy(alpha = 0.30f),
+                            topLeft = Offset(barrel.left + 1.2.dp.toPx(), barrel.top + 2.5.dp.toPx()),
+                            size = barrelSize,
+                            cornerRadius = CornerRadius(7.dp.toPx())
+                        )
+                        // Fluorescent yellow-green plastic casing, like the reference marker.
+                        drawRoundRect(
+                            color = Color(0xFFD9FF16),
+                            topLeft = barrelTopLeft,
+                            size = barrelSize,
+                            cornerRadius = CornerRadius(7.dp.toPx())
                         )
                         drawRoundRect(
-                            color = penColor,
-                            topLeft = bodyTopLeft,
-                            size = bodySize,
-                            cornerRadius = CornerRadius(6.dp.toPx())
-                        )
-                        drawRoundRect(
-                            color = Color(0xFF075A2B).copy(alpha = 0.78f),
-                            topLeft = bodyTopLeft,
-                            size = bodySize,
-                            cornerRadius = CornerRadius(6.dp.toPx()),
+                            color = Color(0xFF89B90B).copy(alpha = 0.66f),
+                            topLeft = barrelTopLeft,
+                            size = barrelSize,
+                            cornerRadius = CornerRadius(7.dp.toPx()),
                             style = Stroke(width = 1.1.dp.toPx())
                         )
-                        // Broad chisel nib and a long green barrel, matching a real desk highlighter.
-                        val chiselTip = Path().apply {
-                            moveTo(markerTip.x, markerTip.y)
-                            lineTo(markerTip.x + 17.dp.toPx(), markerTip.y - markerHeight / 2f)
-                            lineTo(markerTip.x + 17.dp.toPx(), markerTip.y + markerHeight / 2f)
-                            close()
-                        }
-                        drawPath(chiselTip, color = Color(0xFF087A35))
-                        drawLine(
-                            color = Color(0xFF064D28),
-                            start = Offset(markerTip.x + 16.dp.toPx(), markerTip.y - markerHeight / 2f + 1.dp.toPx()),
-                            end = Offset(markerTip.x + 16.dp.toPx(), markerTip.y + markerHeight / 2f - 1.dp.toPx()),
-                            strokeWidth = 1.4.dp.toPx()
-                        )
+                        // Long glossy reflection and a subtle lower edge.
                         drawLine(
                             color = Color.White.copy(alpha = 0.78f),
-                            start = Offset(markerTip.x + 25.dp.toPx(), markerTip.y - 7.dp.toPx()),
-                            end = Offset(markerTip.x + 83.dp.toPx(), markerTip.y - 7.dp.toPx()),
+                            start = Offset(barrel.left + 9.dp.toPx(), barrel.top + 4.5.dp.toPx()),
+                            end = Offset(barrel.left + 70.dp.toPx(), barrel.top + 4.5.dp.toPx()),
                             strokeWidth = 2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
+                        drawLine(
+                            color = Color(0xFF8DAE09).copy(alpha = 0.55f),
+                            start = Offset(barrel.left + 8.dp.toPx(), barrel.bottom - 3.dp.toPx()),
+                            end = Offset(barrel.right - 5.dp.toPx(), barrel.bottom - 3.dp.toPx()),
+                            strokeWidth = 1.5.dp.toPx(),
+                            cap = StrokeCap.Round
+                        )
+                        // A few restrained navy print marks on the casing.
                         drawRoundRect(
-                            color = Color(0xFF064D28).copy(alpha = 0.62f),
-                            topLeft = Offset(markerTip.x + 102.dp.toPx(), markerTip.y - 10.dp.toPx()),
-                            size = Size(9.dp.toPx(), 20.dp.toPx()),
-                            cornerRadius = CornerRadius(3.dp.toPx())
+                            color = Color(0xFF123B78).copy(alpha = 0.88f),
+                            topLeft = Offset(barrel.left + 38.dp.toPx(), markerTip.y - 2.4.dp.toPx()),
+                            size = Size(28.dp.toPx(), 4.8.dp.toPx()),
+                            cornerRadius = CornerRadius(2.dp.toPx())
+                        )
+                        drawRoundRect(
+                            color = Color(0xFF123B78).copy(alpha = 0.66f),
+                            topLeft = Offset(barrel.left + 42.dp.toPx(), markerTip.y + 5.dp.toPx()),
+                            size = Size(19.dp.toPx(), 2.dp.toPx()),
+                            cornerRadius = CornerRadius(1.dp.toPx())
+                        )
+
+                        // Exposed broad felt chisel nib at the finger tip.
+                        val chiselTip = Path().apply {
+                            moveTo(markerTip.x, markerTip.y)
+                            lineTo(markerTip.x + barrelStart + 1.dp.toPx(), markerTip.y - markerHeight / 2f + 1.dp.toPx())
+                            lineTo(markerTip.x + barrelStart + 1.dp.toPx(), markerTip.y + markerHeight / 2f - 1.dp.toPx())
+                            close()
+                        }
+                        drawPath(chiselTip, color = Color(0xFF218B32))
+                        drawLine(
+                            color = Color(0xFF075A2B),
+                            start = Offset(markerTip.x + barrelStart, markerTip.y - markerHeight / 2f + 2.dp.toPx()),
+                            end = Offset(markerTip.x + barrelStart, markerTip.y + markerHeight / 2f - 2.dp.toPx()),
+                            strokeWidth = 1.5.dp.toPx()
                         )
                         drawLine(
-                            color = Color(0xFFB8F0C6).copy(alpha = 0.72f),
-                            start = Offset(markerTip.x + 92.dp.toPx(), markerTip.y - 8.dp.toPx()),
-                            end = Offset(markerTip.x + 92.dp.toPx(), markerTip.y + 8.dp.toPx()),
-                            strokeWidth = 1.5.dp.toPx()
+                            color = Color(0xFFBDF2A8).copy(alpha = 0.85f),
+                            start = Offset(markerTip.x + 3.dp.toPx(), markerTip.y),
+                            end = Offset(markerTip.x + barrelStart - 2.dp.toPx(), markerTip.y),
+                            strokeWidth = 2.dp.toPx(),
+                            cap = StrokeCap.Round
+                        )
+
+                        // Dark-blue removable rear cap with the raised grip ribs from the reference.
+                        drawRoundRect(
+                            color = Color(0xFF071D4B),
+                            topLeft = Offset(markerTip.x + capStart, markerTip.y - markerHeight / 2f - 1.dp.toPx()),
+                            size = Size(capLength, markerHeight + 2.dp.toPx()),
+                            cornerRadius = CornerRadius(5.dp.toPx())
+                        )
+                        drawRoundRect(
+                            color = Color(0xFF173F89),
+                            topLeft = Offset(markerTip.x + capStart + 2.dp.toPx(), markerTip.y - markerHeight / 2f + 1.dp.toPx()),
+                            size = Size(capLength - 4.dp.toPx(), markerHeight - 2.dp.toPx()),
+                            cornerRadius = CornerRadius(4.dp.toPx())
+                        )
+                        for (rib in 0..5) {
+                            val ribX = markerTip.x + capStart + 5.dp.toPx() + rib * 3.dp.toPx()
+                            drawLine(
+                                color = Color(0xFF0A2860),
+                                start = Offset(ribX, markerTip.y - markerHeight / 2f + 3.dp.toPx()),
+                                end = Offset(ribX, markerTip.y + markerHeight / 2f - 3.dp.toPx()),
+                                strokeWidth = 1.4.dp.toPx(),
+                                cap = StrokeCap.Round
+                            )
+                        }
+                        drawLine(
+                            color = Color(0xFF7895D0).copy(alpha = 0.7f),
+                            start = Offset(markerTip.x + capStart + 4.dp.toPx(), markerTip.y - markerHeight / 2f + 3.dp.toPx()),
+                            end = Offset(markerTip.x + capStart + 18.dp.toPx(), markerTip.y - markerHeight / 2f + 3.dp.toPx()),
+                            strokeWidth = 1.dp.toPx(),
+                            cap = StrokeCap.Round
                         )
                     }
                 }
