@@ -527,7 +527,8 @@ try{
  const emptyGlyph=empty.querySelector('.heart-page-glyph');
  const firstNumber=first.querySelector('.heart-page-number');
  const firstStyle=getComputedStyle(firstGlyph),emptyStyle=getComputedStyle(emptyGlyph);
- const numberStyle=getComputedStyle(firstNumber);
+ const numberStyle=getComputedStyle(empty.querySelector('.heart-page-number'));
+ const completedNumberStyle=getComputedStyle(firstNumber);
  const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
  const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
@@ -537,7 +538,7 @@ try{
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
    glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,glyphColor:firstStyle.color,animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
@@ -554,8 +555,8 @@ check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
  heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===30&&heartMetrics.glyphColor==='rgb(139, 0, 0)',JSON.stringify(heartMetrics));
-check(vp.label+': black page number and accessible label stay inside the heart',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat'&&heartMetrics.varied,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
