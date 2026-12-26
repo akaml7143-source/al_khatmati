@@ -130,7 +130,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('❤️‍🩹') &&
+  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
   html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
@@ -335,7 +335,7 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
 check('White and healing hearts, black page number and petrol fixed header are configured',
   html.includes("glyph.textContent = '🤍'") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('❤️‍🩹') &&
+  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   heartCss.includes("font-size:42px") && heartCss.includes("color:#000!important") &&
   html.includes('class="student-meta student-meta-card"'));
 check('Backup reminder days/time and offline notification actions are configured',
