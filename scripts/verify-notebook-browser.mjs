@@ -555,7 +555,9 @@ check(vp.label+': the 604 hearts open the original native Mushaf without a separ
 check(vp.label+': native renderer uses the exact source engine with Tajweed colours disabled',
  nativeMushaf.includes('MushafPager(')&&nativeMushaf.includes('tajweed = false')&&
  nativeMushaf.includes('MushafColors.Light')&&nativeBridge.includes('KhatmaMushafComposeOverlay.show')&&
- nativeBridge.includes('public void setDone(boolean done)')&&nativeConfig.includes('mushaf-text:1.4.1'),
+ nativeBridge.includes('public void setDone(boolean done)')&&nativeBridge.includes('String marksJson')&&
+  nativeMushaf.includes('BlendMode.Clear')&&nativeMushaf.includes('"الصفحة مقروءة"')&&
+  nativeConfig.includes('mushaf-text:1.4.1'),
  'native Compose Mushaf / original layout and font / Tajweed disabled');
 check(vp.label+': the Mushaf footer has return and completion buttons with equal page spacing',
  !nativeMushaf.includes('R.drawable.mushaf_logo')&&

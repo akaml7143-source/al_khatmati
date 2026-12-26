@@ -98,7 +98,7 @@ jobs:
         run: npx cap sync android
       - name: Prefer Google-hosted Maven Central mirror after Capacitor sync
         run: python scripts/configure-gradle-mirror.py
-      - name: Apply supplied Qu.png directly to Android manifest and launcher resources
+      - name: Apply supplied Oki.jpg to Android manifest and launcher resources
         run: python scripts/generate-android-icons.py
       - name: Configure native Android haptics and vibration permission
         run: |

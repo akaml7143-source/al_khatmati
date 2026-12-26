@@ -21,6 +21,7 @@ const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
 const nativeScript = read('scripts/configure-android-native.py');
 const fontInstaller = read('scripts/install-markazi-text-font.py');
+const iconGenerator = read('scripts/generate-android-icons.py');
 const assetAudit = read('scripts/audit-assets.py');
 const ranker = require('../www/student-ranking.js');
 const attendanceLinker = require('../www/attendance-student-link.js');
@@ -141,7 +142,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
 check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer',
   html.includes('id="mushaf-panel"') &&
   html.includes('window.KhatmaMushafNative') &&
-  html.includes('bridge.open(requestedPage, completed, JSON.stringify(bookmarks))') &&
+  html.includes('JSON.stringify(student.mushafMarks)') && html.includes('String(student.id)') &&
   html.includes("window.khatmaMushafNativeEvent = function") &&
   html.includes("eventName === 'complete'") &&
   html.includes("eventName === 'bookmark'") &&
@@ -154,7 +155,7 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   mushafNative.includes('rememberMushafPagerState(initialPage)') &&
   mushafNative.includes('sana_alexandria') &&
   mushafNative.includes('juzArabicOrdinal(juz)') &&
-  mushafBridge.includes('public void open(int page, boolean done, String bookmarksJson)') &&
+  mushafBridge.includes('public void open(') && mushafBridge.includes('String marksJson') &&
   mushafBridge.includes('public void setDone(boolean done)') &&
   mushafBridge.includes('public void setBookmarks(String bookmarksJson)') &&
   mushafBridge.includes('public void close()') &&
@@ -215,6 +216,28 @@ check('Settings subpages and student-manager columns are present',
    'student-manage-headings']
     .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
   html.includes("function openSettingsDetail(panel)"));
+check('Student-specific Mushaf highlighter and eraser save marks by page and student ID',
+  html.includes('function normalizeMushafMarks(value)') &&
+  html.includes('function ensureStudentMushafColor(student)') &&
+  html.includes("eventName === 'marks'") &&
+  html.includes('student.mushafMarks = normalizeMushafMarks') &&
+  mushafNative.includes('MushafToolButton(') &&
+  mushafNative.includes('BlendMode.Clear') &&
+  mushafNative.includes('CompositingStrategy.Offscreen') &&
+  mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
+  mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
+check('A previously read page displays the green «الصفحة مقروءة» state',
+  mushafNative.includes('enabled = !isPageCompleted') &&
+  mushafNative.includes('"الصفحة مقروءة"') &&
+  mushafNative.includes('Color(0xFF16803D)') &&
+  mushafNative.includes('disabledContentColor = Color(0xFF16803D)'));
+check('Oki.jpg is the validated Android and PWA icon and is cached offline',
+  iconGenerator.includes('SOURCE = ROOT / "www" / "assets" / "Oki.jpg"') &&
+  iconGenerator.includes('probe.format != "JPEG"') &&
+  assetAudit.includes('check_image(ASSETS / "Oki.jpg", "JPEG", 512)') &&
+  manifest.icons.some((item) => item.src === './assets/Oki.jpg' && item.type === 'image/jpeg') &&
+  sw.includes("'./assets/Oki.jpg'") &&
+  buildWorkflow.includes('Apply supplied Oki.jpg to Android manifest and launcher resources'));
 check('Home art and swipe entry remain present and unchanged in the HTML structure',
   html.includes('src="assets/Ak.jpg"') &&
   html.includes('class="welcome-hero-image"') &&
@@ -587,7 +610,7 @@ check('Tapping a numbered heart opens the original native Mushaf with tactile fe
   html.includes("heart.className = 'heart-page'") &&
   html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
   html.includes('window.KhatmaMushafNative') &&
-  html.includes('bridge.open(requestedPage, completed, JSON.stringify(bookmarks))') &&
+  html.includes('JSON.stringify(student.mushafMarks)') && html.includes('String(student.id)') &&
   html.includes("eventName === 'complete'") &&
   html.includes('function togglePage(page)') &&
   html.includes('function completePageToggle(page)') &&
