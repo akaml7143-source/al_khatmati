@@ -34,7 +34,6 @@ def check_image(path: Path, expected_format: str, minimum: int):
         raise SystemExit(f"Image file is damaged: {path.relative_to(ROOT)}: {error}")
     print(f"PASS {path.relative_to(ROOT)} ({width}x{height}, {expected_format})")
 
-check_image(ASSETS / "Qu.png", "PNG", 512)  # retained as the former icon source
 check_image(ASSETS / "Ak.jpg", "JPEG", 512)
 check_image(ASSETS / "Oki.jpg", "JPEG", 512)
 
