@@ -43,8 +43,8 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
 if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('var penAngle by remember')||
  !nativeMushaf.includes('penPosition = change.position')||
- !nativeMushaf.includes('Open neon-green chisel highlighter follows the finger')||
- !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF218B32))')||
+ !nativeMushaf.includes('Matte-black highlighter pen follows the finger')||
+ !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF050505))')||
  !nativeMushaf.includes('Keep penPosition so the pen remains resting on the page.')||
  nativeMushaf.includes('penPosition = null'))
  throw new Error('The pen must remain resting on the page after touch is released.');
@@ -57,8 +57,7 @@ if(!nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('TextDirectionHeuristics.RTL')||
  !nativeMushaf.includes('markerInscriptionLayout.draw(inscriptionCanvas)'))
  throw new Error('Thuluth pen inscription or reversible built-in eraser is incomplete.');
-if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "🖍"')||!nativeMushaf.includes('var markMenuExpanded by remember')||!nativeMushaf.includes('expanded = markMenuExpanded')||!nativeMushaf.includes('Text("الممحاة"')||!nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('markerHeight = 27.dp.toPx()')||
- !nativeMushaf.includes('Color(0xFFD9FF16)')||!nativeMushaf.includes('Color(0xFF071D4B)')||
+if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "✎"')||nativeMushaf.includes('markMenuExpanded')||nativeMushaf.includes('Text("الممحاة"')||nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('.background(Color.Black)')||!nativeMushaf.includes('Color(0xFF151515)')||!nativeMushaf.includes('color = android.graphics.Color.WHITE')||!nativeMushaf.includes('MushafHighlightRedHex = "#F08080"')||!nativeMushaf.includes('MushafHighlightRed.copy(alpha = 0.48f)')||!nativeMushaf.includes('markerHeight = 27.dp.toPx()')||
  !nativeMushaf.includes('quranAyahsByPageCache')||
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
  !nativeMushaf.includes('withContext(Dispatchers.IO)')||
