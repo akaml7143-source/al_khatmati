@@ -11,6 +11,11 @@ const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt')
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss;
+
+if(!heartCss.includes('gap:12px!important;')||
+ !heartCss.includes('width:clamp(155px,42vw,170px)!important;')||
+ !heartCss.includes('max-width:170px!important;'))
+ throw new Error('Application footer buttons must be 155–170px wide with a 12px gap.');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
 if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
@@ -39,12 +44,17 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeConfig.includes('sana_alexandria.ttf') ||
  !nativeMushaf.includes('juzArabicOrdinal(juz)') ||
  !nativeMushaf.includes('.background(MushafColors.Light.paper)') ||
- !nativeMushaf.includes('text = "الجزء " + juzArabicOrdinal(juz)') ||
- !nativeMushaf.includes('Icons.Outlined.Check') ||
- !nativeMushaf.includes('.size(48.dp)') ||
- !nativeMushaf.includes('Toast.makeText(context, "تمت قراءة الصفحة"') ||
- !nativeMushaf.includes('.height(56.dp)') ||
- nativeMushaf.includes('R.drawable.mushaf_logo') ||
+ !nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)') ||
+ !nativeMushaf.includes('.height(44.dp)') ||
+ !nativeMushaf.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)') ||
+ !nativeMushaf.includes('val buttonWidth = minOf(170.dp') ||
+ !nativeMushaf.includes('"الرجوع للقلوب"') ||
+ !nativeMushaf.includes('"أتممت القراءة"') ||
+ !nativeMushaf.includes('onClose(currentPage)') ||
+ !nativeMushaf.includes('onComplete(currentPage)') ||
+ !html.includes('if (page < TOTAL_PAGES) openMushafPage(page + 1)') ||
+ !html.includes('if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)') ||
+ nativeMushaf.includes('Icons.Outlined.Check') ||
  nativeMushaf.includes('Icons.Outlined.MoreVert') ||
  nativeMushaf.includes('Icons.Outlined.Bookmark') ||
  nativeMushaf.includes('Slider(') ||
@@ -78,6 +88,11 @@ try{
   const appStyleTag=await page.addStyleTag({content:allCss});
   const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
   check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
+  check(vp.label+': footer button width range and 12px inter-button gap are configured',
+   heartCss.includes('gap:12px!important;')&&
+   heartCss.includes('width:clamp(155px,42vw,170px)!important;')&&
+   heartCss.includes('max-width:170px!important;'),
+   '155–170px / 12px');
   await page.evaluate(()=>{
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
@@ -538,16 +553,18 @@ check(vp.label+': native renderer uses the exact source engine with Tajweed colo
  nativeMushaf.includes('MushafColors.Light')&&nativeBridge.includes('KhatmaMushafComposeOverlay.show')&&
  nativeBridge.includes('public void setDone(boolean done)')&&nativeConfig.includes('mushaf-text:1.4.1'),
  'native Compose Mushaf / original layout and font / Tajweed disabled');
-check(vp.label+': no logo, ellipsis, bookmarks or slider; the paper-colored 48dp transparent check action remains',
+check(vp.label+': the Mushaf footer has return and completion buttons with equal page spacing',
  !nativeMushaf.includes('R.drawable.mushaf_logo')&&
  !nativeMushaf.includes('Icons.Outlined.MoreVert')&&
  !nativeMushaf.includes('Icons.Outlined.Bookmark')&&
  !nativeMushaf.includes('Slider(')&&
  nativeMushaf.includes('MushafColors.Light.paper')&&
- nativeMushaf.includes('.size(48.dp)')&&
- nativeMushaf.includes('Icons.Outlined.Check')&&
- nativeMushaf.includes('Toast.makeText(context, "تمت قراءة الصفحة"'),
- '48dp IconButton / transparent material icon / Arabic Toast');
+ nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)')&&
+ nativeMushaf.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)')&&
+ nativeMushaf.includes('"الرجوع للقلوب"')&&nativeMushaf.includes('"أتممت القراءة"')&&
+ nativeMushaf.includes('onClose(currentPage)')&&nativeMushaf.includes('onComplete(currentPage)')&&
+ html.includes('openMushafPage(page + 1)'),
+ 'two app-style buttons / 12dp gap / 44dp equal page margins / next-page action');
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));

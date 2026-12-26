@@ -119,17 +119,34 @@ mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 if not all(token in native_mushaf for token in (
     "MushafPager(", "tajweed = false", "MushafColors.Light",
     "rememberMushafPagerState", "Quran.PAGE_COUNT", "juzArabicOrdinal(juz)",
-    "Icons.Outlined.Check", '.size(48.dp)',
-    'Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()',
-    ".background(MushafColors.Light.paper)", ".height(56.dp)"
+    '.background(MushafColors.Light.paper)',
+    '.padding(top = 44.dp, bottom = 44.dp)',
+    '.height(44.dp)',
+    'Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)',
+    'Text(\n                            "الرجوع للقلوب"',
+    'Text(\n                            "أتممت القراءة"',
+    '.width(buttonWidth)', '.height(34.dp)',
+    'onComplete(currentPage)', 'onClose(currentPage)'
 )):
-    raise SystemExit("The original Mushaf renderer or requested transparent completion control is incomplete.")
+    raise SystemExit("The original Mushaf renderer, equal page spacing or two-button footer is incomplete.")
 if any(token in native_mushaf for token in (
     "R.drawable.mushaf_logo", "Icons.Outlined.MoreVert",
-    "Icons.Outlined.Bookmark", "Slider(", "MushafNight",
-    "العلامات المرجعية", "تم إنجاز الصفحة", "أتممت القراءة"
+    "Icons.Outlined.Bookmark", "Icons.Outlined.Check", "Slider(",
+    "MushafNight", "العلامات المرجعية", "تم إنجاز الصفحة"
 )):
     raise SystemExit("A removed Mushaf page control or dark bottom bar has returned.")
+if not all(token in html for token in (
+    "if (page < TOTAL_PAGES) openMushafPage(page + 1)",
+    "if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)",
+    "reopenMushafAfterCompletion = true"
+)):
+    raise SystemExit("Completing a Quran page no longer advances to the next page for the same student.")
+if not all(token in heart_css for token in (
+    "gap:12px!important;",
+    "width:clamp(155px,42vw,170px)!important;",
+    "max-width:170px!important;"
+)):
+    raise SystemExit("Application footer buttons are not 155–170px wide with 12px spacing.")
 if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb")):
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:

@@ -1,6 +1,5 @@
 package PACKAGE_NAME
 
-import androidx.compose.material.icons.Icons
 import android.app.Activity
 import android.os.Looper
 import android.view.ViewGroup
@@ -8,6 +7,8 @@ import android.webkit.WebView
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -24,13 +25,16 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -52,7 +56,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import android.widget.Toast
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
@@ -117,7 +120,6 @@ object KhatmaMushafComposeOverlay {
             ) {
                 NativeMushafScreen(
                     initialPage = page.coerceIn(1, Quran.PAGE_COUNT),
-                    isDone = completedState.value,
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
@@ -198,7 +200,6 @@ object KhatmaMushafComposeOverlay {
 @Composable
 private fun NativeMushafScreen(
     initialPage: Int,
-    isDone: Boolean,
     onPageChanged: (Int) -> Unit,
     onComplete: (Int) -> Unit,
     onClose: (Int) -> Unit
@@ -248,7 +249,7 @@ private fun NativeMushafScreen(
             MushafPager(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = 44.dp, bottom = 35.dp),
+                    .padding(top = 44.dp, bottom = 44.dp),
                 state = pagerState,
                 tajweed = false,
                 naturalMadd = false,
@@ -322,7 +323,7 @@ private fun NativeMushafScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .height(35.dp),
+                    .height(44.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Box(
@@ -346,27 +347,77 @@ private fun NativeMushafScreen(
 
         androidx.compose.foundation.layout.Spacer(Modifier.height(5.dp))
 
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
                 .background(MushafColors.Light.paper),
             contentAlignment = Alignment.Center
         ) {
-            IconButton(
-                onClick = {
-                    Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
-                    onComplete(currentPage)
-                },
-                enabled = !isDone,
-                modifier = Modifier.size(48.dp)
-            ) {
-                androidx.compose.material3.Icon(
-                    imageVector = androidx.compose.material.icons.Icons.Outlined.Check,
-                    contentDescription = "تمت قراءة الصفحة",
-                    tint = MushafPetrol,
-                    modifier = Modifier.size(28.dp)
-                )
+            val buttonWidth = minOf(170.dp, ((maxWidth - 28.dp) / 2).coerceAtLeast(120.dp))
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Button(
+                        onClick = { onClose(currentPage) },
+                        modifier = Modifier
+                            .width(buttonWidth)
+                            .height(34.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, Color(0x3D13465E)),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = MushafPetrol
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(
+                            defaultElevation = 3.dp,
+                            pressedElevation = 1.dp
+                        ),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) {
+                        Text(
+                            "الرجوع للقلوب",
+                            fontFamily = SanaArabicFont,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
+                    }
+
+                    Button(
+                        onClick = {
+                            Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
+                            onComplete(currentPage)
+                        },
+                        modifier = Modifier
+                            .width(buttonWidth)
+                            .height(34.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, Color(0x3D13465E)),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = MushafPetrol
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(
+                            defaultElevation = 3.dp,
+                            pressedElevation = 1.dp
+                        ),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) {
+                        Text(
+                            "أتممت القراءة",
+                            fontFamily = SanaArabicFont,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
+                    }
+                }
             }
         }
     }

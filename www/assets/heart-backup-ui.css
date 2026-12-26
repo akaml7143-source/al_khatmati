@@ -261,3 +261,36 @@
 }
 
 /* Quran pages are drawn by the original native Mushaf engine, not WebView CSS. */
+
+
+/* Build 579: wider application footer buttons with a consistent 12px gap. */
+#attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav,
+#settings-screen.manage-dashboard-open .settings-bottom-nav,
+#settings-screen.backup-dashboard-open .settings-bottom-nav{
+  gap:12px!important;
+}
+#attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+  flex:0 1 165px!important;
+  width:clamp(155px,42vw,170px)!important;
+  min-width:min(155px,calc((100vw - 48px)/2))!important;
+  max-width:170px!important;
+}
+@media(max-width:360px){
+  #attendance-screen .attendance-bottom-nav,
+  #students-screen .students-bottom-nav,
+  #certificate-screen > .bottom-nav,
+  #settings-screen .settings-bottom-nav,
+  #settings-screen.manage-dashboard-open .settings-bottom-nav,
+  #settings-screen.backup-dashboard-open .settings-bottom-nav{
+    gap:12px!important;
+    padding-inline:4px!important;
+  }
+}

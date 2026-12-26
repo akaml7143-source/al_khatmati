@@ -165,24 +165,23 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   !html.includes('mushaf-reader.js') && !html.includes('quran-pages.json') &&
   !sw.includes('mushaf-reader.js') && !sw.includes('quran-pages.json') &&
   !fontInstaller.includes('mushaf-reader.js') && !fontInstaller.includes('quran-pages.json'));
-check('The requested Mushaf page controls are removed and the paper-toned floating check is in place',
+check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spacing and no removed controls',
   !mushafNative.includes('R.drawable.mushaf_logo') &&
   !mushafNative.includes('Icons.Outlined.MoreVert') &&
   !mushafNative.includes('Icons.Outlined.Bookmark') &&
+  !mushafNative.includes('Icons.Outlined.Check') &&
   !mushafNative.includes('العلامات المرجعية') &&
   !mushafNative.includes('Slider(') &&
-  !mushafNative.includes('SliderDefaults') &&
   !mushafNative.includes('MushafNight') &&
-  !mushafNative.includes('تم إنجاز الصفحة') &&
-  !mushafNative.includes('أتممت القراءة') &&
   mushafNative.includes('.background(MushafColors.Light.paper)') &&
-  mushafNative.includes('text = "الجزء " + juzArabicOrdinal(juz)') &&
-  mushafNative.indexOf('text = "الجزء "') < mushafNative.indexOf('.align(Alignment.BottomCenter)') &&
-  mushafNative.includes('IconButton(') &&
-  mushafNative.includes('Icons.Outlined.Check') &&
-  mushafNative.includes('.size(48.dp)') &&
-  mushafNative.includes('Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()') &&
-  mushafNative.includes('.height(56.dp)') &&
+  mushafNative.includes('.padding(top = 44.dp, bottom = 44.dp)') &&
+  mushafNative.includes('.height(44.dp)') &&
+  mushafNative.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)') &&
+  mushafNative.includes('val buttonWidth = minOf(170.dp') &&
+  mushafNative.includes('"الرجوع للقلوب"') &&
+  mushafNative.includes('"أتممت القراءة"') &&
+  mushafNative.includes('.height(34.dp)') &&
+  mushafNative.includes('onClose(currentPage)') &&
   mushafNative.includes('onComplete(currentPage)'));
 check('Native completion and bookmarks stay linked to the existing student record',
   html.includes('function updateMushafCompletionState()') &&
@@ -190,6 +189,8 @@ check('Native completion and bookmarks stay linked to the existing student recor
   html.includes('window.KhatmaMushafNative?.setBookmarks(JSON.stringify(bookmarks))') &&
   html.includes('reopenMushafAfterCompletion = true') &&
   html.includes('if (reopenMushafAfterCompletion)') &&
+  html.includes('if (page < TOTAL_PAGES) openMushafPage(page + 1)') &&
+  html.includes('if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)') &&
   html.includes('student.completedPages = [...next].sort((a, b) => a - b)') &&
   html.includes("requestPin('heart', { page })"));
 check('Student and attendance persistence identifiers remain unchanged',
@@ -367,12 +368,15 @@ check('Application resumes its last live page; a fresh WebView still starts on t
   html.includes('Returning from Android\'s background must not navigate away from the current screen.') &&
   !html.includes("showScreen('welcome-screen');") &&
   html.includes("if (activeScreenId === 'welcome-screen') resetSwipe();"));
-check('All footer controls are compact, centered and slightly floating while the home swipe remains unchanged',
-  heartCss.includes('right:8px!important;') &&
-  heartCss.includes('width:clamp(130px,38vw,145px)!important;') &&
+check('All application footer buttons are 155–170px wide with a 12px gap; the home swipe remains unchanged',
+  heartCss.includes('gap:12px!important;') &&
+  heartCss.includes('width:clamp(155px,42vw,170px)!important;') &&
+  heartCss.includes('min-width:min(155px,calc((100vw - 48px)/2))!important;') &&
+  heartCss.includes('max-width:170px!important;') &&
   heartCss.includes('height:34px!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
+
 const entries = new Map([
   ['student_daily_log_v1_2026-12-14',JSON.stringify({names:['قبل البداية']})],
   ['student_daily_log_v1_2026-12-15',JSON.stringify({names:['طالب حاضر','']})],

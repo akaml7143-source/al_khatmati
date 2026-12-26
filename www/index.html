@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=10">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=11">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -2283,8 +2283,17 @@
       } else if (eventName === 'complete') {
         nativeMushafVisible = false;
         showHeartsView(true);
-        reopenMushafAfterCompletion = true;
-        togglePage(currentMushafPage);
+        const student = students.find((item) => item.id === activeStudentId);
+        const alreadyCompleted = !!student &&
+          (student.completedPages || []).some((rawPage) => Number(rawPage) === currentMushafPage);
+        if (alreadyCompleted) {
+          reopenMushafAfterCompletion = false;
+          if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1);
+          else showFeedback('أكملت قراءة المصحف كاملاً.');
+        } else {
+          reopenMushafAfterCompletion = true;
+          togglePage(currentMushafPage);
+        }
       }
     };
     function openStudent(id, returnScreen = 'students-screen') {
@@ -2369,7 +2378,8 @@
       queuePendingHeartSave(student, before);
       if (reopenMushafAfterCompletion) {
         reopenMushafAfterCompletion = false;
-        openMushafPage(page);
+        if (page < TOTAL_PAGES) openMushafPage(page + 1);
+        else showFeedback('أكملت قراءة المصحف كاملاً.');
       }
     }
 
