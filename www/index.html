@@ -2417,7 +2417,7 @@
         const page = Number(heart.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
         const glyph = heart.querySelector('.heart-page-glyph');
         heart.classList.toggle('is-completed', isDone);
-        if (glyph) glyph.textContent = isDone ? '❤️‍🩹' : '🤍';
+        if (glyph) glyph.textContent = isDone ? '♥' : '🤍';
         heart.setAttribute('aria-pressed', String(isDone));
         heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
         heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
