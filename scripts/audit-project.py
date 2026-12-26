@@ -143,6 +143,7 @@ if not all(token in html for token in (
     raise SystemExit("Completing a Quran page no longer advances to the next page for the same student.")
 if not all(token in heart_css for token in (
     "gap:12px!important;",
+    "justify-content:center!important;",
     "width:clamp(155px,42vw,170px)!important;",
     "max-width:170px!important;"
 )):

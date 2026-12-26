@@ -370,6 +370,7 @@ check('Application resumes its last live page; a fresh WebView still starts on t
   html.includes("if (activeScreenId === 'welcome-screen') resetSwipe();"));
 check('All application footer buttons are 155–170px wide with a 12px gap; the home swipe remains unchanged',
   heartCss.includes('gap:12px!important;') &&
+  heartCss.includes('justify-content:center!important;') &&
   heartCss.includes('width:clamp(155px,42vw,170px)!important;') &&
   heartCss.includes('min-width:min(155px,calc((100vw - 48px)/2))!important;') &&
   heartCss.includes('max-width:170px!important;') &&

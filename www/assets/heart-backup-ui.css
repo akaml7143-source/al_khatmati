@@ -271,6 +271,7 @@
 #settings-screen.manage-dashboard-open .settings-bottom-nav,
 #settings-screen.backup-dashboard-open .settings-bottom-nav{
   gap:12px!important;
+  justify-content:center!important;
 }
 #attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
 #students-screen .students-bottom-nav > .bottom-nav-btn,
