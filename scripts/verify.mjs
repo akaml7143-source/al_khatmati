@@ -226,11 +226,22 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
-check('A previously read page displays the green «الصفحة مقروءة» state',
-  mushafNative.includes('enabled = !isPageCompleted') &&
+check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
+  mushafNative.includes('enabled = true') &&
+  !mushafNative.includes('enabled = !isPageCompleted') &&
   mushafNative.includes('"الصفحة مقروءة"') &&
   mushafNative.includes('Color(0xFF16803D)') &&
-  mushafNative.includes('disabledContentColor = Color(0xFF16803D)'));
+  mushafNative.includes('onComplete(currentPage)'));
+check('Quran page metadata is indexed once off the UI thread',
+  mushafNative.includes('quranAyahsByPageCache') &&
+  mushafNative.includes('groupBy { ayah -> ayah.page }') &&
+  mushafNative.includes('withContext(Dispatchers.IO)') &&
+  !mushafNative.includes('Quran.load(context).filter'));
+check('Application controls use the glass treatment without animating all 604 hearts',
+  heartCss.includes('backdrop-filter:blur(12px) saturate(145%)') &&
+  heartCss.includes('#attendance-screen button:not(.attendance-serial)') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation') &&
+  !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'));
 check('Oki.jpg is the validated Android and PWA icon and is cached offline',
   iconGenerator.includes('SOURCE = ROOT / "www" / "assets" / "Oki.jpg"') &&
   iconGenerator.includes('probe.format != "JPEG"') &&
