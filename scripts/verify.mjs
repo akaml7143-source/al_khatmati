@@ -239,8 +239,8 @@ check('The Mushaf highlighter marker follows finger position and drawing directi
   mushafNative.includes('penPosition = offset') &&
   mushafNative.includes('penPosition = change.position') &&
   mushafNative.includes('Math.toDegrees(kotlin.math.atan2') &&
-  mushafNative.includes('A floating chisel-tip highlighter follows the touching finger') &&
-  mushafNative.includes('drawPath(chiselTip, color = Color(0xFF087A35))') &&
+  mushafNative.includes('Open neon-green chisel highlighter follows the finger') &&
+  mushafNative.includes('drawPath(chiselTip, color = Color(0xFF218B32))') &&
   mushafNative.includes('if (activeTool == MushafTool.Highlighter && markerTip != null)'));
 check('The moving marker cursor disappears after touch end or cancellation',
   mushafNative.includes('penPosition = null') &&
