@@ -202,69 +202,6 @@ private fun parseMushafColor(value: String): Color {
 }
 
 @Composable
-private fun MushafToolButton(
-    eraser: Boolean,
-    selected: Boolean,
-    tint: Color,
-    onClick: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .size(35.dp)
-            .clip(CircleShape)
-            .background(if (selected) Color(0xBFE7F4E9) else Color.White.copy(alpha = 0.66f))
-            .border(1.dp, if (selected) Color(0xFF16803D) else Color.White.copy(alpha = 0.82f), CircleShape)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Canvas(Modifier.size(22.dp)) {
-            rotate(38f, pivot = center) {
-                val bodyWidth = size.width * 0.66f
-                val bodyHeight = size.height * 0.34f
-                val left = (size.width - bodyWidth) / 2f
-                val top = (size.height - bodyHeight) / 2f
-                val bodyColor = if (eraser) Color(0xFFE69AAE) else tint
-                drawRoundRect(
-                    color = bodyColor,
-                    topLeft = Offset(left, top),
-                    size = Size(bodyWidth, bodyHeight),
-                    cornerRadius = CornerRadius(bodyHeight * 0.28f)
-                )
-                if (eraser) {
-                    drawLine(
-                        color = Color.White.copy(alpha = 0.95f),
-                        start = Offset(left + 2.dp.toPx(), center.y),
-                        end = Offset(left + bodyWidth - 2.dp.toPx(), center.y),
-                        strokeWidth = 2.dp.toPx()
-                    )
-                } else {
-                    val nib = Path().apply {
-                        moveTo(left - 6.dp.toPx(), center.y)
-                        lineTo(left + 1.dp.toPx(), top + 1.dp.toPx())
-                        lineTo(left + 1.dp.toPx(), top + bodyHeight - 1.dp.toPx())
-                        close()
-                    }
-                    drawPath(nib, color = Color(0xFF087A35))
-                    drawLine(
-                        color = Color.White.copy(alpha = 0.86f),
-                        start = Offset(left + 7.dp.toPx(), top + 3.dp.toPx()),
-                        end = Offset(left + bodyWidth - 5.dp.toPx(), top + 3.dp.toPx()),
-                        strokeWidth = 1.5.dp.toPx(),
-                        cap = StrokeCap.Round
-                    )
-                    drawRoundRect(
-                        color = Color(0xFF064D28).copy(alpha = 0.72f),
-                        topLeft = Offset(left + bodyWidth - 5.dp.toPx(), top + 1.dp.toPx()),
-                        size = Size(5.dp.toPx(), bodyHeight - 2.dp.toPx()),
-                        cornerRadius = CornerRadius(2.dp.toPx())
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun MushafQButton(
     selected: Boolean,
     onClick: () -> Unit
@@ -464,6 +401,7 @@ private fun NativeMushafScreen(
     val pageAyahs = ayahsByPage[currentPage].orEmpty()
 
     var menuExpanded by remember { mutableStateOf(false) }
+    var markMenuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
     var pageInput by remember { mutableStateOf(initialPage.toString()) }
     var searchInput by remember { mutableStateOf("") }
@@ -685,24 +623,46 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Box {
                         MushafQButton(
-                            selected = activeTool == MushafTool.Highlighter,
-                            onClick = {
-                                activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
-                            }
+                            selected = activeTool != null,
+                            onClick = { markMenuExpanded = true }
                         )
-                        MushafToolButton(
-                            eraser = true,
-                            selected = activeTool == MushafTool.Eraser,
-                            tint = penColor,
-                            onClick = {
-                                activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser
-                            }
-                        )
+                        DropdownMenu(
+                            expanded = markMenuExpanded,
+                            onDismissRequest = { markMenuExpanded = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("قلم التظليل", fontFamily = SanaArabicFont)
+                                        if (activeTool == MushafTool.Highlighter) {
+                                            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
+                                            Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
+                                        }
+                                    }
+                                },
+                                onClick = {
+                                    activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
+                                    markMenuExpanded = false
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("الممحاة", fontFamily = SanaArabicFont)
+                                        if (activeTool == MushafTool.Eraser) {
+                                            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
+                                            Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
+                                        }
+                                    }
+                                },
+                                onClick = {
+                                    activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser
+                                    markMenuExpanded = false
+                                }
+                            )
+                        }
                     }
                     Box(
                         modifier = Modifier.weight(1f),
