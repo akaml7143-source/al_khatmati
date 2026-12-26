@@ -134,8 +134,8 @@ if not all(token in native_mushaf for token in (
     '.padding(top = 44.dp, bottom = 44.dp)',
     '.height(44.dp)',
     'Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)',
-    'Text(\n                            "الرجوع للقلوب"',
-    'Text(\n                            "أتممت القراءة"',
+    '"الرجوع للقلوب"',
+    '"أتممت القراءة"',
     '.width(buttonWidth)', '.height(34.dp)',
     'onComplete(currentPage)', 'onClose(currentPage)'
 )):
