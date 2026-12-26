@@ -222,6 +222,8 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   html.includes("eventName === 'marks'") &&
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   mushafNative.includes('MushafToolButton(') &&
+  mushafNative.includes('MushafQButton(') && mushafNative.includes('text = "ق"') &&
+  mushafNative.includes('markerLength = 86.dp.toPx()') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
