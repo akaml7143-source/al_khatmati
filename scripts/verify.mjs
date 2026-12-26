@@ -249,8 +249,8 @@ check('The pen stays resting on the Quran page after the finger is lifted',
   mushafNative.includes('onDragCancel = {'));
 check('The marker is reversible by gripping the nib or its built-in eraser end',
   mushafNative.includes('var penMode by remember') &&
-  mushafNative.includes('gestureTool = MushafTool.Eraser') &&
-  mushafNative.includes('gestureTool = MushafTool.Highlighter') &&
+  mushafNative.includes('grabsEraser && !grabsNib -> MushafTool.Eraser') &&
+  mushafNative.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter') &&
   mushafNative.includes('val markerLengthPx = 136.dp.toPx()') &&
   mushafNative.includes('if (eraserMode)') &&
   mushafNative.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()'));
