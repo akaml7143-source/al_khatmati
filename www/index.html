@@ -2335,9 +2335,14 @@
       const student = students.find((item) => item.id === activeStudentId);
       const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === requestedPage);
       const bookmarks = getMushafBookmarks();
+      const hadValidHighlightColor = typeof student.mushafHighlightColor === 'string' &&
+        /^#[0-9a-f]{6}$/i.test(student.mushafHighlightColor);
+      const hadStoredMushafMarks = !!student.mushafMarks &&
+        typeof student.mushafMarks === 'object' && !Array.isArray(student.mushafMarks);
       const highlightColor = ensureStudentMushafColor(student);
-      if (!student.mushafMarks || typeof student.mushafMarks !== 'object') student.mushafMarks = {};
-      saveStudents();
+      if (!hadStoredMushafMarks) student.mushafMarks = {};
+      // Avoid serializing every student's full history and all highlights on each page open.
+      if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();
       try {
         localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage));
       } catch (_) {}
