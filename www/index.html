@@ -197,7 +197,7 @@
                       <button id="mushaf-search-apply" type="button">بحث</button>
                     </div>
                   </div>
-                  <div class="mushaf-menu-shortcuts">
+                  <div id="mushaf-menu-shortcuts" class="mushaf-menu-shortcuts">
                     <button id="mushaf-surahs-open" type="button">قائمة السور</button>
                     <button id="mushaf-bookmarks-open" type="button">العلامات المرجعية</button>
                     <button id="mushaf-tajweed-open" type="button">دليل التجويد</button>
@@ -353,7 +353,7 @@
     let mushafDataPromise = null;
     let mushafDataCache = null;
     let mushafOriginalLines = [];
-    let mushafZoom = 1;
+    let mushafZoom = (() => { try { const saved=Number(localStorage.getItem('khatma_mushaf_zoom_v1')); return saved>=0.85&&saved<=1.5?saved:1; } catch (_) { return 1; } })();
     let mushafTouchState = null;
     let mushafPinchState = null;
     const MUSHAF_BOOKMARKS_KEY = "khatma_mushaf_bookmarks_v1";
