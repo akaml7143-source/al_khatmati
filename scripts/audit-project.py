@@ -133,8 +133,10 @@ if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in na
 if not all(token in native_mushaf for token in (
     "var markMenuExpanded by remember", "expanded = markMenuExpanded",
     'Text("قلم التظليل"', 'Text("الممحاة"',
-    "activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser",
-    "activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter"
+    "val nextTool = if (penMode == MushafTool.Eraser) null else MushafTool.Eraser",
+    "val nextTool = if (penMode == MushafTool.Highlighter) null else MushafTool.Highlighter",
+    "activeTool = nextTool",
+    "penMode = nextTool"
 )):
     raise SystemExit("The ق menu must contain both pen and eraser options, without a separate eraser button.")
 if not all(token in native_mushaf for token in (
@@ -145,8 +147,17 @@ if not all(token in native_mushaf for token in (
     "drawPath(chiselTip, color = Color(0xFF218B32))",
     "Color(0xFFD9FF16)", "Color(0xFF071D4B)",
     "Dark-blue removable rear cap",
-    "if (activeTool == MushafTool.Highlighter && markerTip != null)",
-    "onDragCancel = {", "penPosition = null"
+    "if (penMode != null && markerTip != null)",
+    "onDragCancel = {",
+    "Keep penPosition so the pen remains resting on the page.",
+    'val phrase = "كامل الكميتي"',
+    "R.font.khatma_thuluth",
+    "markerInscriptionLayout.draw(inscriptionCanvas)",
+    "val markerLengthPx = 136.dp.toPx()",
+    "gestureTool = MushafTool.Eraser",
+    "gestureTool = MushafTool.Highlighter",
+    "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()",
+    "if (eraserMode)"
 )):
     raise SystemExit("Finger-following Mushaf marker cursor or its release handling is incomplete.")
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
