@@ -89,6 +89,7 @@ import io.github.sherifshabans.mushaf.Quran
 import io.github.sherifshabans.mushaf.rememberMushafPagerState
 import io.github.sherifshabans.mushaf.toArabicDigits
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -102,17 +103,22 @@ private val SanaArabicFont = FontFamily(
     Font(R.font.sana_alexandria, weight = FontWeight.Bold)
 )
 
-private val quranAyahsCacheLock = Any()
+private val quranAyahsCacheMutex = Mutex()
 @Volatile
 private var quranAyahsByPageCache: Map<Int, List<Ayah>>? = null
 
 private suspend fun loadQuranAyahsByPage(context: android.content.Context): Map<Int, List<Ayah>> {
     quranAyahsByPageCache?.let { return it }
     return withContext(Dispatchers.IO) {
-        quranAyahsByPageCache ?: synchronized(quranAyahsCacheLock) {
-            quranAyahsByPageCache ?: Quran.load(context.applicationContext)
-                .groupBy { ayah -> ayah.page }
-                .also { quranAyahsByPageCache = it }
+        quranAyahsByPageCache ?: run {
+            quranAyahsCacheMutex.lock()
+            try {
+                quranAyahsByPageCache ?: Quran.load(context.applicationContext)
+                    .groupBy { ayah -> ayah.page }
+                    .also { ayahsByPage -> quranAyahsByPageCache = ayahsByPage }
+            } finally {
+                quranAyahsCacheMutex.unlock()
+            }
         }
     }
 }
