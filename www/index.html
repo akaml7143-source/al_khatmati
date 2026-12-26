@@ -328,6 +328,33 @@
       return window.KhatmaDateUtils ? window.KhatmaDateUtils.normalize(value) : null;
     }
 
+    function normalizeMushafMarks(value) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+      const result = {};
+      Object.keys(value).forEach((rawPage) => {
+        const page = Number(rawPage);
+        if (!Number.isInteger(page) || page < 1 || page > TOTAL_PAGES || !Array.isArray(value[rawPage])) return;
+        const strokes = value[rawPage].slice(-400).map((rawStroke) => {
+          if (!rawStroke || typeof rawStroke !== 'object') return null;
+          const tool = rawStroke.tool === 'eraser' ? 'eraser' : 'highlighter';
+          const color = typeof rawStroke.color === 'string' && /^#[0-9a-f]{6}$/i.test(rawStroke.color)
+            ? rawStroke.color.toUpperCase() : '#35A853';
+          const defaultWidth = tool === 'eraser' ? 34 : 23;
+          const width = Math.max(8, Math.min(42, Number(rawStroke.width) || defaultWidth));
+          const points = (Array.isArray(rawStroke.points) ? rawStroke.points : []).slice(0, 3000)
+            .map((point) => {
+              if (!Array.isArray(point) || point.length < 2) return null;
+              const x = Number(point[0]), y = Number(point[1]);
+              if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+              return [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, y))];
+            }).filter(Boolean);
+          return points.length ? { tool, color, width, points } : null;
+        }).filter(Boolean);
+        if (strokes.length) result[String(page)] = strokes;
+      });
+      return result;
+    }
+
     function normalizeStudent(item) {
       if (!item || typeof item !== 'object') return null;
       const name = typeof item.name === 'string' ? item.name.trim() : '';
@@ -359,7 +386,10 @@
         education: typeof item.education === 'string' ? item.education : '',
         age: typeof item.age === 'string' || typeof item.age === 'number' ? String(item.age) : '',
         directoryRead: item.directoryRead === true,
-        completedPages: [...pages].sort((a, b) => a - b)
+        completedPages: [...pages].sort((a, b) => a - b),
+        mushafHighlightColor: typeof item.mushafHighlightColor === 'string' && /^#[0-9a-f]{6}$/i.test(item.mushafHighlightColor)
+          ? item.mushafHighlightColor.toUpperCase() : '',
+        mushafMarks: normalizeMushafMarks(item.mushafMarks)
       };
     }
 
@@ -2243,6 +2273,47 @@
       showFeedback(index >= 0 ? 'أزيلت العلامة المرجعية.' : 'أضيفت الصفحة إلى العلامات المرجعية.');
     }
 
+    function mushafColorFromHue(hue) {
+      const saturation = 0.76, lightness = 0.44;
+      const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+      const section = hue / 60;
+      const secondary = chroma * (1 - Math.abs((section % 2) - 1));
+      let rgb;
+      if (section < 1) rgb = [chroma, secondary, 0];
+      else if (section < 2) rgb = [secondary, chroma, 0];
+      else if (section < 3) rgb = [0, chroma, secondary];
+      else if (section < 4) rgb = [0, secondary, chroma];
+      else if (section < 5) rgb = [secondary, 0, chroma];
+      else rgb = [chroma, 0, secondary];
+      const offset = lightness - chroma / 2;
+      return '#' + rgb.map((part) => Math.round((part + offset) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function ensureStudentMushafColor(student) {
+      if (typeof student.mushafHighlightColor === 'string' && /^#[0-9a-f]{6}$/i.test(student.mushafHighlightColor)) {
+        return student.mushafHighlightColor.toUpperCase();
+      }
+      const palette = ['#35A853', '#287FC1', '#D39A18', '#A14EB5', '#D65C4A', '#159A91',
+        '#6D8F29', '#C04C89', '#5364C7', '#B27532', '#238B78', '#8B63B6'];
+      const used = new Set(students.filter((item) => item.id !== student.id)
+        .map((item) => item.mushafHighlightColor).filter((value) => /^#[0-9a-f]{6}$/i.test(value || '')));
+      const index = Math.max(0, students.findIndex((item) => item.id === student.id));
+      let color = '';
+      for (let step = 0; step < palette.length; step += 1) {
+        const candidate = palette[(index + step) % palette.length];
+        if (!used.has(candidate)) { color = candidate; break; }
+      }
+      if (!color) {
+        const startHue = (index * 137.508) % 360;
+        for (let step = 0; step < 360; step += 1) {
+          const candidate = mushafColorFromHue((startHue + step * 23.5) % 360);
+          if (!used.has(candidate)) { color = candidate; break; }
+        }
+      }
+      student.mushafHighlightColor = color || '#35A853';
+      return student.mushafHighlightColor;
+    }
+
     function updateMushafCompletionState() {
       if (!nativeMushafVisible) return;
       const student = students.find((item) => item.id === activeStudentId);
@@ -2264,14 +2335,37 @@
       const student = students.find((item) => item.id === activeStudentId);
       const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === requestedPage);
       const bookmarks = getMushafBookmarks();
+      const highlightColor = ensureStudentMushafColor(student);
+      if (!student.mushafMarks || typeof student.mushafMarks !== 'object') student.mushafMarks = {};
+      saveStudents();
       try {
         localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage));
       } catch (_) {}
       nativeMushafVisible = true;
-      bridge.open(requestedPage, completed, JSON.stringify(bookmarks));
+      bridge.open(
+        requestedPage,
+        completed,
+        JSON.stringify(bookmarks),
+        String(student.id),
+        highlightColor,
+        JSON.stringify(student.mushafMarks)
+      );
     }
 
     window.khatmaMushafNativeEvent = function (eventName, pageValue) {
+      if (eventName === 'marks') {
+        try {
+          const payload = JSON.parse(String(pageValue || '{}'));
+          const student = students.find((item) => item.id === payload.studentId);
+          if (!student || student.id !== activeStudentId || typeof payload.marks !== 'string') return;
+          const previousMarks = student.mushafMarks;
+          student.mushafMarks = normalizeMushafMarks(JSON.parse(payload.marks));
+          if (!saveStudents()) student.mushafMarks = previousMarks || {};
+        } catch (_) {
+          showFeedback('تعذّر حفظ تظليل المصحف لهذا الطالب.', 'error');
+        }
+        return;
+      }
       const page = Number(pageValue);
       if (Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES) currentMushafPage = page;
       if (eventName === 'page') {

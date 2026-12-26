@@ -13,9 +13,18 @@ public final class KhatmaMushafNativeBridge {
     }
 
     @JavascriptInterface
-    public void open(int page, boolean done, String bookmarksJson) {
+    public void open(
+        int page,
+        boolean done,
+        String bookmarksJson,
+        String studentId,
+        String highlightColor,
+        String marksJson
+    ) {
         activity.runOnUiThread(() ->
-            KhatmaMushafComposeOverlay.show(activity, webView, page, done, bookmarksJson)
+            KhatmaMushafComposeOverlay.show(
+                activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson
+            )
         );
     }
 

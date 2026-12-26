@@ -55,8 +55,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import android.widget.Toast
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -78,6 +92,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import org.json.JSONObject
 
 private val MushafGold = Color(0xFFB99A5E)
 private val MushafPetrol = Color(0xFF13465E)
@@ -87,15 +102,156 @@ private val SanaArabicFont = FontFamily(
     Font(R.font.sana_alexandria, weight = FontWeight.Bold)
 )
 
+
+private data class MushafMarkPoint(val x: Float, val y: Float)
+private data class MushafMarkStroke(
+    val tool: String,
+    val color: String,
+    val width: Float,
+    val points: List<MushafMarkPoint>
+)
+private enum class MushafTool { Highlighter, Eraser }
+
+private fun parseMushafMarks(json: String): Map<Int, List<MushafMarkStroke>> {
+    return try {
+        val root = JSONObject(json)
+        val result = mutableMapOf<Int, List<MushafMarkStroke>>()
+        val keys = root.keys()
+        while (keys.hasNext()) {
+            val page = keys.next().toIntOrNull() ?: continue
+            if (page !in 1..Quran.PAGE_COUNT) continue
+            val source = root.optJSONArray(page.toString()) ?: continue
+            val strokes = mutableListOf<MushafMarkStroke>()
+            for (index in 0 until minOf(source.length(), 400)) {
+                val item = source.optJSONObject(index) ?: continue
+                val tool = item.optString("tool", "highlighter")
+                if (tool != "highlighter" && tool != "eraser") continue
+                val color = item.optString("color", "#35A853")
+                if (!Regex("^#[0-9A-Fa-f]{6}$").matches(color)) continue
+                val width = item.optDouble("width", if (tool == "eraser") 34.0 else 23.0)
+                    .toFloat().coerceIn(8f, 42f)
+                val rawPoints = item.optJSONArray("points") ?: continue
+                val points = mutableListOf<MushafMarkPoint>()
+                for (pointIndex in 0 until minOf(rawPoints.length(), 3000)) {
+                    val pair = rawPoints.optJSONArray(pointIndex) ?: continue
+                    val x = pair.optDouble(0, Double.NaN).toFloat()
+                    val y = pair.optDouble(1, Double.NaN).toFloat()
+                    if (x.isFinite() && y.isFinite()) {
+                        points.add(MushafMarkPoint(x.coerceIn(0f, 1f), y.coerceIn(0f, 1f)))
+                    }
+                }
+                if (points.isNotEmpty()) strokes.add(MushafMarkStroke(tool, color, width, points))
+            }
+            if (strokes.isNotEmpty()) result[page] = strokes
+        }
+        result
+    } catch (_: Exception) {
+        emptyMap()
+    }
+}
+
+private fun serializeMushafMarks(marks: Map<Int, List<MushafMarkStroke>>): String {
+    val root = JSONObject()
+    marks.forEach { (page, strokes) ->
+        val items = JSONArray()
+        strokes.forEach { stroke ->
+            val points = JSONArray()
+            stroke.points.forEach { point ->
+                points.put(JSONArray().put(point.x.toDouble()).put(point.y.toDouble()))
+            }
+            items.put(
+                JSONObject()
+                    .put("tool", stroke.tool)
+                    .put("color", stroke.color)
+                    .put("width", stroke.width.toDouble())
+                    .put("points", points)
+            )
+        }
+        root.put(page.toString(), items)
+    }
+    return root.toString()
+}
+
+private fun parseMushafColor(value: String): Color {
+    return try {
+        Color(android.graphics.Color.parseColor(value))
+    } catch (_: Exception) {
+        Color(0xFF35A853)
+    }
+}
+
+@Composable
+private fun MushafToolButton(
+    eraser: Boolean,
+    selected: Boolean,
+    tint: Color,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(35.dp)
+            .clip(CircleShape)
+            .background(if (selected) Color(0xFFE7F4E9) else Color.White)
+            .border(1.dp, if (selected) Color(0xFF16803D) else MushafGold, CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(Modifier.size(22.dp)) {
+            rotate(38f, pivot = center) {
+                val bodyWidth = size.width * 0.34f
+                val bodyHeight = size.height * 0.72f
+                val left = (size.width - bodyWidth) / 2f
+                val top = (size.height - bodyHeight) / 2f
+                val bodyColor = if (eraser) Color(0xFFE69AAE) else tint
+                drawRoundRect(
+                    color = bodyColor,
+                    topLeft = Offset(left, top),
+                    size = Size(bodyWidth, bodyHeight),
+                    cornerRadius = CornerRadius(bodyWidth * 0.28f)
+                )
+                if (eraser) {
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.95f),
+                        start = Offset(left + 1.dp.toPx(), size.height * 0.58f),
+                        end = Offset(left + bodyWidth - 1.dp.toPx(), size.height * 0.58f),
+                        strokeWidth = 2.dp.toPx()
+                    )
+                } else {
+                    drawRect(
+                        color = Color.White.copy(alpha = 0.78f),
+                        topLeft = Offset(left + 1.dp.toPx(), size.height * 0.25f),
+                        size = Size(bodyWidth - 2.dp.toPx(), 2.dp.toPx())
+                    )
+                    drawRect(
+                        color = Color(0xFF16803D).copy(alpha = 0.70f),
+                        topLeft = Offset(left + 1.dp.toPx(), top + bodyHeight - 3.dp.toPx()),
+                        size = Size(bodyWidth - 2.dp.toPx(), 2.dp.toPx())
+                    )
+                }
+            }
+        }
+    }
+}
+
 object KhatmaMushafComposeOverlay {
     private var currentView: ComposeView? = null
     private var activeWebView: WebView? = null
     private var activeActivity: Activity? = null
+    private var activeStudentId: String? = null
     private val completedState: MutableState<Boolean> = mutableStateOf(false)
     private val bookmarksState: MutableState<Set<Int>> = mutableStateOf(emptySet())
 
     @JvmStatic
-    fun show(activity: Activity, webView: WebView, page: Int, done: Boolean, bookmarksJson: String) {
+    fun show(
+        activity: Activity,
+        webView: WebView,
+        page: Int,
+        done: Boolean,
+        bookmarksJson: String,
+        studentId: String,
+        highlightColor: String,
+        marksJson: String
+    ) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
             activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson) }
             return
@@ -104,6 +260,7 @@ object KhatmaMushafComposeOverlay {
         removeCurrentView()
         activeActivity = activity
         activeWebView = webView
+        activeStudentId = studentId
         completedState.value = done
         bookmarksState.value = parseBookmarks(bookmarksJson)
 
@@ -120,6 +277,10 @@ object KhatmaMushafComposeOverlay {
             ) {
                 NativeMushafScreen(
                     initialPage = page.coerceIn(1, Quran.PAGE_COUNT),
+                    isPageCompleted = completedState.value,
+                    highlightColor = highlightColor,
+                    initialMarksJson = marksJson,
+                    onMarksChanged = { json -> sendMarksEvent(studentId, json) },
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
@@ -188,18 +349,39 @@ object KhatmaMushafComposeOverlay {
         }
     }
 
+    private fun sendMarksEvent(studentId: String, marksJson: String) {
+        val webView = activeWebView ?: return
+        val payload = JSONObject()
+            .put("studentId", studentId)
+            .put("marks", marksJson)
+            .toString()
+        val quotedPayload = JSONObject.quote(payload)
+        webView.post {
+            webView.evaluateJavascript(
+                "window.khatmaMushafNativeEvent && window.khatmaMushafNativeEvent('marks', " +
+                    quotedPayload + ");",
+                null
+            )
+        }
+    }
+
     private fun removeCurrentView() {
         val old = currentView
         (old?.parent as? ViewGroup)?.removeView(old)
         currentView = null
         activeWebView = null
         activeActivity = null
+        activeStudentId = null
     }
 }
 
 @Composable
 private fun NativeMushafScreen(
     initialPage: Int,
+    isPageCompleted: Boolean,
+    highlightColor: String,
+    initialMarksJson: String,
+    onMarksChanged: (String) -> Unit,
     onPageChanged: (Int) -> Unit,
     onComplete: (Int) -> Unit,
     onClose: (Int) -> Unit
@@ -221,6 +403,10 @@ private fun NativeMushafScreen(
     var searchInput by remember { mutableStateOf("") }
     var searchStatus by remember { mutableStateOf("") }
     var searchBusy by remember { mutableStateOf(false) }
+    var activeTool by remember { mutableStateOf<MushafTool?>(null) }
+    var mushafMarks by remember { mutableStateOf(parseMushafMarks(initialMarksJson)) }
+    var liveStroke by remember { mutableStateOf<MushafMarkStroke?>(null) }
+    val penColor = remember(highlightColor) { parseMushafColor(highlightColor) }
 
     LaunchedEffect(currentPage) {
         onPageChanged(currentPage)
@@ -258,6 +444,84 @@ private fun NativeMushafScreen(
                 pagePadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
             )
 
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = 44.dp, bottom = 44.dp)
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .pointerInput(activeTool, currentPage) {
+                        val selectedTool = activeTool
+                        if (selectedTool != null) {
+                            detectDragGestures(
+                                onDragStart = { offset ->
+                                    val x = (offset.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    val y = (offset.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    liveStroke = MushafMarkStroke(
+                                        tool = if (selectedTool == MushafTool.Eraser) "eraser" else "highlighter",
+                                        color = highlightColor,
+                                        width = if (selectedTool == MushafTool.Eraser) 34f else 23f,
+                                        points = listOf(MushafMarkPoint(x, y))
+                                    )
+                                },
+                                onDrag = { change, _ ->
+                                    change.consume()
+                                    val x = (change.position.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    val y = (change.position.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    val current = liveStroke
+                                    if (current != null) {
+                                        val point = MushafMarkPoint(x, y)
+                                        if (current.points.lastOrNull() != point) {
+                                            liveStroke = current.copy(points = current.points + point)
+                                        }
+                                    }
+                                },
+                                onDragEnd = {
+                                    val finished = liveStroke
+                                    if (finished != null) {
+                                        val updated = mushafMarks.toMutableMap()
+                                        updated[currentPage] = updated[currentPage].orEmpty() + finished
+                                        mushafMarks = updated
+                                        onMarksChanged(serializeMushafMarks(updated))
+                                    }
+                                    liveStroke = null
+                                },
+                                onDragCancel = { liveStroke = null }
+                            )
+                        }
+                    }
+            ) {
+                val visibleStrokes = mushafMarks[currentPage].orEmpty() + listOfNotNull(liveStroke)
+                visibleStrokes.forEach { stroke ->
+                    val points = stroke.points
+                    if (points.isEmpty()) return@forEach
+                    val erasing = stroke.tool == "eraser"
+                    val blend = if (erasing) BlendMode.Clear else BlendMode.SrcOver
+                    val color = if (erasing) Color.Transparent else parseMushafColor(stroke.color).copy(alpha = 0.34f)
+                    val lineWidth = stroke.width.dp.toPx()
+                    if (points.size == 1) {
+                        drawCircle(
+                            color = color,
+                            radius = lineWidth / 2f,
+                            center = Offset(points[0].x * size.width, points[0].y * size.height),
+                            blendMode = blend
+                        )
+                    } else {
+                        val path = Path().apply {
+                            moveTo(points.first().x * size.width, points.first().y * size.height)
+                            points.drop(1).forEach { point ->
+                                lineTo(point.x * size.width, point.y * size.height)
+                            }
+                        }
+                        drawPath(
+                            path = path,
+                            color = color,
+                            style = Stroke(width = lineWidth, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                            blendMode = blend
+                        )
+                    }
+                }
+            }
+
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(
                     modifier = Modifier
@@ -276,6 +540,27 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        MushafToolButton(
+                            eraser = false,
+                            selected = activeTool == MushafTool.Highlighter,
+                            tint = penColor,
+                            onClick = {
+                                activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
+                            }
+                        )
+                        MushafToolButton(
+                            eraser = true,
+                            selected = activeTool == MushafTool.Eraser,
+                            tint = penColor,
+                            onClick = {
+                                activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser
+                            }
+                        )
+                    }
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.CenterEnd
@@ -390,9 +675,12 @@ private fun NativeMushafScreen(
                     }
 
                     Button(
+                        enabled = !isPageCompleted,
                         onClick = {
-                            Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
-                            onComplete(currentPage)
+                            if (!isPageCompleted) {
+                                Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
+                                onComplete(currentPage)
+                            }
                         },
                         modifier = Modifier
                             .width(buttonWidth)
@@ -401,7 +689,9 @@ private fun NativeMushafScreen(
                         border = BorderStroke(1.dp, Color(0x3D13465E)),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color.White,
-                            contentColor = MushafPetrol
+                            contentColor = MushafPetrol,
+                            disabledContainerColor = Color.White,
+                            disabledContentColor = Color(0xFF16803D)
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 3.dp,
@@ -409,13 +699,32 @@ private fun NativeMushafScreen(
                         ),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                     ) {
-                        Text(
-                            "أتممت القراءة",
-                            fontFamily = SanaArabicFont,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1
-                        )
+                        if (isPageCompleted) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    "الصفحة مقروءة",
+                                    fontFamily = SanaArabicFont,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                                androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
+                                Text(
+                                    "✔",
+                                    color = Color(0xFF16803D),
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Black
+                                )
+                            }
+                        } else {
+                            Text(
+                                "أتممت القراءة",
+                                fontFamily = SanaArabicFont,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
