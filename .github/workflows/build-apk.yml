@@ -10,6 +10,7 @@ on:
       - 'www/assets/Qu.png'
       - 'native/**'
       - 'scripts/**'
+      - 'README.md'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
