@@ -8,6 +8,7 @@ on:
       - 'package.json'
       - 'capacitor.config.json'
       - 'www/assets/Qu.png'
+      - 'native/**'
       - 'scripts/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
@@ -29,29 +30,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Import and prepare the exact Sana Al-Ayat 604-page Mushaf
+      - name: Select the original offline Mushaf engine
         run: |
           set -euo pipefail
-          SANA_COMMIT="53b4aa5003f8a14475ef4ce482c97f23637bd3c1"
-          git init /tmp/sana-alayat
-          git -C /tmp/sana-alayat remote add origin https://github.com/akaml7143-source/sana-alayat.git
-          git -C /tmp/sana-alayat fetch --depth 1 origin "$SANA_COMMIT"
-          git -C /tmp/sana-alayat checkout --detach FETCH_HEAD
-          test -s /tmp/sana-alayat/quran-uthmani-kitab.txt
-          test -s /tmp/sana-alayat/uthmanic-hafs-v22.ttf
-          git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/ouryhamdalaye/madinah-mushaf-json.git /tmp/madinah-layout
-          git -C /tmp/madinah-layout checkout 507eada48f3ffe26a600acf5792a18ba86d6851e
-          git -C /tmp/madinah-layout sparse-checkout set pages
-          git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine.git /tmp/quran-tajweed
-          git -C /tmp/quran-tajweed checkout edd7afc0551d4bbbb14416a661534f595c97bb67
-          git -C /tmp/quran-tajweed sparse-checkout set --skip-checks data/quran.json data/tajweed data/tajweed-rules.json
-          python /tmp/sana-alayat/scripts/prepare_quran.py --layout /tmp/madinah-layout/pages --engine-data /tmp/quran-tajweed/data
-          mkdir -p www/assets
-          cp /tmp/sana-alayat/app/build/generated/quranAssets/quran-pages.json www/assets/quran-pages.json
-          cp /tmp/sana-alayat/uthmanic-hafs-v22.ttf www/assets/uthmanic-hafs-v22.ttf
-          cp /tmp/sana-alayat/quran-uthmani-kitab.txt www/assets/quran-uthmani-kitab.txt
-          python scripts/enrich-mushaf-data.py --layout /tmp/madinah-layout/pages --engine-data /tmp/quran-tajweed/data
-          python scripts/audit-quran.py
+          grep -q 'tajweed = false' native/MushafComposeOverlay.kt
+          grep -q 'mushaf-text:1.4.1' scripts/configure-mushaf-compose.py
       - name: Install icon generator dependency
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Losslessly optimize app artwork when pixel-identical and smaller
@@ -64,7 +47,7 @@ jobs:
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          packages: 'platform-tools platforms;android-35 build-tools;34.0.0 build-tools;35.0.0'
       - name: Cache Gradle dependencies
         uses: gradle/actions/setup-gradle@v4
       - name: Install dependencies
@@ -121,6 +104,26 @@ jobs:
         run: |
           python -m py_compile scripts/configure-android-native.py
           python scripts/configure-android-native.py
+      - name: Retrieve exact Sana Al-Ayat Mushaf logo and Alexandria font
+        run: |
+          set -euo pipefail
+          SANA_REFERENCE_COMMIT="e8e189ed23a3465078646799bc14ac018d9336bd"
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/ap_icon.png" \
+            -o scripts/mushaf-reference-logo.png
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/Alexandria-VariableFont_wght.ttf" \
+            -o scripts/sana-alexandria.ttf
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/OFL.txt" \
+            -o scripts/alexandria-OFL.txt
+          test -s scripts/mushaf-reference-logo.png
+          test -s scripts/sana-alexandria.ttf
+          test -s scripts/alexandria-OFL.txt
+      - name: Install the original Sana Al-Ayat native Mushaf renderer
+        run: |
+          python -m py_compile scripts/configure-mushaf-compose.py
+          python scripts/configure-mushaf-compose.py
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
       - name: Audit whole project, source syntax and local references

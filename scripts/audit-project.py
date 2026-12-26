@@ -10,13 +10,12 @@ WWW = ROOT / "www"
 HTML = WWW / "index.html"
 CSS = WWW / "assets" / "design-system.css"
 HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
-MUSHAF_JS = WWW / "mushaf-reader.js"
-QURAN_DATA = WWW / "assets" / "quran-pages.json"
-QURAN_FONT = WWW / "assets" / "uthmanic-hafs-v22.ttf"
-QURAN_TEXT = WWW / "assets" / "quran-uthmani-kitab.txt"
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
-REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, MUSHAF_JS, QURAN_DATA, QURAN_FONT, QURAN_TEXT, ROOT / "package.json")
+NATIVE_MUSHAF = ROOT / "native" / "MushafComposeOverlay.kt"
+NATIVE_BRIDGE = ROOT / "native" / "KhatmaMushafNativeBridge.java"
+MUSHAF_CONFIG = ROOT / "scripts" / "configure-mushaf-compose.py"
+REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
@@ -98,7 +97,7 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v129';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=10'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v130';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=10'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=10"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
@@ -112,12 +111,19 @@ if any(token in html for token in ("قلوب الختمة", "tree-progress", "he
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
 if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html:
     raise SystemExit("Heart creation, immediate page-state update or durable pending save is incomplete.")
-if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'id="mushaf-page-content"', 'id="mushaf-complete-button"', 'function openMushafPage(page)', "window.KhatmaMushaf.renderPage", "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
-    raise SystemExit("The embedded Mushaf view or heart-to-page interaction is incomplete.")
-if not MUSHAF_JS.is_file() or "global.KhatmaMushaf" not in MUSHAF_JS.read_text(encoding="utf-8"):
-    raise SystemExit("The local Mushaf renderer is missing.")
-if not QURAN_FONT.is_file() or QURAN_FONT.stat().st_size < 100000:
-    raise SystemExit("The Sana Al-Ayat Uthmanic Hafs V22 font is missing or truncated.")
+if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
+    raise SystemExit("The 604 hearts or native Mushaf bridge is incomplete.")
+native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
+native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
+mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
+if not all(token in native_mushaf for token in ("MushafPager(", "tajweed = false", "MushafColors.Light", "rememberMushafPagerState", "Quran.PAGE_COUNT", "R.drawable.mushaf_logo")):
+    raise SystemExit("The original Mushaf Compose renderer is not configured in plain Hafs mode.")
+if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb")):
+    raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
+if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
+    raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
+if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):
+    raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
@@ -261,8 +267,8 @@ for path in sorted((ROOT / "scripts").glob("*.py")):
     ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     print(f"PASS Python syntax: {path.relative_to(ROOT)}")
 
-suffixes = {".html", ".css", ".js", ".mjs", ".py", ".md", ".json", ".yml", ".yaml", ".webmanifest"}
-roots = (ROOT / "scripts", WWW)
+suffixes = {".html", ".css", ".js", ".mjs", ".py", ".kt", ".java", ".md", ".json", ".yml", ".yaml", ".webmanifest"}
+roots = (ROOT / "scripts", ROOT / "native", WWW)
 sources = [ROOT / "README.md", ROOT / "package.json", ROOT / "capacitor.config.json", ROOT / ".github" / "workflows" / "build-apk.yml"]
 for base in roots:
     if base.exists():
@@ -275,10 +281,9 @@ for path in sorted(set(sources)):
         raise SystemExit(f"Invalid UTF-8 or control character: {path.relative_to(ROOT)}")
     if re.search(r"(?:[\u00d8\u00d9][\u00a0-\u00ff]|[\u00c3\u00c2][\u0080-\u00ff])", content):
         raise SystemExit(f"Possible UTF-8 mojibake: {path.relative_to(ROOT)}")
-    # The imported Sana Al-Ayat Mushaf preserves Arabic shaping and bidirectional
-    # marks from its exact source data. Validate its JSON structure separately in
-    # audit-quran.py; keep the strict zero-width/bidi policy for every other file.
-    if path.resolve() not in (QURAN_DATA.resolve(), QURAN_TEXT.resolve()):
+    # Keep all application source text free of hidden bidi and zero-width controls,
+    # except the explicitly required zero-width joiner in the completed-heart emoji.
+    if content:
         if re.search(r"[\u200b\u200c\u2060\ufeff\u202a-\u202e\u2066-\u2069]", content):
             raise SystemExit(f"Unexpected zero-width or bidirectional control character: {path.relative_to(ROOT)}")
         if "\u200d" in content.replace("❤️‍🩹", ""):

@@ -138,81 +138,7 @@
               <div id="heart-pages-grid" class="heart-pages-grid" aria-label="صفحات القراءة"></div>
             </div>
           </div>
-          <section id="mushaf-panel" class="mushaf-panel" hidden aria-label="عارض المصحف داخل القلوب">
-            <div class="mushaf-page-scroll" id="mushaf-page-scroll">
-              <article id="mushaf-page-content" class="mushaf-page-content" lang="ar" dir="rtl" aria-label="صفحة المصحف">
-                <header class="mushaf-page-head">
-                  <div class="mushaf-surah-slot">
-                    <button id="mushaf-surah-title" class="mushaf-surah-title" type="button" aria-label="اختيار السورة">سورة البقرة</button>
-                  </div>
-                  <div class="mushaf-seal" aria-label="المصحف الشريف">
-                    <span>القرآن</span><strong>الكريم</strong><i>۞</i>
-                  </div>
-                  <div class="mushaf-reader-actions" dir="ltr">
-                    <button id="mushaf-back-to-hearts" class="mushaf-icon-button" type="button" aria-label="العودة إلى القلوب" title="العودة إلى القلوب">‹</button>
-                    <button id="mushaf-bookmark-toggle" class="mushaf-icon-button" type="button" aria-label="إضافة علامة مرجعية" aria-pressed="false" title="علامة مرجعية">♧</button>
-                    <button id="mushaf-menu-button" class="mushaf-icon-button" type="button" aria-label="خيارات المصحف" title="خيارات المصحف">⋮</button>
-                  </div>
-                </header>
-                <div id="mushaf-page-lines" class="mushaf-page-lines" aria-live="polite">
-                  <p class="mushaf-load-message">اختر صفحة من القلوب لعرض المصحف.</p>
-                </div>
-                <footer class="mushaf-page-footer" dir="ltr">
-                  <span id="mushaf-juz-label" dir="rtl">الجزء الأول</span>
-                  <span id="mushaf-page-number" class="mushaf-page-number" dir="rtl">٨</span>
-                  <span id="mushaf-page-label" class="mushaf-page-label" dir="rtl">الصفحة ٨ من ٦٠٤</span>
-                </footer>
-              </article>
-            </div>
-            <div class="mushaf-bottom-controls">
-              <div class="mushaf-actionbar">
-                <span id="mushaf-complete-status" class="mushaf-complete-status" role="status" aria-live="polite"></span>
-                <button id="mushaf-complete-button" class="mushaf-complete-button" type="button" disabled>
-                  <span>أتممت القراءة</span><span class="mushaf-complete-check" aria-hidden="true">✓</span>
-                </button>
-              </div>
-              <div class="mushaf-progress-row">
-                <input id="mushaf-page-slider" class="mushaf-page-slider" type="range" min="1" max="604" step="1" value="8" aria-label="التنقل بين صفحات المصحف">
-                <output id="mushaf-slider-value" class="mushaf-slider-value" for="mushaf-page-slider">٨</output>
-              </div>
-            </div>
-            <div id="mushaf-menu-overlay" class="mushaf-menu-overlay" hidden>
-              <div class="mushaf-menu-card" role="dialog" aria-modal="true" aria-labelledby="mushaf-menu-title">
-                <header class="mushaf-menu-heading">
-                  <h3 id="mushaf-menu-title">خيارات المصحف</h3>
-                  <button id="mushaf-menu-close" class="mushaf-menu-close" type="button" aria-label="إغلاق">×</button>
-                </header>
-                <div class="mushaf-menu-grid">
-                  <div class="mushaf-menu-field">
-                    <label for="mushaf-jump-input">الانتقال إلى صفحة</label>
-                    <div class="mushaf-menu-input-row">
-                      <input id="mushaf-jump-input" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة">
-                      <button id="mushaf-jump-apply" type="button">انتقال</button>
-                    </div>
-                  </div>
-                  <div class="mushaf-menu-field">
-                    <label for="mushaf-search-input">البحث في القرآن الكريم</label>
-                    <div class="mushaf-menu-input-row">
-                      <input id="mushaf-search-input" type="search" placeholder="اكتب كلمة أو عبارة">
-                      <button id="mushaf-search-apply" type="button">بحث</button>
-                    </div>
-                  </div>
-                  <div id="mushaf-menu-shortcuts" class="mushaf-menu-shortcuts">
-                    <button id="mushaf-surahs-open" type="button">قائمة السور</button>
-                    <button id="mushaf-bookmarks-open" type="button">العلامات المرجعية</button>
-                    <button id="mushaf-tajweed-open" type="button">دليل التجويد</button>
-                  </div>
-                  <div class="mushaf-zoom-controls">
-                    <button id="mushaf-zoom-out" type="button" aria-label="تصغير">−</button>
-                    <span id="mushaf-zoom-label">حجم الخط</span>
-                    <button id="mushaf-zoom-in" type="button" aria-label="تكبير">+</button>
-                    <button id="mushaf-zoom-reset" type="button">إعادة</button>
-                  </div>
-                </div>
-                <div id="mushaf-menu-results" class="mushaf-menu-results" aria-live="polite"></div>
-              </div>
-            </div>
-          </section>
+          <section id="mushaf-panel" hidden aria-hidden="true"></section>
         </article>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -340,7 +266,6 @@
   <script src="student-ranking.js"></script>
   <script src="attendance-student-link.js"></script>
   <script src="attendance-statistics.js"></script>
-  <script src="mushaf-reader.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
@@ -350,12 +275,8 @@
     let studentStorageLoadFailed = false;
     let activeStudentId = null;
     let currentMushafPage = 1;
-    let mushafDataPromise = null;
-    let mushafDataCache = null;
-    let mushafOriginalLines = [];
-    let mushafZoom = (() => { try { const saved=Number(localStorage.getItem('khatma_mushaf_zoom_v1')); return saved>=0.85&&saved<=1.5?saved:1; } catch (_) { return 1; } })();
-    let mushafTouchState = null;
-    let mushafPinchState = null;
+    let nativeMushafVisible = false;
+    let reopenMushafAfterCompletion = false;
     const MUSHAF_BOOKMARKS_KEY = "khatma_mushaf_bookmarks_v1";
     let pendingPinAction = null;
     let adminAccessGranted = false;
@@ -2280,14 +2201,15 @@
       grid.dataset.pageCount = String(TOTAL_PAGES);
     }
 
-    function showHeartsView() {
+    function showHeartsView(fromNative = false) {
+      if (!fromNative && nativeMushafVisible) {
+        try { window.KhatmaMushafNative?.close(); } catch (_) {}
+      }
+      nativeMushafVisible = false;
       const stage = $('heart-stage');
       const panel = $('mushaf-panel');
-      const screen = $('certificate-screen');
       if (stage) stage.hidden = false;
       if (panel) panel.hidden = true;
-      if (screen) screen.classList.remove('mushaf-reading-mode');
-      if ($('mushaf-menu-overlay')) $('mushaf-menu-overlay').hidden = true;
     }
 
     function getMushafBookmarks() {
@@ -2299,236 +2221,72 @@
     }
 
     function saveMushafBookmarks(bookmarks) {
-      try { localStorage.setItem(MUSHAF_BOOKMARKS_KEY, JSON.stringify(bookmarks)); return true; }
-      catch (_) { showFeedback('تعذّر حفظ العلامة المرجعية على الجهاز.'); return false; }
-    }
-
-    function updateMushafBookmarkButton() {
-      const button = $('mushaf-bookmark-toggle');
-      if (!button) return;
-      const marked = getMushafBookmarks().includes(currentMushafPage);
-      button.classList.toggle('is-bookmarked', marked);
-      button.setAttribute('aria-pressed', String(marked));
-      button.setAttribute('aria-label', marked ? 'إزالة العلامة المرجعية' : 'إضافة علامة مرجعية');
-      button.title = marked ? 'إزالة العلامة المرجعية' : 'إضافة علامة مرجعية';
-      button.textContent = marked ? '★' : '☆';
+      try {
+        localStorage.setItem(MUSHAF_BOOKMARKS_KEY, JSON.stringify(bookmarks));
+        return true;
+      } catch (_) {
+        showFeedback('تعذّر حفظ العلامات المرجعية على الجهاز.');
+        return false;
+      }
     }
 
     function toggleMushafBookmark() {
       const bookmarks = getMushafBookmarks();
       const index = bookmarks.indexOf(currentMushafPage);
-      if (index >= 0) bookmarks.splice(index,1); else bookmarks.push(currentMushafPage);
+      if (index >= 0) bookmarks.splice(index, 1);
+      else bookmarks.push(currentMushafPage);
       if (!saveMushafBookmarks(bookmarks)) return;
-      updateMushafBookmarkButton();
+      try { window.KhatmaMushafNative?.setBookmarks(JSON.stringify(bookmarks)); } catch (_) {}
       showFeedback(index >= 0 ? 'أزيلت العلامة المرجعية.' : 'أضيفت الصفحة إلى العلامات المرجعية.');
     }
 
     function updateMushafCompletionState() {
-      const button = $('mushaf-complete-button');
-      const status = $('mushaf-complete-status');
-      if (!button) return;
+      if (!nativeMushafVisible) return;
       const student = students.find((item) => item.id === activeStudentId);
       const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === currentMushafPage);
-      button.disabled = !student || completed;
-      button.querySelector('span:first-child').textContent = completed ? 'تم إنجاز الصفحة' : 'أتممت القراءة';
-      if (status) status.textContent = completed ? 'مكتملة' : '';
+      try { window.KhatmaMushafNative?.setDone(completed); } catch (_) {}
     }
 
-    async function loadMushafData() {
-      if (mushafDataCache) return mushafDataCache;
-      if (!mushafDataPromise) {
-        mushafDataPromise = Promise.all([
-          fetch('./assets/quran-pages.json').then((response) => {
-            if (!response.ok) throw new Error('تعذّر قراءة ملف صفحات المصحف.');
-            return response.json();
-          }),
-          fetch('./assets/quran-uthmani-kitab.txt').then((response) => {
-            if (!response.ok) throw new Error('تعذّر تحميل النص الأصلي للبحث.');
-            return response.text();
-          })
-        ]).then(([data, originalText]) => {
-          if (!data || !Array.isArray(data.pages) || data.pages.length !== TOTAL_PAGES ||
-              !Array.isArray(data.surahs) || data.surahs.length !== 114 ||
-              !Array.isArray(data.versePages) || data.versePages.length !== 6236) {
-            throw new Error('بيانات المصحف غير مكتملة أو لا تطابق ترتيب الصفحات الأصلي.');
-          }
-          mushafOriginalLines = originalText.replace(/\r/g,'').trimEnd().split('\n');
-          if (mushafOriginalLines.length !== 6236) throw new Error('ملف النص الأصلي لا يحتوي على ٦٢٣٦ آية.');
-          mushafDataCache = data;
-          return data;
-        }).catch((error) => {
-          mushafDataPromise = null;
-          throw error;
-        });
-      }
-      return mushafDataPromise;
-    }
-
-    function applyMushafZoom(value) {
-      mushafZoom = Math.max(0.85, Math.min(1.5, Number(value) || 1));
-      const page = $('mushaf-page-content');
-      if (page) page.style.zoom = String(mushafZoom);
-      const label = $('mushaf-zoom-label');
-      if (label) label.textContent = 'حجم الخط ' + arabicDigits(Math.round(mushafZoom * 100)) + '٪';
-      try { localStorage.setItem('khatma_mushaf_zoom_v1', String(mushafZoom)); } catch (_) {}
-    }
-
-    function updateMushafPageControls(page) {
-      $('mushaf-page-label').textContent = 'الصفحة ' + arabicDigits(page) + ' من ٦٠٤';
-      $('mushaf-page-number').textContent = arabicDigits(page);
-      $('mushaf-slider-value').textContent = arabicDigits(page);
-      $('mushaf-page-slider').value = String(page);
-      const percent = ((page - 1) / (TOTAL_PAGES - 1)) * 100;
-      $('mushaf-page-slider').style.setProperty('--mushaf-progress', percent + '%');
-      const pageData = mushafDataCache?.pages?.[page - 1];
-      $('mushaf-surah-title').textContent = 'سورة ' + (pageData?.surahName || 'الفاتحة');
-      const juz = Number(pageData?.juzNumber || 1);
-      const juzNames = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
-      $('mushaf-juz-label').textContent = 'الجزء ' + (juzNames[juz - 1] || arabicDigits(juz));
-      updateMushafBookmarkButton();
-    }
-
-    async function openMushafPage(page) {
+    function openMushafPage(page) {
       const requestedPage = Number(page);
       if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > TOTAL_PAGES || !activeStudentId) return;
+      const bridge = window.KhatmaMushafNative;
+      if (!bridge || typeof bridge.open !== 'function') {
+        showFeedback('عارض المصحف الأصلي غير متاح في هذه النسخة. أعد تثبيت الإصدار المحدّث.');
+        return;
+      }
       currentMushafPage = requestedPage;
       $('heart-stage').hidden = true;
-      $('mushaf-panel').hidden = false;
-      $('certificate-screen').classList.add('mushaf-reading-mode');
-      $('mushaf-page-lines').replaceChildren();
-      const loading = document.createElement('p');
-      loading.className = 'mushaf-load-message';
-      loading.textContent = 'جارٍ تحميل صفحة المصحف...';
-      $('mushaf-page-lines').append(loading);
+      $('mushaf-panel').hidden = true;
+      const student = students.find((item) => item.id === activeStudentId);
+      const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === requestedPage);
+      const bookmarks = getMushafBookmarks();
       try {
-        const data = await loadMushafData();
-        if (currentMushafPage !== requestedPage || $('mushaf-panel').hidden) return;
-        const pageData = data.pages[requestedPage - 1];
-        if (!pageData || Number(pageData.page) !== requestedPage || !Array.isArray(pageData.lines)) {
-          throw new Error('تخطيط الصفحة غير مطابق لمصدر المصحف.');
-        }
-        updateMushafPageControls(requestedPage);
-        if (document.fonts && typeof document.fonts.load === 'function') {
-          const loadedFonts = await document.fonts.load('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ');
-          await document.fonts.ready;
-          if (!loadedFonts.length || !document.fonts.check('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ')) {
-            throw new Error('تعذّر تحميل خط المصحف العثماني حفص V22.');
-          }
-        }
-        window.KhatmaMushaf.renderPage($('mushaf-page-content'), pageData, arabicDigits);
-        applyMushafZoom(mushafZoom);
-        try { localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage)); } catch (_) {}
+        localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage));
+      } catch (_) {}
+      nativeMushafVisible = true;
+      bridge.open(requestedPage, completed, JSON.stringify(bookmarks));
+    }
+
+    window.khatmaMushafNativeEvent = function (eventName, pageValue) {
+      const page = Number(pageValue);
+      if (Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES) currentMushafPage = page;
+      if (eventName === 'page') {
+        try {
+          if (activeStudentId) localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(currentMushafPage));
+        } catch (_) {}
         updateMushafCompletionState();
-        $('mushaf-page-scroll').scrollTop = 0;
-      } catch (error) {
-        if (currentMushafPage === requestedPage && !$('mushaf-panel').hidden) {
-          $('mushaf-page-lines').replaceChildren();
-          const message = document.createElement('p');
-          message.className = 'mushaf-load-message mushaf-load-error';
-          message.textContent = 'تعذّر تحميل المصحف. تحقق من اكتمال بيانات النسخة المثبتة.';
-          $('mushaf-page-lines').append(message);
-          console.error('تعذر عرض صفحة المصحف:', error);
-        }
+      } else if (eventName === 'bookmark') {
+        toggleMushafBookmark();
+      } else if (eventName === 'close') {
+        showHeartsView(true);
+      } else if (eventName === 'complete') {
+        nativeMushafVisible = false;
+        showHeartsView(true);
+        reopenMushafAfterCompletion = true;
+        togglePage(currentMushafPage);
       }
-      updateMushafCompletionState();
-    }
-
-    function openMushafMenu(section = 'home') {
-      $('mushaf-menu-overlay').hidden = false;
-      const results = $('mushaf-menu-results');
-      results.replaceChildren();
-      const data = mushafDataCache;
-      const addButton = (label, action, className = '') => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'mushaf-menu-result ' + className;
-        button.textContent = label;
-        button.addEventListener('click', action);
-        results.append(button);
-      };
-      if (section === 'surahs' && data) {
-        data.surahs.forEach((surah) => addButton(
-          arabicDigits(surah.number) + '. سورة ' + surah.nameArabic + ' · صفحة ' + arabicDigits(surah.pageStart),
-          () => { $('mushaf-menu-overlay').hidden = true; openMushafPage(Number(surah.pageStart)); }
-        ));
-        $('mushaf-menu-title').textContent = 'فهرس السور';
-        return;
-      }
-      if (section === 'bookmarks') {
-        const bookmarks = getMushafBookmarks();
-        $('mushaf-menu-title').textContent = 'العلامات المرجعية';
-        if (!bookmarks.length) {
-          const empty = document.createElement('p'); empty.className='mushaf-menu-empty'; empty.textContent='لا توجد صفحات محفوظة بعلامة مرجعية.'; results.append(empty);
-        } else bookmarks.forEach((page) => addButton(
-          'الصفحة ' + arabicDigits(page),
-          () => { $('mushaf-menu-overlay').hidden = true; openMushafPage(page); }
-        ));
-        return;
-      }
-      if (section === 'tajweed' && data) {
-        $('mushaf-menu-title').textContent = 'دليل ألوان أحكام التجويد';
-        (data.legend || []).forEach((item) => {
-          const row=document.createElement('div'); row.className='mushaf-legend-row';
-          const dot=document.createElement('span'); dot.className='mushaf-legend-dot'; dot.style.background=item.color || '#333';
-          const words=document.createElement('div'); words.className='mushaf-legend-copy';
-          const name=document.createElement('strong'); name.textContent=item.name || '';
-          const description=document.createElement('small'); description.textContent=item.description || '';
-          words.append(name,description); row.append(dot,words); results.append(row);
-        });
-        return;
-      }
-      $('mushaf-menu-title').textContent = 'خيارات المصحف';
-      $('mushaf-jump-input').value = '';
-      $('mushaf-search-input').value = '';
-      $('mushaf-menu-shortcuts').hidden = false;
-      $('mushaf-menu-results').replaceChildren();
-    }
-
-    function searchMushaf() {
-      const query = $('mushaf-search-input').value.trim();
-      if (!query) { showFeedback('اكتب كلمة أو عبارة للبحث أولاً.'); return; }
-      const index = mushafOriginalLines.findIndex((line) => line.includes(query));
-      if (index < 0) { showFeedback('لم يتم العثور على العبارة في النص الأصلي للمصحف.'); return; }
-      const page = Number(mushafDataCache?.versePages?.[index] || 1);
-      $('mushaf-menu-overlay').hidden = true;
-      openMushafPage(page);
-      showFeedback('تم العثور على العبارة في الصفحة ' + arabicDigits(page));
-    }
-
-    function handleMushafTouchStart(event) {
-      if (event.touches.length === 2) {
-        const dx=event.touches[0].clientX-event.touches[1].clientX;
-        const dy=event.touches[0].clientY-event.touches[1].clientY;
-        mushafPinchState={distance:Math.max(1,Math.hypot(dx,dy)),zoom:mushafZoom};
-        mushafTouchState=null;
-      } else if (event.touches.length === 1) {
-        mushafTouchState={x:event.touches[0].clientX,y:event.touches[0].clientY};
-        mushafPinchState=null;
-      }
-    }
-
-    function handleMushafTouchMove(event) {
-      if (event.touches.length === 2 && mushafPinchState) {
-        const dx=event.touches[0].clientX-event.touches[1].clientX;
-        const dy=event.touches[0].clientY-event.touches[1].clientY;
-        const distance=Math.max(1,Math.hypot(dx,dy));
-        if(event.cancelable) event.preventDefault();
-        applyMushafZoom(mushafPinchState.zoom * distance / mushafPinchState.distance);
-      }
-    }
-
-    function handleMushafTouchEnd(event) {
-      if (mushafPinchState) { if(event.touches.length<2) mushafPinchState=null; return; }
-      if (!mushafTouchState || event.changedTouches.length !== 1) return;
-      const touch=event.changedTouches[0];
-      const dx=touch.clientX-mushafTouchState.x,dy=touch.clientY-mushafTouchState.y;
-      mushafTouchState=null;
-      if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.15){
-        openMushafPage(currentMushafPage + (dx<0?1:-1));
-        vibrate(10);
-      }
-    }
-
+    };
     function openStudent(id, returnScreen = 'students-screen') {
       const student = students.find((item) => item.id === id);
       if (!student) return;
@@ -2609,6 +2367,10 @@
       updatePageStates(student);
       renderStudents();
       queuePendingHeartSave(student, before);
+      if (reopenMushafAfterCompletion) {
+        reopenMushafAfterCompletion = false;
+        openMushafPage(page);
+      }
     }
 
     const swipeControl = $('swipe-control');
@@ -2728,43 +2490,6 @@
     });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
-    $('mushaf-back-to-hearts').addEventListener('click', showHeartsView);
-    $('mushaf-bookmark-toggle').addEventListener('click', toggleMushafBookmark);
-    $('mushaf-menu-button').addEventListener('click', async () => {
-      try { await loadMushafData(); openMushafMenu('home'); }
-      catch (_) { showFeedback('تعذّر تحميل خيارات المصحف.'); }
-    });
-    $('mushaf-surah-title').addEventListener('click', async () => {
-      try { await loadMushafData(); openMushafMenu('surahs'); $('mushaf-menu-overlay').hidden=false; }
-      catch (_) { showFeedback('تعذّر تحميل فهرس السور.'); }
-    });
-    $('mushaf-menu-close').addEventListener('click', () => $('mushaf-menu-overlay').hidden = true);
-    $('mushaf-menu-overlay').addEventListener('click', (event) => {
-      if (event.target === $('mushaf-menu-overlay')) $('mushaf-menu-overlay').hidden = true;
-    });
-    $('mushaf-jump-apply').addEventListener('click', () => {
-      const page = Number($('mushaf-jump-input').value);
-      if (!Number.isInteger(page) || page<1 || page>TOTAL_PAGES) { showFeedback('أدخل رقم صفحة من ١ إلى ٦٠٤.'); return; }
-      $('mushaf-menu-overlay').hidden = true; openMushafPage(page);
-    });
-    $('mushaf-jump-input').addEventListener('keydown', (event) => { if(event.key==='Enter') $('mushaf-jump-apply').click(); });
-    $('mushaf-search-apply').addEventListener('click', searchMushaf);
-    $('mushaf-search-input').addEventListener('keydown', (event) => { if(event.key==='Enter') searchMushaf(); });
-    $('mushaf-surahs-open').addEventListener('click', async () => { try { await loadMushafData(); openMushafMenu('surahs'); } catch (_) { showFeedback('تعذّر تحميل فهرس السور.'); } });
-    $('mushaf-bookmarks-open').addEventListener('click', () => openMushafMenu('bookmarks'));
-    $('mushaf-tajweed-open').addEventListener('click', async () => { try { await loadMushafData(); openMushafMenu('tajweed'); } catch (_) { showFeedback('تعذّر تحميل دليل التجويد.'); } });
-    $('mushaf-zoom-in').addEventListener('click', () => applyMushafZoom(mushafZoom + .1));
-    $('mushaf-zoom-out').addEventListener('click', () => applyMushafZoom(mushafZoom - .1));
-    $('mushaf-zoom-reset').addEventListener('click', () => applyMushafZoom(1));
-    $('mushaf-page-slider').addEventListener('input', (event) => {
-      const page = Number(event.target.value); $('mushaf-slider-value').textContent = arabicDigits(page);
-    });
-    $('mushaf-page-slider').addEventListener('change', (event) => openMushafPage(Number(event.target.value)));
-    $('mushaf-page-scroll').addEventListener('touchstart', handleMushafTouchStart, {passive:true});
-    $('mushaf-page-scroll').addEventListener('touchmove', handleMushafTouchMove, {passive:false});
-    $('mushaf-page-scroll').addEventListener('touchend', handleMushafTouchEnd, {passive:true});
-    $('mushaf-complete-button').addEventListener('click', () => togglePage(currentMushafPage));
-
     $('back-students').addEventListener('click', () => {
       showHeartsView();
       activeStudentId = null;
@@ -2903,8 +2628,18 @@
 
     $('pin-form').addEventListener('submit', confirmPin);
     $('admin-pin').addEventListener('input', () => { if ($('admin-pin').value.length === 4) confirmPin(); });
-    $('pin-cancel').addEventListener('click', closePinModal);
-    $('pin-modal').addEventListener('click', (event) => { if (event.target === $('pin-modal')) closePinModal(); });
+    $('pin-cancel').addEventListener('click', () => {
+      reopenMushafAfterCompletion = false;
+      closePinModal();
+      showHeartsView();
+    });
+    $('pin-modal').addEventListener('click', (event) => {
+      if (event.target === $('pin-modal')) {
+        reopenMushafAfterCompletion = false;
+        closePinModal();
+        showHeartsView();
+      }
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {

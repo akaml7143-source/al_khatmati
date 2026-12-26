@@ -7,9 +7,9 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const heartCss=await readFile(resolve(root,'www/assets/heart-backup-ui.css'),'utf8');
-const quranData=JSON.parse(await readFile(resolve(root,'www/assets/quran-pages.json'),'utf8'));
-const mushafFont=await readFile(resolve(root,'www/assets/uthmanic-hafs-v22.ttf'));
-const mushafFontUrl='data:font/ttf;base64,'+mushafFont.toString('base64');
+const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt'),'utf8');
+const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
+const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss;
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
@@ -25,22 +25,36 @@ if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-
 if(!heartCss.includes('.heart-pages-grid{display:grid;')||
  !heartCss.includes('.heart-page.is-completed .heart-page-glyph')||
  !heartCss.includes('@keyframes khatma-heart-beat')||
- !heartCss.includes('@keyframes khatma-heart-pop')||
- !heartCss.includes('#certificate-screen #mushaf-panel')||
- !heartCss.includes('#certificate-screen .mushaf-line{display:block;')||
- !heartCss.includes('font-family:"KFGQPC Uthmanic Hafs V22",serif!important')||
- !heartCss.includes('.mushaf-page-slider'))
- throw new Error('The 604 hearts, Uthmanic font, page-layout renderer or reader controls are missing.');
+ !heartCss.includes('@keyframes khatma-heart-pop'))
+ throw new Error('The 604 hearts or heartbeat animation is missing.');
+if(!nativeMushaf.includes('MushafPager(')||
+ !nativeMushaf.includes('tajweed = false')||
+ !nativeMushaf.includes('colors = MushafColors.Light')||
+ !nativeMushaf.includes('rememberMushafPagerState')||
+ !nativeMushaf.includes('Quran.PAGE_COUNT')||
+ !nativeBridge.includes('KhatmaMushafComposeOverlay.show')||
+ !nativeBridge.includes('setDone')||
+ !nativeBridge.includes('setBookmarks')||
+ !nativeConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') ||
+ !nativeConfig.includes('material-icons-extended') ||
+ !nativeConfig.includes('sana_alexandria.ttf') ||
+ !nativeConfig.includes('mushaf_logo.png') ||
+ !nativeMushaf.includes('Icons.Outlined.BookmarkAdd') ||
+ !nativeMushaf.includes('Icons.Outlined.MoreVert') ||
+ !nativeMushaf.includes('.height(44.dp)') ||
+ !nativeMushaf.includes('.size(66.dp)') ||
+ !nativeMushaf.includes('juzArabicOrdinal(juz)') ||
+ !nativeMushaf.includes('.padding(top = 44.dp, bottom = 35.dp)'))
+ throw new Error('The original native Sana Al-Ayat renderer is not wired.');
 if(!html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")||
- !html.includes('window.KhatmaMushaf.renderPage')||
- !html.includes('id="mushaf-complete-button"')||
- !html.includes('id="mushaf-menu-overlay"')||
- !html.includes("fetch('./assets/quran-uthmani-kitab.txt')"))
- throw new Error('The heart-to-Mushaf flow or complete reader controls are missing.');
-if(quranData.pages?.length!==604||quranData.surahs?.length!==114||
- quranData.pages[7]?.surahName!=='البَقَرَة'||quranData.pages[7]?.juzNumber!==1||
- quranData.pages[7]?.lines?.length!==15)
- throw new Error('The imported page 8 does not match the exact 15-line Al-Baqarah layout.');
+ !html.includes('window.KhatmaMushafNative')||
+ !html.includes('window.khatmaMushafNativeEvent')||
+ !html.includes("eventName === 'complete'")||
+ !html.includes('function togglePage(page)')||
+ !html.includes('id="mushaf-panel"')||
+ html.includes('mushaf-reader.js')||
+ html.includes('quran-pages.json'))
+ throw new Error('The hearts-to-native-Mushaf flow or removal of the manual WebView renderer is incomplete.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
@@ -57,14 +71,7 @@ try{
  for(const vp of viewports){
   const page=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
-  await page.addScriptTag({path:resolve(root,'www/mushaf-reader.js')});
-  const appStyleTag=await page.addStyleTag({content:allCss.replace('url("/assets/uthmanic-hafs-v22.ttf")','url("'+mushafFontUrl+'")')});
-  await page.evaluate(async () => {
-    if (document.fonts && typeof document.fonts.load === 'function') {
-      await document.fonts.load('16px "KFGQPC Uthmanic Hafs V22"', 'الْقُرْآنُ');
-      await document.fonts.ready;
-    }
-  });
+  const appStyleTag=await page.addStyleTag({content:allCss});
   const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
   check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
   await page.evaluate(()=>{
@@ -502,49 +509,31 @@ check(vp.label+': student/date header and footer stay fixed without title/progre
   Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(255, 255, 255)'&&
   heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
-const mushafLayout=await page.evaluate(()=>{
- const screen=document.getElementById('certificate-screen'),stage=document.getElementById('heart-stage'),panel=document.getElementById('mushaf-panel');
- stage.hidden=true;panel.hidden=false;screen.classList.add('mushaf-reading-mode');
- const pageScroll=panel.querySelector('.mushaf-page-scroll'),page=panel.querySelector('.mushaf-page-content');
- const pageHead=panel.querySelector('.mushaf-page-head'),pageFooter=panel.querySelector('.mushaf-page-footer');
- const action=panel.querySelector('.mushaf-actionbar'),slider=panel.querySelector('.mushaf-page-slider');
- const r=panel.getBoundingClientRect(),pr=pageScroll.getBoundingClientRect(),cr=page.getBoundingClientRect();
- return {visible:getComputedStyle(panel).display!=='none',panelHeight:r.height,pageScrollHeight:pr.height,pageWidth:cr.width,
-  headHeight:pageHead.getBoundingClientRect().height,footerHeight:pageFooter.getBoundingClientRect().height,
-  actionHeight:action.getBoundingClientRect().height,sliderWidth:slider.getBoundingClientRect().width,
-  pageHidden:screen.querySelector('.certificate-sticky-header').getBoundingClientRect().height===0,
-  controlsHidden:screen.querySelector('.bottom-nav').getBoundingClientRect().height===0,
-  noHorizontalOverflow:panel.scrollWidth<=panel.clientWidth+1};
-});
-const renderResult=await page.evaluate((page8)=>{
- const result=window.KhatmaMushaf.renderPage(document.getElementById('mushaf-page-content'),page8);
- const lines=[...document.querySelectorAll('#mushaf-page-lines .mushaf-line')];
- const lineMetrics=lines.map(el=>({display:getComputedStyle(el).display,font:getComputedStyle(el).fontFamily,
-  width:el.clientWidth,scroll:el.scrollWidth,wordDisplay:getComputedStyle(el.querySelector('.mushaf-word')).display}));
- return {result,lines:lines.length,lineMetrics,first:lines[0]?.textContent,last:lines.at(-1)?.textContent,
-  surah:document.getElementById('mushaf-surah-title').textContent,
-  juz:document.getElementById('mushaf-juz-label').textContent,
-  number:document.getElementById('mushaf-page-number').textContent,
-  pageLabel:document.getElementById('mushaf-page-label').textContent,
-  fontLoaded:document.fonts.check('16px "KFGQPC Uthmanic Hafs V22"'),
-  fittedLines:result.fittedLines,
-  sliderVisible:document.getElementById('mushaf-page-slider').getBoundingClientRect().width>100,
-  completionVisible:document.getElementById('mushaf-complete-button').getBoundingClientRect().width>100
+const nativeBridgeMetrics=await page.evaluate(()=>{
+ const panel=document.getElementById('mushaf-panel');
+ const screen=document.getElementById('certificate-screen');
+ const stage=document.getElementById('heart-stage');
+ const firstHeart=document.querySelector('#heart-pages-grid .heart-page');
+ return {
+  panelExists:!!panel,
+  hiddenAtStart:!!panel?.hidden,
+  heartsVisible:!!stage&&!stage.hidden,
+  screenVisible:screen.classList.contains('active'),
+  heartCount:document.querySelectorAll('#heart-pages-grid .heart-page').length,
+  firstHeartPage:firstHeart?.dataset.page,
+  noExtraReaderMarkup:panel?.children.length===0
  };
-},quranData.pages[7]);
-check(vp.label+': full reader fills the same hearts screen without an independent page',
- mushafLayout.visible&&mushafLayout.panelHeight>150&&mushafLayout.pageScrollHeight>120&&
- mushafLayout.headHeight>=40&&mushafLayout.footerHeight>=20&&mushafLayout.actionHeight>=38&&
- mushafLayout.sliderWidth>150&&mushafLayout.pageHidden&&mushafLayout.controlsHidden&&mushafLayout.noHorizontalOverflow,
- JSON.stringify(mushafLayout));
-check(vp.label+': exact Sana page 8 renders as 15 original block lines in Uthmanic Hafs font',
- renderResult.result.page===8&&renderResult.result.renderedLines===15&&renderResult.lines===15&&
- renderResult.surah.includes('البَقَرَة')&&renderResult.juz==='الجزء الأول'&&renderResult.number==='٨'&&
- renderResult.fontLoaded&&renderResult.lineMetrics.every(x=>x.display==='block'&&x.wordDisplay==='inline'&&x.font.includes('KFGQPC Uthmanic Hafs V22')&&x.scroll<=x.width+1),
- JSON.stringify({surah:renderResult.surah,juz:renderResult.juz,page:renderResult.number,lineCount:renderResult.lines,
-  fontLoaded:renderResult.fontLoaded,overflowingLines:renderResult.lineMetrics.filter(x=>x.scroll>x.width+1).length}));
-check(vp.label+': completion button and bottom page slider are visible',
- renderResult.sliderVisible&&renderResult.completionVisible,JSON.stringify({slider:renderResult.sliderVisible,complete:renderResult.completionVisible}));
+});
+check(vp.label+': the 604 hearts open the original native Mushaf without a separate WebView reader',
+ nativeBridgeMetrics.panelExists&&nativeBridgeMetrics.hiddenAtStart&&
+ nativeBridgeMetrics.heartCount===604&&nativeBridgeMetrics.firstHeartPage==='1'&&
+ nativeBridgeMetrics.noExtraReaderMarkup,
+ JSON.stringify(nativeBridgeMetrics));
+check(vp.label+': native renderer uses the exact source engine with Tajweed colours disabled',
+ nativeMushaf.includes('MushafPager(')&&nativeMushaf.includes('tajweed = false')&&
+ nativeMushaf.includes('MushafColors.Light')&&nativeBridge.includes('KhatmaMushafComposeOverlay.show')&&
+ nativeBridge.includes('public void setDone(boolean done)')&&nativeConfig.includes('mushaf-text:1.4.1'),
+ 'native Compose Mushaf / original layout and font / Tajweed disabled');
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));

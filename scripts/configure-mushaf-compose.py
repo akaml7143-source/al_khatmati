@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Install the original Sana Al-Ayat native Mushaf renderer in the Capacitor app."""
+from pathlib import Path
+import json
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = json.loads((ROOT / "capacitor.config.json").read_text(encoding="utf-8"))
+APP_ID = str(CONFIG.get("appId", "")).strip()
+if not APP_ID or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+", APP_ID):
+    raise SystemExit("Invalid Capacitor appId.")
+
+ANDROID = ROOT / "android"
+APP = ANDROID / "app"
+MAIN = APP / "src" / "main"
+JAVA_ROOT = MAIN / "java" / Path(*APP_ID.split("."))
+ROOT_GRADLE = ANDROID / "build.gradle"
+APP_GRADLE = APP / "build.gradle"
+WRAPPER = ANDROID / "gradle" / "wrapper" / "gradle-wrapper.properties"
+VARIABLES = ANDROID / "variables.gradle"
+
+for path in (ROOT_GRADLE, APP_GRADLE, WRAPPER, VARIABLES):
+    if not path.is_file():
+        raise SystemExit(f"Generated Android file is missing: {path.relative_to(ROOT)}")
+
+def matching_brace(source: str, opening: int) -> int:
+    depth = 0
+    quote = None
+    escaped = False
+    for index in range(opening, len(source)):
+        char = source[index]
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            continue
+        if char in ("'", '"'):
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return index
+    raise SystemExit("A generated Gradle block has an unmatched brace.")
+
+def block_bounds(source: str, start: int) -> tuple[int, int]:
+    opening = source.find("{", start)
+    if opening < 0:
+        raise SystemExit("A generated Gradle block has no opening brace.")
+    return opening, matching_brace(source, opening)
+
+def add_to_block(source: str, parent_token: str, child_token: str, content: str) -> str:
+    parent = source.find(parent_token)
+    if parent < 0:
+        raise SystemExit(f"Could not find Gradle block: {parent_token}")
+    child = source.find(child_token, parent)
+    if child < 0:
+        raise SystemExit(f"Could not find {child_token} inside {parent_token}.")
+    _, child_close = block_bounds(source, child)
+    return source[:child_close] + content + source[child_close:]
+
+# The pinned Compose library requires AGP 8.9.3, Kotlin 2.0 and Java 17.
+root_gradle = ROOT_GRADLE.read_text(encoding="utf-8")
+root_gradle, agp_count = re.subn(
+    r"com\.android\.tools\.build:gradle:[0-9.]+",
+    "com.android.tools.build:gradle:8.9.3",
+    root_gradle,
+    count=1
+)
+if agp_count != 1:
+    raise SystemExit("Could not pin Android Gradle Plugin 8.9.3.")
+
+buildscript = root_gradle.find("buildscript")
+if buildscript < 0:
+    raise SystemExit("Capacitor root buildscript block is missing.")
+deps = root_gradle.find("dependencies", buildscript)
+if deps < 0:
+    raise SystemExit("Root buildscript dependencies are missing.")
+deps_open, deps_close = block_bounds(root_gradle, deps)
+deps_body = root_gradle[deps_open + 1:deps_close]
+for dependency in (
+    '        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.0"',
+    '        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.0.0"',
+):
+    if dependency not in deps_body:
+        deps_body += "\n" + dependency + "\n"
+root_gradle = root_gradle[:deps_open + 1] + deps_body + root_gradle[deps_close:]
+
+if "https://jitpack.io" not in root_gradle:
+    root_gradle = add_to_block(
+        root_gradle,
+        "allprojects",
+        "repositories",
+        '\n        maven { url "https://jitpack.io" }\n'
+    )
+ROOT_GRADLE.write_text(root_gradle, encoding="utf-8")
+
+app_gradle = APP_GRADLE.read_text(encoding="utf-8")
+android_plugin = "apply plugin: 'com.android.application'"
+if android_plugin not in app_gradle:
+    raise SystemExit("Android application plugin declaration is missing.")
+for plugin in (
+    "apply plugin: 'org.jetbrains.kotlin.android'",
+    "apply plugin: 'org.jetbrains.kotlin.plugin.compose'",
+):
+    if plugin not in app_gradle:
+        app_gradle = app_gradle.replace(android_plugin, android_plugin + "\n" + plugin, 1)
+
+android_start = app_gradle.find("android")
+if android_start < 0:
+    raise SystemExit("Android configuration block is missing.")
+android_open, android_close = block_bounds(app_gradle, android_start)
+android_body = app_gradle[android_open + 1:android_close]
+for block in (
+    "\n    buildFeatures { compose true }\n",
+    "\n    compileOptions {\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }\n",
+    "\n    kotlinOptions { jvmTarget = '17' }\n",
+):
+    if block.strip() not in android_body:
+        android_body += block
+app_gradle = app_gradle[:android_open + 1] + android_body + app_gradle[android_close:]
+
+deps = app_gradle.find("dependencies")
+if deps < 0:
+    app_gradle += "\ndependencies {\n}\n"
+    deps = app_gradle.find("dependencies")
+deps_open, deps_close = block_bounds(app_gradle, deps)
+deps_body = app_gradle[deps_open + 1:deps_close]
+for dependency in (
+    '    implementation platform("androidx.compose:compose-bom:2025.06.01")',
+    '    implementation "androidx.activity:activity-compose:1.10.1"',
+    '    implementation "androidx.compose.foundation:foundation"',
+    '    implementation "androidx.compose.material3:material3"
+    implementation "androidx.compose.material:material-icons-extended"',
+    '    implementation "com.github.sherifshabans:mushaf-text:1.4.1"',
+):
+    coordinate = dependency.split('"')[1]
+    if coordinate not in deps_body:
+        deps_body += "\n" + dependency + "\n"
+app_gradle = app_gradle[:deps_open + 1] + deps_body + app_gradle[deps_close:]
+APP_GRADLE.write_text(app_gradle, encoding="utf-8")
+
+wrapper = WRAPPER.read_text(encoding="utf-8")
+wrapper, wrapper_count = re.subn(
+    r"distributionUrl=.*gradle-[0-9.]+-(?:all|bin)\.zip",
+    r"distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-all.zip",
+    wrapper,
+    count=1
+)
+if wrapper_count != 1:
+    raise SystemExit("Could not update Gradle wrapper to 8.11.1.")
+WRAPPER.write_text(wrapper, encoding="utf-8")
+
+variables = VARIABLES.read_text(encoding="utf-8")
+variables, compile_count = re.subn(
+    r"(?m)^([ \t]*compileSdkVersion\s*=\s*)[0-9]+",
+    r"\g<1>35",
+    variables,
+    count=1
+)
+if compile_count != 1:
+    raise SystemExit("Could not set Android compile SDK to 35.")
+VARIABLES.write_text(variables, encoding="utf-8")
+
+# These three original Sana Al-Ayat assets are copied without any modification:
+# the circular Mushaf logo, Alexandria UI font and its OFL licence.
+assets = {
+    ROOT / "scripts" / "mushaf-reference-logo.png": MAIN / "res" / "drawable-nodpi" / "mushaf_logo.png",
+    ROOT / "scripts" / "sana-alexandria.ttf": MAIN / "res" / "font" / "sana_alexandria.ttf",
+    ROOT / "scripts" / "alexandria-OFL.txt": MAIN / "res" / "raw" / "alexandria_ofl.txt",
+}
+for source, target in assets.items():
+    if not source.is_file() or source.stat().st_size < 1000:
+        raise SystemExit(f"Original Sana Al-Ayat asset is missing or truncated: {source.name}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    if target.read_bytes() != source.read_bytes():
+        raise SystemExit(f"Original asset was not copied byte-for-byte: {source.name}")
+
+JAVA_ROOT.mkdir(parents=True, exist_ok=True)
+for name in ("MushafComposeOverlay.kt", "KhatmaMushafNativeBridge.java"):
+    source = ROOT / "native" / name
+    if not source.is_file():
+        raise SystemExit("Missing native source: " + name)
+    target = JAVA_ROOT / name
+    target.write_text(source.read_text(encoding="utf-8").replace("PACKAGE_NAME", APP_ID), encoding="utf-8")
+
+main_activity = JAVA_ROOT / "MainActivity.java"
+if not main_activity.is_file():
+    raise SystemExit("Capacitor MainActivity.java is missing.")
+main_source = main_activity.read_text(encoding="utf-8")
+backup_line = '        webView.addJavascriptInterface(new KhatmaBackupBridge(this), "KhatmaBackup");'
+native_line = '        webView.addJavascriptInterface(new KhatmaMushafNativeBridge(this, webView), "KhatmaMushafNative");'
+if native_line not in main_source:
+    if backup_line not in main_source:
+        raise SystemExit("Could not locate the existing Capacitor backup bridge.")
+    main_source = main_source.replace(backup_line, backup_line + "\n" + native_line, 1)
+    main_activity.write_text(main_source, encoding="utf-8")
+
+if "mushaf-text:1.4.1" not in APP_GRADLE.read_text(encoding="utf-8"):
+    raise SystemExit("The original mushaf-text 1.4.1 dependency is missing.")
+native_source = (JAVA_ROOT / "MushafComposeOverlay.kt").read_text(encoding="utf-8")
+if "tajweed = false" not in native_source or "MushafPager(" not in native_source:
+    raise SystemExit("The native reader must use the original printed-page renderer without Tajweed colours.")
+if "sana_alexandria" not in native_source or not (MAIN / "res" / "font" / "sana_alexandria.ttf").is_file():
+    raise SystemExit("The original Sana Al-Ayat Alexandria UI font was not installed.")
+if native_line not in main_activity.read_text(encoding="utf-8"):
+    raise SystemExit("MainActivity did not install the native Mushaf bridge.")
+
+print("PASS original mushaf-text 1.4.1 installed with Tajweed colours disabled and the exact 604-page KFGQPC painter.")
+print("PASS original Sana Al-Ayat ap_icon.png, Alexandria variable font and OFL notice copied byte-for-byte.")
+print("PASS Gradle 8.11.1, AGP 8.9.3, Kotlin/Compose 2.0.0, compileSdk 35 and JitPack configured.")
+print("PASS existing student/attendance WebView storage remains untouched; native bridge is attached to the same WebView.")

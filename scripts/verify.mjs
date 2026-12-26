@@ -12,7 +12,10 @@ const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
 const heartCss = read('www/assets/heart-backup-ui.css');
-const mushafReader = read('www/mushaf-reader.js');
+const mushafNative = read('native/MushafComposeOverlay.kt');
+const mushafBridge = read('native/KhatmaMushafNativeBridge.java');
+const mushafConfig = read('scripts/configure-mushaf-compose.py');
+const buildWorkflow = read('.github/workflows/build-apk.yml');
 const sw = read('www/sw.js');
 const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
@@ -135,40 +138,67 @@ check('The application creates 604 hearts with immediate colour updates and dura
   heartCss.includes('@keyframes khatma-heart-beat') &&
   !html.includes('function pulsePageCell(page)') &&
   !html.includes('tree-leaf') && !html.includes('شجرة الختمة'));
-check('Sana Al-Ayat Mushaf is embedded in-place and uses its local renderer/assets',
-  html.includes('<script src="mushaf-reader.js"></script>') &&
-  html.includes('id="mushaf-panel"') && html.includes('id="mushaf-page-content"') &&
-  html.includes("fetch('./assets/quran-pages.json')") &&
-  html.includes('id="mushaf-complete-button"') &&
-  mushafReader.includes('global.KhatmaMushaf') && mushafReader.includes('function renderPage(target, page') &&
-  mushafReader.includes('word.endVerse') &&
-  sw.includes('./mushaf-reader.js') && sw.includes('./assets/quran-pages.json') &&
-  sw.includes('./assets/uthmanic-hafs-v22.ttf') &&
-  html.includes("fetch('./assets/quran-uthmani-kitab.txt')") &&
-  sw.includes('./assets/quran-uthmani-kitab.txt') &&
-  fontInstaller.includes('./assets/quran-uthmani-kitab.txt') &&
-  heartCss.includes('#certificate-screen .mushaf-line{display:block;') &&
-  heartCss.includes('font-family:"KFGQPC Uthmanic Hafs V22",serif!important') &&
-  html.includes('id="mushaf-page-slider"') && html.includes('id="mushaf-bookmark-toggle"') &&
-  html.includes('id="mushaf-menu-button"') && html.includes('id="mushaf-surahs-open"') &&
-  html.includes('id="mushaf-tajweed-open"') && html.includes('id="mushaf-search-apply"') &&
-  fontInstaller.includes('./assets/quran-pages.json') &&
-  fontInstaller.includes('./assets/uthmanic-hafs-v22.ttf'));
-check('Reader uses the original 604-page line layout with page metadata and full reader controls',
-  html.includes('id="mushaf-page-lines"') && html.includes('id="mushaf-page-slider"') &&
-  html.includes('id="mushaf-bookmark-toggle"') && html.includes('id="mushaf-menu-button"') &&
-  html.includes('id="mushaf-jump-apply"') && html.includes('id="mushaf-search-apply"') &&
-  html.includes('id="mushaf-surahs-open"') && html.includes('id="mushaf-bookmarks-open"') &&
-  html.includes('id="mushaf-tajweed-open"') &&
-  html.includes('function handleMushafTouchStart(event)') &&
-  html.includes('function handleMushafTouchMove(event)') &&
-  html.includes('function handleMushafTouchEnd(event)') &&
-  html.includes('khatma_mushaf_bookmarks_v1') &&
-  mushafReader.includes("row.className = 'mushaf-line mushaf-line-' + line.type") &&
-  mushafReader.includes("marker.textContent = ' ۝'") &&
-  heartCss.includes('#certificate-screen .mushaf-page-head') &&
-  heartCss.includes('#certificate-screen .mushaf-page-slider') &&
-  sw.includes('./assets/quran-uthmani-kitab.txt'));
+check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer',
+  html.includes('id="mushaf-panel"') &&
+  html.includes('window.KhatmaMushafNative') &&
+  html.includes('bridge.open(requestedPage, completed, JSON.stringify(bookmarks))') &&
+  html.includes("window.khatmaMushafNativeEvent = function") &&
+  html.includes("eventName === 'complete'") &&
+  html.includes("eventName === 'bookmark'") &&
+  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
+  mushafNative.includes('MushafPager(') &&
+  mushafNative.includes('tajweed = false') &&
+  mushafNative.includes('Icons.Outlined.BookmarkAdd') &&
+  mushafNative.includes('Icons.Outlined.MoreVert') &&
+  mushafNative.includes('sana_alexandria') &&
+  !mushafNative.includes('الصفحة \" + toArabicDigits(currentPage) + \" من ٦٠٤') &&
+  mushafNative.includes('naturalMadd = false') &&
+  mushafNative.includes('colors = MushafColors.Light') &&
+  mushafNative.includes('Quran.PAGE_COUNT') &&
+  mushafNative.includes('rememberMushafPagerState(initialPage)') &&
+  mushafNative.includes('R.drawable.mushaf_logo') &&
+  mushafNative.includes('Icons.Outlined.BookmarkAdd') &&
+  mushafNative.includes('Icons.Outlined.MoreVert') &&
+  mushafNative.includes('sana_alexandria') &&
+  mushafNative.includes('juzArabicOrdinal(juz)') &&
+  mushafNative.includes('.height(44.dp)') &&
+  mushafNative.includes('.size(66.dp)') &&
+  mushafNative.includes('.padding(top = 44.dp, bottom = 35.dp)') &&
+  mushafNative.includes('onComplete(currentPage)') &&
+  mushafConfig.includes('material-icons-extended') &&
+  mushafConfig.includes('sana_alexandria.ttf') &&
+  mushafConfig.includes('alexandria-OFL.txt') &&
+  buildWorkflow.includes('ap_icon.png') &&
+  buildWorkflow.includes('Alexandria-VariableFont_wght.ttf') &&
+  buildWorkflow.includes('e8e189ed23a3465078646799bc14ac018d9336bd') &&
+  !buildWorkflow.includes('Quran-Tajweed-Engine') &&
+  !buildWorkflow.includes('prepare_quran.py') &&
+  !buildWorkflow.includes('madinah-mushaf-json') &&
+  mushafBridge.includes('public void open(int page, boolean done, String bookmarksJson)') &&
+  mushafBridge.includes('public void setDone(boolean done)') &&
+  mushafBridge.includes('public void setBookmarks(String bookmarksJson)') &&
+  mushafBridge.includes('public void close()') &&
+  mushafConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') &&
+  mushafConfig.includes('buildFeatures { compose true }') &&
+  mushafConfig.includes('gradle-8.11.1') &&
+  mushafConfig.includes('KhatmaMushafNativeBridge(this, webView)') &&
+  mushafConfig.includes('material-icons-extended') &&
+  mushafConfig.includes('sana_alexandria.ttf') &&
+  mushafConfig.includes('mushaf_logo.png') &&
+  buildWorkflow.includes('ap_icon.png') &&
+  buildWorkflow.includes('Alexandria-VariableFont_wght.ttf') &&
+  buildWorkflow.includes("platforms;android-35") &&
+  !html.includes('mushaf-reader.js') && !html.includes('quran-pages.json') &&
+  !sw.includes('mushaf-reader.js') && !sw.includes('quran-pages.json') &&
+  !fontInstaller.includes('mushaf-reader.js') && !fontInstaller.includes('quran-pages.json'));
+check('Native completion and bookmarks stay linked to the existing student record',
+  html.includes('function updateMushafCompletionState()') &&
+  html.includes('window.KhatmaMushafNative?.setDone(completed)') &&
+  html.includes('window.KhatmaMushafNative?.setBookmarks(JSON.stringify(bookmarks))') &&
+  html.includes('reopenMushafAfterCompletion = true') &&
+  html.includes('if (reopenMushafAfterCompletion)') &&
+  html.includes('student.completedPages = [...next].sort((a, b) => a - b)') &&
+  html.includes("requestPin('heart', { page })"));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
