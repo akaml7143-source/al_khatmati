@@ -123,8 +123,8 @@ mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
 if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" not in html or "eventName === 'marks'" not in html:
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
-if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
-    raise SystemExit("Mushaf read-state button, highlighter or eraser is incomplete.")
+if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" not in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
+    raise SystemExit("Mushaf read-state button, top ق pen control, highlighter or eraser is incomplete.")
 if not all(token in native_mushaf for token in (
     "var penPosition by remember", "var penAngle by remember",
     "penPosition = offset", "penPosition = change.position",
