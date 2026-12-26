@@ -171,7 +171,7 @@ if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-p
     raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)", "#certificate-screen .heart-page.is-completed .heart-page-glyph{", "animation-delay:var(--heart-beat-delay,0s)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
-if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css:
+if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css:
     raise SystemExit("Application buttons must use the glass treatment.")
 if "#certificate-screen .heart-page-glyph{animation:khatma-heart-beat" in heart_css:
     raise SystemExit("The 604-heart grid must not animate every page while scrolling.")
