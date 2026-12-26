@@ -226,8 +226,9 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafNative.includes('var markMenuExpanded by remember') &&
   mushafNative.includes('expanded = markMenuExpanded') &&
   mushafNative.includes('Text("قلم التظليل"') &&
-  mushafNative.includes('Text("الممحاة"') && mushafNative.includes('text = "ق"') &&
-  mushafNative.includes('markerLength = 86.dp.toPx()') &&
+  mushafNative.includes('Text("الممحاة"') && mushafNative.includes('text = "🖍"') &&
+  mushafNative.includes('markerHeight = 27.dp.toPx()') &&
+  mushafNative.includes('Color(0xFFD9FF16)') && mushafNative.includes('Color(0xFF071D4B)') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
