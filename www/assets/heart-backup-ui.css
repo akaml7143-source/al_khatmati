@@ -398,6 +398,5 @@
 }
 
 /* FINAL HEART STATE OVERRIDES: preserve one size and contrasting page numbers. */
-#certificate-screen .heart-page-glyph,
-#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}
+#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}
 #certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}
