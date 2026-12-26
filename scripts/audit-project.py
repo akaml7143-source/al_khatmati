@@ -125,6 +125,10 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state button, highlighter or eraser is incomplete.")
+if "enabled = true" not in native_mushaf or "enabled = !isPageCompleted" in native_mushaf or "onComplete(currentPage)" not in native_mushaf:
+    raise SystemExit("A completed page must keep an active next-page action.")
+if "quranAyahsByPageCache" not in native_mushaf or "groupBy { ayah -> ayah.page }" not in native_mushaf or "Quran.load(context).filter" in native_mushaf:
+    raise SystemExit("Quran page data must be cached and indexed once off the UI thread.")
 if 'SOURCE = ROOT / "www" / "assets" / "Oki.jpg"' not in icon_generator:
     raise SystemExit("Android launcher generator must use Oki.jpg.")
 if not all(token in native_mushaf for token in (
@@ -165,8 +169,12 @@ if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):
     raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
-if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)", "#certificate-screen .heart-page-glyph{", "animation-delay:var(--heart-beat-delay,0s)")):
+if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)", "#certificate-screen .heart-page.is-completed .heart-page-glyph{", "animation-delay:var(--heart-beat-delay,0s)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
+if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css:
+    raise SystemExit("Application buttons must use the glass treatment.")
+if "#certificate-screen .heart-page-glyph{animation:khatma-heart-beat" in heart_css:
+    raise SystemExit("The 604-heart grid must not animate every page while scrolling.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
     raise SystemExit("Retired tree/leaf/watering CSS remains in the active stylesheet.")
 for retired in (".page-cell", ".settings-back", ".backup-notice", "QURAN KHATMA TREE"):
