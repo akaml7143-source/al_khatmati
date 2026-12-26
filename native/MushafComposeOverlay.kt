@@ -1,7 +1,12 @@
 package PACKAGE_NAME
 
 import android.app.Activity
+import android.graphics.Paint as NativePaint
 import android.os.Looper
+import android.text.Layout as NativeTextLayout
+import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
+import android.text.TextPaint
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.widget.FrameLayout
@@ -71,9 +76,11 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.text.font.Font
@@ -408,11 +415,31 @@ private fun NativeMushafScreen(
     var searchStatus by remember { mutableStateOf("") }
     var searchBusy by remember { mutableStateOf(false) }
     var activeTool by remember { mutableStateOf<MushafTool?>(null) }
+    var penMode by remember { mutableStateOf<MushafTool?>(null) }
     var mushafMarks by remember { mutableStateOf(parseMushafMarks(initialMarksJson)) }
     var liveStroke by remember { mutableStateOf<MushafMarkStroke?>(null) }
+    // Keep the cursor in its last position after the finger is lifted.
     var penPosition by remember { mutableStateOf<Offset?>(null) }
     var penAngle by remember { mutableStateOf(38f) }
     val penColor = remember(highlightColor) { parseMushafColor(highlightColor) }
+    val density = LocalDensity.current
+    val markerInscriptionLayout = remember(context, density) {
+        val phrase = "كامل الكميتي"
+        val paint = TextPaint(NativePaint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.rgb(18, 59, 120)
+            typeface = context.resources.getFont(R.font.khatma_thuluth)
+            textSize = with(density) { 9.sp.toPx() }
+        }
+        StaticLayout.Builder.obtain(
+            phrase, 0, phrase.length, paint, with(density) { 75.dp.roundToPx() }
+        )
+            .setTextDirection(TextDirectionHeuristics.RTL)
+            .setAlignment(NativeTextLayout.Alignment.ALIGN_CENTER)
+            .setIncludePad(false)
+            .setMaxLines(1)
+            .setBreakStrategy(NativeTextLayout.BREAK_STRATEGY_SIMPLE)
+            .build()
+    }
 
     LaunchedEffect(currentPage) {
         onPageChanged(currentPage)
@@ -458,24 +485,48 @@ private fun NativeMushafScreen(
                     .pointerInput(activeTool, currentPage, mushafMarks) {
                         val selectedTool = activeTool
                         if (selectedTool != null) {
+                            var gestureTool = penMode ?: selectedTool
                             detectDragGestures(
                                 onDragStart = { offset ->
+                                    val previousContact = penPosition
+                                    if (previousContact != null) {
+                                        val angle = Math.toRadians(penAngle.toDouble())
+                                        val length = 136.dp.toPx()
+                                        val direction = Offset(
+                                            kotlin.math.cos(angle).toFloat() * length,
+                                            kotlin.math.sin(angle).toFloat() * length
+                                        )
+                                        val nibPoint = if (penMode == MushafTool.Eraser) previousContact - direction else previousContact
+                                        val eraserPoint = if (penMode == MushafTool.Eraser) previousContact else previousContact + direction
+                                        fun distance(a: Offset, b: Offset) =
+                                            kotlin.math.hypot(a.x - b.x, a.y - b.y)
+                                        val radius = 40.dp.toPx()
+                                        val grabsNib = distance(offset, nibPoint) <= radius
+                                        val grabsEraser = distance(offset, eraserPoint) <= radius
+                                        gestureTool = when {
+                                            grabsEraser && !grabsNib -> MushafTool.Eraser
+                                            grabsNib && !grabsEraser -> MushafTool.Highlighter
+                                            else -> penMode ?: selectedTool
+                                        }
+                                    } else {
+                                        gestureTool = penMode ?: selectedTool
+                                    }
+                                    penMode = gestureTool
                                     penPosition = offset
-                                    penAngle = 38f
                                     val x = (offset.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     val y = (offset.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     liveStroke = MushafMarkStroke(
-                                        tool = if (selectedTool == MushafTool.Eraser) "eraser" else "highlighter",
+                                        tool = if (gestureTool == MushafTool.Eraser) "eraser" else "highlighter",
                                         color = highlightColor,
-                                        width = if (selectedTool == MushafTool.Eraser) 34f else 23f,
+                                        width = if (gestureTool == MushafTool.Eraser) 34f else 23f,
                                         points = listOf(MushafMarkPoint(x, y))
                                     )
                                 },
                                 onDrag = { change, _ ->
                                     change.consume()
-                                    val previousPen = penPosition ?: change.position
-                                    val angleX = previousPen.x - change.position.x
-                                    val angleY = previousPen.y - change.position.y
+                                    val previous = penPosition ?: change.position
+                                    val angleX = previous.x - change.position.x
+                                    val angleY = previous.y - change.position.y
                                     if (kotlin.math.abs(angleX) + kotlin.math.abs(angleY) > 1f) {
                                         penAngle = Math.toDegrees(kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())).toFloat()
                                     }
@@ -499,11 +550,11 @@ private fun NativeMushafScreen(
                                         onMarksChanged(serializeMushafMarks(updated))
                                     }
                                     liveStroke = null
-                                    penPosition = null
+                                    // Keep penPosition so the pen remains resting on the page.
                                 },
                                 onDragCancel = {
                                     liveStroke = null
-                                    penPosition = null
+                                    // Keep the pen visible at the last contact point.
                                 }
                             )
                         }
@@ -542,8 +593,17 @@ private fun NativeMushafScreen(
 
                 // Open neon-green chisel highlighter follows the finger, with its blue rear cap.
                 // The felt nib touches the pointer; the barrel and cap trail in the drag direction.
-                val markerTip = penPosition
-                if (activeTool == MushafTool.Highlighter && markerTip != null) {
+                val markerContact = penPosition
+                val eraserMode = penMode == MushafTool.Eraser
+                val markerLengthPx = 136.dp.toPx()
+                val markerAngle = Math.toRadians(penAngle.toDouble())
+                val markerDirection = Offset(
+                    kotlin.math.cos(markerAngle).toFloat() * markerLengthPx,
+                    kotlin.math.sin(markerAngle).toFloat() * markerLengthPx
+                )
+                // For erasing, the blue rear end is the page-contact point; flip the barrel around it.
+                val markerTip = if (eraserMode && markerContact != null) markerContact - markerDirection else markerContact
+                if (penMode != null && markerTip != null) {
                     rotate(degrees = penAngle, pivot = markerTip) {
                         val markerHeight = 27.dp.toPx()
                         val barrelStart = 14.dp.toPx()
@@ -595,19 +655,12 @@ private fun NativeMushafScreen(
                             strokeWidth = 1.5.dp.toPx(),
                             cap = StrokeCap.Round
                         )
-                        // A few restrained navy print marks on the casing.
-                        drawRoundRect(
-                            color = Color(0xFF123B78).copy(alpha = 0.88f),
-                            topLeft = Offset(barrel.left + 38.dp.toPx(), markerTip.y - 2.4.dp.toPx()),
-                            size = Size(28.dp.toPx(), 4.8.dp.toPx()),
-                            cornerRadius = CornerRadius(2.dp.toPx())
-                        )
-                        drawRoundRect(
-                            color = Color(0xFF123B78).copy(alpha = 0.66f),
-                            topLeft = Offset(barrel.left + 42.dp.toPx(), markerTip.y + 5.dp.toPx()),
-                            size = Size(19.dp.toPx(), 2.dp.toPx()),
-                            cornerRadius = CornerRadius(1.dp.toPx())
-                        )
+                        // The full inscription uses the embedded Arabeyes Thuluth font.
+                        val inscriptionCanvas = drawContext.canvas.nativeCanvas
+                        val inscriptionSave = inscriptionCanvas.save()
+                        inscriptionCanvas.translate(barrel.left + 8.dp.toPx(), markerTip.y - markerInscriptionLayout.height / 2f)
+                        markerInscriptionLayout.draw(inscriptionCanvas)
+                        inscriptionCanvas.restoreToCount(inscriptionSave)
 
                         // Exposed broad felt chisel nib at the finger tip.
                         val chiselTip = Path().apply {
@@ -661,6 +714,23 @@ private fun NativeMushafScreen(
                             strokeWidth = 1.dp.toPx(),
                             cap = StrokeCap.Round
                         )
+                        // Integrated rubber end on the blue cap: it faces the page when flipped.
+                        if (eraserMode) {
+                            val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()
+                            drawRoundRect(
+                                color = Color(0xFFDDE4EA),
+                                topLeft = Offset(rubberStart, markerTip.y - 7.dp.toPx()),
+                                size = Size(9.dp.toPx(), 14.dp.toPx()),
+                                cornerRadius = CornerRadius(3.dp.toPx())
+                            )
+                            drawRoundRect(
+                                color = Color(0xFF8193A7).copy(alpha = 0.7f),
+                                topLeft = Offset(rubberStart + 1.dp.toPx(), markerTip.y - 6.dp.toPx()),
+                                size = Size(7.dp.toPx(), 12.dp.toPx()),
+                                cornerRadius = CornerRadius(2.dp.toPx()),
+                                style = Stroke(width = 0.8.dp.toPx())
+                            )
+                        }
                     }
                 }
             }
@@ -685,7 +755,7 @@ private fun NativeMushafScreen(
                     )
                     Box {
                         MushafQButton(
-                            selected = activeTool != null,
+                            selected = penMode != null,
                             onClick = { markMenuExpanded = true }
                         )
                         DropdownMenu(
@@ -696,14 +766,16 @@ private fun NativeMushafScreen(
                                 text = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text("قلم التظليل", fontFamily = SanaArabicFont)
-                                        if (activeTool == MushafTool.Highlighter) {
+                                        if (penMode == MushafTool.Highlighter) {
                                             androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
                                             Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 },
                                 onClick = {
-                                    activeTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
+                                    val nextTool = if (penMode == MushafTool.Highlighter) null else MushafTool.Highlighter
+                                    activeTool = nextTool
+                                    penMode = nextTool
                                     markMenuExpanded = false
                                 }
                             )
@@ -711,14 +783,16 @@ private fun NativeMushafScreen(
                                 text = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text("الممحاة", fontFamily = SanaArabicFont)
-                                        if (activeTool == MushafTool.Eraser) {
+                                        if (penMode == MushafTool.Eraser) {
                                             androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
                                             Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 },
                                 onClick = {
-                                    activeTool = if (activeTool == MushafTool.Eraser) null else MushafTool.Eraser
+                                    val nextTool = if (penMode == MushafTool.Eraser) null else MushafTool.Eraser
+                                    activeTool = nextTool
+                                    penMode = nextTool
                                     markMenuExpanded = false
                                 }
                             )
