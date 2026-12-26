@@ -396,3 +396,8 @@
   border-color:rgba(255,255,255,.72)!important;
   box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
 }
+
+/* FINAL HEART STATE OVERRIDES: preserve one size and contrasting page numbers. */
+#certificate-screen .heart-page-glyph,
+#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}
+#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}
