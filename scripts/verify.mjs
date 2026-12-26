@@ -249,6 +249,9 @@ check('Opening a Quran page avoids repeated full-student synchronous serializati
 check('Application controls use the glass treatment without animating all 604 hearts',
   heartCss.includes('backdrop-filter:blur(12px) saturate(145%)') &&
   heartCss.includes('#attendance-screen button:not(.attendance-serial)') &&
+  heartCss.includes('#attendance-screen .attendance-bottom-nav > button.bottom-nav-btn') &&
+  heartCss.includes('#students-screen button.student-open.student-open-table') &&
+  heartCss.includes('#settings-screen button.settings-menu-card') &&
   heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#edit-name-modal button') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation') &&
