@@ -296,6 +296,63 @@
   }
 }
 
-/* Build 584: every Quran page heart beats at its own pace, phase and strength. */
-#certificate-screen .heart-page-glyph{animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
-@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page-glyph{animation:none!important}}
+/* Only completed hearts animate; animating all 604 cells makes scrolling unnecessarily heavy. */
+#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
+@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}}
+
+
+/* Build 597: translucent glass controls across the working screens. Keep each
+   control's original dimensions, radius, typography and page-specific identity. */
+#attendance-screen button:not(.attendance-serial),
+#students-screen button,
+#certificate-screen button:not(.heart-page),
+#settings-screen button,
+#student-add-overlay button,
+#pin-modal button{
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+  background-color:rgba(255,255,255,.58)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.16))!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
+}
+#attendance-screen button.primary-btn,
+#students-screen button.primary-btn,
+#settings-screen button.primary-btn,
+#settings-screen button.backup-action:not(.secondary),
+#student-add-overlay button.primary-btn,
+#student-add-overlay .date-picker-toolbar button,
+#pin-modal .pin-actions button{
+  color:#fff!important;
+  background-color:rgba(19,70,94,.78)!important;
+  background-image:linear-gradient(145deg,rgba(35,91,116,.82),rgba(13,55,77,.76))!important;
+  border-color:rgba(255,255,255,.48)!important;
+}
+#settings-screen .student-manage-actions button.delete,
+#students-screen button.delete{
+  color:#9F3737!important;
+  background-color:rgba(190,66,66,.14)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.62),rgba(238,190,190,.22))!important;
+  border-color:rgba(164,63,63,.28)!important;
+}
+#student-add-overlay .date-picker-days button.selected{
+  background-color:rgba(214,178,94,.48)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.42),rgba(214,178,94,.28))!important;
+  border-color:rgba(173,137,65,.58)!important;
+}
+#attendance-note-overlay .attendance-note-actions button{
+  color:#fff!important;
+  background-color:rgba(19,70,94,.76)!important;
+  background-image:linear-gradient(145deg,rgba(35,91,116,.82),rgba(13,55,77,.76))!important;
+  border-color:rgba(255,255,255,.5)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #attendance-screen button:not(.attendance-serial),
+  #students-screen button,
+  #certificate-screen button:not(.heart-page),
+  #settings-screen button,
+  #student-add-overlay button,
+  #pin-modal button{
+    background-color:rgba(255,255,255,.88)!important;
+  }
+}
