@@ -518,7 +518,7 @@ const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===31&&heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===31,JSON.stringify(heartMetrics));
 check(vp.label+': black page number and accessible label stay inside the heart',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',

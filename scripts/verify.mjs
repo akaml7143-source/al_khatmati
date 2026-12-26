@@ -216,7 +216,7 @@ check('Settings subpages and student-manager columns are present',
     .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
   html.includes("function openSettingsDetail(panel)"));
 check('Home art and swipe entry remain present and unchanged in the HTML structure',
-  html.includes('src="assets/Kh.png"') &&
+  html.includes('src="assets/Ak.jpg"') &&
   html.includes('class="welcome-hero-image"') &&
   html.includes('id="swipe-control"') &&
   html.includes('id="enter-button"'));
@@ -419,7 +419,7 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   !html.includes('pulsePageCell(') &&
   heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}'));
 check('Completed and empty heart glyphs keep the same fixed size without tap animation delay',
-  heartCss.includes('font-size:31px!important;transform:none!important') &&
+  heartCss.includes('font-size:31px!important;transition:none!important') &&
   heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}') &&
   html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });"));
 check('All four working screens share the same full-height independent scroll model',
@@ -478,8 +478,8 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=10') &&
-  fontInstaller.includes('heart-backup-ui.css?v=10') &&
+  sw.includes('./assets/heart-backup-ui.css?v=12') &&
+  fontInstaller.includes('heart-backup-ui.css?v=12') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));

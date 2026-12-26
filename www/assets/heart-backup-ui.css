@@ -154,7 +154,7 @@
 #settings-screen.backup-dashboard-open #backup-status{flex:0 0 auto;max-height:25px;margin:3px 0 0;padding:3px 6px;font-size:10px;line-height:1.1;overflow:auto}
 #certificate-screen button.heart-page{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #certificate-screen .heart-page-glyph{transition:none!important}
-#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important;transform:none!important;transition:none!important}
+#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important;transition:none!important}
 #certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}
 #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;transition:none!important}
 @media(max-width:360px){#settings-screen.backup-dashboard-open .settings-screen-card{padding-inline:4px}#settings-screen.backup-dashboard-open .backup-workspace{gap:4px}#settings-screen.backup-dashboard-open .backup-panel{padding:4px 5px!important}#settings-screen.backup-dashboard-open .backup-panel-title{font-size:12px}#settings-screen.backup-dashboard-open .backup-restore-panel{column-gap:4px}}
