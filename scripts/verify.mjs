@@ -244,7 +244,7 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
-  mushafNative.includes('String studentId'));
+  mushafNative.includes('studentId: String'));
 check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
   mushafNative.includes('enabled = true') &&
   !mushafNative.includes('enabled = !isPageCompleted') &&
