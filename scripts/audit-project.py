@@ -14,6 +14,8 @@ SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
 NATIVE_MUSHAF = ROOT / "native" / "MushafComposeOverlay.kt"
 NATIVE_BRIDGE = ROOT / "native" / "KhatmaMushafNativeBridge.java"
+THULUTH_FONT = ROOT / "android" / "app" / "src" / "main" / "res" / "font" / "khatma_thuluth.ttf"
+THULUTH_LICENSE = ROOT / "android" / "app" / "src" / "main" / "assets" / "fonts" / "THOLOTH-COPYING.txt"
 MUSHAF_CONFIG = ROOT / "scripts" / "configure-mushaf-compose.py"
 REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, ROOT / "package.json")
 for path in REQUIRED:
@@ -128,6 +130,8 @@ mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
 if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" not in html or "eventName === 'marks'" not in html:
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
+if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
+    raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "🖍"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state button, top 🖍 drawing-tool menu, highlighter or eraser is incomplete.")
 if not all(token in native_mushaf for token in (
