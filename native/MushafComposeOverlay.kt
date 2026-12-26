@@ -107,6 +107,8 @@ import org.json.JSONObject
 private val MushafGold = Color(0xFFB99A5E)
 private val MushafPetrol = Color(0xFF13465E)
 private val MushafInk = Color(0xFF29241D)
+private val MushafHighlightRed = Color(0xFFF08080)
+private const val MushafHighlightRedHex = "#F08080"
 private val SanaArabicFont = FontFamily(
     Font(R.font.sana_alexandria, weight = FontWeight.Normal),
     Font(R.font.sana_alexandria, weight = FontWeight.Bold)
@@ -219,15 +221,15 @@ private fun MushafQButton(
         modifier = Modifier
             .size(35.dp)
             .clip(CircleShape)
-            .background(if (selected) Color(0xFFDDF1E2) else Color.White.copy(alpha = 0.66f))
-            .border(1.dp, if (selected) Color(0xFF16803D) else Color.White.copy(alpha = 0.82f), CircleShape)
+            .background(Color.Black)
+            .border(1.dp, Color.Black, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "🖍",
-            color = if (selected) Color(0xFF087A35) else MushafPetrol,
-            fontSize = 22.sp,
+            text = "✎",
+            color = Color.White,
+            fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
     }
@@ -409,7 +411,6 @@ private fun NativeMushafScreen(
     val pageAyahs = ayahsByPage[currentPage].orEmpty()
 
     var menuExpanded by remember { mutableStateOf(false) }
-    var markMenuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
     var pageInput by remember { mutableStateOf(initialPage.toString()) }
     var searchInput by remember { mutableStateOf("") }
@@ -427,7 +428,7 @@ private fun NativeMushafScreen(
     val markerInscriptionLayout = remember(context, density) {
         val phrase = "كامل الكميتي"
         val paint = TextPaint(NativePaint.ANTI_ALIAS_FLAG).apply {
-            color = android.graphics.Color.rgb(18, 59, 120)
+            color = android.graphics.Color.WHITE
             typeface = ResourcesCompat.getFont(context, R.font.khatma_thuluth)
             textSize = with(density) { 9.sp.toPx() }
         }
@@ -521,7 +522,7 @@ private fun NativeMushafScreen(
                                     val y = (offset.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     liveStroke = MushafMarkStroke(
                                         tool = if (gestureTool == MushafTool.Eraser) "eraser" else "highlighter",
-                                        color = highlightColor,
+                                        color = MushafHighlightRedHex,
                                         width = if (gestureTool == MushafTool.Eraser) 34f else 23f,
                                         points = listOf(MushafMarkPoint(x, y))
                                     )
@@ -570,7 +571,7 @@ private fun NativeMushafScreen(
                     if (points.isEmpty()) return@forEach
                     val erasing = stroke.tool == "eraser"
                     val blend = if (erasing) BlendMode.Clear else BlendMode.SrcOver
-                    val color = if (erasing) Color.Transparent else parseMushafColor(stroke.color).copy(alpha = 0.34f)
+                    val color = if (erasing) Color.Transparent else MushafHighlightRed.copy(alpha = 0.48f)
                     val lineWidth = stroke.width.dp.toPx()
                     if (points.size == 1) {
                         drawCircle(
@@ -623,22 +624,22 @@ private fun NativeMushafScreen(
                         val barrelTopLeft = Offset(barrel.left, barrel.top)
                         val barrelSize = Size(barrel.width, barrel.height)
 
-                        // Soft shadow underneath the marker body.
+                        // Matte-black pen body with a subtle shadow and gloss.
                         drawRoundRect(
-                            color = Color(0xFF09234D).copy(alpha = 0.30f),
+                            color = Color.Black.copy(alpha = 0.42f),
                             topLeft = Offset(barrel.left + 1.2.dp.toPx(), barrel.top + 2.5.dp.toPx()),
                             size = barrelSize,
                             cornerRadius = CornerRadius(7.dp.toPx())
                         )
-                        // Fluorescent yellow-green plastic casing, like the reference marker.
+                        // Matte-black casing, as requested.
                         drawRoundRect(
-                            color = Color(0xFFD9FF16),
+                            color = Color(0xFF151515),
                             topLeft = barrelTopLeft,
                             size = barrelSize,
                             cornerRadius = CornerRadius(7.dp.toPx())
                         )
                         drawRoundRect(
-                            color = Color(0xFF89B90B).copy(alpha = 0.66f),
+                            color = Color(0xFF444444).copy(alpha = 0.92f),
                             topLeft = barrelTopLeft,
                             size = barrelSize,
                             cornerRadius = CornerRadius(7.dp.toPx()),
@@ -646,14 +647,14 @@ private fun NativeMushafScreen(
                         )
                         // Long glossy reflection and a subtle lower edge.
                         drawLine(
-                            color = Color.White.copy(alpha = 0.78f),
+                            color = Color.White.copy(alpha = 0.28f),
                             start = Offset(barrel.left + 9.dp.toPx(), barrel.top + 4.5.dp.toPx()),
                             end = Offset(barrel.left + 70.dp.toPx(), barrel.top + 4.5.dp.toPx()),
                             strokeWidth = 2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
                         drawLine(
-                            color = Color(0xFF8DAE09).copy(alpha = 0.55f),
+                            color = Color(0xFF050505).copy(alpha = 0.9f),
                             start = Offset(barrel.left + 8.dp.toPx(), barrel.bottom - 3.dp.toPx()),
                             end = Offset(barrel.right - 5.dp.toPx(), barrel.bottom - 3.dp.toPx()),
                             strokeWidth = 1.5.dp.toPx(),
@@ -673,15 +674,15 @@ private fun NativeMushafScreen(
                             lineTo(markerTip.x + barrelStart + 1.dp.toPx(), markerTip.y + markerHeight / 2f - 1.dp.toPx())
                             close()
                         }
-                        drawPath(chiselTip, color = Color(0xFF218B32))
+                        drawPath(chiselTip, color = Color(0xFF050505))
                         drawLine(
-                            color = Color(0xFF075A2B),
+                            color = Color(0xFF777777),
                             start = Offset(markerTip.x + barrelStart, markerTip.y - markerHeight / 2f + 2.dp.toPx()),
                             end = Offset(markerTip.x + barrelStart, markerTip.y + markerHeight / 2f - 2.dp.toPx()),
                             strokeWidth = 1.5.dp.toPx()
                         )
                         drawLine(
-                            color = Color(0xFFBDF2A8).copy(alpha = 0.85f),
+                            color = Color.White.copy(alpha = 0.42f),
                             start = Offset(markerTip.x + 3.dp.toPx(), markerTip.y),
                             end = Offset(markerTip.x + barrelStart - 2.dp.toPx(), markerTip.y),
                             strokeWidth = 2.dp.toPx(),
@@ -690,13 +691,13 @@ private fun NativeMushafScreen(
 
                         // Dark-blue removable rear cap with the raised grip ribs from the reference.
                         drawRoundRect(
-                            color = Color(0xFF071D4B),
+                            color = Color(0xFF050505),
                             topLeft = Offset(markerTip.x + capStart, markerTip.y - markerHeight / 2f - 1.dp.toPx()),
                             size = Size(capLength, markerHeight + 2.dp.toPx()),
                             cornerRadius = CornerRadius(5.dp.toPx())
                         )
                         drawRoundRect(
-                            color = Color(0xFF173F89),
+                            color = Color(0xFF292929),
                             topLeft = Offset(markerTip.x + capStart + 2.dp.toPx(), markerTip.y - markerHeight / 2f + 1.dp.toPx()),
                             size = Size(capLength - 4.dp.toPx(), markerHeight - 2.dp.toPx()),
                             cornerRadius = CornerRadius(4.dp.toPx())
@@ -704,7 +705,7 @@ private fun NativeMushafScreen(
                         for (rib in 0..5) {
                             val ribX = markerTip.x + capStart + 5.dp.toPx() + rib * 3.dp.toPx()
                             drawLine(
-                                color = Color(0xFF0A2860),
+                                color = Color(0xFF111111),
                                 start = Offset(ribX, markerTip.y - markerHeight / 2f + 3.dp.toPx()),
                                 end = Offset(ribX, markerTip.y + markerHeight / 2f - 3.dp.toPx()),
                                 strokeWidth = 1.4.dp.toPx(),
@@ -712,7 +713,7 @@ private fun NativeMushafScreen(
                             )
                         }
                         drawLine(
-                            color = Color(0xFF7895D0).copy(alpha = 0.7f),
+                            color = Color(0xFF666666).copy(alpha = 0.82f),
                             start = Offset(markerTip.x + capStart + 4.dp.toPx(), markerTip.y - markerHeight / 2f + 3.dp.toPx()),
                             end = Offset(markerTip.x + capStart + 18.dp.toPx(), markerTip.y - markerHeight / 2f + 3.dp.toPx()),
                             strokeWidth = 1.dp.toPx(),
@@ -757,51 +758,14 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
-                    Box {
-                        MushafQButton(
-                            selected = penMode != null,
-                            onClick = { markMenuExpanded = true }
-                        )
-                        DropdownMenu(
-                            expanded = markMenuExpanded,
-                            onDismissRequest = { markMenuExpanded = false }
-                        ) {
-                            DropdownMenuItem(
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("قلم التظليل", fontFamily = SanaArabicFont)
-                                        if (penMode == MushafTool.Highlighter) {
-                                            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
-                                            Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                },
-                                onClick = {
-                                    val nextTool = if (penMode == MushafTool.Highlighter) null else MushafTool.Highlighter
-                                    activeTool = nextTool
-                                    penMode = nextTool
-                                    markMenuExpanded = false
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("الممحاة", fontFamily = SanaArabicFont)
-                                        if (penMode == MushafTool.Eraser) {
-                                            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
-                                            Text("✓", color = Color(0xFF16803D), fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                },
-                                onClick = {
-                                    val nextTool = if (penMode == MushafTool.Eraser) null else MushafTool.Eraser
-                                    activeTool = nextTool
-                                    penMode = nextTool
-                                    markMenuExpanded = false
-                                }
-                            )
+                    MushafQButton(
+                        selected = activeTool == MushafTool.Highlighter,
+                        onClick = {
+                            val nextTool = if (activeTool == MushafTool.Highlighter) null else MushafTool.Highlighter
+                            activeTool = nextTool
+                            penMode = if (nextTool == null) null else (penMode ?: MushafTool.Highlighter)
                         }
-                    }
+                    )
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.CenterEnd
