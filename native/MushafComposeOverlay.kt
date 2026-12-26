@@ -1,5 +1,9 @@
 package PACKAGE_NAME
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkAdd
+import androidx.compose.material.icons.outlined.MoreVert
 import android.app.Activity
 import android.os.Looper
 import android.view.ViewGroup
