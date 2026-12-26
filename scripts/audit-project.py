@@ -116,8 +116,20 @@ if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
 native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
 mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
-if not all(token in native_mushaf for token in ("MushafPager(", "tajweed = false", "MushafColors.Light", "rememberMushafPagerState", "Quran.PAGE_COUNT", "R.drawable.mushaf_logo")):
-    raise SystemExit("The original Mushaf Compose renderer is not configured in plain Hafs mode.")
+if not all(token in native_mushaf for token in (
+    "MushafPager(", "tajweed = false", "MushafColors.Light",
+    "rememberMushafPagerState", "Quran.PAGE_COUNT", "juzArabicOrdinal(juz)",
+    "Icons.Outlined.Check", '.size(48.dp)',
+    'Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()',
+    ".background(MushafColors.Light.paper)", ".height(56.dp)"
+)):
+    raise SystemExit("The original Mushaf renderer or requested transparent completion control is incomplete.")
+if any(token in native_mushaf for token in (
+    "R.drawable.mushaf_logo", "Icons.Outlined.MoreVert",
+    "Icons.Outlined.Bookmark", "Slider(", "MushafNight",
+    "العلامات المرجعية", "تم إنجاز الصفحة", "أتممت القراءة"
+)):
+    raise SystemExit("A removed Mushaf page control or dark bottom bar has returned.")
 if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb")):
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
