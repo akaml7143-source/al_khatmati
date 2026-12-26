@@ -81,6 +81,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.core.content.res.ResourcesCompat
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.text.font.Font
@@ -427,7 +428,7 @@ private fun NativeMushafScreen(
         val phrase = "كامل الكميتي"
         val paint = TextPaint(NativePaint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.rgb(18, 59, 120)
-            typeface = context.resources.getFont(R.font.khatma_thuluth)
+            typeface = ResourcesCompat.getFont(context, R.font.khatma_thuluth)
             textSize = with(density) { 9.sp.toPx() }
         }
         StaticLayout.Builder.obtain(
