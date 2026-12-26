@@ -298,13 +298,13 @@ check('Application controls use the glass treatment without animating all 604 he
   heartCss.includes('#edit-name-modal button') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;color:#8B0000;font-size:30px;animation') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'));
-check('Oki.jpg is the validated Android and PWA icon and is cached offline',
-  iconGenerator.includes('SOURCE = ROOT / "www" / "assets" / "Oki.jpg"') &&
+check('1798325656825.jpg is the validated Android and PWA icon and is cached offline',
+  iconGenerator.includes('SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"') &&
   iconGenerator.includes('probe.format != "JPEG"') &&
-  assetAudit.includes('check_image(ASSETS / "Oki.jpg", "JPEG", 512)') &&
-  manifest.icons.some((item) => item.src === './assets/Oki.jpg' && item.type === 'image/jpeg') &&
-  sw.includes("'./assets/Oki.jpg'") &&
-  buildWorkflow.includes('Apply supplied Oki.jpg to Android manifest and launcher resources'));
+  assetAudit.includes('check_image(ASSETS / "1798325656825.jpg", "JPEG", 512)') &&
+  manifest.icons.some((item) => item.src === './assets/1798325656825.jpg' && item.type === 'image/jpeg') &&
+  sw.includes("'./assets/1798325656825.jpg'") &&
+  buildWorkflow.includes('Apply supplied 1798325656825.jpg to Android manifest and launcher resources'));
 check('Home art and swipe entry remain present and unchanged in the HTML structure',
   html.includes('src="assets/Ak.jpg"') &&
   html.includes('class="welcome-hero-image"') &&
