@@ -143,7 +143,7 @@ try{
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
  const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'❤️‍🩹':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'♥':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
@@ -538,7 +538,7 @@ try{
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
    glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,glyphColor:firstStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
@@ -554,7 +554,7 @@ const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='❤️‍🩹'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===31,JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===30&&heartMetrics.glyphColor==='rgb(139, 0, 0)',JSON.stringify(heartMetrics));
 check(vp.label+': black page number and accessible label stay inside the heart',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.numberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
