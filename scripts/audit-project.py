@@ -128,8 +128,8 @@ mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
 if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" not in html or "eventName === 'marks'" not in html:
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
-if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
-    raise SystemExit("Mushaf read-state button, top ق pen control, highlighter or eraser is incomplete.")
+if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "🖍"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
+    raise SystemExit("Mushaf read-state button, top 🖍 drawing-tool menu, highlighter or eraser is incomplete.")
 if not all(token in native_mushaf for token in (
     "var markMenuExpanded by remember", "expanded = markMenuExpanded",
     'Text("قلم التظليل"', 'Text("الممحاة"',
@@ -141,8 +141,10 @@ if not all(token in native_mushaf for token in (
     "var penPosition by remember", "var penAngle by remember",
     "penPosition = offset", "penPosition = change.position",
     "Math.toDegrees(kotlin.math.atan2",
-    "A floating chisel-tip highlighter follows the touching finger",
-    "drawPath(chiselTip, color = Color(0xFF087A35))",
+    "Open neon-green chisel highlighter follows the finger",
+    "drawPath(chiselTip, color = Color(0xFF218B32))",
+    "Color(0xFFD9FF16)", "Color(0xFF071D4B)",
+    "Dark-blue removable rear cap",
     "if (activeTool == MushafTool.Highlighter && markerTip != null)",
     "onDragCancel = {", "penPosition = null"
 )):
