@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=8">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=9">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -133,11 +133,30 @@
       </header>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate" aria-label="صفحات القراءة">
-          <div class="heart-stage">
-            <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="قائمة الصفحات">
+          <div id="heart-stage" class="heart-stage">
+            <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="قائمة صفحات المصحف">
               <div id="heart-pages-grid" class="heart-pages-grid" aria-label="صفحات القراءة"></div>
             </div>
           </div>
+          <section id="mushaf-panel" class="mushaf-panel" hidden aria-label="مصحف سنا الآيات">
+            <div class="mushaf-toolbar">
+              <button id="mushaf-back-to-hearts" class="mushaf-control-btn" type="button">القلوب</button>
+              <div class="mushaf-page-switcher" aria-label="التنقل بين صفحات المصحف">
+                <button id="mushaf-prev-page" class="mushaf-control-btn" type="button" aria-label="الصفحة السابقة">السابق</button>
+                <span id="mushaf-page-label" aria-live="polite">الصفحة ١ من ٦٠٤</span>
+                <button id="mushaf-next-page" class="mushaf-control-btn" type="button" aria-label="الصفحة التالية">التالي</button>
+              </div>
+            </div>
+            <div class="mushaf-page-scroll">
+              <article id="mushaf-page-content" class="mushaf-page-content" lang="ar" dir="rtl" aria-label="نص صفحة المصحف">
+                <p class="mushaf-load-message">اختر صفحة من القلوب لعرض المصحف.</p>
+              </article>
+            </div>
+            <div class="mushaf-actionbar">
+              <span id="mushaf-complete-status" class="mushaf-complete-status" role="status" aria-live="polite">اختر صفحة للقراءة.</span>
+              <button id="mushaf-complete-button" class="mushaf-complete-button" type="button" disabled>أتممت القراءة</button>
+            </div>
+          </section>
         </article>
       </div>
       <nav class="bottom-nav" aria-label="التنقل">
@@ -265,6 +284,7 @@
   <script src="student-ranking.js"></script>
   <script src="attendance-student-link.js"></script>
   <script src="attendance-statistics.js"></script>
+  <script src="mushaf-reader.js"></script>
   <script>
     'use strict';
     const STORAGE_KEY = 'khatma_students_cards_v1';
@@ -273,6 +293,8 @@
     let students = [];
     let studentStorageLoadFailed = false;
     let activeStudentId = null;
+    let currentMushafPage = 1;
+    let mushafDataPromise = null;
     let pendingPinAction = null;
     let adminAccessGranted = false;
     const pendingHeartSaveRollbacks = new Map();
@@ -2074,6 +2096,7 @@
       if (pending.action === 'heart' && Number.isInteger(pending.page)) {
         adminAccessGranted = true;
         completePageToggle(pending.page);
+        updateMushafCompletionState();
       }
     }
 
@@ -2188,18 +2211,89 @@
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
         heart.append(glyph, number);
-        heart.addEventListener('click', () => { togglePage(page); vibrate(14); });
+        heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });
         fragment.append(heart);
       }
       grid.append(fragment);
       grid.dataset.pageCount = String(TOTAL_PAGES);
     }
 
-        function openStudent(id, returnScreen = 'students-screen') {
+    function showHeartsView() {
+      const stage = $('heart-stage');
+      const panel = $('mushaf-panel');
+      if (stage) stage.hidden = false;
+      if (panel) panel.hidden = true;
+    }
+
+    function updateMushafCompletionState() {
+      const button = $('mushaf-complete-button');
+      const status = $('mushaf-complete-status');
+      if (!button) return;
+      const student = students.find((item) => item.id === activeStudentId);
+      const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === currentMushafPage);
+      button.disabled = !student || completed;
+      button.textContent = completed ? 'تم إنجاز الصفحة' : 'أتممت القراءة';
+      if (status) status.textContent = completed
+        ? 'هذه الصفحة محفوظة ضمن إنجازات الطالب.'
+        : 'بعد إتمام القراءة اضغط لتسجيل الصفحة في القلوب.';
+    }
+
+    async function openMushafPage(page) {
+      const requestedPage = Number(page);
+      if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > TOTAL_PAGES || !activeStudentId) return;
+      currentMushafPage = requestedPage;
+      $('heart-stage').hidden = true;
+      $('mushaf-panel').hidden = false;
+      $('mushaf-page-label').textContent = 'الصفحة ' + arabicDigits(requestedPage) + ' من ٦٠٤';
+      $('mushaf-prev-page').disabled = requestedPage <= 1;
+      $('mushaf-next-page').disabled = requestedPage >= TOTAL_PAGES;
+      $('mushaf-page-content').replaceChildren();
+      const loading = document.createElement('p');
+      loading.className = 'mushaf-load-message';
+      loading.textContent = 'جارٍ تحميل صفحة المصحف...';
+      $('mushaf-page-content').append(loading);
+      updateMushafCompletionState();
+      try {
+        if (!mushafDataPromise) {
+          mushafDataPromise = fetch('./assets/quran-pages.json').then((response) => {
+            if (!response.ok) throw new Error('تعذّر قراءة ملف صفحات المصحف.');
+            return response.json();
+          }).then((data) => {
+            if (!data || !Array.isArray(data.pages) || data.pages.length !== TOTAL_PAGES) {
+              throw new Error('بيانات المصحف لا تحتوي على الصفحات الـ٦٠٤ كاملة.');
+            }
+            return data;
+          }).catch((error) => {
+            mushafDataPromise = null;
+            throw error;
+          });
+        }
+        const data = await mushafDataPromise;
+        if (currentMushafPage !== requestedPage || $('mushaf-panel').hidden) return;
+        const pageData = data.pages[requestedPage - 1];
+        if (!pageData || Number(pageData.page) !== requestedPage) {
+          throw new Error('رقم الصفحة لا يطابق ترتيب المصحف.');
+        }
+        window.KhatmaMushaf.renderPage($('mushaf-page-content'), pageData, arabicDigits);
+      } catch (error) {
+        if (currentMushafPage === requestedPage && !$('mushaf-panel').hidden) {
+          $('mushaf-page-content').replaceChildren();
+          const message = document.createElement('p');
+          message.className = 'mushaf-load-message mushaf-load-error';
+          message.textContent = 'تعذّر تحميل المصحف. أعد المحاولة بعد التحقق من اكتمال بيانات التطبيق.';
+          $('mushaf-page-content').append(message);
+          console.error('تعذر عرض صفحة المصحف:', error);
+        }
+      }
+      updateMushafCompletionState();
+    }
+
+    function openStudent(id, returnScreen = 'students-screen') {
       const student = students.find((item) => item.id === id);
       if (!student) return;
       studentCardReturnScreen = returnScreen;
       activeStudentId = id;
+      showHeartsView();
       $('certificate-student-name').textContent = student.name;
       $('certificate-date').textContent = formatDate(student.dateOfRegistration);
       updatePageStates(student);
@@ -2218,6 +2312,7 @@
         heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
         heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
       });
+      updateMushafCompletionState();
     }
 
     function flushPendingHeartSave() {
@@ -2392,7 +2487,13 @@
     });
     $('attendance-back-home').addEventListener('click', () => showScreen('welcome-screen'));
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
+    $('mushaf-back-to-hearts').addEventListener('click', showHeartsView);
+    $('mushaf-prev-page').addEventListener('click', () => openMushafPage(currentMushafPage - 1));
+    $('mushaf-next-page').addEventListener('click', () => openMushafPage(currentMushafPage + 1));
+    $('mushaf-complete-button').addEventListener('click', () => togglePage(currentMushafPage));
+
     $('back-students').addEventListener('click', () => {
+      showHeartsView();
       activeStudentId = null;
       const destination = studentCardReturnScreen || 'students-screen';
       studentCardReturnScreen = 'students-screen';

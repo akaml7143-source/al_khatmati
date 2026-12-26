@@ -12,6 +12,7 @@ const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
 const heartCss = read('www/assets/heart-backup-ui.css');
+const mushafReader = read('www/mushaf-reader.js');
 const sw = read('www/sw.js');
 const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
@@ -134,6 +135,17 @@ check('The application creates 604 hearts with immediate colour updates and dura
   heartCss.includes('@keyframes khatma-heart-beat') &&
   !html.includes('function pulsePageCell(page)') &&
   !html.includes('tree-leaf') && !html.includes('شجرة الختمة'));
+check('Sana Al-Ayat Mushaf is embedded in-place and uses its local renderer/assets',
+  html.includes('<script src="mushaf-reader.js"></script>') &&
+  html.includes('id="mushaf-panel"') && html.includes('id="mushaf-page-content"') &&
+  html.includes("fetch('./assets/quran-pages.json')") &&
+  html.includes('id="mushaf-complete-button"') &&
+  mushafReader.includes('global.KhatmaMushaf') && mushafReader.includes('function renderPage(target, page') &&
+  mushafReader.includes('word.endVerse') &&
+  sw.includes('./mushaf-reader.js') && sw.includes('./assets/quran-pages.json') &&
+  sw.includes('./assets/uthmanic-hafs-v22.ttf') &&
+  fontInstaller.includes('./assets/quran-pages.json') &&
+  fontInstaller.includes('./assets/uthmanic-hafs-v22.ttf'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -247,7 +259,7 @@ const allowedAdminColors = new Set([
   '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 70000 && heartCss.length < 30000 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 70000 && heartCss.length < 36000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
@@ -358,7 +370,7 @@ check('Heart colouring updates immediately and pending page data is flushed dura
 check('Completed and empty heart glyphs keep the same fixed size without tap animation delay',
   heartCss.includes('font-size:31px!important;transform:none!important') &&
   heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}') &&
-  html.includes("heart.addEventListener('click', () => { togglePage(page); vibrate(14); });"));
+  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });"));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -415,8 +427,8 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=8') &&
-  fontInstaller.includes('heart-backup-ui.css?v=8') &&
+  sw.includes('./assets/heart-backup-ui.css?v=9') &&
+  fontInstaller.includes('heart-backup-ui.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));

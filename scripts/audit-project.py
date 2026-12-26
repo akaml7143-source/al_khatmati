@@ -10,9 +10,12 @@ WWW = ROOT / "www"
 HTML = WWW / "index.html"
 CSS = WWW / "assets" / "design-system.css"
 HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
+MUSHAF_JS = WWW / "mushaf-reader.js"
+QURAN_DATA = WWW / "assets" / "quran-pages.json"
+QURAN_FONT = WWW / "assets" / "uthmanic-hafs-v22.ttf"
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
-REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, ROOT / "package.json")
+REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, MUSHAF_JS, QURAN_DATA, QURAN_FONT, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
@@ -35,7 +38,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=8"' not in html:
+if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=9"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -94,9 +97,9 @@ if not all(token in css for token in (
 if "#welcome-screen" in admin_css or "#pages-grid" in admin_css or ".heart-shape" in admin_css:
     raise SystemExit("Admin layer must not style the home artwork or Quran heart cells.")
 
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v127';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=8'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v128';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=9'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=8"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=9"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
@@ -108,6 +111,12 @@ if any(token in html for token in ("قلوب الختمة", "tree-progress", "he
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
 if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '❤️‍🩹' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html:
     raise SystemExit("Heart creation, immediate page-state update or durable pending save is incomplete.")
+if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'id="mushaf-page-content"', 'id="mushaf-complete-button"', 'function openMushafPage(page)', "window.KhatmaMushaf.renderPage", "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
+    raise SystemExit("The embedded Mushaf view or heart-to-page interaction is incomplete.")
+if not MUSHAF_JS.is_file() or "global.KhatmaMushaf" not in MUSHAF_JS.read_text(encoding="utf-8"):
+    raise SystemExit("The local Mushaf renderer is missing.")
+if not QURAN_FONT.is_file() or QURAN_FONT.stat().st_size < 100000:
+    raise SystemExit("The Sana Al-Ayat Uthmanic Hafs V22 font is missing or truncated.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)")):
     raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:

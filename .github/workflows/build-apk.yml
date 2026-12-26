@@ -29,6 +29,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Import and prepare the exact Sana Al-Ayat 604-page Mushaf
+        run: |
+          set -euo pipefail
+          SANA_COMMIT="53b4aa5003f8a14475ef4ce482c97f23637bd3c1"
+          git init /tmp/sana-alayat
+          git -C /tmp/sana-alayat remote add origin https://github.com/akaml7143-source/sana-alayat.git
+          git -C /tmp/sana-alayat fetch --depth 1 origin "$SANA_COMMIT"
+          git -C /tmp/sana-alayat checkout --detach FETCH_HEAD
+          test -s /tmp/sana-alayat/quran-uthmani-kitab.txt
+          test -s /tmp/sana-alayat/uthmanic-hafs-v22.ttf
+          git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/ouryhamdalaye/madinah-mushaf-json.git /tmp/madinah-layout
+          git -C /tmp/madinah-layout checkout 507eada48f3ffe26a600acf5792a18ba86d6851e
+          git -C /tmp/madinah-layout sparse-checkout set pages
+          git clone --depth 1 --filter=blob:none --sparse --branch main https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine.git /tmp/quran-tajweed
+          git -C /tmp/quran-tajweed checkout edd7afc0551d4bbbb14416a661534f595c97bb67
+          git -C /tmp/quran-tajweed sparse-checkout set --skip-checks data/quran.json data/tajweed data/tajweed-rules.json
+          python /tmp/sana-alayat/scripts/prepare_quran.py --layout /tmp/madinah-layout/pages --engine-data /tmp/quran-tajweed/data
+          mkdir -p www/assets
+          cp /tmp/sana-alayat/app/build/generated/quranAssets/quran-pages.json www/assets/quran-pages.json
+          cp /tmp/sana-alayat/uthmanic-hafs-v22.ttf www/assets/uthmanic-hafs-v22.ttf
+          python scripts/audit-quran.py
       - name: Install icon generator dependency
         run: python -m pip install --disable-pip-version-check Pillow
       - name: Losslessly optimize app artwork when pixel-identical and smaller

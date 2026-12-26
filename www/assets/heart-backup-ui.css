@@ -259,3 +259,28 @@
   border:1px solid rgba(19,70,94,.24)!important;border-radius:10px!important;
   box-shadow:0 3px 9px rgba(15,55,74,.13)!important;font-size:13px!important;
 }
+
+/* Offline Sana Al-Ayat mushaf embedded inside the existing hearts view. */
+@font-face{font-family:"KFGQPC Uthmanic Hafs V22";src:url("/assets/uthmanic-hafs-v22.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+#certificate-screen #mushaf-panel{display:flex;flex:1 1 0;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;overflow:hidden;background:#fff}
+#certificate-screen #mushaf-panel[hidden]{display:none!important}
+#certificate-screen .mushaf-toolbar{display:flex;flex:0 0 40px;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:2px 5px;background:#F8F7F3;border-bottom:1px solid #E1DED7}
+#certificate-screen .mushaf-page-switcher{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:5px;min-width:0}
+#certificate-screen .mushaf-page-switcher span{min-width:72px;color:#13465E;font-size:12px;font-weight:900;text-align:center;white-space:nowrap}
+#certificate-screen .mushaf-control-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:52px;height:31px;padding:0 8px;color:#13465E;background:#fff;border:1px solid #D8C39E;border-radius:8px;font-size:11px;font-weight:800;white-space:nowrap}
+#certificate-screen .mushaf-control-btn:disabled{opacity:.42}
+#certificate-screen .mushaf-page-scroll{display:flex;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:5px 4px;background:#fff;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#certificate-screen .mushaf-page-content{display:flex;flex:1 0 auto;flex-direction:column;justify-content:space-around;box-sizing:border-box;width:100%;min-height:100%;margin:0;padding:8px 5px;color:#222629;background:#FBFAF7;border:1px solid #D8C39E;border-radius:8px;direction:rtl;text-align:center}
+#certificate-screen .mushaf-line{display:flex;flex:1 0 auto;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:23px;max-width:100%;font-family:"KFGQPC Uthmanic Hafs V22",serif;font-size:clamp(13px,4vw,19px);font-weight:400;line-height:1.5;text-align:center;direction:rtl;white-space:nowrap;overflow:hidden}
+#certificate-screen .mushaf-line-header{min-height:26px;color:#13465E;font-family:"KFGQPC Uthmanic Hafs V22",serif;font-size:clamp(14px,4.1vw,20px);font-weight:700}
+#certificate-screen .mushaf-line-basmala{min-height:25px;color:#13465E;font-size:clamp(14px,4vw,19px)}
+#certificate-screen .mushaf-word{display:inline}
+#certificate-screen .mushaf-ayah-mark{display:inline;color:#13465E;font-family:"KFGQPC Uthmanic Hafs V22",serif;font-size:.82em;font-weight:700}
+#certificate-screen .mushaf-load-message{margin:auto;color:#656D70;font-size:14px;font-weight:700;text-align:center}
+#certificate-screen .mushaf-load-error{color:#9B4747}
+#certificate-screen .mushaf-actionbar{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:3px 5px;background:#F8F7F3;border-top:1px solid #E1DED7}
+#certificate-screen .mushaf-complete-status{flex:1 1 auto;min-width:0;color:#656D70;font-size:10px;font-weight:700;line-height:1.35}
+#certificate-screen .mushaf-complete-button{box-sizing:border-box;min-width:112px;height:34px;padding:0 10px;color:#fff;background:#13465E;border:1px solid #0F374A;border-radius:9px;font-size:12px;font-weight:900;white-space:nowrap}
+#certificate-screen .mushaf-complete-button:disabled{color:#16803D;background:#EEECE6;border-color:#D8C39E;opacity:1}
+@media(min-width:600px){#certificate-screen .mushaf-page-content{max-width:760px;align-self:center}#certificate-screen .mushaf-line{font-size:20px;min-height:27px}}
+@media(max-height:460px){#certificate-screen .mushaf-toolbar{flex-basis:34px}#certificate-screen .mushaf-actionbar{min-height:34px}#certificate-screen .mushaf-control-btn{height:28px}#certificate-screen .mushaf-line{min-height:18px;font-size:13px}#certificate-screen .mushaf-line-header,#certificate-screen .mushaf-line-basmala{min-height:19px}}

@@ -119,8 +119,8 @@ if "Vahid" in html or "vahid-fonts" in html:
 sw = SW.read_text(encoding="utf-8")
 # Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
-    "./", "./index.html", "./assets/design-system.css?v=137", "./assets/heart-backup-ui.css?v=8", "./date-utils.js", "./student-ranking.js",
-    "./attendance-student-link.js", "./attendance-statistics.js", "./manifest.webmanifest", "./assets/Qu.png", "./assets/Kh.png",
+    "./", "./index.html", "./assets/design-system.css?v=137", "./assets/heart-backup-ui.css?v=9", "./date-utils.js", "./student-ranking.js",
+    "./attendance-student-link.js", "./attendance-statistics.js", "./mushaf-reader.js", "./assets/quran-pages.json", "./assets/uthmanic-hafs-v22.ttf", "./manifest.webmanifest", "./assets/Qu.png", "./assets/Kh.png",
     "./assets/markazi-text-fonts/fonts.css"
 ]
 shell.extend("./assets/markazi-text-fonts/" + item[0] for item in generated)

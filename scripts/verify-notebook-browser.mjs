@@ -22,8 +22,14 @@ if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-
 if(!heartCss.includes('.heart-pages-grid{display:grid;')||
  !heartCss.includes('.heart-page.is-completed .heart-page-glyph')||
  !heartCss.includes('@keyframes khatma-heart-beat')||
- !heartCss.includes('@keyframes khatma-heart-pop'))
- throw new Error('The 604 numbered hearts or differentiated heartbeat animations are missing.');
+ !heartCss.includes('@keyframes khatma-heart-pop')||
+ !heartCss.includes('#certificate-screen #mushaf-panel')||
+ !heartCss.includes('.mushaf-page-content'))
+ throw new Error('The 604 hearts, embedded Mushaf panel or heartbeat animation is missing.');
+if(!html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")||
+ !html.includes('window.KhatmaMushaf.renderPage')||
+ !html.includes('id="mushaf-complete-button"'))
+ throw new Error('The heart-to-Mushaf interaction or completion action is missing.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
@@ -40,6 +46,7 @@ try{
  for(const vp of viewports){
   const page=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
   await page.setContent(markup,{waitUntil:'domcontentloaded'});
+  await page.addScriptTag({path:resolve(root,'www/mushaf-reader.js')});
   const appStyleTag=await page.addStyleTag({content:allCss});
   const parsedCssRules=await appStyleTag.evaluate((element)=>element.sheet?.cssRules?.length||0);
   check(vp.label+': application stylesheets parse into Chromium CSSOM',parsedCssRules>300,String(parsedCssRules));
@@ -478,6 +485,37 @@ check(vp.label+': student/date header and footer stay fixed without title/progre
   Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(255, 255, 255)'&&
   heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
+const mushafLayout=await page.evaluate(()=>{
+ const stage=document.getElementById('heart-stage'),panel=document.getElementById('mushaf-panel');
+ stage.hidden=true;panel.hidden=false;
+ const toolbar=panel.querySelector('.mushaf-toolbar'),pageScroll=panel.querySelector('.mushaf-page-scroll');
+ const action=panel.querySelector('.mushaf-actionbar'),nav=panel.querySelector('.mushaf-page-switcher');
+ const r=panel.getBoundingClientRect(),pr=pageScroll.getBoundingClientRect();
+ return {visible:getComputedStyle(panel).display!=='none',panelHeight:r.height,toolbarHeight:toolbar.getBoundingClientRect().height,
+  pageHeight:pr.height,actionHeight:action.getBoundingClientRect().height,navWidth:nav.getBoundingClientRect().width,
+  buttonWidths:[...panel.querySelectorAll('.mushaf-control-btn,.mushaf-complete-button')].map(x=>x.getBoundingClientRect().width),
+  noHorizontalOverflow:panel.scrollWidth<=panel.clientWidth+1};
+});
+const renderResult=await page.evaluate(()=>{
+ const sample={page:1,lines:[
+  {type:'header',text:'سُورَةُ الْفَاتِحَةِ'},
+  {type:'basmala',text:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'},
+  {type:'ayah-line',words:[{text:'الْحَمْدُ',color:'#16803D',endVerse:false,ayah:1},{text:'لِلَّهِ',color:'',endVerse:true,ayah:1}]}
+ ]};
+ const result=window.KhatmaMushaf.renderPage(document.getElementById('mushaf-page-content'),sample);
+ return {result,lines:document.querySelectorAll('#mushaf-page-content .mushaf-line').length,
+  ayahMark:document.querySelector('#mushaf-page-content .mushaf-ayah-mark')?.textContent,
+  colored:document.querySelector('#mushaf-page-content .mushaf-word')?.style.color,
+  page:document.getElementById('mushaf-page-content').dataset.page};
+});
+check(vp.label+': Mushaf is embedded inside the hearts view without an independent page',
+ mushafLayout.visible&&mushafLayout.panelHeight>120&&mushafLayout.pageHeight>60&&mushafLayout.toolbarHeight>=30&&
+ mushafLayout.actionHeight>=30&&mushafLayout.noHorizontalOverflow&&mushafLayout.buttonWidths.every(x=>x>0),
+ JSON.stringify(mushafLayout));
+check(vp.label+': Mushaf renderer preserves line structure, tajweed colour and ayah-end marker',
+ renderResult.result.page===1&&renderResult.result.renderedLines===3&&renderResult.lines===3&&
+ renderResult.ayahMark.includes('١')&&renderResult.colored==='rgb(22, 128, 61)'&&renderResult.page==='1',
+ JSON.stringify(renderResult));
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));
