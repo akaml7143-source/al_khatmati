@@ -125,6 +125,18 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state button, highlighter or eraser is incomplete.")
+if not all(token in native_mushaf for token in (
+    "var penPosition by remember", "var penAngle by remember",
+    "penPosition = offset", "penPosition = change.position",
+    "Math.toDegrees(kotlin.math.atan2",
+    "A floating chisel-tip highlighter follows the touching finger",
+    "drawPath(chiselTip, color = Color(0xFF087A35))",
+    "if (activeTool == MushafTool.Highlighter && markerTip != null)",
+    "onDragCancel = {", "penPosition = null"
+)):
+    raise SystemExit("Finger-following Mushaf marker cursor or its release handling is incomplete.")
+if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
+    raise SystemExit("Student-owned page-specific highlighter persistence must remain enabled.")
 if "enabled = true" not in native_mushaf or "enabled = !isPageCompleted" in native_mushaf or "onComplete(currentPage)" not in native_mushaf:
     raise SystemExit("A completed page must keep an active next-page action.")
 if "quranAyahsByPageCache" not in native_mushaf or "groupBy { ayah -> ayah.page }" not in native_mushaf or "Quran.load(context).filter" in native_mushaf:
