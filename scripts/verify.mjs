@@ -237,6 +237,15 @@ check('Quran page metadata is indexed once off the UI thread',
   mushafNative.includes('groupBy { ayah -> ayah.page }') &&
   mushafNative.includes('withContext(Dispatchers.IO)') &&
   !mushafNative.includes('Quran.load(context).filter'));
+check('Returning from the native Quran to hearts hides the overlay immediately',
+  mushafNative.includes('private fun dismissCurrentViewAfterNavigation()') &&
+  mushafNative.includes('old.visibility = android.view.View.INVISIBLE') &&
+  mushafNative.includes('old.postOnAnimation') &&
+  html.includes("eventName === 'close'") &&
+  html.includes('showHeartsView(true)'));
+check('Opening a Quran page avoids repeated full-student synchronous serialization',
+  html.includes('if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();') &&
+  html.includes('Avoid serializing every student'));
 check('Application controls use the glass treatment without animating all 604 hearts',
   heartCss.includes('backdrop-filter:blur(12px) saturate(145%)') &&
   heartCss.includes('#attendance-screen button:not(.attendance-serial)') &&
