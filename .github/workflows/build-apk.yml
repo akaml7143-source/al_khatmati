@@ -109,13 +109,13 @@ jobs:
         run: |
           set -euo pipefail
           SANA_REFERENCE_COMMIT="e8e189ed23a3465078646799bc14ac018d9336bd"
-          curl --fail --location --silent --show-error \
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
             "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/ap_icon.png" \
             -o scripts/mushaf-reference-logo.png
-          curl --fail --location --silent --show-error \
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
             "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/Alexandria-VariableFont_wght.ttf" \
             -o scripts/sana-alexandria.ttf
-          curl --fail --location --silent --show-error \
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
             "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/OFL.txt" \
             -o scripts/alexandria-OFL.txt
           test -s scripts/mushaf-reference-logo.png
@@ -130,7 +130,7 @@ jobs:
           set -euo pipefail
           FONT_ARCHIVE="$RUNNER_TEMP/ae_fonts_2.0.tar.bz2"
           FONT_ROOT="$RUNNER_TEMP/ae-fonts-2.0"
-          curl --fail --location --silent --show-error \
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
             "https://sourceforge.net/projects/arabeyes/files/Fonts/ae_fonts/ae_fonts_2.0.tar.bz2/download" \
             -o "$FONT_ARCHIVE"
           echo "a274dcbe4f24ba930261b131c50de806a60f6145bc9cdd9227e749cd0d2cf63a  $FONT_ARCHIVE" | sha256sum --check -
