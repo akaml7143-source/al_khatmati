@@ -308,6 +308,7 @@
 #certificate-screen button:not(.heart-page),
 #settings-screen button,
 #student-add-overlay button,
+#edit-name-modal button,
 #pin-modal button{
   -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
   backdrop-filter:blur(12px) saturate(145%)!important;
@@ -352,6 +353,7 @@
   #certificate-screen button:not(.heart-page),
   #settings-screen button,
   #student-add-overlay button,
+  #edit-name-modal button,
   #pin-modal button{
     background-color:rgba(255,255,255,.88)!important;
   }
