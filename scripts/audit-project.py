@@ -151,7 +151,7 @@ if not all(token in native_mushaf for token in (
     "val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f",
     "angleDelta.coerceIn(-30f, 30f) * 0.38f",
     "Math.toDegrees(kotlin.math.atan2",
-    "Larger matte-black highlighter pen follows the smoothed finger",
+    "Matte-black highlighter pen follows the finger",
     "if (penMode != null && markerTip != null)",
     "onDragCancel = {",
     "Keep penPosition so the pen remains resting on the page.",
