@@ -53,9 +53,9 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('val length = 184.dp.toPx()')||
  !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
  !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
- !nativeMushaf.includes('shape = RoundedCornerShape(12.dp)')||
- !nativeMushaf.includes('containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f)')||
- !nativeMushaf.includes('val buttonWidth = minOf(165.dp')||
+ !nativeMushaf.includes('shape = RoundedCornerShape(9.dp)')||
+ !nativeMushaf.includes('containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent')||
+ !nativeMushaf.includes('val buttonWidth = minOf(145.dp')||
  !nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
  !nativeMushaf.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter')||
@@ -79,17 +79,17 @@ if(!nativeMushaf.includes('MushafPenButton(')||nativeMushaf.includes('MushafQBut
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
  !nativeMushaf.includes('withContext(Dispatchers.IO)')||nativeMushaf.includes('Quran.load(context).filter'))
  throw new Error('The direct black highlighter pen, green strokes or Quran page cache is incomplete.');
-if(!html.includes('id="heart-pen-toggle"')||!html.includes('id="heart-mushaf-theme-toggle"')||
+if(html.includes('id="heart-pen-toggle"')||html.includes('id="heart-mushaf-theme-toggle"')||
  !html.includes('function getMushafNightMode()')||!html.includes('function getMushafPenEnabled()')||
  !html.includes('getMushafNightMode(),')||!html.includes('getMushafPenEnabled()')||
  !nativeMushaf.includes('nightMode: Boolean')||!nativeMushaf.includes('startWithPen: Boolean')||
- !nativeMushaf.includes('MushafColors.Dark')||!nativeMushaf.includes('colors = mushafPalette')||
+ !nativeMushaf.includes('MushafMoonButton(')||!nativeMushaf.includes('onNightModeChanged')||!nativeMushaf.includes('onPenChanged')||!nativeMushaf.includes('sendPreferenceEvent("night", enabled)')||!nativeMushaf.includes('MushafColors.Dark')||!nativeMushaf.includes('colors = mushafPalette')||
  !nativeMushaf.includes('darkColorScheme(')||!nativeBridge.includes('boolean nightMode')||
  !nativeBridge.includes('boolean startWithPen'))
  throw new Error('The Quran-only moon and pen preferences are not wired through the native reader.');
 if(!heartCss.includes('#attendance-screen button#attendance-search-toggle')||
  !heartCss.includes('#students-screen button#student-search-toggle')||
- !heartCss.includes('#certificate-screen .heart-tools-row'))
+ html.includes('class="heart-tools-row"')||heartCss.includes('#certificate-screen .heart-tools-row'))
  throw new Error('Matching search controls or Quran tools are missing.');
 if(!nativeMushaf.includes('enabled = true')||
  nativeMushaf.includes('enabled = !isPageCompleted'))
@@ -110,7 +110,7 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)') ||
  !nativeMushaf.includes('.height(44.dp)') ||
  !nativeMushaf.includes('Arrangement.SpaceBetween') ||
- !nativeMushaf.includes('val buttonWidth = minOf(165.dp') ||
+ !nativeMushaf.includes('val buttonWidth = minOf(145.dp') ||
  !nativeMushaf.includes('"الرجوع للقلوب"') ||
  !nativeMushaf.includes('"أتممت القراءة"') ||
  !nativeMushaf.includes('onClose(currentPage)') ||
@@ -170,7 +170,7 @@ try{
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
  const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'♥':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
@@ -612,20 +612,18 @@ const quranControls=await page.evaluate(()=>{
   const bgBefore=getComputedStyle(scroll).backgroundColor;
   const themeAfter=document.body.dataset.appTheme;
   const bgAfter=getComputedStyle(scroll).backgroundColor;
-  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),moonText:moon?.textContent.trim(),
-    penPressed:pen?.getAttribute('aria-pressed'),moonPressed:moon?.getAttribute('aria-pressed'),
+  return {pen:!!pen,moon:!!moon,
     themeUnchanged:themeBefore===themeAfter,heartBackgroundUnchanged:bgBefore===bgAfter};
 });
 check(vp.label+': moon and pencil settings are Quran-only and do not recolor the heart grid',
-  quranControls.pen&&quranControls.moon&&quranControls.penText==='✏︎'&&quranControls.moonText==='🌙'&&
-  quranControls.penPressed==='false'&&quranControls.moonPressed==='false'&&
+  !quranControls.pen&&!quranControls.moon&&
   quranControls.themeUnchanged&&quranControls.heartBackgroundUnchanged,
   JSON.stringify(quranControls));
 const count=await page.locator('#heart-pages-grid .heart-page').count();
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===34&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===34&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
@@ -672,8 +670,8 @@ check(vp.label+': the Mushaf footer has return and completion buttons with equal
  !nativeMushaf.includes('Slider(')&&
  nativeMushaf.includes('colors = mushafPalette')&&
  nativeMushaf.includes('.background(mushafPalette.paper)')&&
- nativeMushaf.includes('val buttonWidth = minOf(165.dp')&&
- nativeMushaf.includes('.height(36.dp)')&&
+ nativeMushaf.includes('val buttonWidth = minOf(145.dp')&&
+ nativeMushaf.includes('.height(34.dp)')&&
  nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)')&&
  nativeMushaf.includes('Arrangement.SpaceBetween')&&
  nativeMushaf.includes('"الرجوع للقلوب"')&&nativeMushaf.includes('"أتممت القراءة"')&&

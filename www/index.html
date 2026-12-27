@@ -130,10 +130,6 @@
           <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
           <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
         </div>
-        <div class="heart-tools-row" dir="rtl" aria-label="أدوات المصحف">
-          <button id="heart-pen-toggle" class="heart-tool-button" type="button" aria-label="تفعيل القلم عند فتح القرآن" aria-pressed="false" title="قلم التظليل">✏︎</button>
-          <button id="heart-mushaf-theme-toggle" class="heart-tool-button" type="button" aria-label="تفعيل الوضع الليلي لصفحات القرآن" aria-pressed="false" title="الوضع الليلي للمصحف">🌙</button>
-        </div>
       </header>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate" aria-label="صفحات القراءة">
@@ -2227,13 +2223,17 @@
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '♥';
+        glyph.textContent = '🤍';
         const number = document.createElement('span');
         number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
         heart.append(glyph, number);
-        heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });
+        heart.addEventListener('click', (event) => {
+          if (event.target.closest('.heart-page-number')) openMushafPage(page);
+          else togglePage(page);
+          vibrate(14);
+        });
         fragment.append(heart);
       }
       grid.append(fragment);
@@ -2378,46 +2378,17 @@
       return readMushafPreference(MUSHAF_PEN_ENABLED_KEY, false);
     }
 
-    function syncHeartMushafControls() {
-      const pen = $('heart-pen-toggle');
-      const moon = $('heart-mushaf-theme-toggle');
-      const penEnabled = getMushafPenEnabled();
-      const nightEnabled = getMushafNightMode();
-      if (pen) {
-        pen.setAttribute('aria-pressed', String(penEnabled));
-        pen.classList.toggle('is-selected', penEnabled);
-        pen.title = penEnabled ? 'القلم مفعل عند فتح القرآن' : 'تفعيل القلم عند فتح القرآن';
+    window.khatmaMushafNativeEvent = function (eventName, pageValue, settingValue) {
+      if (eventName === 'preference') {
+        try {
+          const key = pageValue === 'pen' ? MUSHAF_PEN_ENABLED_KEY :
+            pageValue === 'night' ? MUSHAF_NIGHT_MODE_KEY : null;
+          if (key) localStorage.setItem(key, String(settingValue === true));
+        } catch (_) {
+          showFeedback('تعذّر حفظ إعداد المصحف على الجهاز.');
+        }
+        return;
       }
-      if (moon) {
-        moon.textContent = nightEnabled ? '☀' : '🌙';
-        moon.setAttribute('aria-pressed', String(nightEnabled));
-        moon.classList.toggle('is-selected', nightEnabled);
-        moon.setAttribute('aria-label', nightEnabled ? 'تفعيل الوضع النهاري لصفحات القرآن' : 'تفعيل الوضع الليلي لصفحات القرآن');
-        moon.title = nightEnabled ? 'الوضع النهاري للمصحف' : 'الوضع الليلي للمصحف';
-      }
-    }
-
-    $('heart-pen-toggle')?.addEventListener('click', () => {
-      try {
-        localStorage.setItem(MUSHAF_PEN_ENABLED_KEY, String(!getMushafPenEnabled()));
-        syncHeartMushafControls();
-      } catch (_) {
-        showFeedback('تعذّر حفظ إعداد القلم على الجهاز.');
-      }
-    });
-
-    $('heart-mushaf-theme-toggle')?.addEventListener('click', () => {
-      try {
-        localStorage.setItem(MUSHAF_NIGHT_MODE_KEY, String(!getMushafNightMode()));
-        syncHeartMushafControls();
-      } catch (_) {
-        showFeedback('تعذّر حفظ وضع المصحف على الجهاز.');
-      }
-    });
-
-    syncHeartMushafControls();
-
-    window.khatmaMushafNativeEvent = function (eventName, pageValue) {
       if (eventName === 'marks') {
         try {
           const payload = JSON.parse(String(pageValue || '{}'));
@@ -2470,17 +2441,34 @@
       showScreen('certificate-screen');
     }
 
+    function applyHeartPageState(heart, page, isDone) {
+      const pageLabel = arabicDigits(page);
+      const glyph = heart.querySelector('.heart-page-glyph');
+      heart.classList.toggle('is-completed', isDone);
+      if (glyph) glyph.textContent = isDone ? '♥' : '🤍';
+      heart.setAttribute('aria-pressed', String(isDone));
+      const description = isDone
+        ? ' - مكتملة. اضغط الرقم لفتح المصحف'
+        : ' - اضغط القلب لتسجيل القراءة أو الرقم لفتح المصحف';
+      heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + description);
+      heart.title = 'الصفحة ' + pageLabel + description;
+    }
+
+    function updateSinglePageState(student, page) {
+      const heart = $('heart-pages-grid')?.querySelector('.heart-page[data-page="' + page + '"]');
+      if (heart) {
+        const isDone = (student.completedPages || []).some((rawPage) => Number(rawPage) === page);
+        applyHeartPageState(heart, page, isDone);
+      }
+      updateMushafCompletionState();
+    }
+
     function updatePageStates(student) {
       const completed = new Set((student.completedPages || []).map(Number)
         .filter((page) => Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES));
       document.querySelectorAll('#heart-pages-grid .heart-page').forEach((heart) => {
-        const page = Number(heart.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
-        const glyph = heart.querySelector('.heart-page-glyph');
-        heart.classList.toggle('is-completed', isDone);
-        if (glyph) glyph.textContent = '♥';
-        heart.setAttribute('aria-pressed', String(isDone));
-        heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
-        heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
+        const page = Number(heart.dataset.page);
+        applyHeartPageState(heart, page, completed.has(page));
       });
       updateMushafCompletionState();
     }
@@ -2534,9 +2522,8 @@
       if (next.has(page)) return;
       next.add(page);
       student.completedPages = [...next].sort((a, b) => a - b);
-      // Paint the new red heart immediately; write the data right after this frame.
-      updatePageStates(student);
-      renderStudents();
+      // Paint only this page immediately; persist after the current frame without re-rendering the student list.
+      updateSinglePageState(student, page);
       queuePendingHeartSave(student, before);
       if (reopenMushafAfterCompletion) {
         reopenMushafAfterCompletion = false;
@@ -2646,12 +2633,13 @@
       // Preserve the home swipe control exactly as designed; animate all other app buttons.
       if (button === swipeHandle || button.closest('.welcome-screen')) return;
       vibrate([12, 22, 14]);
-      const rect = button.getBoundingClientRect();
-      button.style.setProperty('--tap-x', Math.max(0, Math.min(rect.width, event.clientX - rect.left)) + 'px');
-      button.style.setProperty('--tap-y', Math.max(0, Math.min(rect.height, event.clientY - rect.top)) + 'px');
+      // Avoid synchronous geometry reads and forced layout on every tap.
+      button.style.setProperty('--tap-x', '50%');
+      button.style.setProperty('--tap-y', '50%');
       button.classList.remove('app-button-press');
-      void button.offsetWidth;
-      button.classList.add('app-button-press');
+      window.requestAnimationFrame(() => {
+        if (button.isConnected) button.classList.add('app-button-press');
+      });
       window.setTimeout(() => button.classList.remove('app-button-press'), 420);
     });
 
@@ -2667,6 +2655,8 @@
       activeStudentId = null;
       const destination = studentCardReturnScreen || 'students-screen';
       studentCardReturnScreen = 'students-screen';
+      // Refresh the student counters once when leaving the reading page, not on every heart tap.
+      if (destination === 'students-screen') renderStudents();
       showScreen(destination);
     });
     const studentAddOverlay = $('student-add-overlay');
