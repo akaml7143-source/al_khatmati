@@ -296,6 +296,11 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
+check('Empty and completed page hearts share one glyph so their size cannot jump',
+  html.includes("glyph.textContent = '♥';") &&
+  !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
+  heartCss.includes('font-size:34px!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6'));
 check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
   mushafNative.includes('enabled = true') &&
   !mushafNative.includes('enabled = !isPageCompleted') &&
