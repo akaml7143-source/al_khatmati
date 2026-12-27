@@ -820,7 +820,6 @@ private fun NativeMushafScreen(
                             val turnOff = activeTool == tool
                             activeTool = if (turnOff) null else tool
                             penMode = if (turnOff) null else tool
-                            penPosition = null
                             liveStroke = null
                             markMenuExpanded = false
                         }
