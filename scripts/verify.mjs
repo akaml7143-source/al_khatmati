@@ -246,11 +246,17 @@ check('Student-specific green Mushaf pen marks remain saved by page and student 
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
 check('Quran day/night preference affects the 604-page Mushaf only and survives reopening',
-  html.includes('id="heart-mushaf-theme-toggle"') &&
+  !html.includes('id="heart-mushaf-theme-toggle"') &&
+  !html.includes('id="heart-pen-toggle"') &&
   html.includes('function getMushafNightMode()') &&
   html.includes('getMushafNightMode(),') &&
-  html.includes('id="heart-pen-toggle"') &&
   html.includes('getMushafPenEnabled()') &&
+  html.includes("eventName === 'preference'") &&
+  mushafNative.includes('MushafMoonButton(') &&
+  mushafNative.includes('onNightModeChanged') &&
+  mushafNative.includes('onPenChanged') &&
+  mushafNative.includes('sendPreferenceEvent("night", enabled)') &&
+  mushafNative.includes('sendPreferenceEvent("pen", enabled)') &&
   mushafNative.includes('MushafColors.Dark') &&
   mushafNative.includes('colors = mushafPalette') &&
   mushafNative.includes('darkColorScheme(') &&
@@ -375,17 +381,19 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
-check('White outlined and blood-red hearts share one size with black/white numbers and Quran-only controls',
-  html.includes("glyph.textContent = '♥';") &&
-  !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
+check('White unread and blood-red completed hearts share one fixed size, with black/white numbers and Quran-only controls',
+  html.includes("glyph.textContent = '🤍';") &&
+  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
   heartCss.includes("font-size:34px!important;") &&
-  heartCss.includes("-webkit-text-stroke:1.35px #DADBD6") &&
+  heartCss.includes("-webkit-text-stroke:0 transparent!important;") &&
   heartCss.includes("color:#8B0000!important") &&
   heartCss.includes("color:#000!important") &&
   heartCss.includes("color:#fff!important") &&
+  heartCss.includes("animation:khatma-heart-beat-soft") &&
+  heartCss.includes("transform:none!important;") &&
   html.includes('class="student-meta student-meta-card"') &&
-  html.includes('id="heart-pen-toggle"') &&
-  html.includes('id="heart-mushaf-theme-toggle"'));
+  !html.includes('id="heart-pen-toggle"') &&
+  !html.includes('id="heart-mushaf-theme-toggle"'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
   nativeScript.includes('Calendar.MONDAY') && nativeScript.includes('Calendar.WEDNESDAY') &&
