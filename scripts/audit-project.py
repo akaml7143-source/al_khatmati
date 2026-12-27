@@ -40,7 +40,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=13"' not in html:
+if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=14"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -104,9 +104,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v133';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=13'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=14'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=13"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=14"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -132,16 +132,13 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
-if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:31px!important' not in heart_css or 'color:#000!important' not in heart_css:
+if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:34px!important' not in heart_css or '-webkit-text-stroke:1.35px #DADBD6' not in heart_css or 'color:#000!important' not in heart_css:
     raise SystemExit("White numbers on completed red hearts and black numbers on white hearts are not configured.")
-if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
-    raise SystemExit("Mushaf read-state control, single ق tool menu, green highlighter or eraser is incomplete.")
-if "markMenuExpanded" not in native_mushaf or 'if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"' not in native_mushaf or 'if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"' not in native_mushaf or "DropdownMenuItem(" not in native_mushaf:
-    raise SystemExit("The ق button must contain the highlighter and eraser choices.")
+if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
+    raise SystemExit("Mushaf read-state control, direct black pencil or removed eraser menu is incomplete.")
 if not all(token in native_mushaf for token in (
-    "MushafQButton(", 'text = "ق"', "DropdownMenu(", "MushafTool.Eraser",
-    "color = Color.White", 'val phrase = "كامل الكميتي"',
-    "color = android.graphics.Color.WHITE",
+    "MushafPenButton(", 'text = "✏︎"', "MushafTool.Eraser",
+    'val phrase = "كامل الكميتي"', "color = android.graphics.Color.WHITE",
     'MushafHighlightGreenHex = "#35A853"',
     "MushafHighlightGreen.copy(alpha = 0.54f)",
     "Color(0xFF151515)", "drawPath(chiselTip, color = Color(0xFF050505))",
@@ -158,11 +155,16 @@ if not all(token in native_mushaf for token in (
     "R.font.khatma_thuluth", "markerInscriptionLayout.draw(inscriptionCanvas)",
     "grabsEraser && !grabsNib -> MushafTool.Eraser",
     "grabsNib && !grabsEraser -> MushafTool.Highlighter",
-    "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()"
+    "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()",
+    "nightMode: Boolean", "startWithPen: Boolean",
+    "MushafColors.Dark", "colors = mushafPalette",
+    ".background(mushafPalette.paper)", "MushafPenButton("
 )):
-    raise SystemExit("The larger stable pen, Thuluth lettering, green strokes or built-in eraser is incomplete.")
-if "selectedTool = if (activeTool == null) null else penMode" not in native_mushaf or "val turnOff = activeTool != null && penMode == tool" not in native_mushaf or ".pointerInput(activeTool, currentPage, mushafMarks)" not in native_mushaf or ".pointerInput(activeTool, penMode, currentPage, mushafMarks)" in native_mushaf:
-    raise SystemExit("The ق menu must reflect the actual active pen nib or rear eraser.")
+    raise SystemExit("The stable black pencil, green strokes, hidden rear eraser, night palette or pen setting is incomplete.")
+if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or "id=\"heart-mushaf-theme-toggle\"" not in html or "id=\"heart-pen-toggle\"" not in html:
+    raise SystemExit("The heart-screen controls must pass only the Quran display preferences to the Mushaf.");
+if "MushafColors.Dark" not in native_mushaf or "darkColorScheme(" not in native_mushaf or "MushafColors.Light" not in native_mushaf:
+    raise SystemExit("The Quran day/night palette is missing.");
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
     raise SystemExit("Student-owned page-specific highlighter persistence must remain enabled.")
 if "enabled = true" not in native_mushaf or "enabled = !isPageCompleted" in native_mushaf or "onComplete(currentPage)" not in native_mushaf:
@@ -172,15 +174,15 @@ if "quranAyahsByPageCache" not in native_mushaf or "groupBy { ayah -> ayah.page 
 if 'SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"' not in icon_generator:
     raise SystemExit("Android launcher generator must use 1798325656825.jpg.")
 if not all(token in native_mushaf for token in (
-    "MushafPager(", "tajweed = false", "MushafColors.Light",
-    "rememberMushafPagerState", "Quran.PAGE_COUNT", "juzArabicOrdinal(juz)",
-    '.background(MushafColors.Light.paper)',
+    "MushafPager(", "tajweed = false", "colors = mushafPalette",
+    "MushafColors.Dark", "rememberMushafPagerState", "Quran.PAGE_COUNT", "juzArabicOrdinal(juz)",
+    '.background(mushafPalette.paper)',
     '.padding(top = 44.dp, bottom = 44.dp)',
     '.height(44.dp)',
     'Arrangement.SpaceBetween',
     '"الرجوع للقلوب"',
     '"أتممت القراءة"',
-    '.width(buttonWidth)', '.height(34.dp)',
+    '.width(buttonWidth)', '.height(36.dp)', 'val buttonWidth = minOf(165.dp',
     'onComplete(currentPage)', 'onClose(currentPage)'
 )):
     raise SystemExit("The original Mushaf renderer, equal page spacing or two-button footer is incomplete.")
@@ -197,13 +199,18 @@ if not all(token in html for token in (
 )):
     raise SystemExit("Completing a Quran page no longer advances to the next page for the same student.")
 if not all(token in heart_css for token in (
+    "#attendance-screen button#attendance-search-toggle",
+    "#students-screen button#student-search-toggle",
+    "border-radius:10px!important;",
+    "font-size:34px!important;",
+    "color:#8B0000!important",
     "gap:12px!important;",
     "justify-content:space-between!important;",
     "width:clamp(155px,42vw,170px)!important;",
     "max-width:170px!important;"
 )):
     raise SystemExit("Application footer buttons are not 155–170px wide with 12px spacing.")
-if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb")):
+if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb", "boolean nightMode", "boolean startWithPen")):
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
@@ -215,7 +222,7 @@ if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility
     raise SystemExit("Returning from the native Mushaf must expose the hearts screen before overlay disposal.")
 if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not in html:
     raise SystemExit("Opening an unchanged Quran page must not serialize every student record.")
-if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css:
+if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" not in heart_css:
     raise SystemExit("Application buttons must use the glass treatment.")
 if "#certificate-screen .heart-page-glyph{animation:khatma-heart-beat" in heart_css:
     raise SystemExit("The 604-heart grid must not animate every page while scrolling.")
