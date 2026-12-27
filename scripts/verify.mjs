@@ -244,6 +244,8 @@ check('The Q tool menu selects a green highlighter or its integrated eraser',
   mushafNative.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"') &&
   mushafNative.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"') &&
   mushafNative.includes('onChooseTool = { tool ->') &&
+  mushafNative.includes('selectedTool = if (activeTool == null) null else penMode') &&
+  mushafNative.includes('val turnOff = activeTool != null && penMode == tool') &&
   mushafNative.includes('penMode = if (turnOff) null else tool'));
 check('The larger highlighter follows finger position with reduced tracking lag',
   mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
