@@ -120,8 +120,8 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = isDone ? '♥' : '🤍'", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html or "\u2764\ufe0f\u200d\U0001fa79" in html:
-    raise SystemExit("Heart creation, blood-red completed heart, immediate page-state update or durable pending save is incomplete.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '♥';", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html or "\u2764\ufe0f\u200d\U0001fa79" in html:
+    raise SystemExit("Heart creation, fixed single-size glyph, immediate page-state update or durable pending save is incomplete.")
 if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
     raise SystemExit("The 604 hearts or native Mushaf bridge is incomplete.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
