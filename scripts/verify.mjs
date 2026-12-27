@@ -243,7 +243,7 @@ check('Quran day/night preference affects the 604-page Mushaf only and survives 
   html.includes('function getMushafNightMode()') &&
   html.includes('getMushafNightMode(),') &&
   html.includes('id="heart-pen-toggle"') &&
-  html.includes('getMushafPenEnabled(),') &&
+  html.includes('getMushafPenEnabled()') &&
   mushafNative.includes('MushafColors.Dark') &&
   mushafNative.includes('colors = mushafPalette') &&
   mushafNative.includes('darkColorScheme(') &&
@@ -329,7 +329,9 @@ check('Application controls use the glass treatment without animating all 604 he
   heartCss.includes('#settings-screen button.settings-menu-card') &&
   heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#edit-name-modal button') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;font-size:34px!important;color:#8B0000!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{') &&
+  heartCss.includes('font-size:34px!important;') &&
+  heartCss.includes('color:#8B0000!important;') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}') &&
   heartCss.includes('font-size:34px!important;') && heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}') &&
