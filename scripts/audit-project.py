@@ -134,21 +134,21 @@ if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THUL
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
 if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:31px!important' not in heart_css or 'color:#000!important' not in heart_css:
     raise SystemExit("White numbers on completed red hearts and black numbers on white hearts are not configured.")
-if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "✎"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
-    raise SystemExit("Mushaf read-state control, direct black pen button, highlighter or built-in eraser is incomplete.")
-if "markMenuExpanded" in native_mushaf or 'Text("الممحاة"' in native_mushaf or 'Text("قلم التظليل"' in native_mushaf:
-    raise SystemExit("The separate eraser button/menu must be removed; retain the physical rear eraser end.")
+if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
+    raise SystemExit("Mushaf read-state control, single ق tool menu, green highlighter or eraser is incomplete.")
+if "markMenuExpanded" not in native_mushaf or 'Text("الممحاة ✓"' not in native_mushaf or 'Text("قلم التظليل ✓"' not in native_mushaf or "DropdownMenuItem(" not in native_mushaf:
+    raise SystemExit("The ق button must contain the highlighter and eraser choices.")
 if not all(token in native_mushaf for token in (
-    "MushafQButton(", ".background(Color.Black)", 'text = "✎"',
+    "MushafQButton(", 'text = "ق"', "DropdownMenu(", "MushafTool.Eraser",
     "color = Color.White", 'val phrase = "كامل الكميتي"',
     "color = android.graphics.Color.WHITE",
     'MushafHighlightGreenHex = "#35A853"',
-    "MushafHighlightGreen.copy(alpha = 0.48f)",
+    "MushafHighlightGreen.copy(alpha = 0.54f)",
     "Color(0xFF151515)", "drawPath(chiselTip, color = Color(0xFF050505))",
     "var penPosition by remember", "var penAngle by remember",
     "penPosition = offset", "penPosition = smoothedPosition",
-    "val markerLengthPx = 164.dp.toPx()", "val length = 164.dp.toPx()", "val markerHeight = 33.dp.toPx()",
-    "val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f",
+    "val markerLengthPx = 184.dp.toPx()", "val length = 184.dp.toPx()", "val markerHeight = 40.dp.toPx()",
+    "val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f",
     "angleDelta.coerceIn(-30f, 30f) * 0.38f",
     "Math.toDegrees(kotlin.math.atan2",
     "Matte-black highlighter pen follows the finger",
@@ -160,7 +160,7 @@ if not all(token in native_mushaf for token in (
     "grabsNib && !grabsEraser -> MushafTool.Highlighter",
     "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()"
 )):
-    raise SystemExit("The black pen, white Thuluth lettering, light-red strokes or integrated rear eraser is incomplete.")
+    raise SystemExit("The larger stable pen, Thuluth lettering, green strokes or built-in eraser is incomplete.")
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
     raise SystemExit("Student-owned page-specific highlighter persistence must remain enabled.")
 if "enabled = true" not in native_mushaf or "enabled = !isPageCompleted" in native_mushaf or "onComplete(currentPage)" not in native_mushaf:
