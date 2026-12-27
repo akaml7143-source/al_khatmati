@@ -123,7 +123,9 @@ if(!nativeMushaf.includes('MushafPager(')||
  nativeMushaf.includes('Slider(') ||
  nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
-if(!html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")||
+if(!html.includes("heart.addEventListener('click', (event) => {")||
+ !html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);")||
+ !html.includes("else togglePage(page);")||
  !html.includes('window.KhatmaMushafNative')||
  !html.includes('window.khatmaMushafNativeEvent')||
  !html.includes("eventName === 'complete'")||
@@ -131,7 +133,7 @@ if(!html.includes("heart.addEventListener('click', () => { openMushafPage(page);
  !html.includes('id="mushaf-panel"')||
  html.includes('mushaf-reader.js')||
  html.includes('quran-pages.json'))
- throw new Error('The hearts-to-native-Mushaf flow or removal of the manual WebView renderer is incomplete.');
+ throw new Error('Heart taps must save completion while page-number taps open the native Mushaf.');
 
 const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const results=[];
