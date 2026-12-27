@@ -19,11 +19,14 @@ public final class KhatmaMushafNativeBridge {
         String bookmarksJson,
         String studentId,
         String highlightColor,
-        String marksJson
+        String marksJson,
+        boolean nightMode,
+        boolean startWithPen
     ) {
         activity.runOnUiThread(() ->
             KhatmaMushafComposeOverlay.show(
-                activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson
+                activity, webView, page, done, bookmarksJson, studentId,
+                highlightColor, marksJson, nightMode, startWithPen
             )
         );
     }
