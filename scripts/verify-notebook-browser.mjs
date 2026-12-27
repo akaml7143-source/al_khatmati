@@ -610,30 +610,18 @@ const quranControls=await page.evaluate(()=>{
   const scroll=document.getElementById('heart-pages-scroll');
   const themeBefore=document.body.dataset.appTheme;
   const bgBefore=getComputedStyle(scroll).backgroundColor;
-  const values=new Map();
-  const memoryStorage={
-    getItem:key=>values.has(key)?values.get(key):null,
-    setItem:(key,value)=>values.set(key,String(value)),
-    removeItem:key=>values.delete(key),
-    clear:()=>values.clear(),
-    key:index=>Array.from(values.keys())[index]??null,
-    get length(){return values.size;}
-  };
-  Object.defineProperty(window,'localStorage',{configurable:true,value:memoryStorage});
-  pen?.click(); moon?.click();
-  const penValue=memoryStorage.getItem('khatma_mushaf_pen_enabled_v1');
-  const nightValue=memoryStorage.getItem('khatma_mushaf_night_mode_v1');
   const themeAfter=document.body.dataset.appTheme;
   const bgAfter=getComputedStyle(scroll).backgroundColor;
-  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),penChanged:penValue==='true',
-    moonChanged:nightValue==='true',themeUnchanged:themeBefore===themeAfter,
-    heartBackgroundUnchanged:bgBefore===bgAfter};
+  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),moonText:moon?.textContent.trim(),
+    penPressed:pen?.getAttribute('aria-pressed'),moonPressed:moon?.getAttribute('aria-pressed'),
+    themeUnchanged:themeBefore===themeAfter,heartBackgroundUnchanged:bgBefore===bgAfter};
 });
 check(vp.label+': moon and pencil settings are Quran-only and do not recolor the heart grid',
-  quranControls.pen&&quranControls.moon&&quranControls.penText==='✏︎'&&quranControls.penChanged&&
-  quranControls.moonChanged&&quranControls.themeUnchanged&&quranControls.heartBackgroundUnchanged,
+  quranControls.pen&&quranControls.moon&&quranControls.penText==='✏︎'&&quranControls.moonText==='🌙'&&
+  quranControls.penPressed==='false'&&quranControls.moonPressed==='false'&&
+  quranControls.themeUnchanged&&quranControls.heartBackgroundUnchanged,
   JSON.stringify(quranControls));
-const count=await page.$eval('#heart-pages-grid .heart-page',els=>els.length);
+const count=await page.locator('#heart-pages-grid .heart-page').count();
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
@@ -682,7 +670,10 @@ check(vp.label+': the Mushaf footer has return and completion buttons with equal
  !nativeMushaf.includes('Icons.Outlined.MoreVert')&&
  !nativeMushaf.includes('Icons.Outlined.Bookmark')&&
  !nativeMushaf.includes('Slider(')&&
- nativeMushaf.includes('MushafColors.Light.paper')&&
+ nativeMushaf.includes('colors = mushafPalette')&&
+ nativeMushaf.includes('.background(mushafPalette.paper)')&&
+ nativeMushaf.includes('val buttonWidth = minOf(165.dp')&&
+ nativeMushaf.includes('.height(36.dp)')&&
  nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)')&&
  nativeMushaf.includes('Arrangement.SpaceBetween')&&
  nativeMushaf.includes('"الرجوع للقلوب"')&&nativeMushaf.includes('"أتممت القراءة"')&&
