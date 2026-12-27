@@ -65,7 +65,9 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('markerInscriptionLayout.draw(inscriptionCanvas)'))
  throw new Error('Thuluth pen inscription or reversible built-in eraser is incomplete.');
 if(!nativeMushaf.includes('selectedTool = if (activeTool == null) null else penMode')||
- !nativeMushaf.includes('val turnOff = activeTool != null && penMode == tool'))
+ !nativeMushaf.includes('val turnOff = activeTool != null && penMode == tool')||
+ !nativeMushaf.includes('.pointerInput(activeTool, currentPage, mushafMarks)')||
+ nativeMushaf.includes('.pointerInput(activeTool, penMode, currentPage, mushafMarks)'))
  throw new Error('The ق menu selection must remain synchronized with the actual pen or eraser end.');
 if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "ق"')||!nativeMushaf.includes('markMenuExpanded')||!nativeMushaf.includes('DropdownMenuItem(')||!nativeMushaf.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"')||!nativeMushaf.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"')||!nativeMushaf.includes('Color(0xFF151515)')||!nativeMushaf.includes('color = android.graphics.Color.WHITE')||!nativeMushaf.includes('MushafHighlightGreenHex = "#35A853"')||!nativeMushaf.includes('MushafHighlightGreen.copy(alpha = 0.54f)')||!nativeMushaf.includes('markerLengthPx = 184.dp.toPx()')||!nativeMushaf.includes('val length = 184.dp.toPx()')||!nativeMushaf.includes('markerHeight = 40.dp.toPx()')||!nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
  !nativeMushaf.includes('quranAyahsByPageCache')||

@@ -161,7 +161,7 @@ if not all(token in native_mushaf for token in (
     "val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()"
 )):
     raise SystemExit("The larger stable pen, Thuluth lettering, green strokes or built-in eraser is incomplete.")
-if "selectedTool = if (activeTool == null) null else penMode" not in native_mushaf or "val turnOff = activeTool != null && penMode == tool" not in native_mushaf:
+if "selectedTool = if (activeTool == null) null else penMode" not in native_mushaf or "val turnOff = activeTool != null && penMode == tool" not in native_mushaf or ".pointerInput(activeTool, currentPage, mushafMarks)" not in native_mushaf or ".pointerInput(activeTool, penMode, currentPage, mushafMarks)" in native_mushaf:
     raise SystemExit("The ق menu must reflect the actual active pen nib or rear eraser.")
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
     raise SystemExit("Student-owned page-specific highlighter persistence must remain enabled.")
