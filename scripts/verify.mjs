@@ -257,7 +257,7 @@ check('The larger highlighter follows finger position with reduced tracking lag'
   mushafNative.includes('Matte-black highlighter pen follows the finger') &&
   mushafNative.includes('drawPath(chiselTip, color = Color(0xFF050505))') &&
   mushafNative.includes('if (penMode != null && markerTip != null)') &&
-  mushafNative.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f') &&
+  mushafNative.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f') &&
   mushafNative.includes('val smoothedPosition') && mushafNative.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f'));
 check('The pen stays resting on the Quran page after the finger is lifted',
   mushafNative.includes('Keep penPosition so the pen remains resting on the page.') &&
@@ -268,7 +268,7 @@ check('The marker is reversible by gripping the nib or its built-in eraser end',
   mushafNative.includes('var penMode by remember') &&
   mushafNative.includes('grabsEraser && !grabsNib -> MushafTool.Eraser') &&
   mushafNative.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter') &&
-  mushafNative.includes('val markerLengthPx = 164.dp.toPx()') && mushafNative.includes('val length = 164.dp.toPx()') &&
+  mushafNative.includes('val markerLengthPx = 184.dp.toPx()') && mushafNative.includes('val length = 184.dp.toPx()') &&
   mushafNative.includes('if (eraserMode)') &&
   mushafNative.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()'));
 check('كامل الكميتي is printed on the pen with the embedded Thuluth font',
