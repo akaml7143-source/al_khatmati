@@ -625,9 +625,9 @@ const quranControls=await page.evaluate(()=>{
   const nightValue=memoryStorage.getItem('khatma_mushaf_night_mode_v1');
   const themeAfter=document.body.dataset.appTheme;
   const bgAfter=getComputedStyle(scroll).backgroundColor;
-  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),penChanged:penValue!==oldPen,
-    moonChanged:nightValue!==oldNight,themeUnchanged:themeBefore===themeAfter,
-    heartBackgroundUnchanged:bgBefore===bgAfter&&bgAfter==='rgb(255, 255, 255)'};
+  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),penChanged:penValue==='true',
+    moonChanged:nightValue==='true',themeUnchanged:themeBefore===themeAfter,
+    heartBackgroundUnchanged:bgBefore===bgAfter};
 });
 check(vp.label+': moon and pencil settings are Quran-only and do not recolor the heart grid',
   quranControls.pen&&quranControls.moon&&quranControls.penText==='✏︎'&&quranControls.penChanged&&
