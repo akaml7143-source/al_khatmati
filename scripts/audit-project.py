@@ -161,7 +161,7 @@ if not all(token in native_mushaf for token in (
     ".background(mushafPalette.paper)", "MushafPenButton("
 )):
     raise SystemExit("The stable black pencil, green strokes, hidden rear eraser, night palette or pen setting is incomplete.")
-if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or "id=\\"heart-mushaf-theme-toggle\\"" in html or "id=\\"heart-pen-toggle\\"" in html or "MushafMoonButton(" not in native_mushaf or "onNightModeChanged" not in native_mushaf or "onPenChanged" not in native_mushaf or "eventName === 'preference'" not in html:
+if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or 'id="heart-mushaf-theme-toggle"' in html or 'id="heart-pen-toggle"' in html or "MushafMoonButton(" not in native_mushaf or "onNightModeChanged" not in native_mushaf or "onPenChanged" not in native_mushaf or "eventName === 'preference'" not in html:
     raise SystemExit("The Quran pencil and night/day controls must live only inside the native Mushaf and persist their preferences.")
 if "MushafColors.Dark" not in native_mushaf or "darkColorScheme(" not in native_mushaf or "MushafColors.Light" not in native_mushaf:
     raise SystemExit("The Quran day/night palette is missing.");
