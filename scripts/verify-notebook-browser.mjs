@@ -64,24 +64,39 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('TextDirectionHeuristics.RTL')||
  !nativeMushaf.includes('markerInscriptionLayout.draw(inscriptionCanvas)'))
  throw new Error('Thuluth pen inscription or reversible built-in eraser is incomplete.');
-if(!nativeMushaf.includes('selectedTool = if (activeTool == null) null else penMode')||
- !nativeMushaf.includes('val turnOff = activeTool != null && penMode == tool')||
- !nativeMushaf.includes('.pointerInput(activeTool, currentPage, mushafMarks)')||
+if(!nativeMushaf.includes('.pointerInput(activeTool, currentPage, mushafMarks)')||
  nativeMushaf.includes('.pointerInput(activeTool, penMode, currentPage, mushafMarks)'))
- throw new Error('The ق menu selection must remain synchronized with the actual pen or eraser end.');
-if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "ق"')||!nativeMushaf.includes('markMenuExpanded')||!nativeMushaf.includes('DropdownMenuItem(')||!nativeMushaf.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"')||!nativeMushaf.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"')||!nativeMushaf.includes('Color(0xFF151515)')||!nativeMushaf.includes('color = android.graphics.Color.WHITE')||!nativeMushaf.includes('MushafHighlightGreenHex = "#35A853"')||!nativeMushaf.includes('MushafHighlightGreen.copy(alpha = 0.54f)')||!nativeMushaf.includes('markerLengthPx = 184.dp.toPx()')||!nativeMushaf.includes('val length = 184.dp.toPx()')||!nativeMushaf.includes('markerHeight = 40.dp.toPx()')||!nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
- !nativeMushaf.includes('quranAyahsByPageCache')||
+ throw new Error('The pen gesture must not restart when the nib position changes.');
+if(!nativeMushaf.includes('MushafPenButton(')||nativeMushaf.includes('MushafQButton(')||
+ nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "✏︎"')||
+ !nativeMushaf.includes('color = Color.Black')||nativeMushaf.includes('markMenuExpanded')||
+ nativeMushaf.includes('Text("الممحاة')||!nativeMushaf.includes('markerLengthPx = 184.dp.toPx()')||
+ !nativeMushaf.includes('markerHeight = 40.dp.toPx()')||
+ !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
+ !nativeMushaf.includes('MushafHighlightGreen.copy(alpha = 0.54f)')||
+ !nativeMushaf.includes('BlendMode.Clear')||!nativeMushaf.includes('quranAyahsByPageCache')||
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
- !nativeMushaf.includes('withContext(Dispatchers.IO)')||
- nativeMushaf.includes('Quran.load(context).filter'))
- throw new Error('Quran page metadata must be cached and indexed off the UI thread.');
+ !nativeMushaf.includes('withContext(Dispatchers.IO)')||nativeMushaf.includes('Quran.load(context).filter'))
+ throw new Error('The direct black highlighter pen, green strokes or Quran page cache is incomplete.');
+if(!html.includes('id="heart-pen-toggle"')||!html.includes('id="heart-mushaf-theme-toggle"')||
+ !html.includes('function getMushafNightMode()')||!html.includes('function getMushafPenEnabled()')||
+ !html.includes('getMushafNightMode(),')||!html.includes('getMushafPenEnabled(),')||
+ !nativeMushaf.includes('nightMode: Boolean')||!nativeMushaf.includes('startWithPen: Boolean')||
+ !nativeMushaf.includes('MushafColors.Dark')||!nativeMushaf.includes('colors = mushafPalette')||
+ !nativeMushaf.includes('darkColorScheme(')||!nativeBridge.includes('boolean nightMode')||
+ !nativeBridge.includes('boolean startWithPen'))
+ throw new Error('The Quran-only moon and pen preferences are not wired through the native reader.');
+if(!heartCss.includes('#attendance-screen button#attendance-search-toggle')||
+ !heartCss.includes('#students-screen button#student-search-toggle')||
+ !heartCss.includes('#certificate-screen .heart-tools-row'))
+ throw new Error('Matching search controls or Quran tools are missing.');
 if(!nativeMushaf.includes('enabled = true')||
  nativeMushaf.includes('enabled = !isPageCompleted'))
  throw new Error('A previously completed Mushaf page must retain an active action.');
 
 if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('tajweed = false')||
- !nativeMushaf.includes('colors = MushafColors.Light')||
+ !nativeMushaf.includes('colors = mushafPalette')||
  !nativeMushaf.includes('rememberMushafPagerState')||
  !nativeMushaf.includes('Quran.PAGE_COUNT')||
  !nativeBridge.includes('KhatmaMushafComposeOverlay.show')||
@@ -90,11 +105,11 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') ||
  !nativeConfig.includes('sana_alexandria.ttf') ||
  !nativeMushaf.includes('juzArabicOrdinal(juz)') ||
- !nativeMushaf.includes('.background(MushafColors.Light.paper)') ||
+ !nativeMushaf.includes('.background(mushafPalette.paper)') ||
  !nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)') ||
  !nativeMushaf.includes('.height(44.dp)') ||
  !nativeMushaf.includes('Arrangement.SpaceBetween') ||
- !nativeMushaf.includes('val buttonWidth = minOf(170.dp') ||
+ !nativeMushaf.includes('val buttonWidth = minOf(165.dp') ||
  !nativeMushaf.includes('"الرجوع للقلوب"') ||
  !nativeMushaf.includes('"أتممت القراءة"') ||
  !nativeMushaf.includes('onClose(currentPage)') ||
@@ -154,7 +169,7 @@ try{
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
  const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'♥':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
@@ -555,7 +570,7 @@ try{
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
    glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
@@ -571,11 +586,11 @@ const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===31&&heartMetrics.glyphColor==='rgb(139, 0, 0)',JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===34&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
- heartMetrics.animation==='khatma-heart-beat'&&heartMetrics.varied,JSON.stringify(heartMetrics));
+ heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
 check(vp.label+': student/date header and footer stay fixed without title/progress labels',
