@@ -130,10 +130,10 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = '♥';") && !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
+  html.includes("glyph.textContent = isDone ? '♥' : '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
-  html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
+  html.includes('function updateSinglePageState(student, page)') &&\n  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
   html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
   heartCss.includes('@keyframes khatma-heart-beat') &&
@@ -146,7 +146,9 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   html.includes("window.khatmaMushafNativeEvent = function") &&
   html.includes("eventName === 'complete'") &&
   html.includes("eventName === 'bookmark'") &&
-  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
+  html.includes("heart.addEventListener('click', (event) => {") &&
+  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
+  html.includes("else togglePage(page);") &&
   mushafNative.includes('MushafPager(') &&
   mushafNative.includes('tajweed = false') &&
   mushafNative.includes('naturalMadd = false') &&
@@ -178,10 +180,14 @@ check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spac
   mushafNative.includes('.padding(top = 44.dp, bottom = 44.dp)') &&
   mushafNative.includes('.height(44.dp)') &&
   mushafNative.includes('Arrangement.SpaceBetween') &&
-  mushafNative.includes('val buttonWidth = minOf(165.dp') &&
+  mushafNative.includes('val buttonWidth = minOf(145.dp') &&
+  mushafNative.includes('MushafMoonButton(') &&
+  mushafNative.includes('onNightModeChanged') &&
+  mushafNative.includes('onPenChanged') &&
+  mushafNative.includes('RoundedCornerShape(9.dp)') &&
   mushafNative.includes('"الرجوع للقلوب"') &&
   mushafNative.includes('"أتممت القراءة"') &&
-  mushafNative.includes('.height(36.dp)') &&
+  mushafNative.includes('.height(34.dp)') &&
   mushafNative.includes('onClose(currentPage)') &&
   mushafNative.includes('onComplete(currentPage)'));
 check('Native completion and bookmarks stay linked to the existing student record',
@@ -296,11 +302,12 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('Empty and completed page hearts share one glyph so their size cannot jump',
-  html.includes("glyph.textContent = '♥';") &&
-  !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
+check('Unread pages show a white-heart emoji and completed pages turn blood red at the same fixed size',
+  html.includes("glyph.textContent = isDone ? '♥' : '🤍';") &&
   heartCss.includes('font-size:34px!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6'));
+  heartCss.includes('color:#8B0000!important;') &&
+  heartCss.includes('pointer-events:auto!important') &&
+  heartCss.includes('animation:khatma-heart-beat-soft'));
 check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
   mushafNative.includes('enabled = true') &&
   !mushafNative.includes('enabled = !isPageCompleted') &&
@@ -550,7 +557,7 @@ check('Student information rows scroll independently while the bottom button sta
   css.includes('#settings-screen.manage-dashboard-open .manage-students-content{display:block;flex:1 1 0;') &&
   css.includes('#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important'));
 check('Heart colouring updates immediately and pending page data is flushed durably',
-  html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
+  html.includes('function updateSinglePageState(student, page)') &&\n  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
@@ -560,7 +567,9 @@ check('Completed and empty heart glyphs stay 34px with subtle heartbeat and no s
   heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
-  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });"));
+  html.includes("heart.addEventListener('click', (event) => {") &&
+  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
+  html.includes("else togglePage(page);"));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -724,7 +733,9 @@ check('The student name itself stays visible as a direct hearts link and the pen
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('Tapping a numbered heart opens the original native Mushaf with tactile feedback and preserves student completion',
   html.includes("heart.className = 'heart-page'") &&
-  html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });") &&
+  html.includes("heart.addEventListener('click', (event) => {") &&
+  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
+  html.includes("else togglePage(page);") &&
   html.includes('window.KhatmaMushafNative') &&
   html.includes('JSON.stringify(student.mushafMarks)') && html.includes('String(student.id)') &&
   html.includes("eventName === 'complete'") &&
