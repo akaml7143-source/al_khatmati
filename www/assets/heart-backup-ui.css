@@ -408,3 +408,128 @@
 
 /* Screens with a single return control keep that control centered. */
 #settings-screen .settings-bottom-nav{justify-content:center!important}
+
+
+/* Unified search controls: attendance and student list use the same size, icon and surface. */
+#attendance-screen button#attendance-search-toggle,
+#students-screen button#student-search-toggle{
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#13465E!important;
+  background:rgba(255,255,255,.82)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.68))!important;
+  border:1px solid #E1DED7!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(28,52,61,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(130%)!important;
+  backdrop-filter:blur(10px) saturate(130%)!important;
+}
+#attendance-screen button#attendance-search-toggle svg,
+#students-screen button#student-search-toggle svg{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+
+/* Two small Quran-only preferences sit in the heart header; they never theme the heart page. */
+#certificate-screen .heart-tools-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  min-height:32px;
+  margin:3px 0 0;
+  padding:0;
+  direction:rtl;
+}
+#certificate-screen button.heart-tool-button{
+  display:inline-flex;
+  flex:0 0 32px;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:32px;
+  min-width:32px;
+  height:32px;
+  min-height:32px;
+  max-height:32px;
+  margin:0;
+  padding:0;
+  color:#111!important;
+  background:rgba(255,255,255,.78)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.72))!important;
+  border:1px solid rgba(19,70,94,.14)!important;
+  border-radius:10px!important;
+  box-shadow:0 2px 7px rgba(19,70,94,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  font-family:Arial,sans-serif;
+  font-size:19px;
+  font-weight:800;
+  line-height:1;
+  -webkit-backdrop-filter:blur(8px) saturate(130%);
+  backdrop-filter:blur(8px) saturate(130%);
+}
+#certificate-screen button.heart-tool-button.is-selected{
+  color:#0D6A36!important;
+  background:rgba(218,240,221,.92)!important;
+  border-color:rgba(53,168,83,.38)!important;
+}
+#certificate-screen button.heart-tool-button:active{
+  transform:translateY(1px);
+}
+
+/* The empty and completed heart use one identical glyph and font size.
+   Only fill and number colour change, matching the supplied reference. */
+#certificate-screen .heart-page-glyph{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:34px!important;
+  line-height:1!important;
+  color:#fff!important;
+  -webkit-text-stroke:1.35px #DADBD6;
+  text-shadow:none!important;
+  filter:none!important;
+  transition:none!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:34px!important;
+  color:#8B0000!important;
+  -webkit-text-stroke:0 transparent;
+  filter:none!important;
+  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
+  animation-delay:var(--heart-beat-delay,0s)!important;
+}
+#certificate-screen .heart-page-number{
+  color:#000!important;
+  font-size:13px!important;
+  text-shadow:none!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-number{
+  color:#fff!important;
+  text-shadow:none!important;
+}
+@keyframes khatma-heart-beat-soft{
+  0%,100%{transform:scale(1)}
+  7%{transform:scale(1.012)}
+  14%{transform:scale(1)}
+  20%{transform:scale(1.018)}
+  27%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
+}
