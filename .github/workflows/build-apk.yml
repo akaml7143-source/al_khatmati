@@ -105,19 +105,10 @@ jobs:
         run: |
           python -m py_compile scripts/configure-android-native.py
           python scripts/configure-android-native.py
-      - name: Retrieve exact Sana Al-Ayat Mushaf logo and Alexandria font
+      - name: Verify pinned Sana Al-Ayat Mushaf logo and Alexandria font resources
         run: |
           set -euo pipefail
-          SANA_REFERENCE_COMMIT="e8e189ed23a3465078646799bc14ac018d9336bd"
-          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
-            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/ap_icon.png" \
-            -o scripts/mushaf-reference-logo.png
-          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
-            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/Alexandria-VariableFont_wght.ttf" \
-            -o scripts/sana-alexandria.ttf
-          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
-            "https://raw.githubusercontent.com/akaml7143-source/sana-alayat/$SANA_REFERENCE_COMMIT/assets/fonts/OFL.txt" \
-            -o scripts/alexandria-OFL.txt
+          # Exact byte-for-byte resources pinned from Sana Al-Ayat commit e8e189ed23a3465078646799bc14ac018d9336bd.
           test -s scripts/mushaf-reference-logo.png
           test -s scripts/sana-alexandria.ttf
           test -s scripts/alexandria-OFL.txt
