@@ -2227,7 +2227,7 @@
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '🤍';
+        glyph.textContent = '♥';
         const number = document.createElement('span');
         number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
@@ -2477,7 +2477,7 @@
         const page = Number(heart.dataset.page), isDone = completed.has(page), pageLabel = arabicDigits(page);
         const glyph = heart.querySelector('.heart-page-glyph');
         heart.classList.toggle('is-completed', isDone);
-        if (glyph) glyph.textContent = isDone ? '♥' : '🤍';
+        if (glyph) glyph.textContent = '♥';
         heart.setAttribute('aria-pressed', String(isDone));
         heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة'));
         heart.title = 'الصفحة ' + pageLabel + (isDone ? ' - مكتملة' : ' - غير مكتملة');
