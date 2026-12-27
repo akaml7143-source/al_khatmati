@@ -413,6 +413,22 @@ try{
    return {width:rect.width,height:rect.height,maxWidth:Math.min(innerWidth*.96,480),nameHeight:name.height,ageWidth:age.width,educationWidth:education.width,dayHeight:day.height,columns:getComputedStyle(calendarDays).gridTemplateColumns.trim().split(/\s+/).length,cells:calendarDays.children.length,direction:getComputedStyle(calendarDays).direction};
   });
   const input=await measure('#student-name');
+  const searchMatch=await page.evaluate(()=>{
+    const attendance=document.getElementById('attendance-search-toggle');
+    const students=document.getElementById('student-search-toggle');
+    const a=getComputedStyle(attendance),b=getComputedStyle(students),ar=attendance.getBoundingClientRect(),br=students.getBoundingClientRect();
+    return {attendance:[ar.width,ar.height],students:[br.width,br.height],
+      radiusA:a.borderRadius,radiusB:b.borderRadius,bgA:a.backgroundColor,bgB:b.backgroundColor,
+      borderA:a.borderColor,borderB:b.borderColor,
+      iconA:attendance.querySelector('svg')?.getAttribute('viewBox'),
+      iconB:students.querySelector('svg')?.getAttribute('viewBox')};
+  });
+  check(vp.label+': search buttons match in size, shape, icon and surface',
+    searchMatch.attendance[0]===34&&searchMatch.attendance[1]===34&&
+    searchMatch.students[0]===34&&searchMatch.students[1]===34&&
+    searchMatch.radiusA===searchMatch.radiusB&&searchMatch.bgA===searchMatch.bgB&&
+    searchMatch.borderA===searchMatch.borderB&&searchMatch.iconA===searchMatch.iconB,
+    JSON.stringify(searchMatch));
   const addStyle=await page.evaluate(()=>{
    const plus=document.getElementById('show-add-student'),search=document.getElementById('student-search-toggle');
    return {plusHeight:plus.getBoundingClientRect().height,searchHeight:search.getBoundingClientRect().height,plusBackground:getComputedStyle(plus).backgroundColor,searchBackground:getComputedStyle(search).backgroundColor};
@@ -582,7 +598,30 @@ try{
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
    overflow:scroll.scrollWidth>scroll.clientWidth+1};
 });
-const count=await page.$$eval('#heart-pages-grid .heart-page',els=>els.length);
+const quranControls=await page.evaluate(()=>{
+  const pen=document.getElementById('heart-pen-toggle');
+  const moon=document.getElementById('heart-mushaf-theme-toggle');
+  const scroll=document.getElementById('heart-pages-scroll');
+  const themeBefore=document.body.dataset.appTheme;
+  const bgBefore=getComputedStyle(scroll).backgroundColor;
+  const oldPen=localStorage.getItem('khatma_mushaf_pen_enabled_v1');
+  const oldNight=localStorage.getItem('khatma_mushaf_night_mode_v1');
+  pen?.click(); moon?.click();
+  const penValue=localStorage.getItem('khatma_mushaf_pen_enabled_v1');
+  const nightValue=localStorage.getItem('khatma_mushaf_night_mode_v1');
+  const themeAfter=document.body.dataset.appTheme;
+  const bgAfter=getComputedStyle(scroll).backgroundColor;
+  if(oldPen===null)localStorage.removeItem('khatma_mushaf_pen_enabled_v1');else localStorage.setItem('khatma_mushaf_pen_enabled_v1',oldPen);
+  if(oldNight===null)localStorage.removeItem('khatma_mushaf_night_mode_v1');else localStorage.setItem('khatma_mushaf_night_mode_v1',oldNight);
+  return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),penChanged:penValue!==oldPen,
+    moonChanged:nightValue!==oldNight,themeUnchanged:themeBefore===themeAfter,
+    heartBackgroundUnchanged:bgBefore===bgAfter&&bgAfter==='rgb(255, 255, 255)'};
+});
+check(vp.label+': moon and pencil settings are Quran-only and do not recolor the heart grid',
+  quranControls.pen&&quranControls.moon&&quranControls.penText==='✏︎'&&quranControls.penChanged&&
+  quranControls.moonChanged&&quranControls.themeUnchanged&&quranControls.heartBackgroundUnchanged,
+  JSON.stringify(quranControls));
+const count=await page.$eval('#heart-pages-grid .heart-page',els=>els.length);
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
