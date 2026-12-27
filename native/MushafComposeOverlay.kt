@@ -45,6 +45,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -205,63 +206,25 @@ private fun serializeMushafMarks(marks: Map<Int, List<MushafMarkStroke>>): Strin
 }
 
 @Composable
-private fun MushafQButton(
-    expanded: Boolean,
-    selectedTool: MushafTool?,
-    onToggle: () -> Unit,
-    onDismiss: () -> Unit,
-    onChooseTool: (MushafTool) -> Unit
+private fun MushafPenButton(
+    selected: Boolean,
+    onClick: () -> Unit
 ) {
-    Box {
-        Box(
-            modifier = Modifier
-    .size(38.dp)
-                .clip(CircleShape)
-                .background(
-                    if (selectedTool != null) Color(0xFFDDF1E2).copy(alpha = 0.88f)
-                    else Color.White.copy(alpha = 0.64f)
-                )
-                .border(
-                    1.dp,
-                    if (selectedTool != null) Color(0xFF35A853).copy(alpha = 0.88f)
-                    else Color.White.copy(alpha = 0.86f),
-                    CircleShape
-                )
-                .clickable(onClick = onToggle),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "ق",
-                color = if (selectedTool == MushafTool.Eraser) Color(0xFF315A79) else MushafPetrol,
-                fontFamily = SanaArabicFont,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = onDismiss
-        ) {
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل",
-                        fontFamily = SanaArabicFont
-                    )
-                },
-                onClick = { onChooseTool(MushafTool.Highlighter) }
-            )
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة",
-                        fontFamily = SanaArabicFont
-                    )
-                },
-                onClick = { onChooseTool(MushafTool.Eraser) }
-            )
-        }
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(CircleShape)
+            .background(if (selected) Color(0xFFE9F1E8) else Color.White.copy(alpha = 0.72f))
+            .border(1.dp, Color.White.copy(alpha = 0.90f), CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "✏︎",
+            color = Color.Black,
+            fontSize = 23.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -282,10 +245,12 @@ object KhatmaMushafComposeOverlay {
         bookmarksJson: String,
         studentId: String,
         highlightColor: String,
-        marksJson: String
+        marksJson: String,
+        nightMode: Boolean,
+        startWithPen: Boolean
     ) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson) }
+            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson, nightMode, startWithPen) }
             return
         }
 
@@ -299,19 +264,31 @@ object KhatmaMushafComposeOverlay {
         val view = ComposeView(activity)
         view.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
         view.setContent {
+            val mushafPalette = if (nightMode) MushafColors.Dark else MushafColors.Light
             MaterialTheme(
-                colorScheme = lightColorScheme(
-                    primary = MushafPetrol,
-                    secondary = MushafGold,
-                    surface = MushafColors.Light.paper,
-                    onSurface = MushafInk
-                )
+                colorScheme = if (nightMode) {
+                    darkColorScheme(
+                        primary = Color(0xFF8EB6C4),
+                        secondary = Color(0xFFD6B66F),
+                        surface = mushafPalette.paper,
+                        onSurface = Color(0xFFF1EEE7)
+                    )
+                } else {
+                    lightColorScheme(
+                        primary = MushafPetrol,
+                        secondary = MushafGold,
+                        surface = mushafPalette.paper,
+                        onSurface = MushafInk
+                    )
+                }
             ) {
                 NativeMushafScreen(
                     initialPage = page.coerceIn(1, Quran.PAGE_COUNT),
                     isPageCompleted = completedState.value,
                     highlightColor = highlightColor,
                     initialMarksJson = marksJson,
+                    nightMode = nightMode,
+                    startWithPen = startWithPen,
                     onMarksChanged = { json -> sendMarksEvent(studentId, json) },
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
@@ -423,6 +400,8 @@ private fun NativeMushafScreen(
     isPageCompleted: Boolean,
     highlightColor: String,
     initialMarksJson: String,
+    nightMode: Boolean,
+    startWithPen: Boolean,
     onMarksChanged: (String) -> Unit,
     onPageChanged: (Int) -> Unit,
     onComplete: (Int) -> Unit,
@@ -439,6 +418,10 @@ private fun NativeMushafScreen(
         value = loadQuranAyahsByPage(context)
     }
     val pageAyahs = ayahsByPage[currentPage].orEmpty()
+    val mushafPalette = if (nightMode) MushafColors.Dark else MushafColors.Light
+    val pageInk = if (nightMode) Color(0xFFF2EEE5) else MushafInk
+    val pageBorder = if (nightMode) Color(0xFF65737A) else MushafGold
+    val footerSurface = if (nightMode) Color(0xFF26353C) else Color.White
 
     var menuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
@@ -446,9 +429,8 @@ private fun NativeMushafScreen(
     var searchInput by remember { mutableStateOf("") }
     var searchStatus by remember { mutableStateOf("") }
     var searchBusy by remember { mutableStateOf(false) }
-    var activeTool by remember { mutableStateOf<MushafTool?>(null) }
-    var penMode by remember { mutableStateOf<MushafTool?>(null) }
-    var markMenuExpanded by remember { mutableStateOf(false) }
+    var activeTool by remember(startWithPen) { mutableStateOf(if (startWithPen) MushafTool.Highlighter else null) }
+    var penMode by remember(startWithPen) { mutableStateOf(if (startWithPen) MushafTool.Highlighter else null) }
     var mushafMarks by remember { mutableStateOf(parseMushafMarks(initialMarksJson)) }
     var liveStroke by remember { mutableStateOf<MushafMarkStroke?>(null) }
     // Keep the cursor in its last position after the finger is lifted.
@@ -485,7 +467,7 @@ private fun NativeMushafScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MushafColors.Light.paper)
+            .background(mushafPalette.paper)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(horizontal = 7.dp, vertical = 3.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -494,8 +476,8 @@ private fun NativeMushafScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .border(BorderStroke(1.5.dp, MushafGold))
-                .background(MushafColors.Light.paper)
+                .border(BorderStroke(1.5.dp, pageBorder))
+                .background(mushafPalette.paper)
         ) {
             MushafPager(
                 modifier = Modifier
@@ -504,7 +486,7 @@ private fun NativeMushafScreen(
                 state = pagerState,
                 tajweed = false,
                 naturalMadd = false,
-                colors = MushafColors.Light,
+                colors = mushafPalette,
                 showHeaders = false,
                 pagePadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp)
             )
@@ -811,17 +793,13 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
-                    MushafQButton(
-                        expanded = markMenuExpanded,
-                        selectedTool = if (activeTool == null) null else penMode,
-                        onToggle = { markMenuExpanded = !markMenuExpanded },
-                        onDismiss = { markMenuExpanded = false },
-                        onChooseTool = { tool ->
-                            val turnOff = activeTool != null && penMode == tool
-                            activeTool = if (turnOff) null else tool
-                            penMode = if (turnOff) null else tool
+                    MushafPenButton(
+                        selected = activeTool != null,
+                        onClick = {
+                            val enablePen = activeTool == null
+                            activeTool = if (enablePen) MushafTool.Highlighter else null
+                            if (enablePen) penMode = MushafTool.Highlighter
                             liveStroke = null
-                            markMenuExpanded = false
                         }
                     )
                     Box(
@@ -878,13 +856,13 @@ private fun NativeMushafScreen(
                     modifier = Modifier
                         .clip(CircleShape)
                         .border(1.dp, MushafGold, CircleShape)
-                        .background(MushafColors.Light.paper)
+                        .background(mushafPalette.paper)
                         .padding(horizontal = 14.dp, vertical = 2.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = toArabicDigits(currentPage),
-                        color = MushafInk,
+                        color = pageInk,
                         fontFamily = SanaArabicFont,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
@@ -899,10 +877,10 @@ private fun NativeMushafScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .background(MushafColors.Light.paper),
+                .background(mushafPalette.paper),
             contentAlignment = Alignment.Center
         ) {
-            val buttonWidth = minOf(170.dp, ((maxWidth - 28.dp) / 2).coerceAtLeast(120.dp))
+            val buttonWidth = minOf(165.dp, ((maxWidth - 36.dp) / 2).coerceAtLeast(118.dp))
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Row(
                     modifier = Modifier
@@ -915,12 +893,12 @@ private fun NativeMushafScreen(
                         onClick = { onClose(currentPage) },
                         modifier = Modifier
                             .width(buttonWidth)
-                            .height(34.dp),
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f)),
+                            .height(36.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.24f) else Color(0xFFE1DED7)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White.copy(alpha = 0.58f),
-                            contentColor = MushafPetrol
+                            containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f),
+                            contentColor = if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 3.dp,
@@ -947,12 +925,12 @@ private fun NativeMushafScreen(
                         },
                         modifier = Modifier
                             .width(buttonWidth)
-                            .height(34.dp),
-                        shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f)),
+                            .height(36.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.24f) else Color(0xFFE1DED7)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White.copy(alpha = 0.58f),
-                            contentColor = if (isPageCompleted) Color(0xFF16803D) else MushafPetrol
+                            containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f),
+                            contentColor = if (isPageCompleted) Color(0xFF16803D) else if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 3.dp,
