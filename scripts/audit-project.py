@@ -120,10 +120,10 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '♥';", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html or "\u2764\ufe0f\u200d\U0001fa79" in html:
-    raise SystemExit("Heart creation, fixed single-size glyph, immediate page-state update or durable pending save is incomplete.")
-if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });")):
-    raise SystemExit("The 604 hearts or native Mushaf bridge is incomplete.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '🤍';", "function applyHeartPageState(heart, page, isDone)", "glyph.textContent = isDone ? '♥' : '🤍';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)", "updateSinglePageState(student, page);\\n      queuePendingHeartSave(student, before);")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
+    raise SystemExit("White unread hearts, blood-red completed hearts, targeted page update or durable pending save is incomplete.")
+if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', (event) => {", "if (event.target.closest('.heart-page-number')) openMushafPage(page);", "else togglePage(page);")):
+    raise SystemExit("Heart taps must mark pages and page-number taps must open the native Mushaf.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
 native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
 mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
@@ -161,8 +161,8 @@ if not all(token in native_mushaf for token in (
     ".background(mushafPalette.paper)", "MushafPenButton("
 )):
     raise SystemExit("The stable black pencil, green strokes, hidden rear eraser, night palette or pen setting is incomplete.")
-if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or "id=\"heart-mushaf-theme-toggle\"" not in html or "id=\"heart-pen-toggle\"" not in html:
-    raise SystemExit("The heart-screen controls must pass only the Quran display preferences to the Mushaf.");
+if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or "id=\\"heart-mushaf-theme-toggle\\"" in html or "id=\\"heart-pen-toggle\\"" in html or "MushafMoonButton(" not in native_mushaf or "onNightModeChanged" not in native_mushaf or "onPenChanged" not in native_mushaf or "eventName === 'preference'" not in html:
+    raise SystemExit("The Quran pencil and night/day controls must live only inside the native Mushaf and persist their preferences.")
 if "MushafColors.Dark" not in native_mushaf or "darkColorScheme(" not in native_mushaf or "MushafColors.Light" not in native_mushaf:
     raise SystemExit("The Quran day/night palette is missing.");
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
@@ -182,7 +182,7 @@ if not all(token in native_mushaf for token in (
     'Arrangement.SpaceBetween',
     '"الرجوع للقلوب"',
     '"أتممت القراءة"',
-    '.width(buttonWidth)', '.height(36.dp)', 'val buttonWidth = minOf(165.dp',
+    '.width(buttonWidth)', '.height(34.dp)', 'val buttonWidth = minOf(145.dp',
     'onComplete(currentPage)', 'onClose(currentPage)'
 )):
     raise SystemExit("The original Mushaf renderer, equal page spacing or two-button footer is incomplete.")
@@ -222,8 +222,8 @@ if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility
     raise SystemExit("Returning from the native Mushaf must expose the hearts screen before overlay disposal.")
 if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not in html:
     raise SystemExit("Opening an unchanged Quran page must not serialize every student record.")
-if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" not in heart_css:
-    raise SystemExit("Application buttons must use the glass treatment.")
+if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" in heart_css:
+    raise SystemExit("Application buttons must use the glass treatment and Quran tools must not remain on the hearts page.")
 if "#certificate-screen .heart-page-glyph{animation:khatma-heart-beat" in heart_css:
     raise SystemExit("The 604-heart grid must not animate every page while scrolling.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
