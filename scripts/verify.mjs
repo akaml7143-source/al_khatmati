@@ -133,7 +133,8 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("glyph.textContent = isDone ? '♥' : '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
-  html.includes('function updateSinglePageState(student, page)') &&\n  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
+  html.includes('function updateSinglePageState(student, page)') &&
+  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
   html.includes('student.completedPages') && html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
   heartCss.includes('@keyframes khatma-heart-beat') &&
@@ -557,7 +558,8 @@ check('Student information rows scroll independently while the bottom button sta
   css.includes('#settings-screen.manage-dashboard-open .manage-students-content{display:block;flex:1 1 0;') &&
   css.includes('#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important'));
 check('Heart colouring updates immediately and pending page data is flushed durably',
-  html.includes('function updateSinglePageState(student, page)') &&\n  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
+  html.includes('function updateSinglePageState(student, page)') &&
+  html.includes('updateSinglePageState(student, page);\n      queuePendingHeartSave(student, before);') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
