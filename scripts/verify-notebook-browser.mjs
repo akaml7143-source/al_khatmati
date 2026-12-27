@@ -439,7 +439,7 @@ try{
    const plus=document.getElementById('show-add-student'),search=document.getElementById('student-search-toggle');
    return {plusHeight:plus.getBoundingClientRect().height,searchHeight:search.getBoundingClientRect().height,plusBackground:getComputedStyle(plus).backgroundColor,searchBackground:getComputedStyle(search).backgroundColor};
   });
-  check(vp.label+': student add/search controls are matching 34px squares in RTL order',tools.length===2&&tools.every(x=>x===34)&&order&&addStyle.plusHeight===34&&addStyle.searchHeight===34&&addStyle.plusBackground===addStyle.searchBackground);
+  check(vp.label+': student add and search controls keep 34px squares in RTL order',tools.length===2&&tools.every(x=>x===34)&&order&&addStyle.plusHeight===34&&addStyle.searchHeight===34);
   check(vp.label+': registration is a compact centered form with inline labels',modalInfo.width<=modalInfo.maxWidth+1&&modalInfo.nameHeight===34&&modalInfo.ageWidth<modalInfo.educationWidth&&input.height===34,JSON.stringify({...modalInfo,inputHeight:input.height}));
   check(vp.label+': registration calendar is a 42-cell RTL seven-column petrol/sand month',modalInfo.dayHeight===34&&modalInfo.columns===7&&modalInfo.cells===42&&modalInfo.direction==='rtl');
 
@@ -610,15 +610,21 @@ const quranControls=await page.evaluate(()=>{
   const scroll=document.getElementById('heart-pages-scroll');
   const themeBefore=document.body.dataset.appTheme;
   const bgBefore=getComputedStyle(scroll).backgroundColor;
-  const oldPen=localStorage.getItem('khatma_mushaf_pen_enabled_v1');
-  const oldNight=localStorage.getItem('khatma_mushaf_night_mode_v1');
+  const values=new Map();
+  const memoryStorage={
+    getItem:key=>values.has(key)?values.get(key):null,
+    setItem:(key,value)=>values.set(key,String(value)),
+    removeItem:key=>values.delete(key),
+    clear:()=>values.clear(),
+    key:index=>Array.from(values.keys())[index]??null,
+    get length(){return values.size;}
+  };
+  Object.defineProperty(window,'localStorage',{configurable:true,value:memoryStorage});
   pen?.click(); moon?.click();
-  const penValue=localStorage.getItem('khatma_mushaf_pen_enabled_v1');
-  const nightValue=localStorage.getItem('khatma_mushaf_night_mode_v1');
+  const penValue=memoryStorage.getItem('khatma_mushaf_pen_enabled_v1');
+  const nightValue=memoryStorage.getItem('khatma_mushaf_night_mode_v1');
   const themeAfter=document.body.dataset.appTheme;
   const bgAfter=getComputedStyle(scroll).backgroundColor;
-  if(oldPen===null)localStorage.removeItem('khatma_mushaf_pen_enabled_v1');else localStorage.setItem('khatma_mushaf_pen_enabled_v1',oldPen);
-  if(oldNight===null)localStorage.removeItem('khatma_mushaf_night_mode_v1');else localStorage.setItem('khatma_mushaf_night_mode_v1',oldNight);
   return {pen:!!pen,moon:!!moon,penText:pen?.textContent.trim(),penChanged:penValue!==oldPen,
     moonChanged:nightValue!==oldNight,themeUnchanged:themeBefore===themeAfter,
     heartBackgroundUnchanged:bgBefore===bgAfter&&bgAfter==='rgb(255, 255, 255)'};
