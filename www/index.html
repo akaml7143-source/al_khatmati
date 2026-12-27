@@ -2655,6 +2655,8 @@
       activeStudentId = null;
       const destination = studentCardReturnScreen || 'students-screen';
       studentCardReturnScreen = 'students-screen';
+      // Refresh the student counters once when leaving the reading page, not on every heart tap.
+      if (destination === 'students-screen') renderStudents();
       showScreen(destination);
     });
     const studentAddOverlay = $('student-add-overlay');
