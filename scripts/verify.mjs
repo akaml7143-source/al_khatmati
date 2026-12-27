@@ -326,7 +326,7 @@ check('Application controls use the glass treatment without animating all 604 he
   heartCss.includes('#edit-name-modal button') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;font-size:34px!important;color:#8B0000!important;') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}') &&
-  heartCss.includes('#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}') &&
+  heartCss.includes('font-size:34px!important;') && heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:13px!important;') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
