@@ -130,6 +130,10 @@
           <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
           <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
         </div>
+        <div class="heart-tools-row" dir="rtl" aria-label="أدوات المصحف">
+          <button id="heart-pen-toggle" class="heart-tool-button" type="button" aria-label="تفعيل القلم عند فتح القرآن" aria-pressed="false" title="قلم التظليل">✏︎</button>
+          <button id="heart-mushaf-theme-toggle" class="heart-tool-button" type="button" aria-label="تفعيل الوضع الليلي لصفحات القرآن" aria-pressed="false" title="الوضع الليلي للمصحف">🌙</button>
+        </div>
       </header>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate" aria-label="صفحات القراءة">
@@ -278,6 +282,8 @@
     let nativeMushafVisible = false;
     let reopenMushafAfterCompletion = false;
     const MUSHAF_BOOKMARKS_KEY = "khatma_mushaf_bookmarks_v1";
+    const MUSHAF_NIGHT_MODE_KEY = "khatma_mushaf_night_mode_v1";
+    const MUSHAF_PEN_ENABLED_KEY = "khatma_mushaf_pen_enabled_v1";
     let pendingPinAction = null;
     let adminAccessGranted = false;
     const pendingHeartSaveRollbacks = new Map();
@@ -2353,9 +2359,63 @@
         JSON.stringify(bookmarks),
         String(student.id),
         highlightColor,
-        JSON.stringify(student.mushafMarks)
+        JSON.stringify(student.mushafMarks),
+        getMushafNightMode(),
+        getMushafPenEnabled()
       );
     }
+
+    function readMushafPreference(key, fallback = false) {
+      try { return localStorage.getItem(key) === 'true'; }
+      catch (_) { return fallback; }
+    }
+
+    function getMushafNightMode() {
+      return readMushafPreference(MUSHAF_NIGHT_MODE_KEY, false);
+    }
+
+    function getMushafPenEnabled() {
+      return readMushafPreference(MUSHAF_PEN_ENABLED_KEY, false);
+    }
+
+    function syncHeartMushafControls() {
+      const pen = $('heart-pen-toggle');
+      const moon = $('heart-mushaf-theme-toggle');
+      const penEnabled = getMushafPenEnabled();
+      const nightEnabled = getMushafNightMode();
+      if (pen) {
+        pen.setAttribute('aria-pressed', String(penEnabled));
+        pen.classList.toggle('is-selected', penEnabled);
+        pen.title = penEnabled ? 'القلم مفعل عند فتح القرآن' : 'تفعيل القلم عند فتح القرآن';
+      }
+      if (moon) {
+        moon.textContent = nightEnabled ? '☀' : '🌙';
+        moon.setAttribute('aria-pressed', String(nightEnabled));
+        moon.classList.toggle('is-selected', nightEnabled);
+        moon.setAttribute('aria-label', nightEnabled ? 'تفعيل الوضع النهاري لصفحات القرآن' : 'تفعيل الوضع الليلي لصفحات القرآن');
+        moon.title = nightEnabled ? 'الوضع النهاري للمصحف' : 'الوضع الليلي للمصحف';
+      }
+    }
+
+    $('heart-pen-toggle')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(MUSHAF_PEN_ENABLED_KEY, String(!getMushafPenEnabled()));
+        syncHeartMushafControls();
+      } catch (_) {
+        showFeedback('تعذّر حفظ إعداد القلم على الجهاز.');
+      }
+    });
+
+    $('heart-mushaf-theme-toggle')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(MUSHAF_NIGHT_MODE_KEY, String(!getMushafNightMode()));
+        syncHeartMushafControls();
+      } catch (_) {
+        showFeedback('تعذّر حفظ وضع المصحف على الجهاز.');
+      }
+    });
+
+    syncHeartMushafControls();
 
     window.khatmaMushafNativeEvent = function (eventName, pageValue) {
       if (eventName === 'marks') {
