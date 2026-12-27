@@ -813,11 +813,11 @@ private fun NativeMushafScreen(
                     )
                     MushafQButton(
                         expanded = markMenuExpanded,
-                        selectedTool = activeTool,
+                        selectedTool = if (activeTool == null) null else penMode,
                         onToggle = { markMenuExpanded = !markMenuExpanded },
                         onDismiss = { markMenuExpanded = false },
                         onChooseTool = { tool ->
-                            val turnOff = activeTool == tool
+                            val turnOff = activeTool != null && penMode == tool
                             activeTool = if (turnOff) null else tool
                             penMode = if (turnOff) null else tool
                             liveStroke = null
