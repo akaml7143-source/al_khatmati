@@ -786,7 +786,7 @@ private fun NativeMushafScreen(
                 ) {
                     Text(
                         text = "الجزء " + juzArabicOrdinal(juz),
-                        color = Color(0xFF5A472D),
+                        color = pageInk,
                         fontFamily = SanaArabicFont,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -808,7 +808,7 @@ private fun NativeMushafScreen(
                     ) {
                         Text(
                             text = if (surahName.isBlank()) "المصحف الشريف" else "سورة " + surahName,
-                            color = Color(0xFF5A472D),
+                            color = pageInk,
                             fontFamily = SanaArabicFont,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
@@ -1013,7 +1013,7 @@ private fun NativeMushafScreen(
                                 fontFamily = SanaArabicFont,
                                 modifier = Modifier.fillMaxWidth(),
                                 textAlign = TextAlign.Right,
-                                color = MushafInk
+                                color = pageInk
                             )
                         }
                     }
@@ -1037,7 +1037,7 @@ private fun NativeMushafScreen(
                     if (searchStatus.isNotBlank()) {
                         Text(
                             searchStatus,
-                            color = MushafPetrol,
+                            color = if (nightMode) Color(0xFF9CC5D2) else MushafPetrol,
                             fontSize = 12.sp,
                             fontFamily = SanaArabicFont
                         )
