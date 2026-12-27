@@ -416,12 +416,17 @@ try{
   const searchMatch=await page.evaluate(()=>{
     const attendance=document.getElementById('attendance-search-toggle');
     const students=document.getElementById('student-search-toggle');
+    const attendanceScreen=document.getElementById('attendance-screen');
+    const wasActive=attendanceScreen.classList.contains('active');
+    attendanceScreen.classList.add('active');
     const a=getComputedStyle(attendance),b=getComputedStyle(students),ar=attendance.getBoundingClientRect(),br=students.getBoundingClientRect();
-    return {attendance:[ar.width,ar.height],students:[br.width,br.height],
+    const result={attendance:[ar.width,ar.height],students:[br.width,br.height],
       radiusA:a.borderRadius,radiusB:b.borderRadius,bgA:a.backgroundColor,bgB:b.backgroundColor,
       borderA:a.borderColor,borderB:b.borderColor,
       iconA:attendance.querySelector('svg')?.getAttribute('viewBox'),
       iconB:students.querySelector('svg')?.getAttribute('viewBox')};
+    if(!wasActive) attendanceScreen.classList.remove('active');
+    return result;
   });
   check(vp.label+': search buttons match in size, shape, icon and surface',
     searchMatch.attendance[0]===34&&searchMatch.attendance[1]===34&&
