@@ -459,7 +459,6 @@ private fun NativeMushafScreen(
     val mushafPalette = if (nightMode) MushafColors.Dark else MushafColors.Light
     val pageInk = if (nightMode) Color(0xFFF2EEE5) else MushafInk
     val pageBorder = if (nightMode) Color(0xFF65737A) else MushafGold
-    val footerSurface = if (nightMode) Color(0xFF26353C) else Color.White
 
     var menuExpanded by remember { mutableStateOf(false) }
     var dialog by remember { mutableStateOf("") }
