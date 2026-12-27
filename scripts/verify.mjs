@@ -130,7 +130,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
+  html.includes("glyph.textContent = '♥';") && !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
   html.includes('updatePageStates(student);\n      renderStudents();\n      queuePendingHeartSave(student, before);') &&
@@ -150,7 +150,7 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   mushafNative.includes('MushafPager(') &&
   mushafNative.includes('tajweed = false') &&
   mushafNative.includes('naturalMadd = false') &&
-  mushafNative.includes('colors = MushafColors.Light') &&
+  mushafNative.includes('colors = mushafPalette') && mushafNative.includes('MushafColors.Dark') && mushafNative.includes('darkColorScheme(') &&
   mushafNative.includes('Quran.PAGE_COUNT') &&
   mushafNative.includes('rememberMushafPagerState(initialPage)') &&
   mushafNative.includes('sana_alexandria') &&
@@ -174,14 +174,14 @@ check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spac
   !mushafNative.includes('العلامات المرجعية') &&
   !mushafNative.includes('Slider(') &&
   !mushafNative.includes('MushafNight') &&
-  mushafNative.includes('.background(MushafColors.Light.paper)') &&
+  mushafNative.includes('.background(mushafPalette.paper)') &&
   mushafNative.includes('.padding(top = 44.dp, bottom = 44.dp)') &&
   mushafNative.includes('.height(44.dp)') &&
   mushafNative.includes('Arrangement.SpaceBetween') &&
-  mushafNative.includes('val buttonWidth = minOf(170.dp') &&
+  mushafNative.includes('val buttonWidth = minOf(165.dp') &&
   mushafNative.includes('"الرجوع للقلوب"') &&
   mushafNative.includes('"أتممت القراءة"') &&
-  mushafNative.includes('.height(34.dp)') &&
+  mushafNative.includes('.height(36.dp)') &&
   mushafNative.includes('onClose(currentPage)') &&
   mushafNative.includes('onComplete(currentPage)'));
 check('Native completion and bookmarks stay linked to the existing student record',
@@ -365,11 +365,17 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
-check('White and healing hearts, black page number and petrol fixed header are configured',
-  html.includes("glyph.textContent = '🤍'") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
-  heartCss.includes("font-size:31px!important") && heartCss.includes("color:#8B0000!important") && heartCss.includes("color:#000!important") &&
-  html.includes('class="student-meta student-meta-card"'));
+check('White outlined and blood-red hearts share one size with black/white numbers and Quran-only controls',
+  html.includes("glyph.textContent = '♥';") &&
+  !html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
+  heartCss.includes("font-size:34px!important;") &&
+  heartCss.includes("-webkit-text-stroke:1.35px #DADBD6") &&
+  heartCss.includes("color:#8B0000!important") &&
+  heartCss.includes("color:#000!important") &&
+  heartCss.includes("color:#fff!important") &&
+  html.includes('class="student-meta student-meta-card"') &&
+  html.includes('id="heart-pen-toggle"') &&
+  html.includes('id="heart-mushaf-theme-toggle"'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
   nativeScript.includes('Calendar.MONDAY') && nativeScript.includes('Calendar.WEDNESDAY') &&
@@ -547,9 +553,11 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
   heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}'));
-check('Completed and empty heart glyphs keep the same fixed size without tap animation delay',
-  heartCss.includes('font-size:31px!important;transition:none!important') &&
-  heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}') &&
+check('Completed and empty heart glyphs stay 34px with subtle heartbeat and no scale jump',
+  heartCss.includes('font-size:34px!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
+  heartCss.includes('animation:khatma-heart-beat-soft') &&
+  !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
   html.includes("heart.addEventListener('click', () => { openMushafPage(page); vibrate(14); });"));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
