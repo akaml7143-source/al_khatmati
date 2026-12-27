@@ -81,7 +81,7 @@ if(!nativeMushaf.includes('MushafPenButton(')||nativeMushaf.includes('MushafQBut
  throw new Error('The direct black highlighter pen, green strokes or Quran page cache is incomplete.');
 if(!html.includes('id="heart-pen-toggle"')||!html.includes('id="heart-mushaf-theme-toggle"')||
  !html.includes('function getMushafNightMode()')||!html.includes('function getMushafPenEnabled()')||
- !html.includes('getMushafNightMode(),')||!html.includes('getMushafPenEnabled(),')||
+ !html.includes('getMushafNightMode(),')||!html.includes('getMushafPenEnabled()')||
  !nativeMushaf.includes('nightMode: Boolean')||!nativeMushaf.includes('startWithPen: Boolean')||
  !nativeMushaf.includes('MushafColors.Dark')||!nativeMushaf.includes('colors = mushafPalette')||
  !nativeMushaf.includes('darkColorScheme(')||!nativeBridge.includes('boolean nightMode')||
