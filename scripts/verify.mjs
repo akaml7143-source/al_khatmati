@@ -223,20 +223,32 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   !mushafNative.includes('MushafToolButton(') &&
   mushafNative.includes('MushafQButton(') &&
-  !mushafNative.includes('markMenuExpanded') &&
-  !mushafNative.includes('Text("الممحاة"') &&
-  mushafNative.includes('text = "✎"') &&
-  mushafNative.includes('.background(Color.Black)') &&
-  mushafNative.includes('markerHeight = 33.dp.toPx()') &&
+  mushafNative.includes('markMenuExpanded') &&
+  mushafNative.includes('DropdownMenuItem(') &&
+  mushafNative.includes('Text("الممحاة ✓"') &&
+  mushafNative.includes('Text("قلم التظليل ✓"') &&
+  mushafNative.includes('text = "ق"') &&
+  mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
+  mushafNative.includes('markerHeight = 40.dp.toPx()') &&
   mushafNative.includes('Color(0xFF151515)') &&
   mushafNative.includes('color = android.graphics.Color.WHITE') &&
   mushafNative.includes('MushafHighlightGreenHex = "#35A853"') &&
-  mushafNative.includes('MushafHighlightGreen.copy(alpha = 0.48f)') &&
+  mushafNative.includes('MushafHighlightGreen.copy(alpha = 0.54f)') &&
+  mushafNative.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
-check('The Mushaf highlighter marker follows finger position and drawing direction',
+check('The Q tool menu selects a green highlighter or its integrated eraser',
+  mushafNative.includes('markMenuExpanded') &&
+  mushafNative.includes('Text("الممحاة ✓"') &&
+  mushafNative.includes('Text("قلم التظليل ✓"') &&
+  mushafNative.includes('onChooseTool = { tool ->') &&
+  mushafNative.includes('penMode = if (turnOff) null else tool'));
+check('The larger highlighter follows finger position with reduced tracking lag',
+  mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
+  mushafNative.includes('val length = 184.dp.toPx()') &&
+  mushafNative.includes('markerHeight = 40.dp.toPx()') &&
   mushafNative.includes('var penPosition by remember') &&
   mushafNative.includes('var penAngle by remember') &&
   mushafNative.includes('penPosition = offset') &&
