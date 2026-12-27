@@ -49,9 +49,9 @@ if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('Keep penPosition so the pen remains resting on the page.')||
  nativeMushaf.includes('penPosition = null'))
  throw new Error('The pen must remain resting on the page after touch is released.');
-if(!nativeMushaf.includes('val markerLengthPx = 164.dp.toPx()')||
- !nativeMushaf.includes('val length = 164.dp.toPx()')||
- !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f')||
+if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
+ !nativeMushaf.includes('val length = 184.dp.toPx()')||
+ !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
  !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
  !nativeMushaf.includes('border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f))')||
  !nativeMushaf.includes('containerColor = Color.White.copy(alpha = 0.58f)')||
