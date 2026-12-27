@@ -216,18 +216,17 @@ check('Settings subpages and student-manager columns are present',
    'student-manage-headings']
     .every((id) => html.includes('id="' + id + '"') || html.includes('class="' + id + '"')) &&
   html.includes("function openSettingsDetail(panel)"));
-check('Student-specific Mushaf highlighter and eraser save marks by page and student ID',
+check('Student-specific green Mushaf pen marks remain saved by page and student ID',
   html.includes('function normalizeMushafMarks(value)') &&
   html.includes('function ensureStudentMushafColor(student)') &&
   html.includes("eventName === 'marks'") &&
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
-  !mushafNative.includes('MushafToolButton(') &&
-  mushafNative.includes('MushafQButton(') &&
-  mushafNative.includes('markMenuExpanded') &&
-  mushafNative.includes('DropdownMenuItem(') &&
-  mushafNative.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"') &&
-  mushafNative.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"') &&
-  mushafNative.includes('text = "ق"') &&
+  mushafNative.includes('MushafPenButton(') &&
+  mushafNative.includes('text = "✏︎"') &&
+  mushafNative.includes('color = Color.Black') &&
+  !mushafNative.includes('MushafQButton(') &&
+  !mushafNative.includes('markMenuExpanded') &&
+  !mushafNative.includes('Text("الممحاة') &&
   mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
   mushafNative.includes('markerHeight = 40.dp.toPx()') &&
   mushafNative.includes('Color(0xFF151515)') &&
@@ -239,16 +238,24 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
-check('The Q tool menu selects a green highlighter or its integrated eraser',
-  mushafNative.includes('markMenuExpanded') &&
-  mushafNative.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"') &&
-  mushafNative.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"') &&
-  mushafNative.includes('onChooseTool = { tool ->') &&
-  mushafNative.includes('selectedTool = if (activeTool == null) null else penMode') &&
-  mushafNative.includes('val turnOff = activeTool != null && penMode == tool') &&
-  mushafNative.includes('.pointerInput(activeTool, currentPage, mushafMarks)') &&
-  !mushafNative.includes('.pointerInput(activeTool, penMode, currentPage, mushafMarks)') &&
-  mushafNative.includes('penMode = if (turnOff) null else tool'));
+check('Quran day/night preference affects the 604-page Mushaf only and survives reopening',
+  html.includes('id="heart-mushaf-theme-toggle"') &&
+  html.includes('function getMushafNightMode()') &&
+  html.includes('getMushafNightMode(),') &&
+  html.includes('id="heart-pen-toggle"') &&
+  html.includes('getMushafPenEnabled(),') &&
+  mushafNative.includes('MushafColors.Dark') &&
+  mushafNative.includes('colors = mushafPalette') &&
+  mushafNative.includes('darkColorScheme(') &&
+  mushafBridge.includes('boolean nightMode') &&
+  mushafBridge.includes('boolean startWithPen'));
+check('Attendance and student search controls use matching dimensions and icon styling',
+  heartCss.includes('#attendance-screen button#attendance-search-toggle') &&
+  heartCss.includes('#students-screen button#student-search-toggle') &&
+  heartCss.includes('width:34px!important;') &&
+  heartCss.includes('height:34px!important;') &&
+  heartCss.includes('border-radius:10px!important;'));
+
 check('The larger highlighter follows finger position with reduced tracking lag',
   mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
   mushafNative.includes('val length = 184.dp.toPx()') &&
@@ -317,11 +324,11 @@ check('Application controls use the glass treatment without animating all 604 he
   heartCss.includes('#settings-screen button.settings-menu-card') &&
   heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#edit-name-modal button') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;color:#8B0000;font-size:30px;animation') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;font-size:34px!important;color:#8B0000!important;') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}') &&
   heartCss.includes('#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}') &&
-  heartCss.includes('#certificate-screen .heart-page-number{') &&
+  heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:13px!important;') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'));
 check('1798325656825.jpg is the validated Android and PWA icon and is cached offline',
@@ -595,8 +602,8 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=13') &&
-  fontInstaller.includes('heart-backup-ui.css?v=13') &&
+  sw.includes('./assets/heart-backup-ui.css?v=14') &&
+  fontInstaller.includes('heart-backup-ui.css?v=14') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
