@@ -534,9 +534,7 @@ private fun NativeMushafScreen(
                                     val angleY = previous.y - smoothedPosition.y
                                     val angleTravelPx = kotlin.math.hypot(angleX.toDouble(), angleY.toDouble()).toFloat()
                                     if (angleTravelPx > 2.dp.toPx()) {
-                                        val targetAngle = Math.toDegrees(
-                                            kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())
-                                        ).toFloat()
+                                        val targetAngle = Math.toDegrees(kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())).toFloat()
                                         val angleDelta = ((targetAngle - penAngle + 540f) % 360f) - 180f
                                         penAngle += angleDelta.coerceIn(-30f, 30f) * 0.38f
                                     }
