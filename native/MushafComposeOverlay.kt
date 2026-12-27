@@ -228,6 +228,29 @@ private fun MushafPenButton(
     }
 }
 
+@Composable
+private fun MushafMoonButton(
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(CircleShape)
+            .background(if (selected) Color(0xFFE9F1E8) else Color.White.copy(alpha = 0.72f))
+            .border(1.dp, Color.White.copy(alpha = 0.90f), CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = if (selected) "☀" else "🌙",
+            color = Color.Black,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
 object KhatmaMushafComposeOverlay {
     private var currentView: ComposeView? = null
     private var activeWebView: WebView? = null
@@ -264,9 +287,10 @@ object KhatmaMushafComposeOverlay {
         val view = ComposeView(activity)
         view.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
         view.setContent {
-            val mushafPalette = if (nightMode) MushafColors.Dark else MushafColors.Light
+            var liveNightMode by remember { mutableStateOf(nightMode) }
+            val mushafPalette = if (liveNightMode) MushafColors.Dark else MushafColors.Light
             MaterialTheme(
-                colorScheme = if (nightMode) {
+                colorScheme = if (liveNightMode) {
                     darkColorScheme(
                         primary = Color(0xFF8EB6C4),
                         secondary = Color(0xFFD6B66F),
@@ -287,9 +311,14 @@ object KhatmaMushafComposeOverlay {
                     isPageCompleted = completedState.value,
                     highlightColor = highlightColor,
                     initialMarksJson = marksJson,
-                    nightMode = nightMode,
+                    nightMode = liveNightMode,
                     startWithPen = startWithPen,
                     onMarksChanged = { json -> sendMarksEvent(studentId, json) },
+                    onPenChanged = { enabled -> sendPreferenceEvent("pen", enabled) },
+                    onNightModeChanged = { enabled ->
+                        liveNightMode = enabled
+                        sendPreferenceEvent("night", enabled)
+                    },
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
@@ -358,6 +387,13 @@ object KhatmaMushafComposeOverlay {
         }
     }
 
+    private fun sendPreferenceEvent(name: String, enabled: Boolean) {
+        val webView = activeWebView ?: return
+        val script = "window.khatmaMushafNativeEvent && window.khatmaMushafNativeEvent('preference'," +
+            JSONObject.quote(name) + "," + enabled.toString() + ");"
+        webView.post { webView.evaluateJavascript(script, null) }
+    }
+
     private fun sendMarksEvent(studentId: String, marksJson: String) {
         if (activeStudentId != studentId) return
         val webView = activeWebView ?: return
@@ -403,6 +439,8 @@ private fun NativeMushafScreen(
     nightMode: Boolean,
     startWithPen: Boolean,
     onMarksChanged: (String) -> Unit,
+    onPenChanged: (Boolean) -> Unit,
+    onNightModeChanged: (Boolean) -> Unit,
     onPageChanged: (Int) -> Unit,
     onComplete: (Int) -> Unit,
     onClose: (Int) -> Unit
@@ -793,15 +831,25 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
-                    MushafPenButton(
-                        selected = activeTool != null,
-                        onClick = {
-                            val enablePen = activeTool == null
-                            activeTool = if (enablePen) MushafTool.Highlighter else null
-                            if (enablePen) penMode = MushafTool.Highlighter
-                            liveStroke = null
-                        }
-                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        MushafPenButton(
+                            selected = activeTool != null,
+                            onClick = {
+                                val enablePen = activeTool == null
+                                activeTool = if (enablePen) MushafTool.Highlighter else null
+                                if (enablePen) penMode = MushafTool.Highlighter
+                                liveStroke = null
+                                onPenChanged(enablePen)
+                            }
+                        )
+                        MushafMoonButton(
+                            selected = nightMode,
+                            onClick = { onNightModeChanged(!nightMode) }
+                        )
+                    }
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.CenterEnd
@@ -876,11 +924,11 @@ private fun NativeMushafScreen(
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .height(50.dp)
                 .background(mushafPalette.paper),
             contentAlignment = Alignment.Center
         ) {
-            val buttonWidth = minOf(165.dp, ((maxWidth - 36.dp) / 2).coerceAtLeast(118.dp))
+            val buttonWidth = minOf(145.dp, ((maxWidth - 36.dp) / 2).coerceAtLeast(118.dp))
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Row(
                     modifier = Modifier
@@ -893,16 +941,16 @@ private fun NativeMushafScreen(
                         onClick = { onClose(currentPage) },
                         modifier = Modifier
                             .width(buttonWidth)
-                            .height(36.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.24f) else Color(0xFFE1DED7)),
+                            .height(34.dp),
+                        shape = RoundedCornerShape(9.dp),
+                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f),
+                            containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent,
                             contentColor = if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
-                            defaultElevation = 3.dp,
-                            pressedElevation = 1.dp
+                            defaultElevation = 0.dp,
+                            pressedElevation = 0.dp
                         ),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                     ) {
@@ -925,16 +973,16 @@ private fun NativeMushafScreen(
                         },
                         modifier = Modifier
                             .width(buttonWidth)
-                            .height(36.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.24f) else Color(0xFFE1DED7)),
+                            .height(34.dp),
+                        shape = RoundedCornerShape(9.dp),
+                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f),
+                            containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent,
                             contentColor = if (isPageCompleted) Color(0xFF16803D) else if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
-                            defaultElevation = 3.dp,
-                            pressedElevation = 1.dp
+                            defaultElevation = 0.dp,
+                            pressedElevation = 0.dp
                         ),
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
                     ) {
