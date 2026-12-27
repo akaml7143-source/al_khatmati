@@ -225,8 +225,8 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafNative.includes('MushafQButton(') &&
   mushafNative.includes('markMenuExpanded') &&
   mushafNative.includes('DropdownMenuItem(') &&
-  mushafNative.includes('Text("الممحاة ✓"') &&
-  mushafNative.includes('Text("قلم التظليل ✓"') &&
+  mushafNative.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"') &&
+  mushafNative.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"') &&
   mushafNative.includes('text = "ق"') &&
   mushafNative.includes('markerLengthPx = 184.dp.toPx()') &&
   mushafNative.includes('markerHeight = 40.dp.toPx()') &&
@@ -241,8 +241,8 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   mushafBridge.includes('String studentId') && mushafBridge.includes('String marksJson'));
 check('The Q tool menu selects a green highlighter or its integrated eraser',
   mushafNative.includes('markMenuExpanded') &&
-  mushafNative.includes('Text("الممحاة ✓"') &&
-  mushafNative.includes('Text("قلم التظليل ✓"') &&
+  mushafNative.includes('if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"') &&
+  mushafNative.includes('if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"') &&
   mushafNative.includes('onChooseTool = { tool ->') &&
   mushafNative.includes('penMode = if (turnOff) null else tool'));
 check('The larger highlighter follows finger position with reduced tracking lag',

@@ -136,7 +136,7 @@ if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!i
     raise SystemExit("White numbers on completed red hearts and black numbers on white hearts are not configured.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafToolButton(" in native_mushaf or "MushafQButton(" not in native_mushaf or 'text = "ق"' not in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, single ق tool menu, green highlighter or eraser is incomplete.")
-if "markMenuExpanded" not in native_mushaf or 'Text("الممحاة ✓"' not in native_mushaf or 'Text("قلم التظليل ✓"' not in native_mushaf or "DropdownMenuItem(" not in native_mushaf:
+if "markMenuExpanded" not in native_mushaf or 'if (selectedTool == MushafTool.Eraser) "الممحاة ✓" else "الممحاة"' not in native_mushaf or 'if (selectedTool == MushafTool.Highlighter) "قلم التظليل ✓" else "قلم التظليل"' not in native_mushaf or "DropdownMenuItem(" not in native_mushaf:
     raise SystemExit("The ق button must contain the highlighter and eraser choices.")
 if not all(token in native_mushaf for token in (
     "MushafQButton(", 'text = "ق"', "DropdownMenu(", "MushafTool.Eraser",
