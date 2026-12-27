@@ -588,7 +588,7 @@ try{
  const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
  const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
- const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect();
+ const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
@@ -604,7 +604,8 @@ try{
    gridWidth:Math.round(gridRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
    headerBg:getComputedStyle(header).backgroundColor,headerRadius:getComputedStyle(header).borderRadius,
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
-   overflow:scroll.scrollWidth>scroll.clientWidth+1};
+   overflow:gridRect.left<stageRect.left-1||gridRect.right>stageRect.right+1||
+     stageRect.left<screenRect.left-1||stageRect.right>screenRect.right+1};
 });
 const quranControls=await page.evaluate(()=>{
   const pen=document.getElementById('heart-pen-toggle');
