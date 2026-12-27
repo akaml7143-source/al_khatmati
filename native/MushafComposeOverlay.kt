@@ -107,8 +107,8 @@ import org.json.JSONObject
 private val MushafGold = Color(0xFFB99A5E)
 private val MushafPetrol = Color(0xFF13465E)
 private val MushafInk = Color(0xFF29241D)
-private val MushafHighlightRed = Color(0xFFF08080)
-private const val MushafHighlightRedHex = "#F08080"
+private val MushafHighlightGreen = Color(0xFF35A853)
+private const val MushafHighlightGreenHex = "#35A853"
 private val SanaArabicFont = FontFamily(
     Font(R.font.sana_alexandria, weight = FontWeight.Normal),
     Font(R.font.sana_alexandria, weight = FontWeight.Bold)
@@ -420,10 +420,10 @@ private fun NativeMushafScreen(
         val paint = TextPaint(NativePaint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
             typeface = ResourcesCompat.getFont(context, R.font.khatma_thuluth)
-            textSize = with(density) { 9.sp.toPx() }
+            textSize = with(density) { 11.sp.toPx() }
         }
         StaticLayout.Builder.obtain(
-            phrase, 0, phrase.length, paint, with(density) { 75.dp.roundToPx() }
+            phrase, 0, phrase.length, paint, with(density) { 90.dp.roundToPx() }
         )
             .setTextDirection(TextDirectionHeuristics.RTL)
             .setAlignment(NativeTextLayout.Alignment.ALIGN_CENTER)
@@ -483,7 +483,7 @@ private fun NativeMushafScreen(
                                     val previousContact = penPosition
                                     if (previousContact != null) {
                                         val angle = Math.toRadians(penAngle.toDouble())
-                                        val length = 136.dp.toPx()
+                                        val length = 164.dp.toPx()
                                         val direction = Offset(
                                             kotlin.math.cos(angle).toFloat() * length,
                                             kotlin.math.sin(angle).toFloat() * length
@@ -495,7 +495,7 @@ private fun NativeMushafScreen(
                                                 (a.x - b.x).toDouble(),
                                                 (a.y - b.y).toDouble()
                                             ).toFloat()
-                                        val radius = 40.dp.toPx()
+                                        val radius = 48.dp.toPx()
                                         val grabsNib = distance(offset, nibPoint) <= radius
                                         val grabsEraser = distance(offset, eraserPoint) <= radius
                                         gestureTool = when {
@@ -512,7 +512,7 @@ private fun NativeMushafScreen(
                                     val y = (offset.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     liveStroke = MushafMarkStroke(
                                         tool = if (gestureTool == MushafTool.Eraser) "eraser" else "highlighter",
-                                        color = MushafHighlightRedHex,
+                                        color = MushafHighlightGreenHex,
                                         width = if (gestureTool == MushafTool.Eraser) 34f else 23f,
                                         points = listOf(MushafMarkPoint(x, y))
                                     )
@@ -520,18 +520,42 @@ private fun NativeMushafScreen(
                                 onDrag = { change, _ ->
                                     change.consume()
                                     val previous = penPosition ?: change.position
-                                    val angleX = previous.x - change.position.x
-                                    val angleY = previous.y - change.position.y
-                                    if (kotlin.math.abs(angleX) + kotlin.math.abs(angleY) > 1f) {
-                                        penAngle = Math.toDegrees(kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())).toFloat()
+                                    val raw = change.position
+                                    val deltaX = raw.x - previous.x
+                                    val deltaY = raw.y - previous.y
+                                    val movementPx = kotlin.math.hypot(deltaX.toDouble(), deltaY.toDouble()).toFloat()
+                                    // Reject sub-pixel tremor and ease ordinary movement without making the nib feel detached.
+                                    val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f
+                                    val smoothedPosition = if (movementPx < 0.8.dp.toPx()) previous else Offset(
+                                        previous.x + deltaX * smoothingFactor,
+                                        previous.y + deltaY * smoothingFactor
+                                    )
+                                    val angleX = previous.x - smoothedPosition.x
+                                    val angleY = previous.y - smoothedPosition.y
+                                    val angleTravelPx = kotlin.math.hypot(angleX.toDouble(), angleY.toDouble()).toFloat()
+                                    if (angleTravelPx > 2.dp.toPx()) {
+                                        val targetAngle = Math.toDegrees(
+                                            kotlin.math.atan2(angleY.toDouble(), angleX.toDouble())
+                                        ).toFloat()
+                                        val angleDelta = ((targetAngle - penAngle + 540f) % 360f) - 180f
+                                        penAngle += angleDelta.coerceIn(-30f, 30f) * 0.38f
                                     }
-                                    penPosition = change.position
-                                    val x = (change.position.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
-                                    val y = (change.position.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    penPosition = smoothedPosition
+                                    val x = (smoothedPosition.x / size.width.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                                    val y = (smoothedPosition.y / size.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                                     val current = liveStroke
                                     if (current != null) {
                                         val point = MushafMarkPoint(x, y)
-                                        if (current.points.lastOrNull() != point) {
+                                        val lastPoint = current.points.lastOrNull()
+                                        val lastDistancePx = if (lastPoint == null) Float.POSITIVE_INFINITY else {
+                                            val lastX = lastPoint.x * size.width
+                                            val lastY = lastPoint.y * size.height
+                                            kotlin.math.hypot(
+                                                (smoothedPosition.x - lastX).toDouble(),
+                                                (smoothedPosition.y - lastY).toDouble()
+                                            ).toFloat()
+                                        }
+                                        if (lastDistancePx >= 0.8.dp.toPx()) {
                                             liveStroke = current.copy(points = current.points + point)
                                         }
                                     }
@@ -561,7 +585,7 @@ private fun NativeMushafScreen(
                     if (points.isEmpty()) return@forEach
                     val erasing = stroke.tool == "eraser"
                     val blend = if (erasing) BlendMode.Clear else BlendMode.SrcOver
-                    val color = if (erasing) Color.Transparent else MushafHighlightRed.copy(alpha = 0.48f)
+                    val color = if (erasing) Color.Transparent else MushafHighlightGreen.copy(alpha = 0.48f)
                     val lineWidth = stroke.width.dp.toPx()
                     if (points.size == 1) {
                         drawCircle(
@@ -590,7 +614,7 @@ private fun NativeMushafScreen(
                 // The nib touches the pointer; the barrel and built-in rear eraser trail behind it.
                 val markerContact = penPosition
                 val eraserMode = penMode == MushafTool.Eraser
-                val markerLengthPx = 136.dp.toPx()
+                val markerLengthPx = 164.dp.toPx()
                 val markerAngle = Math.toRadians(penAngle.toDouble())
                 val markerDirection = Offset(
                     kotlin.math.cos(markerAngle).toFloat() * markerLengthPx,
@@ -600,11 +624,11 @@ private fun NativeMushafScreen(
                 val markerTip = if (eraserMode && markerContact != null) markerContact - markerDirection else markerContact
                 if (penMode != null && markerTip != null) {
                     rotate(degrees = penAngle, pivot = markerTip) {
-                        val markerHeight = 27.dp.toPx()
-                        val barrelStart = 14.dp.toPx()
-                        val barrelLength = 91.dp.toPx()
+                        val markerHeight = 33.dp.toPx()
+                        val barrelStart = 17.dp.toPx()
+                        val barrelLength = 110.dp.toPx()
                         val capStart = barrelStart + barrelLength - 2.dp.toPx()
-                        val capLength = 25.dp.toPx()
+                        val capLength = 30.dp.toPx()
                         val barrel = Rect(
                             markerTip.x + barrelStart,
                             markerTip.y - markerHeight / 2f,
@@ -639,7 +663,7 @@ private fun NativeMushafScreen(
                         drawLine(
                             color = Color.White.copy(alpha = 0.28f),
                             start = Offset(barrel.left + 9.dp.toPx(), barrel.top + 4.5.dp.toPx()),
-                            end = Offset(barrel.left + 70.dp.toPx(), barrel.top + 4.5.dp.toPx()),
+                            end = Offset(barrel.left + 84.dp.toPx(), barrel.top + 4.5.dp.toPx()),
                             strokeWidth = 2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
@@ -839,7 +863,7 @@ private fun NativeMushafScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Button(
@@ -848,9 +872,9 @@ private fun NativeMushafScreen(
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.82f)),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White.copy(alpha = 0.68f),
+                            containerColor = Color.White.copy(alpha = 0.58f),
                             contentColor = MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(
@@ -880,9 +904,9 @@ private fun NativeMushafScreen(
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.82f)),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f)),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White.copy(alpha = 0.68f),
+                            containerColor = Color.White.copy(alpha = 0.58f),
                             contentColor = if (isPageCompleted) Color(0xFF16803D) else MushafPetrol
                         ),
                         elevation = ButtonDefaults.buttonElevation(

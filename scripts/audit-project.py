@@ -106,10 +106,10 @@ if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_install
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
 if not sw.startswith("const CACHE_NAME = 'al-khatmati-v133';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=13'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=13"' not in font_installer or '"./assets/Ak.jpg"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=13"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
-if 'src="assets/Ak.jpg"' not in html or "assets/Kh.png" in html + sw + font_installer:
-    raise SystemExit("Homepage image or offline shell does not use Ak.jpg consistently.")
+if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
+    raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
 if not any(item.get("src") == "./assets/1798325656825.jpg" and item.get("type") == "image/jpeg" for item in manifest.get("icons", [])):
     raise SystemExit("PWA launcher icon must use 1798325656825.jpg.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
@@ -142,13 +142,16 @@ if not all(token in native_mushaf for token in (
     "MushafQButton(", ".background(Color.Black)", 'text = "✎"',
     "color = Color.White", 'val phrase = "كامل الكميتي"',
     "color = android.graphics.Color.WHITE",
-    'MushafHighlightRedHex = "#F08080"',
-    "MushafHighlightRed.copy(alpha = 0.48f)",
+    'MushafHighlightGreenHex = "#35A853"',
+    "MushafHighlightGreen.copy(alpha = 0.48f)",
     "Color(0xFF151515)", "drawPath(chiselTip, color = Color(0xFF050505))",
     "var penPosition by remember", "var penAngle by remember",
-    "penPosition = offset", "penPosition = change.position",
+    "penPosition = offset", "penPosition = smoothedPosition",
+    "val markerLengthPx = 164.dp.toPx()", "val length = 164.dp.toPx()", "val markerHeight = 33.dp.toPx()",
+    "val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f",
+    "angleDelta.coerceIn(-30f, 30f) * 0.38f",
     "Math.toDegrees(kotlin.math.atan2",
-    "Matte-black highlighter pen follows the finger",
+    "Larger matte-black highlighter pen follows the smoothed finger",
     "if (penMode != null && markerTip != null)",
     "onDragCancel = {",
     "Keep penPosition so the pen remains resting on the page.",
@@ -172,7 +175,7 @@ if not all(token in native_mushaf for token in (
     '.background(MushafColors.Light.paper)',
     '.padding(top = 44.dp, bottom = 44.dp)',
     '.height(44.dp)',
-    'Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)',
+    'Arrangement.SpaceBetween',
     '"الرجوع للقلوب"',
     '"أتممت القراءة"',
     '.width(buttonWidth)', '.height(34.dp)',
@@ -193,7 +196,7 @@ if not all(token in html for token in (
     raise SystemExit("Completing a Quran page no longer advances to the next page for the same student.")
 if not all(token in heart_css for token in (
     "gap:12px!important;",
-    "justify-content:center!important;",
+    "justify-content:space-between!important;",
     "width:clamp(155px,42vw,170px)!important;",
     "max-width:170px!important;"
 )):
@@ -234,7 +237,7 @@ if "settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')
     raise SystemExit("The student information page's fixed bottom navigation is missing.")
 if "function flushPendingHeartSave()" not in html or "window.addEventListener('pagehide', flushPendingHeartSave)" not in html or "function pulsePageCell(" in html:
     raise SystemExit("Immediate heart update and durable pending-save flush are missing.")
-if "#students-screen button.student-open.student-open-table{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;text-align:right!important;" not in css:
+if "#students-screen button.student-open.student-open-table{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;text-align:right!important;" not in css or "#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}" not in heart_css:
     raise SystemExit("Student names must begin at the right edge of the RTL name cell.")
 if "#settings-screen .settings-statistics-card{background:transparent!important;" not in css or "#settings-screen .settings-statistics-item{background:#fff!important;" not in css:
     raise SystemExit("Statistics must use separate white cards rather than a single white wrapper.")
@@ -300,7 +303,7 @@ if "min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env
     raise SystemExit("Settings card height must account for both safe areas and the 44px footer.")
 if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
     raise SystemExit("Student rows must display completed-read totals in matching circular counters.")
-if "background:#fff!important" not in css or "student-row-check" in html:
+if "background:#fff!important" not in css or "student-row-check" in html or "#students-screen button.student-open.student-open-table{background:#fff!important;" not in heart_css:
     raise SystemExit("Student name cells must be white and legacy checkbox squares must be removed.")
 if 'aria-label="التسلسل، الاسم الثلاثي، قرأ"' not in html or 'student-ranking-check' not in html:
     raise SystemExit("Student reading heading must be «قرأ» with a green check.")

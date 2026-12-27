@@ -177,7 +177,7 @@ check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spac
   mushafNative.includes('.background(MushafColors.Light.paper)') &&
   mushafNative.includes('.padding(top = 44.dp, bottom = 44.dp)') &&
   mushafNative.includes('.height(44.dp)') &&
-  mushafNative.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)') &&
+  mushafNative.includes('Arrangement.SpaceBetween') &&
   mushafNative.includes('val buttonWidth = minOf(170.dp') &&
   mushafNative.includes('"الرجوع للقلوب"') &&
   mushafNative.includes('"أتممت القراءة"') &&
@@ -227,11 +227,11 @@ check('Student-specific Mushaf highlighter and eraser save marks by page and stu
   !mushafNative.includes('Text("الممحاة"') &&
   mushafNative.includes('text = "✎"') &&
   mushafNative.includes('.background(Color.Black)') &&
-  mushafNative.includes('markerHeight = 27.dp.toPx()') &&
+  mushafNative.includes('markerHeight = 33.dp.toPx()') &&
   mushafNative.includes('Color(0xFF151515)') &&
   mushafNative.includes('color = android.graphics.Color.WHITE') &&
-  mushafNative.includes('MushafHighlightRedHex = "#F08080"') &&
-  mushafNative.includes('MushafHighlightRed.copy(alpha = 0.48f)') &&
+  mushafNative.includes('MushafHighlightGreenHex = "#35A853"') &&
+  mushafNative.includes('MushafHighlightGreen.copy(alpha = 0.48f)') &&
   mushafNative.includes('BlendMode.Clear') &&
   mushafNative.includes('CompositingStrategy.Offscreen') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
@@ -240,11 +240,13 @@ check('The Mushaf highlighter marker follows finger position and drawing directi
   mushafNative.includes('var penPosition by remember') &&
   mushafNative.includes('var penAngle by remember') &&
   mushafNative.includes('penPosition = offset') &&
-  mushafNative.includes('penPosition = change.position') &&
+  mushafNative.includes('penPosition = smoothedPosition') &&
   mushafNative.includes('Math.toDegrees(kotlin.math.atan2') &&
   mushafNative.includes('Matte-black highlighter pen follows the finger') &&
   mushafNative.includes('drawPath(chiselTip, color = Color(0xFF050505))') &&
-  mushafNative.includes('if (penMode != null && markerTip != null)'));
+  mushafNative.includes('if (penMode != null && markerTip != null)') &&
+  mushafNative.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f') &&
+  mushafNative.includes('val smoothedPosition') && mushafNative.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f'));
 check('The pen stays resting on the Quran page after the finger is lifted',
   mushafNative.includes('Keep penPosition so the pen remains resting on the page.') &&
   !mushafNative.includes('penPosition = null') &&
@@ -254,7 +256,7 @@ check('The marker is reversible by gripping the nib or its built-in eraser end',
   mushafNative.includes('var penMode by remember') &&
   mushafNative.includes('grabsEraser && !grabsNib -> MushafTool.Eraser') &&
   mushafNative.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter') &&
-  mushafNative.includes('val markerLengthPx = 136.dp.toPx()') &&
+  mushafNative.includes('val markerLengthPx = 164.dp.toPx()') && mushafNative.includes('val length = 164.dp.toPx()') &&
   mushafNative.includes('if (eraserMode)') &&
   mushafNative.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()'));
 check('كامل الكميتي is printed on the pen with the embedded Thuluth font',
@@ -314,7 +316,7 @@ check('1798325656825.jpg is the validated Android and PWA icon and is cached off
   sw.includes("'./assets/1798325656825.jpg'") &&
   buildWorkflow.includes('Apply supplied 1798325656825.jpg to Android manifest and launcher resources'));
 check('Home art and swipe entry remain present and unchanged in the HTML structure',
-  html.includes('src="assets/Ak.jpg"') &&
+  html.includes('src="assets/k8u.png"') &&
   html.includes('class="welcome-hero-image"') &&
   html.includes('id="swipe-control"') &&
   html.includes('id="enter-button"'));
@@ -338,7 +340,7 @@ check('Backup page fills the screen as four separate vertical cards without page
 check('White and healing hearts, black page number and petrol fixed header are configured',
   html.includes("glyph.textContent = '🤍'") &&
   html.includes("glyph.textContent = isDone ? '♥' : '🤍'") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
-  heartCss.includes("font-size:42px") && heartCss.includes("color:#000!important") &&
+  heartCss.includes("font-size:31px!important") && heartCss.includes("color:#8B0000!important") && heartCss.includes("color:#000!important") &&
   html.includes('class="student-meta student-meta-card"'));
 check('Backup reminder days/time and offline notification actions are configured',
   html.includes('الإثنين والأربعاء والسبت') && html.includes('٨:٠٠ مساءً') &&
@@ -468,7 +470,8 @@ check('Application resumes its last live page; a fresh WebView still starts on t
   html.includes("if (activeScreenId === 'welcome-screen') resetSwipe();"));
 check('All application footer buttons are 155–170px wide with a 12px gap; the home swipe remains unchanged',
   heartCss.includes('gap:12px!important;') &&
-  heartCss.includes('justify-content:center!important;') &&
+  heartCss.includes('justify-content:space-between!important;') &&
+  heartCss.includes('#settings-screen .settings-bottom-nav{justify-content:center!important}') &&
   heartCss.includes('width:clamp(155px,42vw,170px)!important;') &&
   heartCss.includes('min-width:min(155px,calc((100vw - 48px)/2))!important;') &&
   heartCss.includes('max-width:170px!important;') &&

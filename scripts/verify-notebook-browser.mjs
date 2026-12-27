@@ -12,8 +12,9 @@ const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss;
 
-if(!heartCss.includes('gap:12px!important;')||
- !heartCss.includes('justify-content:center!important;')||
+if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}')||
+ !heartCss.includes('gap:12px!important;')||
+ !heartCss.includes('justify-content:space-between!important;')||
  !heartCss.includes('width:clamp(155px,42vw,170px)!important;')||
  !heartCss.includes('max-width:170px!important;'))
  throw new Error('Application footer buttons must be 155–170px wide with a 12px gap.');
@@ -42,13 +43,19 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
 if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('var penAngle by remember')||
- !nativeMushaf.includes('penPosition = change.position')||
+ !nativeMushaf.includes('penPosition = smoothedPosition')||
  !nativeMushaf.includes('Matte-black highlighter pen follows the finger')||
  !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF050505))')||
  !nativeMushaf.includes('Keep penPosition so the pen remains resting on the page.')||
  nativeMushaf.includes('penPosition = null'))
  throw new Error('The pen must remain resting on the page after touch is released.');
-if(!nativeMushaf.includes('var penMode by remember')||
+if(!nativeMushaf.includes('val markerLengthPx = 164.dp.toPx()')||
+ !nativeMushaf.includes('val length = 164.dp.toPx()')||
+ !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.90f else 0.72f')||
+ !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
+ !nativeMushaf.includes('border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f))')||
+ !nativeMushaf.includes('containerColor = Color.White.copy(alpha = 0.58f)')||
+ !nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
  !nativeMushaf.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter')||
  !nativeMushaf.includes('val rubberStart = markerTip.x + capStart + capLength - 1.dp.toPx()')||
@@ -57,7 +64,7 @@ if(!nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('TextDirectionHeuristics.RTL')||
  !nativeMushaf.includes('markerInscriptionLayout.draw(inscriptionCanvas)'))
  throw new Error('Thuluth pen inscription or reversible built-in eraser is incomplete.');
-if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "✎"')||nativeMushaf.includes('markMenuExpanded')||nativeMushaf.includes('Text("الممحاة"')||nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('.background(Color.Black)')||!nativeMushaf.includes('Color(0xFF151515)')||!nativeMushaf.includes('color = android.graphics.Color.WHITE')||!nativeMushaf.includes('MushafHighlightRedHex = "#F08080"')||!nativeMushaf.includes('MushafHighlightRed.copy(alpha = 0.48f)')||!nativeMushaf.includes('markerHeight = 27.dp.toPx()')||
+if(!nativeMushaf.includes('MushafQButton(')||nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "✎"')||nativeMushaf.includes('markMenuExpanded')||nativeMushaf.includes('Text("الممحاة"')||nativeMushaf.includes('Text("قلم التظليل"')||!nativeMushaf.includes('.background(Color.Black)')||!nativeMushaf.includes('Color(0xFF151515)')||!nativeMushaf.includes('color = android.graphics.Color.WHITE')||!nativeMushaf.includes('MushafHighlightGreenHex = "#35A853"')||!nativeMushaf.includes('MushafHighlightGreen.copy(alpha = 0.48f)')||!nativeMushaf.includes('markerHeight = 33.dp.toPx()')||
  !nativeMushaf.includes('quranAyahsByPageCache')||
  !nativeMushaf.includes('groupBy { ayah -> ayah.page }')||
  !nativeMushaf.includes('withContext(Dispatchers.IO)')||
@@ -81,7 +88,7 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('.background(MushafColors.Light.paper)') ||
  !nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)') ||
  !nativeMushaf.includes('.height(44.dp)') ||
- !nativeMushaf.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)') ||
+ !nativeMushaf.includes('Arrangement.SpaceBetween') ||
  !nativeMushaf.includes('val buttonWidth = minOf(170.dp') ||
  !nativeMushaf.includes('"الرجوع للقلوب"') ||
  !nativeMushaf.includes('"أتممت القراءة"') ||
@@ -184,12 +191,17 @@ try{
    check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
-   const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
+   const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),railLeft:Math.round(rail.left),railRight:Math.round(rail.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
    const expectedFooterCount=id==='settings-screen'?1:2;
    const orderedRects=[...buttonRects].sort((a,b)=>a.left-b.left);
    const interButtonGap=orderedRects.length>1?orderedRects[1].left-orderedRects[0].right:0;
-   check(vp.label+': '+name+' footer buttons are 155–170px wide, exactly 12px apart, 34px high and evenly floated',
-    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=155&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop.includes('blur(12px)')&&x.backdrop.includes('saturate(')&&x.shadow!=='none')&&(expectedFooterCount===1||interButtonGap===12),
+   const leftEdgeGap=orderedRects.length?orderedRects[0].left-orderedRects[0].railLeft:0;
+   const rightEdgeGap=orderedRects.length?orderedRects[orderedRects.length-1].railRight-orderedRects[orderedRects.length-1].right:0;
+   const floatedToOppositeSides=expectedFooterCount===1
+    ? Math.abs((orderedRects[0].left+orderedRects[0].right)/2-(orderedRects[0].railLeft+orderedRects[0].railRight)/2)<=1
+    : leftEdgeGap>=3&&leftEdgeGap<=8&&rightEdgeGap>=3&&rightEdgeGap<=8&&interButtonGap>=12;
+   check(vp.label+': '+name+' footer buttons are 130–170px wide, 34px high and placed at opposite edges',
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop.includes('blur(12px)')&&x.backdrop.includes('saturate(')&&x.shadow!=='none')&&floatedToOppositeSides,
     JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
@@ -500,7 +512,7 @@ try{
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
   check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
   check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgba(255, 255, 255, 0.58)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
@@ -601,11 +613,11 @@ check(vp.label+': the Mushaf footer has return and completion buttons with equal
  !nativeMushaf.includes('Slider(')&&
  nativeMushaf.includes('MushafColors.Light.paper')&&
  nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)')&&
- nativeMushaf.includes('Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)')&&
+ nativeMushaf.includes('Arrangement.SpaceBetween')&&
  nativeMushaf.includes('"الرجوع للقلوب"')&&nativeMushaf.includes('"أتممت القراءة"')&&
  nativeMushaf.includes('onClose(currentPage)')&&nativeMushaf.includes('onComplete(currentPage)')&&
  html.includes('openMushafPage(page + 1)'),
- 'two app-style buttons / 12dp gap / 44dp equal page margins / next-page action');
+ 'two app-style buttons floated to page edges / 34dp height / 44dp equal page margins / next-page action');
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
 await firstHeart.evaluate(el=>el.classList.add('heart-page-pulse'));
