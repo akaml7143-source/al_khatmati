@@ -514,7 +514,7 @@ private fun NativeMushafScreen(
                     .fillMaxSize()
                     .padding(top = 44.dp, bottom = 44.dp)
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                    .pointerInput(activeTool, penMode, currentPage, mushafMarks) {
+                    .pointerInput(activeTool, currentPage, mushafMarks) {
                         val selectedTool = activeTool
                         if (selectedTool != null) {
                             var gestureTool = penMode ?: selectedTool
