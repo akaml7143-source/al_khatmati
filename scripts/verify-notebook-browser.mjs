@@ -53,8 +53,9 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('val length = 184.dp.toPx()')||
  !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
  !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
- !nativeMushaf.includes('border = BorderStroke(1.dp, Color.White.copy(alpha = 0.72f))')||
- !nativeMushaf.includes('containerColor = Color.White.copy(alpha = 0.58f)')||
+ !nativeMushaf.includes('shape = RoundedCornerShape(12.dp)')||
+ !nativeMushaf.includes('containerColor = footerSurface.copy(alpha = if (nightMode) 0.94f else 1f)')||
+ !nativeMushaf.includes('val buttonWidth = minOf(165.dp')||
  !nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
  !nativeMushaf.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter')||
