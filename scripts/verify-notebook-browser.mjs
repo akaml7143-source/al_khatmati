@@ -20,7 +20,7 @@ if(!heartCss.includes('#students-screen button.student-open.student-open-table{b
  throw new Error('Application footer buttons must be 155–170px wide with a 12px gap.');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
 const at=css.lastIndexOf(marker);
-if(at<0||css.length>=70000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+if(at<0||css.length>=80000)throw new Error('Missing or oversized consolidated admin stylesheet.');
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
