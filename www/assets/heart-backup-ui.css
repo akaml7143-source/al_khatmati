@@ -579,3 +579,17 @@
 @media(prefers-reduced-motion:reduce){
   #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
 }
+
+/* BUILD 736 FIX: override the legacy welcome glass-handle rule with the requested monochrome swipe thumb. */
+body[data-app-theme="white"] #welcome-screen .swipe-thumb{
+  color:#000!important;
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border:3px solid #000!important;
+  border-color:#000!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.20)!important;
+  text-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
