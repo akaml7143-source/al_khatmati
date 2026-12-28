@@ -161,7 +161,7 @@ body[data-app-theme="white"] .welcome-screen .swipe-wave::after{
   border-color:rgba(0,0,0,.68)!important;
 }
 body[data-app-theme="white"] .welcome-screen .swipe-label{
-  color:#111!important;
+  color:#000!important;
   text-shadow:none!important;
 }
 body[data-app-theme="white"] .welcome-screen .swipe-thumb{
