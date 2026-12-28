@@ -593,3 +593,54 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Build 739: proportional 604 hearts — 10.5% of image width and 5.5% of image height. */
+#certificate-screen .heart-pages-grid{
+  grid-template-columns:repeat(auto-fill,minmax(10.5vw,1fr))!important;
+  grid-auto-rows:5.5dvh!important;
+  gap:1px!important;
+}
+#certificate-screen button.heart-page{
+  width:100%!important;
+  height:5.5dvh!important;
+  min-height:5.5dvh!important;
+  max-height:5.5dvh!important;
+}
+#certificate-screen .heart-page-glyph,
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:10.5vw!important;
+  min-width:10.5vw!important;
+  max-width:10.5vw!important;
+  height:5.5dvh!important;
+  min-height:5.5dvh!important;
+  max-height:5.5dvh!important;
+  margin:0!important;
+  padding:0!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
+  background-color:rgba(255,255,255,.86)!important;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath fill='black' d='M50 88 C44 81 8 54 4 32 C0 10 26 1 50 25 C74 1 100 10 96 32 C92 54 56 81 50 88 Z'/%3E%3C/svg%3E")!important;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath fill='black' d='M50 88 C44 81 8 54 4 32 C0 10 26 1 50 25 C74 1 100 10 96 32 C92 54 56 81 50 88 Z'/%3E%3C/svg%3E")!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+  -webkit-mask-position:center!important;
+  mask-position:center!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+  transform:none!important;
+  transition:none!important;
+  filter:drop-shadow(0 0 1.2px rgba(90,98,100,.88))!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  background-color:#800020!important;
+  filter:none!important;
+  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
+  animation-delay:var(--heart-beat-delay,0s)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
+}
