@@ -55,7 +55,7 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
  !nativeMushaf.includes('shape = RoundedCornerShape(9.dp)')||
  !nativeMushaf.includes('containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent')||
- !nativeMushaf.includes('val buttonWidth = minOf(145.dp')||
+ !nativeMushaf.includes('val buttonWidth = minOf(132.dp')||
  !nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
  !nativeMushaf.includes('grabsNib && !grabsEraser -> MushafTool.Highlighter')||
@@ -94,6 +94,21 @@ if(!heartCss.includes('#attendance-screen button#attendance-search-toggle')||
 if(!nativeMushaf.includes('enabled = true')||
  nativeMushaf.includes('enabled = !isPageCompleted'))
  throw new Error('A previously completed Mushaf page must retain an active action.');
+const footerToolsAt=nativeMushaf.indexOf('val buttonWidth = minOf(132.dp');
+const penFooterAt=nativeMushaf.indexOf('MushafPenButton(',footerToolsAt);
+const moonFooterAt=nativeMushaf.indexOf('MushafMoonButton(',footerToolsAt);
+const completeFooterAt=nativeMushaf.indexOf('onClick = { onComplete(currentPage) }',footerToolsAt);
+if(footerToolsAt<0||penFooterAt<0||moonFooterAt<0||completeFooterAt<0||
+ !(penFooterAt<completeFooterAt&&moonFooterAt<completeFooterAt)||
+ !nativeMushaf.includes('nightMode = nightMode')||
+ !nativeMushaf.includes('RoundedCornerShape(9.dp)')||
+ !nativeMushaf.includes('color = Color.Black')||
+ nativeMushaf.includes('Toast.makeText'))
+ throw new Error('Pencil and moon must be black framed controls centred in the Mushaf footer, without a completion Toast.');
+if(html.includes("requestPin('heart'")||html.includes('adminAccessGranted')||
+ !html.includes("if (action !== 'manage-students') return;")||
+ html.includes('أكملت قراءة المصحف كاملاً.')||html.includes('تمت قراءة الصفحة'))
+ throw new Error('The access PIN must protect student information only; page completion must remain silent.');
 
 if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('tajweed = false')||
@@ -110,7 +125,7 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)') ||
  !nativeMushaf.includes('.height(44.dp)') ||
  !nativeMushaf.includes('Arrangement.SpaceBetween') ||
- !nativeMushaf.includes('val buttonWidth = minOf(145.dp') ||
+ !nativeMushaf.includes('val buttonWidth = minOf(132.dp') ||
  !nativeMushaf.includes('"الرجوع للقلوب"') ||
  !nativeMushaf.includes('"أتممت القراءة"') ||
  !nativeMushaf.includes('onClose(currentPage)') ||
@@ -172,7 +187,7 @@ try{
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
  const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'♥':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const measure=selector=>page.$eval(selector,el=>{
@@ -185,13 +200,23 @@ try{
   const home=await page.evaluate(()=>{
    document.body.dataset.appTheme='white';
    const image=document.querySelector('.welcome-hero-image'),hero=document.querySelector('.welcome-hero'),swipe=document.querySelector('.swipe-control');
+   const thumb=document.querySelector('.swipe-thumb'),wave=document.querySelector('.swipe-wave'),label=document.querySelector('.swipe-label');
+   const swipeStyle=getComputedStyle(swipe),thumbStyle=getComputedStyle(thumb),waveStyle=getComputedStyle(wave),labelStyle=getComputedStyle(label);
    return {fit:getComputedStyle(image).objectFit,width:Math.round(image.getBoundingClientRect().width),
     heroWidth:Math.round(hero.getBoundingClientRect().width),heroHeight:Math.round(hero.getBoundingClientRect().height),
-    swipeRadius:getComputedStyle(swipe).borderRadius};
+    swipeRadius:swipeStyle.borderRadius,swipeBackground:swipeStyle.backgroundColor,swipeBackgroundImage:swipeStyle.backgroundImage,
+    swipeBorder:swipeStyle.borderTopColor,thumbBackground:thumbStyle.backgroundColor,thumbArrow:thumbStyle.color,
+    thumbBorder:thumbStyle.borderTopColor,waveBackground:waveStyle.backgroundImage,labelColor:labelStyle.color};
   });
   check(vp.label+': original home image and responsive fit remain unchanged',
    home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&
    home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
+   JSON.stringify(home));
+  check(vp.label+': white swipe track has a black wave, black arrow and black circular outline',
+   home.swipeBackground==='rgb(255, 255, 255)'&&home.swipeBackgroundImage==='none'&&
+   home.thumbBackground==='rgb(255, 255, 255)'&&home.thumbArrow==='rgb(0, 0, 0)'&&
+   home.thumbBorder==='rgb(0, 0, 0)'&&home.labelColor==='rgb(0, 0, 0)'&&
+   home.waveBackground.includes('rgba(0, 0, 0, 0.34)'),
    JSON.stringify(home));
 
 
@@ -626,7 +651,7 @@ const count=await page.locator('#heart-pages-grid .heart-page').count();
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
 check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===34&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)',JSON.stringify(heartMetrics));
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===36&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
@@ -673,7 +698,7 @@ check(vp.label+': the Mushaf footer has return and completion buttons with equal
  !nativeMushaf.includes('Slider(')&&
  nativeMushaf.includes('colors = mushafPalette')&&
  nativeMushaf.includes('.background(mushafPalette.paper)')&&
- nativeMushaf.includes('val buttonWidth = minOf(145.dp')&&
+ nativeMushaf.includes('val buttonWidth = minOf(132.dp')&&
  nativeMushaf.includes('.height(34.dp)')&&
  nativeMushaf.includes('.padding(top = 44.dp, bottom = 44.dp)')&&
  nativeMushaf.includes('Arrangement.SpaceBetween')&&

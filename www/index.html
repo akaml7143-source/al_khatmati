@@ -281,7 +281,6 @@
     const MUSHAF_NIGHT_MODE_KEY = "khatma_mushaf_night_mode_v1";
     const MUSHAF_PEN_ENABLED_KEY = "khatma_mushaf_pen_enabled_v1";
     let pendingPinAction = null;
-    let adminAccessGranted = false;
     const pendingHeartSaveRollbacks = new Map();
     let pendingHeartSaveTimer = null;
     let editingStudentId = null;
@@ -1242,7 +1241,7 @@
       }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
-        updateSettingsStatistics(activeScreenId === 'settings-screen');
+        if (activeScreenId === 'settings-screen') updateSettingsStatistics(true);
         return true;
       } catch (error) {
         showFeedback('تعذّر الحفظ في مساحة الجهاز. حرّر مساحة تخزين ثم أعد المحاولة.', 'error');
@@ -2055,19 +2054,15 @@
       updateBrowserThemeColor();
     }
 
-    function requestPin(action, details = {}) {
-      if (!['heart', 'manage-students'].includes(action)) return;
-
-      if (action === 'heart' && adminAccessGranted) {
-        if (Number.isInteger(details.page)) completePageToggle(details.page);
-        return;
-      }
-      if (action === 'manage-students' && Date.now() < manageAccessUntil) {
+    function requestPin(action) {
+      // The four-digit code protects student information only; reading progress remains available.
+      if (action !== 'manage-students') return;
+      if (Date.now() < manageAccessUntil) {
         showSettingsPanel('manage');
         renderManageStudents();
         return;
       }
-      pendingPinAction = { action, ...details };
+      pendingPinAction = { action };
       $('admin-pin').value = '';
       $('pin-error').classList.remove('show');
       $('pin-description').textContent = 'أدخل الرمز المكوّن من أربعة أرقام للمتابعة.';
@@ -2108,11 +2103,6 @@
         return;
       }
 
-      if (pending.action === 'heart' && Number.isInteger(pending.page)) {
-        adminAccessGranted = true;
-        completePageToggle(pending.page);
-        updateMushafCompletionState();
-      }
     }
 
     function resetRegistrationForm() {
@@ -2223,7 +2213,7 @@
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '🤍';
+        glyph.textContent = '♥';
         const number = document.createElement('span');
         number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
@@ -2422,7 +2412,7 @@
         if (alreadyCompleted) {
           reopenMushafAfterCompletion = false;
           if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1);
-          else showFeedback('أكملت قراءة المصحف كاملاً.');
+          // The final page returns quietly; no completion popup is shown.
         } else {
           reopenMushafAfterCompletion = true;
           togglePage(currentMushafPage);
@@ -2445,7 +2435,7 @@
       const pageLabel = arabicDigits(page);
       const glyph = heart.querySelector('.heart-page-glyph');
       heart.classList.toggle('is-completed', isDone);
-      if (glyph) glyph.textContent = isDone ? '♥' : '🤍';
+      if (glyph) glyph.textContent = '♥';
       heart.setAttribute('aria-pressed', String(isDone));
       const description = isDone
         ? ' - مكتملة. اضغط الرقم لفتح المصحف'
@@ -2511,12 +2501,11 @@
       if (!student || !Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
       const alreadyCompleted = (student.completedPages || []).some((rawPage) => Number(rawPage) === page);
       if (alreadyCompleted) return;
-      if (!adminAccessGranted) { requestPin('heart', { page }); return; }
       completePageToggle(page);
     }
     function completePageToggle(page) {
       const student = students.find((item) => item.id === activeStudentId);
-      if (!student || !adminAccessGranted) return;
+      if (!student) return;
       const before = [...(student.completedPages || [])];
       const next = new Set(before);
       if (next.has(page)) return;
@@ -2528,7 +2517,7 @@
       if (reopenMushafAfterCompletion) {
         reopenMushafAfterCompletion = false;
         if (page < TOTAL_PAGES) openMushafPage(page + 1);
-        else showFeedback('أكملت قراءة المصحف كاملاً.');
+        // The final page is marked quietly without a popup.
       }
     }
 
@@ -2539,6 +2528,7 @@
     let swipePointerId = null;
     let swipeStartX = 0;
     let swipeDistance = 0;
+    let swipeMaxDistance = 0;
     let lastSwipeHapticStep = 0;
 
     function vibrate(pattern = 16) {
@@ -2567,6 +2557,7 @@
 
     function resetSwipe() {
       swipeDistance = 0;
+      swipeMaxDistance = 0;
       lastSwipeHapticStep = 0;
       swipeHandle.style.transform = 'translateX(0)';
       swipeControl.classList.remove('swiping');
@@ -2576,8 +2567,7 @@
     }
 
     function finishSwipe() {
-      const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
-      const completed = maxDistance > 0 && swipeDistance >= maxDistance * 0.78;
+      const completed = swipeMaxDistance > 0 && swipeDistance >= swipeMaxDistance * 0.78;
       swipePointerId = null;
       if (completed) {
         vibrate([24,35,28]);
@@ -2595,6 +2585,7 @@
       event.preventDefault();
       swipePointerId = event.pointerId;
       swipeStartX = event.clientX;
+      swipeMaxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
       swipeDistance = 0;
       lastSwipeHapticStep = 0;
       swipeControl.classList.add('swiping');
@@ -2603,7 +2594,7 @@
     });
     swipeHandle.addEventListener('pointermove', (event) => {
       if (swipePointerId !== event.pointerId) return;
-      const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);
+      const maxDistance = swipeMaxDistance;
       swipeDistance = Math.max(0, Math.min(maxDistance, event.clientX - swipeStartX));
       const progress = maxDistance ? swipeDistance / maxDistance : 0;
       swipeHandle.style.transform = 'translateX(' + swipeDistance + 'px)';
