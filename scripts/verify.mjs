@@ -130,7 +130,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
+  html.includes("glyph.textContent = '♥';") && html.includes("if (glyph) glyph.textContent = '♥';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
   html.includes('function updateSinglePageState(student, page)') &&
@@ -336,9 +336,13 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('Unread pages show a white-heart emoji and completed pages turn blood red at the same fixed size',
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍';") &&
-  heartCss.includes('font-size:34px!important;') &&
+check('Unread and completed hearts share one 36px glyph; only the fill changes to blood red',
+  html.includes("glyph.textContent = '♥';") &&
+  html.includes("if (glyph) glyph.textContent = '♥';") &&
+  heartCss.includes('font-size:36px!important;') &&
+  heartCss.includes('width:36px!important;') &&
+  heartCss.includes('height:36px!important;') &&
+  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes('color:#8B0000!important;') &&
   heartCss.includes('pointer-events:auto!important') &&
   heartCss.includes('animation:khatma-heart-beat-soft'));
@@ -602,8 +606,11 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
   heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}'));
-check('Completed and empty heart glyphs stay 34px with subtle heartbeat and no scale jump',
-  heartCss.includes('font-size:34px!important;') &&
+check('Completed and empty heart glyphs stay the same 36px with a subtle no-scale heartbeat',
+  heartCss.includes('font-size:36px!important;') &&
+  heartCss.includes('width:36px!important;') &&
+  heartCss.includes('height:36px!important;') &&
+  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
@@ -782,7 +789,7 @@ check('Tapping a numbered heart opens the original native Mushaf with tactile fe
   html.includes('function togglePage(page)') &&
   html.includes('function completePageToggle(page)') &&
   html.includes('function flushPendingHeartSave()') &&
-  html.includes("requestPin('heart', { page })") &&
+  !html.includes("requestPin('heart'") && !html.includes('adminAccessGranted') &&
   !html.includes('function pulsePageCell(page)'));
 check('Attendance note matches the white ruled RTL reference sheet with black writing',
  html.includes("toggle.addEventListener('click', openAttendanceNote)")&&html.includes('document.body.appendChild(overlay)')&&
