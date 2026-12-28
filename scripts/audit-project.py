@@ -112,6 +112,14 @@ if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_ins
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
 if not any(item.get("src") == "./assets/1798325656825.jpg" and item.get("type") == "image/jpeg" for item in manifest.get("icons", [])):
     raise SystemExit("PWA launcher icon must use 1798325656825.jpg.")
+if not all(token in icon_generator for token in (
+    'SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"',
+    '"@mipmap/khatma_launcher"', '"@mipmap/khatma_launcher_round"',
+    "khatma_launcher_foreground.png", "Verified 1798325656825.jpg"
+)):
+    raise SystemExit("Android launcher and adaptive icons are not generated from the supplied app icon.")
+if "python scripts/generate-android-icons.py" not in (ROOT / ".github" / "workflows" / "build-apk.yml").read_text(encoding="utf-8"):
+    raise SystemExit("Android launcher icon generation is missing from the APK workflow.")
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 if "const TOTAL_PAGES = 604" not in html:
@@ -132,8 +140,8 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
-if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:36px!important' not in heart_css or 'width:36px!important' not in heart_css or 'height:36px!important' not in heart_css or 'font-family:Georgia,"Times New Roman",serif!important;' not in heart_css or '-webkit-text-stroke:1.35px #DADBD6!important;' not in heart_css or 'color:#8B0000!important' not in heart_css or 'color:#000!important' not in heart_css:
-    raise SystemExit("The heart glyph must use one 36px size and typeface with black/white numbers and a blood-red completed fill.")
+if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'width:10.5vw!important' not in heart_css or 'height:5.5dvh!important' not in heart_css or 'background-color:rgba(255,255,255,.86)!important' not in heart_css or 'background-color:#800020!important' not in heart_css or '-webkit-mask-image:url("data:image/svg+xml,' not in heart_css or 'color:#000!important' not in heart_css:
+    raise SystemExit("The 604 hearts must use the requested proportional size, translucent white and burgundy completed fill with black/white numbers.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, direct black pencil or removed eraser menu is incomplete.")
 if not all(token in native_mushaf for token in (
@@ -152,6 +160,7 @@ if not all(token in native_mushaf for token in (
     "if (penMode != null && markerTip != null)",
     "onDragCancel = {",
     "Keep penPosition so the pen remains resting on the page.",
+    "penMode = if (enablePen) MushafTool.Highlighter else null", "penPosition = null",
     "R.font.khatma_thuluth", "markerInscriptionLayout.draw(inscriptionCanvas)",
     "grabsEraser && !grabsNib -> MushafTool.Eraser",
     "grabsNib && !grabsEraser -> MushafTool.Highlighter",
