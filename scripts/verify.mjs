@@ -181,11 +181,15 @@ check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spac
   mushafNative.includes('.padding(top = 44.dp, bottom = 44.dp)') &&
   mushafNative.includes('.height(44.dp)') &&
   mushafNative.includes('Arrangement.SpaceBetween') &&
-  mushafNative.includes('val buttonWidth = minOf(145.dp') &&
+  mushafNative.includes('val buttonWidth = minOf(132.dp') &&
   mushafNative.includes('MushafMoonButton(') &&
+  mushafNative.includes('MushafPenButton(') &&
   mushafNative.includes('onNightModeChanged') &&
   mushafNative.includes('onPenChanged') &&
+  mushafNative.includes('nightMode = nightMode') &&
   mushafNative.includes('RoundedCornerShape(9.dp)') &&
+  mushafNative.includes('text = if (selected) "☀" else "☾"') &&
+  !mushafNative.includes('Toast.makeText') &&
   mushafNative.includes('"الرجوع للقلوب"') &&
   mushafNative.includes('"أتممت القراءة"') &&
   mushafNative.includes('.height(34.dp)') &&
@@ -200,7 +204,30 @@ check('Native completion and bookmarks stay linked to the existing student recor
   html.includes('if (page < TOTAL_PAGES) openMushafPage(page + 1)') &&
   html.includes('if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)') &&
   html.includes('student.completedPages = [...next].sort((a, b) => a - b)') &&
-  html.includes("requestPin('heart', { page })"));
+  !html.includes("requestPin('heart'") &&
+  !html.includes('adminAccessGranted'));
+check('The four-digit PIN is restricted to student information and never blocks reading or shows completion popups',
+  html.includes("if (action !== 'manage-students') return;") &&
+  html.includes("requestPin('manage-students')") &&
+  !html.includes("requestPin('heart'") &&
+  !html.includes('adminAccessGranted') &&
+  !html.includes('أكملت قراءة المصحف كاملاً.') &&
+  !html.includes('تمت قراءة الصفحة') &&
+  !mushafNative.includes('Toast.makeText') &&
+  mushafNative.includes('onClick = { onComplete(currentPage) }'));
+check('Saving reading progress skips student-statistics recalculation outside Settings',
+  html.includes("if (activeScreenId === 'settings-screen') updateSettingsStatistics(true);") &&
+  html.includes('let swipeMaxDistance = 0;') &&
+  html.includes('const maxDistance = swipeMaxDistance;') &&
+  !html.includes('const maxDistance = Math.max(0, swipeControl.clientWidth - swipeHandle.offsetWidth - 10);'));
+check('Home swipe field is white with a black swipe effect, black arrow and black circular outline',
+  css.includes('body[data-app-theme="white"] .welcome-screen .swipe-control') &&
+  css.includes('background:#fff!important;') &&
+  css.includes('body[data-app-theme="white"] .welcome-screen .swipe-wave') &&
+  css.includes('rgba(0,0,0,.34)') &&
+  css.includes('body[data-app-theme="white"] .welcome-screen .swipe-thumb') &&
+  css.includes('border:3px solid #000!important;') &&
+  css.includes('color:#000!important;'));
 check('Student and attendance persistence identifiers remain unchanged',
   html.includes("const STORAGE_KEY = 'khatma_students_cards_v1'") &&
   html.includes("const ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'") &&
@@ -381,11 +408,14 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
-check('White unread and blood-red completed hearts share one fixed size, with black/white numbers and Quran-only controls',
-  html.includes("glyph.textContent = '🤍';") &&
-  html.includes("glyph.textContent = isDone ? '♥' : '🤍'") &&
-  heartCss.includes("font-size:34px!important;") &&
-  heartCss.includes("-webkit-text-stroke:0 transparent!important;") &&
+check('Unread and completed hearts use one identical glyph, typeface and 36px box; only the fill changes',
+  html.includes("glyph.textContent = '♥';") &&
+  html.includes("if (glyph) glyph.textContent = '♥';") &&
+  heartCss.includes("font-size:36px!important;") &&
+  heartCss.includes("width:36px!important;") &&
+  heartCss.includes("height:36px!important;") &&
+  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
+  heartCss.includes("-webkit-text-stroke:1.35px #DADBD6!important;") &&
   heartCss.includes("color:#8B0000!important") &&
   heartCss.includes("color:#000!important") &&
   heartCss.includes("color:#fff!important") &&
