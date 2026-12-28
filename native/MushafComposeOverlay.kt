@@ -63,7 +63,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
-import android.widget.Toast
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -208,21 +207,23 @@ private fun serializeMushafMarks(marks: Map<Int, List<MushafMarkStroke>>): Strin
 @Composable
 private fun MushafPenButton(
     selected: Boolean,
+    nightMode: Boolean,
     onClick: () -> Unit
 ) {
+    val frame = if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)
     Box(
         modifier = Modifier
-            .size(38.dp)
-            .clip(CircleShape)
-            .background(if (selected) Color(0xFFE9F1E8) else Color.White.copy(alpha = 0.72f))
-            .border(1.dp, Color.White.copy(alpha = 0.90f), CircleShape)
+            .size(34.dp)
+            .clip(RoundedCornerShape(9.dp))
+            .background(if (selected) Color(0xFFE9F1E8) else Color.White)
+            .border(1.dp, frame, RoundedCornerShape(9.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = "✏︎",
             color = Color.Black,
-            fontSize = 23.sp,
+            fontSize = 21.sp,
             fontWeight = FontWeight.Bold
         )
     }
@@ -231,19 +232,21 @@ private fun MushafPenButton(
 @Composable
 private fun MushafMoonButton(
     selected: Boolean,
+    nightMode: Boolean,
     onClick: () -> Unit
 ) {
+    val frame = if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)
     Box(
         modifier = Modifier
-            .size(38.dp)
-            .clip(CircleShape)
-            .background(if (selected) Color(0xFFE9F1E8) else Color.White.copy(alpha = 0.72f))
-            .border(1.dp, Color.White.copy(alpha = 0.90f), CircleShape)
+            .size(34.dp)
+            .clip(RoundedCornerShape(9.dp))
+            .background(if (selected) Color(0xFFE9F1E8) else Color.White)
+            .border(1.dp, frame, RoundedCornerShape(9.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = if (selected) "☀" else "🌙",
+            text = if (selected) "☀" else "☾",
             color = Color.Black,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold
@@ -830,25 +833,6 @@ private fun NativeMushafScreen(
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f)
                     )
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        MushafPenButton(
-                            selected = activeTool != null,
-                            onClick = {
-                                val enablePen = activeTool == null
-                                activeTool = if (enablePen) MushafTool.Highlighter else null
-                                if (enablePen) penMode = MushafTool.Highlighter
-                                liveStroke = null
-                                onPenChanged(enablePen)
-                            }
-                        )
-                        MushafMoonButton(
-                            selected = nightMode,
-                            onClick = { onNightModeChanged(!nightMode) }
-                        )
-                    }
                     Box(
                         modifier = Modifier.weight(1f),
                         contentAlignment = Alignment.CenterEnd
@@ -927,7 +911,7 @@ private fun NativeMushafScreen(
                 .background(mushafPalette.paper),
             contentAlignment = Alignment.Center
         ) {
-            val buttonWidth = minOf(145.dp, ((maxWidth - 36.dp) / 2).coerceAtLeast(118.dp))
+            val buttonWidth = minOf(132.dp, ((maxWidth - 106.dp) / 2).coerceAtLeast(82.dp))
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Row(
                     modifier = Modifier
@@ -962,14 +946,31 @@ private fun NativeMushafScreen(
                         )
                     }
 
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        MushafPenButton(
+                            selected = activeTool != null,
+                            nightMode = nightMode,
+                            onClick = {
+                                val enablePen = activeTool == null
+                                activeTool = if (enablePen) MushafTool.Highlighter else null
+                                if (enablePen) penMode = MushafTool.Highlighter
+                                liveStroke = null
+                                onPenChanged(enablePen)
+                            }
+                        )
+                        MushafMoonButton(
+                            selected = nightMode,
+                            nightMode = nightMode,
+                            onClick = { onNightModeChanged(!nightMode) }
+                        )
+                    }
+
                     Button(
                         enabled = true,
-                        onClick = {
-                            if (!isPageCompleted) {
-                                Toast.makeText(context, "تمت قراءة الصفحة", Toast.LENGTH_SHORT).show()
-                            }
-                            onComplete(currentPage)
-                        },
+                        onClick = { onComplete(currentPage) },
                         modifier = Modifier
                             .width(buttonWidth)
                             .height(34.dp),
