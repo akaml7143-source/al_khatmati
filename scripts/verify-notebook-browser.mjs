@@ -47,8 +47,9 @@ if(!nativeMushaf.includes('var penPosition by remember')||
  !nativeMushaf.includes('Matte-black highlighter pen follows the finger')||
  !nativeMushaf.includes('drawPath(chiselTip, color = Color(0xFF050505))')||
  !nativeMushaf.includes('Keep penPosition so the pen remains resting on the page.')||
- nativeMushaf.includes('penPosition = null'))
- throw new Error('The pen must remain resting on the page after touch is released.');
+ !nativeMushaf.includes('penPosition = null')||
+ !nativeMushaf.includes('penMode = if (enablePen) MushafTool.Highlighter else null'))
+ throw new Error('The pen stays on the page while active and is removed when the pencil button turns it off.');
 if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('val length = 184.dp.toPx()')||
  !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
@@ -614,11 +615,16 @@ try{
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
  const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
  const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
+ const glyphRect=firstGlyph.getBoundingClientRect(),emptyGlyphRect=emptyGlyph.getBoundingClientRect();
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
    glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
+   glyphWidth:glyphRect.width,emptyWidth:emptyGlyphRect.width,glyphHeight:glyphRect.height,emptyHeight:emptyGlyphRect.height,
+   viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
+   glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,
+   maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
    number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
@@ -650,8 +656,18 @@ check(vp.label+': moon and pencil settings are Quran-only and do not recolor the
 const count=await page.locator('#heart-pages-grid .heart-page').count();
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
-check(vp.label+': red healing hearts match white heart size and do not scale while animated',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&heartMetrics.glyphSize===heartMetrics.emptySize&&heartMetrics.glyphSize===36&&heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
+check(vp.label+': hearts match 10.5% image width and 5.5% image height in both states',
+ heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&
+ heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&
+ Math.abs(heartMetrics.glyphWidth/heartMetrics.viewportWidth-0.105)<0.002&&
+ Math.abs(heartMetrics.emptyWidth/heartMetrics.viewportWidth-0.105)<0.002&&
+ Math.abs(heartMetrics.glyphHeight/heartMetrics.viewportHeight-0.055)<0.002&&
+ Math.abs(heartMetrics.emptyHeight/heartMetrics.viewportHeight-0.055)<0.002&&
+ heartMetrics.glyphWidth===heartMetrics.emptyWidth&&heartMetrics.glyphHeight===heartMetrics.emptyHeight&&
+ heartMetrics.glyphBackground==='rgb(128, 0, 32)'&&
+ heartMetrics.emptyBackground==='rgba(255, 255, 255, 0.86)'&&
+ heartMetrics.maskImage.includes('data:image/svg+xml')&&
+ heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
