@@ -336,16 +336,24 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('Unread and completed hearts share one 36px glyph; only the fill changes to blood red',
+check('604 hearts use proportional image sizing, translucent white and burgundy completed fill',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
-  heartCss.includes('font-size:36px!important;') &&
-  heartCss.includes('width:36px!important;') &&
-  heartCss.includes('height:36px!important;') &&
-  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('color:#8B0000!important;') &&
-  heartCss.includes('pointer-events:auto!important') &&
-  heartCss.includes('animation:khatma-heart-beat-soft'));
+  heartCss.includes('width:10.5vw!important;') &&
+  heartCss.includes('height:5.5dvh!important;') &&
+  heartCss.includes('background-color:rgba(255,255,255,.86)!important;') &&
+  heartCss.includes('background-color:#800020!important;') &&
+  heartCss.includes('-webkit-mask-image:url("data:image/svg+xml,') &&
+  heartCss.includes('animation:khatma-heart-beat-soft') &&
+  heartCss.includes('transform:none!important;'));
+check('Android launcher icon is generated from the supplied image and linked to the installed app',
+  existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
+  manifest.icons.some((item) => item.src === './assets/1798325656825.jpg') &&
+  iconGenerator.includes('SOURCE = ROOT / "www" / "assets" / "1798325656825.jpg"') &&
+  iconGenerator.includes('"@mipmap/khatma_launcher"') &&
+  iconGenerator.includes('"@mipmap/khatma_launcher_round"') &&
+  iconGenerator.includes('khatma_launcher_foreground.png') &&
+  buildWorkflow.includes('python scripts/generate-android-icons.py'));
 check('A previously read page keeps the green «الصفحة مقروءة» action enabled',
   mushafNative.includes('enabled = true') &&
   !mushafNative.includes('enabled = !isPageCompleted') &&
