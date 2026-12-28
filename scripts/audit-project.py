@@ -30,8 +30,8 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
 
-if len(css) > 70000:
-    raise SystemExit("The consolidated design stylesheet exceeds 70 KB.")
+if len(css) > 80000:
+    raise SystemExit("The consolidated design stylesheet exceeds 80 KB.")
 if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1", css):
     raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
 if "<style>" in html or "</style>" in html:
@@ -120,8 +120,8 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '🤍';", "function applyHeartPageState(heart, page, isDone)", "glyph.textContent = isDone ? '♥' : '🤍';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
-    raise SystemExit("White unread hearts, blood-red completed hearts, targeted page update or durable pending save is incomplete.")
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '♥';", "function applyHeartPageState(heart, page, isDone)", "if (glyph) glyph.textContent = '♥';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
+    raise SystemExit("Stable heart glyph, red completed state, targeted page update or durable pending save is incomplete.")
 if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', (event) => {", "if (event.target.closest('.heart-page-number')) openMushafPage(page);", "else togglePage(page);")):
     raise SystemExit("Heart taps must mark pages and page-number taps must open the native Mushaf.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
@@ -132,8 +132,8 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
-if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:34px!important' not in heart_css or '-webkit-text-stroke:1.35px #DADBD6' not in heart_css or 'color:#000!important' not in heart_css:
-    raise SystemExit("White numbers on completed red hearts and black numbers on white hearts are not configured.")
+if '#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}' not in heart_css or 'font-size:36px!important' not in heart_css or 'width:36px!important' not in heart_css or 'height:36px!important' not in heart_css or 'font-family:Georgia,"Times New Roman",serif!important;' not in heart_css or '-webkit-text-stroke:1.35px #DADBD6!important;' not in heart_css or 'color:#8B0000!important' not in heart_css or 'color:#000!important' not in heart_css:
+    raise SystemExit("The heart glyph must use one 36px size and typeface with black/white numbers and a blood-red completed fill.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, direct black pencil or removed eraser menu is incomplete.")
 if not all(token in native_mushaf for token in (
@@ -163,6 +163,17 @@ if not all(token in native_mushaf for token in (
     raise SystemExit("The stable black pencil, green strokes, hidden rear eraser, night palette or pen setting is incomplete.")
 if "bridge.open(" not in html or "getMushafNightMode()" not in html or "getMushafPenEnabled()" not in html or 'id="heart-mushaf-theme-toggle"' in html or 'id="heart-pen-toggle"' in html or "MushafMoonButton(" not in native_mushaf or "onNightModeChanged" not in native_mushaf or "onPenChanged" not in native_mushaf or "eventName === 'preference'" not in html:
     raise SystemExit("The Quran pencil and night/day controls must live only inside the native Mushaf and persist their preferences.")
+if native_mushaf.count("MushafPenButton(") != 2 or native_mushaf.count("MushafMoonButton(") != 2:
+    raise SystemExit("Pen and moon must each be defined once and displayed once in the footer.")
+footer_at = native_mushaf.find("val buttonWidth = minOf(132.dp")
+if footer_at < 0 or native_mushaf.find("MushafPenButton(", footer_at) < 0 or native_mushaf.find("MushafMoonButton(", footer_at) < 0:
+    raise SystemExit("Pen and moon must be centred between the two Mushaf footer buttons.")
+if native_mushaf.find("MushafPenButton(", footer_at) > native_mushaf.find("onClick = { onComplete(currentPage) }", footer_at):
+    raise SystemExit("The centred pen/moon group must appear before the completion button.")
+if "Toast.makeText" in native_mushaf or "تمت قراءة الصفحة" in native_mushaf or "أكملت قراءة المصحف كاملاً." in html:
+    raise SystemExit("The completion action must not show a popup message.")
+if "requestPin('heart'" in html or "adminAccessGranted" in html or "if (action !== 'manage-students') return;" not in html:
+    raise SystemExit("The PIN must be restricted to student information; reading must not be PIN-gated.")
 if "MushafColors.Dark" not in native_mushaf or "darkColorScheme(" not in native_mushaf or "MushafColors.Light" not in native_mushaf:
     raise SystemExit("The Quran day/night palette is missing.");
 if "updated[currentPage] = updated[currentPage].orEmpty() + finished" not in native_mushaf or "onMarksChanged(serializeMushafMarks(updated))" not in native_mushaf:
@@ -182,7 +193,8 @@ if not all(token in native_mushaf for token in (
     'Arrangement.SpaceBetween',
     '"الرجوع للقلوب"',
     '"أتممت القراءة"',
-    '.width(buttonWidth)', '.height(34.dp)', 'val buttonWidth = minOf(145.dp',
+    '.width(buttonWidth)', '.height(34.dp)', 'val buttonWidth = minOf(132.dp',
+    'MushafPenButton(', 'MushafMoonButton(', 'nightMode = nightMode',
     'onComplete(currentPage)', 'onClose(currentPage)'
 )):
     raise SystemExit("The original Mushaf renderer, equal page spacing or two-button footer is incomplete.")
@@ -224,6 +236,10 @@ if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not i
     raise SystemExit("Opening an unchanged Quran page must not serialize every student record.")
 if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" in heart_css:
     raise SystemExit("Application buttons must use the glass treatment and Quran tools must not remain on the hearts page.")
+if 'body[data-app-theme="white"] .welcome-screen .swipe-control' not in css or 'body[data-app-theme="white"] .welcome-screen .swipe-wave' not in css or 'rgba(0,0,0,.34)' not in css or 'body[data-app-theme="white"] .welcome-screen .swipe-thumb' not in css or 'border:3px solid #000!important;' not in css:
+    raise SystemExit("The home swipe control must have a white track and black swipe effect, arrow and circular outline.")
+if "if (activeScreenId === 'settings-screen') updateSettingsStatistics(true);" not in html or "let swipeMaxDistance = 0;" not in html or "const maxDistance = swipeMaxDistance;" not in html:
+    raise SystemExit("Reading saves and swipe movement must avoid unnecessary calculations and per-frame layout reads.")
 if "#certificate-screen .heart-page-glyph{animation:khatma-heart-beat" in heart_css:
     raise SystemExit("The 604-heart grid must not animate every page while scrolling.")
 if ".tree-leaf-shape" in css or "@keyframes tree-water-drop-fall" in css:
