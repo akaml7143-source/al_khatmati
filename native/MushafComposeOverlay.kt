@@ -956,7 +956,8 @@ private fun NativeMushafScreen(
                             onClick = {
                                 val enablePen = activeTool == null
                                 activeTool = if (enablePen) MushafTool.Highlighter else null
-                                if (enablePen) penMode = MushafTool.Highlighter
+                                penMode = if (enablePen) MushafTool.Highlighter else null
+                                penPosition = null
                                 liveStroke = null
                                 onPenChanged(enablePen)
                             }
