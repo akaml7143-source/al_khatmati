@@ -29,6 +29,7 @@ sw = SW.read_text(encoding="utf-8")
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
+icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
 
 if len(css) > 80000:
     raise SystemExit("The consolidated design stylesheet exceeds 80 KB.")
