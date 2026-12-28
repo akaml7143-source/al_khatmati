@@ -310,9 +310,10 @@ check('The larger highlighter follows finger position with reduced tracking lag'
   mushafNative.includes('if (penMode != null && markerTip != null)') &&
   mushafNative.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f') &&
   mushafNative.includes('val smoothedPosition') && mushafNative.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f'));
-check('The pen stays resting on the Quran page after the finger is lifted',
+check('The pencil button hides the pen on demand while keeping saved annotations',
   mushafNative.includes('Keep penPosition so the pen remains resting on the page.') &&
-  !mushafNative.includes('penPosition = null') &&
+  mushafNative.includes('penPosition = null') &&
+  mushafNative.includes('penMode = if (enablePen) MushafTool.Highlighter else null') &&
   mushafNative.includes('onDragEnd = {') &&
   mushafNative.includes('onDragCancel = {'));
 check('The marker is reversible by gripping the nib or its built-in eraser end',
