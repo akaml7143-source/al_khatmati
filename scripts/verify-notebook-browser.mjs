@@ -350,7 +350,7 @@ try{
       savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
-      controls:['backup-passphrase-note','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
+      controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='الرمز محفوظ ومخفي',
       panel:!detail.hidden};
     });
@@ -360,6 +360,7 @@ try{
    }
   }
 
+  await activate('attendance-screen');
   const topInset=await page.$eval('#attendance-screen .attendance-topline',el=>Math.round(el.getBoundingClientRect().top));
   check(vp.label+': attendance controls clear the 24px Android status-bar region',topInset>=24,String(topInset)+'px top inset');
   const rowGate=await page.evaluate(()=>{
@@ -693,7 +694,7 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0,JSON.stringify(heartMetrics));
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
-  heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom==='32px'&&
+  heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
   heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
   heartMetrics.emptyStrokeColor==='rgb(191, 195, 188)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
