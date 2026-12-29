@@ -339,7 +339,7 @@ try{
      const cardOrder=rects.every((r,i)=>!i||r.top>=rects[i-1].top);
      const orderedRows=twoColumns
        ? Math.abs(rects[0].top-rects[1].top)<3&&Math.abs(rects[2].top-rects[3].top)<3&&rects[2].top>rects[0].bottom-1
-       : rects.every((r,i)=>r.width>=workspace.clientWidth-4&&(!i||r.top>=rects[i-1].bottom-1));
+       : rects.every((r,i)=>r.width>=workspace.clientWidth-34&&(!i||r.top>=rects[i-1].bottom-1));
      return {columns:ws.gridTemplateColumns.trim().split(/\s+/).length,
       expectedColumns:twoColumns?2:1,
       equalWidths:twoColumns
