@@ -316,19 +316,17 @@ if "const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'" not in html or "validateNewBa
 if 'id="backup-restore-password" type="password"' not in backup_html or 'placeholder="الرمز محفوظ ومخفي"' not in backup_html:
     raise SystemExit("The restore passphrase must stay masked.")
 if not all(token in heart_css for token in (
-    ".backup-workspace{display:grid!important;",
-    "grid-template-rows:repeat(4,minmax(0,1fr))!important",
-    "grid-template-columns:repeat(2,minmax(0,1fr))!important",
-    "grid-template-rows:repeat(2,minmax(0,1fr))!important",
-    "grid-auto-rows:minmax(46px,auto)!important",
-    "max-height:100px!important",
-    "grid-template-columns:repeat(4,minmax(0,1fr))!important",
-    ".backup-panel{display:flex!important;", ".backup-list{display:grid!important;",
+    ".backup-hero{", ".backup-workspace{display:grid!important;",
+    "grid-template-columns:minmax(0,1fr)!important;",
+    "grid-template-columns:repeat(2,minmax(0,1fr))!important;",
+    "overflow-y:auto!important", ".backup-panel{",
+    ".backup-list{", "max-height:92px!important",
     ".backup-record-actions{display:grid!important;",
+    ".backup-restore-fields{display:grid!important;",
     "#settings-screen.backup-dashboard-open .settings-bottom-nav"
 )):
-    raise SystemExit("Backup panels need consistent responsive dimensions and internal list scrolling.")
-if heart_css.count("#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;") != 1 or heart_css.count("#certificate-screen .heart-page-glyph{grid-area:1/1!important;") != 1:
+    raise SystemExit("Backup reference layout, responsive cards or compact saved-list scrolling is incomplete.")
+if heart_css.count("#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{display:grid!important;") != 1 or heart_css.count("#certificate-screen .heart-page-glyph{grid-area:1/1!important;") != 1:
     raise SystemExit("Duplicate primary backup workspace or primary heart glyph layers remain.")
 if "settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')" not in html or "#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important" not in css:
     raise SystemExit("The student information page's fixed bottom navigation is missing.")

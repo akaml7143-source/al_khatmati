@@ -434,20 +434,20 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('class="backup-passphrase-note"') && html.includes('id="backup-download-latest-btn"') &&
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
-  heartCss.includes('#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:560px)'));
-check('Backup page fills the screen as four separate vertical cards without page or workspace scrolling',
+  heartCss.includes('#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:380px)'));
+check('Backup page follows the supplied reference with a teal hero, four ordered cards and mobile scrolling',
+  html.includes('class="backup-hero"') &&
+  html.includes('class="backup-title-icon"') &&
+  html.includes('class="backup-restore-fields"') &&
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open{") &&
+  heartCss.includes("overflow-y:auto!important") &&
+  heartCss.includes("linear-gradient(125deg,#073D4A") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
-  heartCss.includes("grid-template-rows:repeat(4,minmax(0,1fr))!important") &&
   heartCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important") &&
-  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))!important") &&
-  heartCss.includes("flex:1 1 0!important") &&
-  heartCss.includes("background:transparent!important;border:0!important;border-radius:0!important") &&
-  heartCss.includes("background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel{display:flex!important;") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") && heartCss.includes("height:44px!important"));
+  heartCss.includes("max-height:92px!important") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") &&
+  heartCss.includes("height:44px!important"));
 check('Unread and completed hearts use one responsive glyph, visible outline and burgundy pulse',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
@@ -628,11 +628,14 @@ check('Workdays count unique dates with at least one saved attendance name since
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
-check('Four separate backup cards stack vertically at full available height',
-  heartCss.includes('grid-template-columns:minmax(0,1fr)!important;') &&
-  heartCss.includes('grid-template-rows:repeat(4,minmax(0,1fr))!important;') &&
-  heartCss.includes('background:transparent!important;border:0!important;border-radius:0!important') &&
-  heartCss.includes('background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important'));
+check('Backup screenshot layout keeps its four cards distinct and scrollable with two-column tablet adaptation',
+  heartCss.includes('.backup-create-panel{min-height:116px!important}') &&
+  heartCss.includes('.backup-reminder-panel{min-height:129px!important}') &&
+  heartCss.includes('.backup-saved-panel{min-height:108px!important}') &&
+  heartCss.includes('.backup-restore-panel{min-height:131px!important}') &&
+  heartCss.includes('grid-template-columns:minmax(0,1fr)!important') &&
+  heartCss.includes('grid-template-columns:repeat(2,minmax(0,1fr))!important') &&
+  heartCss.includes('.backup-list{') && heartCss.includes('max-height:92px!important'));
 check('Student information rows scroll independently while the bottom button stays fixed',
   html.includes("settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')") &&
   css.includes('#settings-screen.manage-dashboard-open #settings-detail-manage{display:flex!important;') &&
@@ -899,7 +902,7 @@ check('Saved backups support individual deletion and the saved list fits about t
   html.includes('data-backup-delete') &&
   html.includes('deleteBackupFile(fileName)') &&
   nativeScript.includes('public String deleteBackupFile(String fileName)') &&
-  heartCss.includes('max-height:100px!important') &&
+  heartCss.includes('max-height:92px!important') &&
   heartCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))!important'));
 check('Notification controls open Android settings, request permission and detect blocked channels',
   html.includes('backup-notification-settings-btn') &&

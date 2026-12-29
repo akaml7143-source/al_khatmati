@@ -332,30 +332,33 @@ try{
      const ws=getComputedStyle(workspace);
      const rects=panels.map(panel=>panel.getBoundingClientRect());
      const styles=panels.map(panel=>getComputedStyle(panel));
-     const shortLandscape=window.innerWidth>window.innerHeight&&window.innerHeight<=560;
+     const twoColumns=window.innerWidth>=700;
      const listStyle=getComputedStyle(list);
+     const hero=document.querySelector('.backup-hero');
+     const heroTitle=hero?.querySelector('.settings-detail-title');
+     const cardOrder=rects.every((r,i)=>!i||r.top>=rects[i-1].top);
+     const orderedRows=twoColumns
+       ? Math.abs(rects[0].top-rects[1].top)<3&&Math.abs(rects[2].top-rects[3].top)<3&&rects[2].top>rects[0].bottom-1
+       : rects.every((r,i)=>r.width>=workspace.clientWidth-4&&(!i||r.top>=rects[i-1].bottom-1));
      return {columns:ws.gridTemplateColumns.trim().split(/\s+/).length,
-      rows:ws.gridTemplateRows.trim().split(/\s+/).length,
-      expectedColumns:shortLandscape?2:1,expectedRows:shortLandscape?2:4,
-      equalCardWidths:Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
-      equalCardHeights:Math.max(...rects.map(r=>r.height))-Math.min(...rects.map(r=>r.height))<2,
-      trackLayout:shortLandscape
-       ? Math.abs(rects[0].top-rects[1].top)<2&&Math.abs(rects[2].top-rects[3].top)<2&&rects[2].top>rects[0].bottom-1&&(rects[0].right<=rects[1].left+2||rects[1].right<=rects[0].left+2)&&(rects[2].right<=rects[3].left+2||rects[3].right<=rects[2].left+2)
-       : rects.every((r,i)=>r.width>=workspace.clientWidth-20&&(!i||r.top>=rects[i-1].bottom-1)),
-      width:screen.clientWidth,scrollWidth:screen.scrollWidth,
-      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&ws.overflowY==='hidden'&&workspace.scrollHeight<=workspace.clientHeight+1,
-      separateCards:ws.backgroundColor==='rgba(0, 0, 0, 0)'&&ws.borderTopWidth==='0px'&&panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 255, 255)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=8),
-      fillsAvailableHeight:workspace.getBoundingClientRect().height>=detail.clientHeight*.65,
-      panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
-      savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
+      expectedColumns:twoColumns?2:1,
+      equalWidths:twoColumns
+       ? Math.abs(rects[0].width-rects[1].width)<2&&Math.abs(rects[2].width-rects[3].width)<2
+       : Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
+      orderedRows,cardOrder,width:screen.clientWidth,scrollWidth:screen.scrollWidth,
+      scrollablePage:getComputedStyle(screen).overflowY==='auto',
+      workspaceVisible:workspace.getBoundingClientRect().height>0&&ws.overflowY==='visible',
+      separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 254, 249)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
+      hero:!!hero&&hero.getBoundingClientRect().height>=95&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
+      savedListScroll:listStyle.overflowY==='auto'&&listStyle.maxHeight==='92px'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
-      controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
-      restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='الرمز محفوظ ومخفي',
+      controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
+      restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='••••',
       panel:!detail.hidden};
     });
-    check(vp.label+': backup cards have equal dimensions and adapt between portrait 1×4 and short-landscape 2×2',
-     backup.columns===backup.expectedColumns&&backup.rows===backup.expectedRows&&backup.equalCardWidths&&backup.equalCardHeights&&backup.trackLayout&&backup.fillsAvailableHeight&&backup.separateCards&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+    check(vp.label+': backup page matches the supplied reference with four ordered cards and a compact saved list',
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.scrollablePage&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }
