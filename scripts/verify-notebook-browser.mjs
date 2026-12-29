@@ -616,12 +616,19 @@ try{
  const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
  const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
  const glyphRect=firstGlyph.getBoundingClientRect(),emptyGlyphRect=emptyGlyph.getBoundingClientRect();
+ const cellRect=first.getBoundingClientRect(),emptyCellRect=empty.getBoundingClientRect();
+ const gridStyle=getComputedStyle(grid),scrollStyle=getComputedStyle(scroll);
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
    glyphSize:parseFloat(firstStyle.fontSize),emptySize:parseFloat(emptyStyle.fontSize),
    glyphWidth:glyphRect.width,emptyWidth:emptyGlyphRect.width,glyphHeight:glyphRect.height,emptyHeight:emptyGlyphRect.height,
+   cellWidth:cellRect.width,cellHeight:cellRect.height,emptyCellWidth:emptyCellRect.width,emptyCellHeight:emptyCellRect.height,
+   glyphCssWidth:parseFloat(firstStyle.width),glyphCssHeight:parseFloat(firstStyle.height),
+   columns:gridStyle.gridTemplateColumns.trim().split(/\\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
+   scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
+   numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,emptyOutline:emptyStyle.filter,
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
    glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
@@ -656,20 +663,19 @@ check(vp.label+': moon and pencil settings are Quran-only and do not recolor the
 const count=await page.locator('#heart-pages-grid .heart-page').count();
 check(vp.label+': exactly 604 numbered hearts with page IDs 1-604',
  count===604&&heartMetrics.count===604&&heartMetrics.pages===604&&heartMetrics.firstPage==='1'&&heartMetrics.lastPage==='604',JSON.stringify(heartMetrics));
-check(vp.label+': hearts match 10.5% image width and 5.5% image height in both states',
- heartMetrics.firstDone&&heartMetrics.fifthDone&&heartMetrics.empty&&
- heartMetrics.glyph==='♥'&&heartMetrics.emptyGlyph==='♥'&&
- Math.abs(heartMetrics.glyphWidth/heartMetrics.viewportWidth-0.105)<0.002&&
- Math.abs(heartMetrics.emptyWidth/heartMetrics.viewportWidth-0.105)<0.002&&
- Math.abs(heartMetrics.glyphHeight/heartMetrics.viewportHeight-0.055)<0.002&&
- Math.abs(heartMetrics.emptyHeight/heartMetrics.viewportHeight-0.055)<0.002&&
- heartMetrics.glyphWidth===heartMetrics.emptyWidth&&heartMetrics.glyphHeight===heartMetrics.emptyHeight&&
- heartMetrics.glyphBackground==='rgb(128, 0, 32)'&&
- heartMetrics.emptyBackground==='rgba(255, 255, 255, 0.86)'&&
- heartMetrics.maskImage.includes('data:image/svg+xml')&&
- heartMetrics.glyphTransform==='none'&&heartMetrics.emptyTransform==='none',JSON.stringify(heartMetrics));
+check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
+  heartMetrics.columns===7&&heartMetrics.columnGap==='8px'&&heartMetrics.rowGap==='8px'&&
+  Math.abs(heartMetrics.cellWidth/heartMetrics.cellHeight-1)<0.03&&
+  Math.abs(heartMetrics.emptyCellWidth/heartMetrics.emptyCellHeight-1)<0.03&&
+  Math.abs(heartMetrics.cellWidth-heartMetrics.emptyCellWidth)<0.5&&
+  Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
+  heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0,JSON.stringify(heartMetrics));
+ check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
+  heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom==='32px'&&
+  heartMetrics.glyphBackground==='rgb(139, 0, 0)'&&heartMetrics.emptyBackground==='rgb(255, 255, 255)'&&
+  heartMetrics.emptyOutline.includes('227, 225, 216')&&heartMetrics.maskImage.includes('data:image/svg+xml'),JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(0, 0, 0)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(29, 29, 27)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
