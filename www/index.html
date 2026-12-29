@@ -2367,6 +2367,7 @@
       $('mushaf-panel').hidden = true;
       const student = students.find((item) => item.id === activeStudentId);
       if (!student) {
+        showHeartsView(true);
         showFeedback('تعذّر العثور على سجل الطالب لفتح المصحف.', 'error');
         return;
       }
