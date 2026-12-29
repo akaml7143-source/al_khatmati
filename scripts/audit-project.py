@@ -124,8 +124,14 @@ if "python scripts/generate-android-icons.py" not in (ROOT / ".github" / "workfl
 if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 native_setup = (ROOT / "scripts" / "configure-android-native.py").read_text(encoding="utf-8")
-if 'resizeableActivity", "false"' not in native_setup or 'supportsPictureInPicture", "false"' not in native_setup:
-    raise SystemExit("Android full-screen window guard is missing; app may appear in a half-width pop-up.")
+if not all(token in native_setup for token in (
+    'resizeableActivity", "false"', 'supportsPictureInPicture", "false"',
+    "PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES", 'android.supports_size_changes',
+    'full-screen single-pane reader/attendance workspace'
+)):
+    raise SystemExit("Android manufacturer multi-window and size-change overrides are not fully disabled.")
+if "verify-apk-window-mode.py" not in (ROOT / ".github" / "workflows" / "build-apk.yml").read_text(encoding="utf-8"):
+    raise SystemExit("The final packaged APK manifest is not being checked for the full-screen policy.")
 if "const TOTAL_PAGES = 604" not in html:
     raise SystemExit("The 604 Quran pages are not present.")
 if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:

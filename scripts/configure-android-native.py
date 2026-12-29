@@ -88,6 +88,34 @@ if application is None:
     raise SystemExit("Android manifest has no application element")
 # Keep the app-private backup files out of Android cloud/device auto-backup.
 application.set(f"{{{ANDROID_NS}}}allowBackup", "false")
+# Apply the non-resizable policy at application level too. Some Android builds
+# inherit the root activity's setting across the task stack.
+application.set(f"{{{ANDROID_NS}}}resizeableActivity", "false")
+# Android 14+ manufacturer compatibility overrides can otherwise force the
+# activity to be resizable even when resizeableActivity is false.
+resize_override_property = "android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES"
+existing_resize_property = next(
+    (item for item in list(application)
+     if item.tag.endswith("property")
+     and item.attrib.get(f"{{{ANDROID_NS}}}name") == resize_override_property),
+    None
+)
+if existing_resize_property is None:
+    existing_resize_property = ET.SubElement(application, "property")
+existing_resize_property.set(f"{{{ANDROID_NS}}}name", resize_override_property)
+existing_resize_property.set(f"{{{ANDROID_NS}}}value", "false")
+# Explicitly reject size-change compatibility metadata as well.
+size_changes_metadata = "android.supports_size_changes"
+existing_size_metadata = next(
+    (item for item in list(application)
+     if item.tag.endswith("meta-data")
+     and item.attrib.get(f"{{{ANDROID_NS}}}name") == size_changes_metadata),
+    None
+)
+if existing_size_metadata is None:
+    existing_size_metadata = ET.SubElement(application, "meta-data")
+existing_size_metadata.set(f"{{{ANDROID_NS}}}name", size_changes_metadata)
+existing_size_metadata.set(f"{{{ANDROID_NS}}}value", "false")
 provider_authority = f"{APP_ID}.fileprovider"
 provider = next(
     (item for item in list(application)
@@ -935,6 +963,27 @@ if checked_launcher.attrib.get(f"{{{ANDROID_NS}}}resizeableActivity") != "false"
     raise SystemExit("Android launcher activity may open in a half-width multi-window; full-screen mode is required")
 if checked_launcher.attrib.get(f"{{{ANDROID_NS}}}supportsPictureInPicture") != "false":
     raise SystemExit("Android launcher activity must not enter picture-in-picture mode")
+if checked_root_application := check_root.find("application"):
+    if checked_root_application.attrib.get(f"{{{ANDROID_NS}}}resizeableActivity") != "false":
+        raise SystemExit("Android application-level resizability must be disabled")
+    checked_property = next(
+        (item for item in list(checked_root_application)
+         if item.tag.endswith("property")
+         and item.attrib.get(f"{{{ANDROID_NS}}}name") == "android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES"),
+        None
+    )
+    if checked_property is None or checked_property.attrib.get(f"{{{ANDROID_NS}}}value") != "false":
+        raise SystemExit("Android manufacturer resizability overrides are not disabled")
+    checked_metadata = next(
+        (item for item in list(checked_root_application)
+         if item.tag.endswith("meta-data")
+         and item.attrib.get(f"{{{ANDROID_NS}}}name") == "android.supports_size_changes"),
+        None
+    )
+    if checked_metadata is None or checked_metadata.attrib.get(f"{{{ANDROID_NS}}}value") != "false":
+        raise SystemExit("Android size-change metadata must remain disabled")
+else:
+    raise SystemExit("Android application manifest node is missing")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
 if not (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").is_file():

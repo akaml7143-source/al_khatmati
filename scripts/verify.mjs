@@ -513,9 +513,11 @@ check('Native Android setup retains vibration permission, keyboard handling and 
   nativeScript.includes('VIBRATE') &&
   nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING') &&
   nativeScript.includes('KhatmaBackupBridge'));
-check('Android activity is kept full-screen and cannot shrink into a half-width multi-window',
+check('Android activity opts out of manufacturer resizing overrides and multi-window pop-up sizing',
   nativeScript.includes('resizeableActivity", "false"') &&
   nativeScript.includes('supportsPictureInPicture", "false"') &&
+  nativeScript.includes('PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES') &&
+  nativeScript.includes('android.supports_size_changes') &&
   nativeScript.includes('full-screen single-pane reader/attendance workspace') &&
   nativeScript.includes('may open in a half-width multi-window'));
 check('Capacitor build targets the correct Android application and web directory',
