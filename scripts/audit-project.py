@@ -313,7 +313,7 @@ if 'id="backup-create-password"' in html or 'id="backup-confirm-password"' in ht
     raise SystemExit("Obsolete backup create-code inputs remain.")
 if "const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'" not in html or "validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE)" not in html or "backupPassphraseForRestore()" not in html:
     raise SystemExit("The fixed hidden backup passphrase is not wired.")
-if 'id="backup-restore-password" type="password"' not in backup_html or 'placeholder="الرمز محفوظ ومخفي"' not in backup_html:
+if 'id="backup-restore-password" type="password"' not in backup_html or 'placeholder="••••"' not in backup_html:
     raise SystemExit("The restore passphrase must stay masked.")
 if not all(token in heart_css for token in (
     ".backup-hero{", ".backup-workspace{display:grid!important;",

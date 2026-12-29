@@ -1642,7 +1642,9 @@
     function setBackupStatus(message, isError = false) {
       const status = $('backup-status');
       if (!status) return;
-      status.textContent = message;
+      const statusText = status.querySelector('.backup-status-text');
+      if (statusText) statusText.textContent = message;
+      else status.textContent = message;
       status.classList.toggle('show', Boolean(message));
       status.classList.toggle('error', Boolean(isError));
     }
@@ -1940,21 +1942,22 @@
     function refreshWeeklyBackupStatus() {
       const status = $('backup-weekly-status');
       if (!status) return;
+      const statusText = status.querySelector('.backup-weekly-status-text') || status;
       try {
         const state = JSON.parse(weeklyBackupBridge().getWeeklyBackupStatus());
         if (state && state.notificationsAllowed === false) {
-          status.textContent = state.enabled
+          statusText.textContent = state.enabled
             ? 'النسخ الأسبوعي مفعّل، لكن إشعارات التطبيق محظورة. افتح إعدادات الإشعارات واسمح بها حتى يصلك التنبيه.'
             : 'إشعارات التطبيق محظورة حالياً. اسمح بها من زر إعدادات الإشعارات، ثم فعّل التذكير الأسبوعي.';
         } else if (state && state.enabled) {
-          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً بتوقيت الجهاز. تُحدَّث النسخة الشاملة مع تغيّر بيانات التطبيق.';
+          statusText.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً بتوقيت الجهاز. تُحدَّث النسخة الشاملة مع تغيّر بيانات التطبيق.';
         } else {
-          status.textContent = 'التذكير غير مفعّل. أدخل رمز الحماية وتأكيده ثم فعّل التذكير.';
+          statusText.textContent = 'التذكير غير مفعّل. أدخل رمز الحماية وتأكيده ثم فعّل التذكير.';
         }
         status.classList.add('show');
         status.classList.remove('error');
       } catch (error) {
-        status.textContent = error.message || 'تعذر قراءة حالة النسخ الأسبوعي.';
+        statusText.textContent = error.message || 'تعذر قراءة حالة النسخ الأسبوعي.';
         status.classList.add('show', 'error');
       }
     }
