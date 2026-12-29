@@ -146,10 +146,13 @@ jobs:
           for source in www/*.js; do node --check "$source"; done
           python -m py_compile scripts/*.py
           node --check scripts/verify-notebook-browser.mjs
+          node --check scripts/verify-1000-device-profiles.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
       - name: Verify petrol cards, fixed 44px settings footer, responsive backup page, 604 numbered hearts and varied heartbeat animation in Chromium
         run: node scripts/verify-notebook-browser.mjs
+      - name: Stress-test 1000 distinct device screen profiles across 8 pixel densities in Chromium
+        run: node scripts/verify-1000-device-profiles.mjs
       - name: Force a fresh offline cache for every APK build
         run: |
           set -euo pipefail
