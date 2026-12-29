@@ -22,6 +22,31 @@ def main():
         wrapper = checkout / "gradlew"
         if not wrapper.is_file():
             raise SystemExit("Pinned Mushaf source has no Gradle wrapper.")
+
+        # Pin the exact Qur'an corpus and Madinah page layout as Git blob hashes.
+        # This detects even a one-code-point change (letter, haraka, Quranic mark,
+        # whitespace or layout token) before running the upstream renderer tests.
+        expected_assets = {
+            "mushaf/src/main/assets/mushaf/hafs.tsv": "2977bbf22668ed266df65443e636008b423eed0c",
+            "mushaf/src/main/assets/mushaf/layout.txt": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
+        }
+        for relative_path, expected_blob in expected_assets.items():
+            asset = checkout / relative_path
+            if not asset.is_file():
+                raise SystemExit("Pinned Mushaf asset is missing: " + relative_path)
+            actual_blob = subprocess.check_output(
+                ["git", "hash-object", relative_path], cwd=checkout, text=True
+            ).strip()
+            if actual_blob != expected_blob:
+                raise SystemExit(
+                    "Pinned Mushaf asset changed: " + relative_path +
+                    " (expected " + expected_blob + ", got " + actual_blob + ")"
+                )
+        print(
+            "PASS: exact Uthmanic Hafs text (including all Arabic marks) and "
+            "604-page layout match the pinned upstream blobs byte-for-byte.",
+            flush=True
+        )
         wrapper.chmod(0o755)
 
         # Robolectric downloads android-all outside Gradle's artifact resolver.
