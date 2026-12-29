@@ -273,6 +273,7 @@
     let activeStudentId = null;
     let currentMushafPage = 1;
     let nativeMushafVisible = false;
+    let mushafOpening = false;
     const MUSHAF_BOOKMARKS_KEY = "khatma_mushaf_bookmarks_v1";
     const MUSHAF_NIGHT_MODE_KEY = "khatma_mushaf_night_mode_v1";
     const MUSHAF_PEN_ENABLED_KEY = "khatma_mushaf_pen_enabled_v1";
@@ -2243,7 +2244,7 @@
         heart.title = 'الصفحة ' + arabicDigits(page);
         heart.style.setProperty('--heart-beat-duration', (2.10 + (page % 11) * 0.21).toFixed(2) + 's');
         heart.style.setProperty('--heart-beat-delay', (-((page % 13) * 0.19)).toFixed(2) + 's');
-        const beatStrength = 1.025 + (page % 6) * 0.004;
+        const beatStrength = 1.04 + (page % 6) * 0.004;
         heart.style.setProperty('--heart-beat-peak-one', beatStrength.toFixed(3));
         heart.style.setProperty('--heart-beat-peak-two', (beatStrength + 0.012).toFixed(3));
         const glyph = document.createElement('span');
@@ -2269,6 +2270,7 @@
       if (!fromNative && nativeMushafVisible) {
         try { window.KhatmaMushafNative?.close(); } catch (_) {}
       }
+      mushafOpening = false;
       nativeMushafVisible = false;
       const stage = $('heart-stage');
       const panel = $('mushaf-panel');
@@ -2354,7 +2356,7 @@
 
     function openMushafPage(page) {
       const requestedPage = Number(page);
-      if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > TOTAL_PAGES || !activeStudentId) return;
+      if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > TOTAL_PAGES || !activeStudentId || mushafOpening) return;
       const bridge = window.KhatmaMushafNative;
       if (!bridge || typeof bridge.open !== 'function') {
         showFeedback('عارض المصحف الأصلي غير متاح في هذه النسخة. أعد تثبيت الإصدار المحدّث.');
@@ -2378,6 +2380,7 @@
         localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(requestedPage));
       } catch (_) {}
       nativeMushafVisible = true;
+      mushafOpening = true;
       bridge.open(
         requestedPage,
         completed,
@@ -2430,6 +2433,7 @@
       const page = Number(pageValue);
       if (Number.isInteger(page) && page >= 1 && page <= TOTAL_PAGES) currentMushafPage = page;
       if (eventName === 'page') {
+        mushafOpening = false;
         try {
           if (activeStudentId) localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(currentMushafPage));
         } catch (_) {}
@@ -2437,6 +2441,7 @@
       } else if (eventName === 'bookmark') {
         toggleMushafBookmark();
       } else if (eventName === 'close') {
+        mushafOpening = false;
         showHeartsView(true);
       } else if (eventName === 'complete') {
         const completedPage = Number(pageValue);
