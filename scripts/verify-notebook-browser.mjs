@@ -144,7 +144,7 @@ if(!nativeMushaf.includes('MushafPager(')||
  nativeMushaf.includes('Slider(') ||
  nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
-if(!html.includes("heart.addEventListener('click', () => {")||
+if(!html.includes('let mushafOpening = false;')||!html.includes('|| mushafOpening) return;' )||\n !html.includes("heart.addEventListener('click', () => {")||
  !html.includes("openMushafPage(page);")||
  html.includes("else togglePage(page);")||
  !html.includes('window.KhatmaMushafNative')||
@@ -192,7 +192,7 @@ try{
  const page=i+1,done=i===0||i===4;
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
- const strength=1.025+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
+ const strength=1.04+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
  return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
@@ -691,7 +691,7 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom==='32px'&&
   heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
-  heartMetrics.emptyStrokeColor==='rgb(218, 219, 214)'&&heartMetrics.emptyStrokeWidth==='1.35px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
+  heartMetrics.emptyStrokeColor==='rgb(191, 195, 188)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(29, 29, 27)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',
