@@ -23,6 +23,26 @@ def main():
         if not wrapper.is_file():
             raise SystemExit("Pinned Mushaf source has no Gradle wrapper.")
         wrapper.chmod(0o755)
+
+        # Robolectric downloads android-all outside Gradle's artifact resolver.
+        # Route this separate download through Google's Maven Central mirror.
+        build_file = checkout / "mushaf" / "build.gradle.kts"
+        build_text = build_file.read_text(encoding="utf-8")
+        old_test_options = """        unitTests {
+            isIncludeAndroidResources = true
+            all { it.systemProperties(listOfNotNull(project.findProperty("mushaf.pages")?.let { v -> "mushaf.pages" to v }).toMap()) }
+        }"""
+        new_test_options = """        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.systemProperties(listOfNotNull(project.findProperty("mushaf.pages")?.let { v -> "mushaf.pages" to v }).toMap())
+                it.systemProperty("robolectric.dependency.repo.id", "google-maven-central")
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+            }
+        }"""
+        if build_text.count(old_test_options) != 1:
+            raise SystemExit("Could not safely configure the pinned Robolectric test mirror.")
+        build_file.write_text(build_text.replace(old_test_options, new_test_options), encoding="utf-8")
         run(["bash", str(wrapper), ":mushaf:testDebugUnitTest", "--no-daemon"], cwd=checkout)
 
         reports = list(checkout.glob("**/build/test-results/testDebugUnitTest/TEST-*.xml"))

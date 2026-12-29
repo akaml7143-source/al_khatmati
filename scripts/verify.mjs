@@ -899,7 +899,8 @@ check('Pinned upstream Quran corpus and renderer tests are included in release v
   quranAudit.includes('TajweedAnnotatorTest') &&
   quranAudit.includes('TajweedRenderTest') &&
   quranAudit.includes('MushafRenderHarness') &&
-  quranAudit.includes('-Pmushaf.pages=1,50,604'));
+  quranAudit.includes('-Pmushaf.pages=1,50,604') &&
+  quranAudit.includes('maven-central.storage-download.googleapis.com'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
