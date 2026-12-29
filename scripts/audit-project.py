@@ -306,8 +306,8 @@ if not all(token in heart_css for token in (
     "#settings-screen.backup-dashboard-open .settings-bottom-nav"
 )):
     raise SystemExit("Backup panels need consistent responsive dimensions and internal list scrolling.")
-if heart_css.count("#settings-screen.backup-dashboard-open .backup-workspace{") != 1 or heart_css.count("#certificate-screen .heart-page-glyph{") != 1:
-    raise SystemExit("Duplicate backup workspace or base heart glyph layers remain.")
+if heart_css.count("#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;") != 1 or heart_css.count("#certificate-screen .heart-page-glyph{grid-area:1/1!important;") != 1:
+    raise SystemExit("Duplicate primary backup workspace or primary heart glyph layers remain.")
 if "settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')" not in html or "#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important" not in css:
     raise SystemExit("The student information page's fixed bottom navigation is missing.")
 if "function flushPendingHeartSave()" not in html or "window.addEventListener('pagehide', flushPendingHeartSave)" not in html or "function pulsePageCell(" in html:
