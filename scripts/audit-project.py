@@ -320,7 +320,9 @@ if not all(token in heart_css for token in (
     "grid-template-rows:repeat(4,minmax(0,1fr))!important",
     "grid-template-columns:repeat(2,minmax(0,1fr))!important",
     "grid-template-rows:repeat(2,minmax(0,1fr))!important",
-    "grid-auto-rows:minmax(58px,auto)!important",
+    "grid-auto-rows:minmax(46px,auto)!important",
+    "max-height:100px!important",
+    "grid-template-columns:repeat(4,minmax(0,1fr))!important",
     ".backup-panel{display:flex!important;", ".backup-list{display:grid!important;",
     ".backup-record-actions{display:grid!important;",
     "#settings-screen.backup-dashboard-open .settings-bottom-nav"
