@@ -337,16 +337,24 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('604 hearts use proportional image sizing, translucent white and burgundy completed fill',
+check('604 hearts match Sana Al-Ayat: seven square columns, white outlined empty hearts, burgundy completed hearts and pulse',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
-  heartCss.includes('width:10.5vw!important;') &&
-  heartCss.includes('height:5.5dvh!important;') &&
-  heartCss.includes('background-color:rgba(255,255,255,.86)!important;') &&
-  heartCss.includes('background-color:#800020!important;') &&
+  heartCss.includes('grid-template-columns:repeat(7,minmax(0,1fr))!important;') &&
+  heartCss.includes('column-gap:8px!important;') &&
+  heartCss.includes('row-gap:8px!important;') &&
+  heartCss.includes('aspect-ratio:1/1!important;') &&
+  heartCss.includes('padding:6px 18px 32px!important;') &&
+  heartCss.includes('background-color:#fff!important;') &&
+  heartCss.includes('background-color:#8B0000!important;') &&
+  heartCss.includes('filter:drop-shadow(0 0 1px #E3E1D8)!important;') &&
   heartCss.includes('-webkit-mask-image:url("data:image/svg+xml,') &&
+  heartCss.includes('font-size:16px!important;') &&
+  heartCss.includes('font-weight:500!important;') &&
+  heartCss.includes('color:#1D1D1B!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
-  heartCss.includes('transform:none!important;'));
+  heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.03))') &&
+  heartCss.includes('@media(prefers-reduced-motion:reduce)'));
 check('Android launcher icon is generated from the supplied image and linked to the installed app',
   existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
   manifest.icons.some((item) => item.src === './assets/1798325656825.jpg') &&
