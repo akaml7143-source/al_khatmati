@@ -75,6 +75,11 @@ for activity in manifest.iter():
 if launcher_activity is None:
     raise SystemExit("Android launcher activity was not found")
 launcher_activity.set(f"{{{ANDROID_NS}}}windowSoftInputMode", "adjustNothing")
+# This app is designed as a full-screen single-pane reader/attendance workspace.
+# Prevent Android/Samsung multi-window and pop-up resizing from shrinking the WebView
+# to half width, which leaves the rest of the phone as an empty system background.
+launcher_activity.set(f"{{{ANDROID_NS}}}resizeableActivity", "false")
+launcher_activity.set(f"{{{ANDROID_NS}}}supportsPictureInPicture", "false")
 
 
 # Expose only the app-private backup folder through Android's secure content URI mechanism.
@@ -926,6 +931,10 @@ checked_launcher = next(
 )
 if checked_launcher is None:
     raise SystemExit("Android launcher activity does not use adjustNothing")
+if checked_launcher.attrib.get(f"{{{ANDROID_NS}}}resizeableActivity") != "false":
+    raise SystemExit("Android launcher activity may open in a half-width multi-window; full-screen mode is required")
+if checked_launcher.attrib.get(f"{{{ANDROID_NS}}}supportsPictureInPicture") != "false":
+    raise SystemExit("Android launcher activity must not enter picture-in-picture mode")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():
     raise SystemExit("Khatma haptics bridge class was not generated")
 if not (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").is_file():

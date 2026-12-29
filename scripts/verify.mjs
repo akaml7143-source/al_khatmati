@@ -513,6 +513,11 @@ check('Native Android setup retains vibration permission, keyboard handling and 
   nativeScript.includes('VIBRATE') &&
   nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING') &&
   nativeScript.includes('KhatmaBackupBridge'));
+check('Android activity is kept full-screen and cannot shrink into a half-width multi-window',
+  nativeScript.includes('resizeableActivity", "false"') &&
+  nativeScript.includes('supportsPictureInPicture", "false"') &&
+  nativeScript.includes('full-screen single-pane reader/attendance workspace') &&
+  nativeScript.includes('may open in a half-width multi-window'));
 check('Capacitor build targets the correct Android application and web directory',
   config.appId === 'com.akaml7143.alkhatmati' &&
   config.appName === 'الختمة الفردية' &&
