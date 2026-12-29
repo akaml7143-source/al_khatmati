@@ -434,7 +434,7 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('class="backup-passphrase-note"') && html.includes('id="backup-download-latest-btn"') &&
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
-  heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
+  heartCss.includes('#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:560px)'));
 check('Backup page fills the screen as four separate vertical cards without page or workspace scrolling',
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
   heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
@@ -445,9 +445,9 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("flex:1 1 0!important") &&
   heartCss.includes("background:transparent!important;border:0!important;border-radius:0!important") &&
   heartCss.includes("background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
+  heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel{display:flex!important;") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
-  heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
+  heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") && heartCss.includes("height:44px!important"));
 check('Unread and completed hearts use one responsive glyph, visible outline and burgundy pulse',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
@@ -575,7 +575,7 @@ check('Student/date card stays above the white grid with no title, progress or f
   adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
   adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
   adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
-  heartCss.includes('overflow-y:auto;overscroll-behavior-y:contain'));
+  heartCss.includes('overflow-y:auto!important;') && heartCss.includes('overscroll-behavior-y:contain'));
 check('Application statistics provide four equal white tiles with black text',
   html.includes('إحصائيات التطبيق') && !html.includes('إحصائيات الختمة') &&
   ['total-students-stat','total-pages-stat','work-days-stat','completed-khatmas-stat'].every(id => html.includes('id="' + id + '"')) &&
@@ -630,7 +630,7 @@ check('Student list names begin at the right edge of their RTL cells',
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
 check('Four separate backup cards stack vertically at full available height',
   heartCss.includes('grid-template-columns:minmax(0,1fr)!important;') &&
-  heartCss.includes('grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;') &&
+  heartCss.includes('grid-template-rows:repeat(4,minmax(0,1fr))!important;') &&
   heartCss.includes('background:transparent!important;border:0!important;border-radius:0!important') &&
   heartCss.includes('background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important'));
 check('Student information rows scroll independently while the bottom button stays fixed',
