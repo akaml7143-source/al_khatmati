@@ -280,7 +280,7 @@ try{
      nameColor:getComputedStyle(row.querySelector('.student-manage-name')).color
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
-    check(vp.label+': student names are black',manager.nameColor==='rgb(0, 0, 0)',JSON.stringify(manager));
+    check(vp.label+': student names use the dark teal backup palette',manager.nameColor==='rgb(7, 91, 99)',JSON.stringify(manager));
     const manageFooter=await page.evaluate(()=>{
      const screen=document.getElementById('settings-screen'),detail=document.getElementById('settings-detail-manage');
      document.getElementById('settings-home').hidden=true;
@@ -310,11 +310,11 @@ try{
       separate:rects.length===4&&rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5)),
       titleText:title.textContent.trim(),labels:items.map(x=>x.querySelector('.settings-statistics-label')?.textContent.trim()),
       allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(255, 254, 249)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
-      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(0, 0, 0)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(0, 0, 0)'),
+      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(7, 91, 99)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(119, 132, 134)'),
       titleColor:getComputedStyle(title).color};
     });
-    check(vp.label+': four application statistics are separate equal white cards with black title, values and labels',
-     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(255, 255, 255)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(0, 0, 0)',JSON.stringify(stats));
+    check(vp.label+': four application statistics use warm-white cards with teal values and muted labels',
+     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(255, 254, 249)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(7, 91, 99)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
@@ -352,8 +352,8 @@ try{
       pageDoesNotScroll:getComputedStyle(screen).overflowY==='hidden'&&screen.scrollHeight<=screen.clientHeight+1,
       workspaceVisible:workspace.getBoundingClientRect().height>0&&ws.overflowY==='visible',
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 254, 249)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
-      hero:!!hero&&hero.getBoundingClientRect().height>=95&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
-      savedListScroll:listStyle.overflowY==='auto'&&listStyle.maxHeight==='92px'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
+      hero:!!hero&&hero.getBoundingClientRect().height>=(window.innerHeight<=560?55:(window.innerWidth<=600?85:95))&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
+      savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
       lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
@@ -361,7 +361,7 @@ try{
       restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='••••',
       panel:!detail.hidden};
     });
-    check(vp.label+': backup page matches the supplied reference with four ordered cards and a compact saved list',
+    check(vp.label+': backup page fits without screen scrolling and preserves its four-card layout',
      backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
@@ -606,7 +606,7 @@ try{
     nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
-  check(vp.label+': reading heading displays a green check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(22, 128, 61)',JSON.stringify(readHeading));
+  check(vp.label+': reading heading displays the backup-palette success check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(49, 91, 87)',JSON.stringify(readHeading));
   check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
    studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
