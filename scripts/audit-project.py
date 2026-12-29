@@ -251,7 +251,7 @@ if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
 quran_audit = (ROOT / "scripts" / "verify-mushaf-source.py").read_text(encoding="utf-8")
 if not all(token in quran_audit for token in (
     'VERSION_TAG = "1.4.1"', "MushafLayoutTest", "TajweedAnnotatorTest",
-    "TajweedRenderTest", "MushafDecorationHarness", "-Pmushaf.pages=1,2,76,604"
+    "TajweedRenderTest", "MushafRenderHarness", "-Pmushaf.pages=1,50,604"
 )):
     raise SystemExit("The upstream Quran source/layout/Tajweed audit is not pinned to the app renderer.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):

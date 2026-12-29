@@ -50,10 +50,20 @@ def main():
 
         run([
             "bash", str(wrapper), ":mushaf:testDebugUnitTest",
-            "--tests", "*MushafDecorationHarness*",
-            "-Pmushaf.pages=1,2,76,604", "--no-daemon"
+            "--tests", "*MushafRenderHarness*",
+            "-Pmushaf.pages=1,50,604", "--no-daemon"
         ], cwd=checkout)
-        print("PASS: upstream Mushaf render harness completed for pages 1, 2, 76 and 604.", flush=True)
+        shots = checkout / "mushaf" / "build" / "mushaf-shots"
+        required_shots = (
+            "page_001.png", "page_001_tajweed.png",
+            "page_050.png", "page_050_tajweed.png",
+            "page_604.png", "page_604_tajweed.png",
+            "page_604_tajweed_dark.png", "quran_text.png"
+        )
+        missing_shots = [name for name in required_shots if not (shots / name).is_file()]
+        if missing_shots:
+            raise SystemExit("Mushaf renderer did not produce required PNGs: " + ", ".join(missing_shots))
+        print("PASS: native renderer produced all 8 requested PNG samples.", flush=True)
 
 
 if __name__ == "__main__":
