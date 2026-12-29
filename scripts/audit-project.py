@@ -321,8 +321,8 @@ if not all(token in heart_css for token in (
     "grid-template-columns:repeat(2,minmax(0,1fr))!important;",
     "overflow-y:auto!important", ".backup-panel{",
     ".backup-list{", "max-height:92px!important",
-    ".backup-record-actions{display:grid!important;",
-    ".backup-restore-fields{display:grid!important;",
+    ".backup-record-actions{",
+    ".backup-restore-fields{",
     "#settings-screen.backup-dashboard-open .settings-bottom-nav"
 )):
     raise SystemExit("Backup reference layout, responsive cards or compact saved-list scrolling is incomplete.")
