@@ -769,7 +769,7 @@ check(vp.label+': reduced-motion disables heart pulse',reducedMotion==='none',re
 if(!html.includes('data-backup-delete')||
  !html.includes('backup-notification-settings-btn')||
  !html.includes('requestNotificationPermission()')||
- !heartCss.includes('max-height:100px!important')||
+ !heartCss.includes('max-height:92px!important')||
  !heartCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))!important'))
  throw new Error('Backup deletion, two-record list or notification settings are missing.');
 
