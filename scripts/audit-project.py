@@ -258,8 +258,22 @@ if not all(token in quran_audit for token in (
     raise SystemExit("The upstream Quran source/layout/Tajweed audit is not pinned to the app renderer.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):
     raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
-if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)", "#certificate-screen .heart-page.is-completed .heart-page-glyph{", "animation-delay:var(--heart-beat-delay,0s)")):
-    raise SystemExit("The 604-heart visual states, varied heartbeat or reduced-motion rules are missing.")
+required_heart_rules = (
+    "#certificate-screen .heart-pages-grid{display:grid!important;",
+    ".heart-page-glyph",
+    ".heart-page-number",
+    ".heart-page.is-completed .heart-page-glyph",
+    "@keyframes khatma-heart-beat-soft{",
+    "@media(prefers-reduced-motion:reduce)",
+    "#certificate-screen .heart-page.is-completed .heart-page-glyph{",
+    "animation-delay:var(--heart-beat-delay,0s)",
+    "transform:scale(var(--heart-beat-peak-one,1.04))",
+    "transform:scale(var(--heart-beat-peak-two,1.055))",
+)
+if any(token not in heart_css for token in required_heart_rules):
+    raise SystemExit("The current 604-heart glyph, completed-only varied pulse or reduced-motion rules are incomplete.")
+if heart_css.count("@keyframes khatma-heart-beat-soft{") != 1:
+    raise SystemExit("The 604-heart grid must define exactly one heartbeat animation.")
 if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility = android.view.View.INVISIBLE" not in native_mushaf or "old.postOnAnimation" not in native_mushaf or "showHeartsView(true)" not in html:
     raise SystemExit("Returning from the native Mushaf must expose the hearts screen before overlay disposal.")
 if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not in html:
