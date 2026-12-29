@@ -2366,7 +2366,11 @@
       $('heart-stage').hidden = true;
       $('mushaf-panel').hidden = true;
       const student = students.find((item) => item.id === activeStudentId);
-      const completed = !!student && (student.completedPages || []).some((rawPage) => Number(rawPage) === requestedPage);
+      if (!student) {
+        showFeedback('تعذّر العثور على سجل الطالب لفتح المصحف.', 'error');
+        return;
+      }
+      const completed = (student.completedPages || []).some((rawPage) => Number(rawPage) === requestedPage);
       const bookmarks = getMushafBookmarks();
       const hadValidHighlightColor = typeof student.mushafHighlightColor === 'string' &&
         /^#[0-9a-f]{6}$/i.test(student.mushafHighlightColor);
@@ -2381,16 +2385,21 @@
       } catch (_) {}
       nativeMushafVisible = true;
       mushafOpening = true;
-      bridge.open(
-        requestedPage,
-        completed,
-        JSON.stringify(bookmarks),
-        String(student.id),
-        highlightColor,
-        JSON.stringify(student.mushafMarks),
-        getMushafNightMode(),
-        getMushafPenEnabled()
-      );
+      try {
+        bridge.open(
+          requestedPage,
+          completed,
+          JSON.stringify(bookmarks),
+          String(student.id),
+          highlightColor,
+          JSON.stringify(student.mushafMarks),
+          getMushafNightMode(),
+          getMushafPenEnabled()
+        );
+      } catch (_) {
+        showHeartsView(true);
+        showFeedback('تعذّر فتح المصحف. حاول فتح الصفحة مرة أخرى.', 'error');
+      }
     }
 
     function readMushafPreference(key, fallback = false) {
