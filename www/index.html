@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=14">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=15">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -216,7 +216,7 @@
             <div class="backup-panel backup-reminder-panel">
               <h4 class="backup-panel-title">التذكير التلقائي</h4>
               <p>الإثنين والأربعاء والسبت · ٨ مساءً.</p>
-              <div class="backup-actions"><button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل</button><button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف</button></div>
+              <div class="backup-actions"><button id="backup-weekly-enable-btn" class="backup-action" type="button">تفعيل</button><button id="backup-weekly-disable-btn" class="backup-action secondary" type="button">إيقاف</button><button id="backup-notification-settings-btn" class="backup-action secondary" type="button">إعدادات الإشعارات</button></div>
               <div id="backup-weekly-status" class="backup-status show" role="status" aria-live="polite">التذكير غير مفعّل.</div>
             </div>
             <div class="backup-panel backup-saved-panel">
@@ -276,7 +276,6 @@
     let activeStudentId = null;
     let currentMushafPage = 1;
     let nativeMushafVisible = false;
-    let reopenMushafAfterCompletion = false;
     const MUSHAF_BOOKMARKS_KEY = "khatma_mushaf_bookmarks_v1";
     const MUSHAF_NIGHT_MODE_KEY = "khatma_mushaf_night_mode_v1";
     const MUSHAF_PEN_ENABLED_KEY = "khatma_mushaf_pen_enabled_v1";
@@ -1604,7 +1603,8 @@
         || typeof bridge.listBackupFiles !== 'function'
         || typeof bridge.readBackupFile !== 'function'
         || typeof bridge.shareBackupFile !== 'function'
-        || typeof bridge.downloadBackupFile !== 'function') {
+        || typeof bridge.downloadBackupFile !== 'function'
+        || typeof bridge.deleteBackupFile !== 'function') {
         throw new Error('خدمة حفظ النسخ المحلية غير متاحة. تأكد من تثبيت إصدار التطبيق المحدّث.');
       }
       return bridge;
@@ -1813,10 +1813,16 @@
           if (!record || typeof record.name !== 'string') return;
           const row = document.createElement('div');
           row.className = 'backup-record';
+          const heading = document.createElement('div');
+          heading.className = 'backup-record-heading';
           const title = document.createElement('strong');
-          title.textContent = 'نسخة الختمة القرآنية الفردية';
+          title.textContent = record.name.includes('_auto_') ? 'نسخة تلقائية' : 'نسخة يدوية';
           const meta = document.createElement('small');
-          meta.textContent = 'حجم الملف: ' + formatBackupBytes(record.size);
+          const modifiedAt = Number(record.modifiedAt);
+          const date = Number.isFinite(modifiedAt) && modifiedAt > 0 ? new Date(modifiedAt) : null;
+          const dateLabel = date ? date.toLocaleDateString('ar-IQ') + ' ' + date.toLocaleTimeString('ar-IQ', {hour:'2-digit',minute:'2-digit'}) : 'تاريخ غير متوفر';
+          meta.textContent = dateLabel + ' · ' + formatBackupBytes(record.size);
+          heading.append(title, meta);
           const actions = document.createElement('div');
           actions.className = 'backup-record-actions';
           const restore = document.createElement('button');
@@ -1824,12 +1830,15 @@
           restore.dataset.backupRestore = record.name; restore.textContent = 'استعادة';
           const download = document.createElement('button');
           download.type = 'button'; download.className = 'backup-action';
-          download.dataset.backupDownload = record.name; download.textContent = 'تنزيل للجهاز';
+          download.dataset.backupDownload = record.name; download.textContent = 'تنزيل';
           const share = document.createElement('button');
           share.type = 'button'; share.className = 'backup-action secondary';
-          share.dataset.backupShare = record.name; share.textContent = 'مشاركة الملف';
-          actions.append(restore, download, share);
-          row.append(title, meta, actions);
+          share.dataset.backupShare = record.name; share.textContent = 'مشاركة';
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.className = 'backup-action danger';
+          remove.dataset.backupDelete = record.name; remove.textContent = 'حذف';
+          actions.append(restore, download, share, remove);
+          row.append(heading, actions);
           list.append(row);
         });
       } catch (error) {
@@ -1872,7 +1881,8 @@
         || typeof bridge.configureWeeklyBackup !== 'function'
         || typeof bridge.disableWeeklyBackup !== 'function'
         || typeof bridge.getWeeklyBackupStatus !== 'function'
-        || typeof bridge.isWeeklyBackupEnabled !== 'function') {
+        || typeof bridge.isWeeklyBackupEnabled !== 'function'
+        || typeof bridge.requestNotificationPermission !== 'function') {
         throw new Error('ميزة الجدولة الأسبوعية غير متاحة في هذا الإصدار من التطبيق.');
       }
       return bridge;
@@ -1883,11 +1893,12 @@
       if (!status) return;
       try {
         const state = JSON.parse(weeklyBackupBridge().getWeeklyBackupStatus());
-        if (state && state.enabled) {
-          const notificationText = state.notificationsAllowed === false
-            ? ' اسمح بإشعارات التطبيق من إعدادات Android حتى يصلك التنبيه.'
-            : '';
-          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً. تُحدَّث النسخة الشاملة مع تغيّر بيانات التطبيق.' + notificationText;
+        if (state && state.notificationsAllowed === false) {
+          status.textContent = state.enabled
+            ? 'النسخ الأسبوعي مفعّل، لكن إشعارات التطبيق محظورة. افتح إعدادات الإشعارات واسمح بها حتى يصلك التنبيه.'
+            : 'إشعارات التطبيق محظورة حالياً. اسمح بها من زر إعدادات الإشعارات، ثم فعّل التذكير الأسبوعي.';
+        } else if (state && state.enabled) {
+          status.textContent = 'التذكير مفعّل: الإثنين والأربعاء والسبت، ٨:٠٠ مساءً بتوقيت الجهاز. تُحدَّث النسخة الشاملة مع تغيّر بيانات التطبيق.';
         } else {
           status.textContent = 'التذكير غير مفعّل. أدخل رمز الحماية وتأكيده ثم فعّل التذكير.';
         }
@@ -1974,6 +1985,17 @@
           setBackupStatus(error.message || 'تعذر إيقاف النسخ الأسبوعي.', true);
         }
       });
+      $('backup-notification-settings-btn').addEventListener('click', () => {
+        try {
+          const result = weeklyBackupBridge().requestNotificationPermission();
+          setBackupStatus(result === 'REQUESTED'
+            ? 'تم طلب إذن الإشعارات. اختر السماح من نافذة Android، ثم عُد إلى التطبيق.'
+            : 'تم فتح إعدادات إشعارات التطبيق. فعّل السماح بالإشعارات والتنبيهات.');
+          window.setTimeout(refreshWeeklyBackupStatus, 1400);
+        } catch (error) {
+          setBackupStatus(error.message || 'تعذر فتح إعدادات الإشعارات.', true);
+        }
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           syncWeeklyBackupSnapshot();
@@ -2028,12 +2050,20 @@
         const restoreButton = event.target.closest('[data-backup-restore]');
         const downloadButton = event.target.closest('[data-backup-download]');
         const shareButton = event.target.closest('[data-backup-share]');
+        const deleteButton = event.target.closest('[data-backup-delete]');
         try {
           if (restoreButton) await restoreLocalBackup(restoreButton.dataset.backupRestore);
           if (downloadButton) downloadBackupToDevice(downloadButton.dataset.backupDownload);
           if (shareButton) {
             if (requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK') throw new Error('تعذر فتح قائمة مشاركة الملف.');
             setBackupStatus('اختَر وجهة خاصة وموثوقة من قائمة المشاركة لإرسال ملف النسخة المشفّر؛ لا تنشره في قناة عامة.');
+          }
+          if (deleteButton) {
+            const fileName = deleteButton.dataset.backupDelete;
+            if (!window.confirm('هل تريد حذف هذه النسخة نهائياً من الجهاز؟')) return;
+            if (requireBackupBridge().deleteBackupFile(fileName) !== 'OK') throw new Error('تعذر حذف النسخة المحددة.');
+            setBackupStatus('تم حذف النسخة المحددة من الجهاز.');
+            renderBackupList();
           }
         } catch (error) { setBackupStatus(error.message || 'تعذر تنفيذ العملية المطلوبة.', true); }
       });
@@ -2219,9 +2249,8 @@
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
         heart.append(glyph, number);
-        heart.addEventListener('click', (event) => {
-          if (event.target.closest('.heart-page-number')) openMushafPage(page);
-          else togglePage(page);
+        heart.addEventListener('click', () => {
+          openMushafPage(page);
           vibrate(14);
         });
         fragment.append(heart);
@@ -2404,18 +2433,29 @@
       } else if (eventName === 'close') {
         showHeartsView(true);
       } else if (eventName === 'complete') {
-        nativeMushafVisible = false;
-        showHeartsView(true);
+        const completedPage = Number(pageValue);
+        if (!Number.isInteger(completedPage) || completedPage < 1 || completedPage > TOTAL_PAGES) return;
+        currentMushafPage = completedPage;
         const student = students.find((item) => item.id === activeStudentId);
-        const alreadyCompleted = !!student &&
-          (student.completedPages || []).some((rawPage) => Number(rawPage) === currentMushafPage);
-        if (alreadyCompleted) {
-          reopenMushafAfterCompletion = false;
-          if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1);
-          // The final page returns quietly; no completion popup is shown.
+        if (!student) return;
+        const alreadyCompleted = (student.completedPages || [])
+          .some((rawPage) => Number(rawPage) === completedPage);
+        if (!alreadyCompleted) completePageToggle(completedPage);
+        const pageIsCompleted = (student.completedPages || [])
+          .some((rawPage) => Number(rawPage) === completedPage);
+        try { window.KhatmaMushafNative?.setDone(pageIsCompleted); } catch (_) {}
+        if (completedPage < TOTAL_PAGES) {
+          const nextPage = completedPage + 1;
+          currentMushafPage = nextPage;
+          try { localStorage.setItem('khatma_mushaf_last_page_v1_' + activeStudentId, String(nextPage)); } catch (_) {}
+          const nextDone = (student.completedPages || [])
+            .some((rawPage) => Number(rawPage) === nextPage);
+          nativeMushafVisible = true;
+          try { window.KhatmaMushafNative?.goToPage(nextPage, nextDone); }
+          catch (_) { showFeedback('تعذّر الانتقال إلى الصفحة التالية داخل المصحف.', 'error'); }
         } else {
-          reopenMushafAfterCompletion = true;
-          togglePage(currentMushafPage);
+          nativeMushafVisible = true;
+          updateMushafCompletionState();
         }
       }
     };
@@ -2438,8 +2478,8 @@
       if (glyph) glyph.textContent = '♥';
       heart.setAttribute('aria-pressed', String(isDone));
       const description = isDone
-        ? ' - مكتملة. اضغط الرقم لفتح المصحف'
-        : ' - اضغط القلب لتسجيل القراءة أو الرقم لفتح المصحف';
+        ? ' - مكتملة. اضغط لفتح المصحف'
+        : ' - غير مكتملة. اضغط لفتح المصحف';
       heart.setAttribute('aria-label', 'الصفحة ' + pageLabel + description);
       heart.title = 'الصفحة ' + pageLabel + description;
     }
@@ -2514,11 +2554,6 @@
       // Paint only this page immediately; persist after the current frame without re-rendering the student list.
       updateSinglePageState(student, page);
       queuePendingHeartSave(student, before);
-      if (reopenMushafAfterCompletion) {
-        reopenMushafAfterCompletion = false;
-        if (page < TOTAL_PAGES) openMushafPage(page + 1);
-        // The final page is marked quietly without a popup.
-      }
     }
 
     const swipeControl = $('swipe-control');
@@ -2782,13 +2817,11 @@
     $('pin-form').addEventListener('submit', confirmPin);
     $('admin-pin').addEventListener('input', () => { if ($('admin-pin').value.length === 4) confirmPin(); });
     $('pin-cancel').addEventListener('click', () => {
-      reopenMushafAfterCompletion = false;
       closePinModal();
       showHeartsView();
     });
     $('pin-modal').addEventListener('click', (event) => {
       if (event.target === $('pin-modal')) {
-        reopenMushafAfterCompletion = false;
         closePinModal();
         showHeartsView();
       }

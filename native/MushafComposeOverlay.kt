@@ -260,6 +260,7 @@ object KhatmaMushafComposeOverlay {
     private var activeActivity: Activity? = null
     private var activeStudentId: String? = null
     private val completedState: MutableState<Boolean> = mutableStateOf(false)
+    private val requestedPageState: MutableState<Int> = mutableStateOf(1)
     private val bookmarksState: MutableState<Set<Int>> = mutableStateOf(emptySet())
 
     @JvmStatic
@@ -285,6 +286,7 @@ object KhatmaMushafComposeOverlay {
         activeWebView = webView
         activeStudentId = studentId
         completedState.value = done
+        requestedPageState.value = page.coerceIn(1, Quran.PAGE_COUNT)
         bookmarksState.value = parseBookmarks(bookmarksJson)
 
         val view = ComposeView(activity)
@@ -311,6 +313,7 @@ object KhatmaMushafComposeOverlay {
             ) {
                 NativeMushafScreen(
                     initialPage = page.coerceIn(1, Quran.PAGE_COUNT),
+                    requestedPage = requestedPageState.value,
                     isPageCompleted = completedState.value,
                     highlightColor = highlightColor,
                     initialMarksJson = marksJson,
@@ -325,7 +328,6 @@ object KhatmaMushafComposeOverlay {
                     onPageChanged = { pageNumber -> sendEvent("page", pageNumber) },
                     onComplete = { pageNumber ->
                         sendEvent("complete", pageNumber)
-                        dismissCurrentViewAfterNavigation()
                     },
                     onClose = { pageNumber ->
                         sendEvent("close", pageNumber)
@@ -351,6 +353,16 @@ object KhatmaMushafComposeOverlay {
     fun updateDone(done: Boolean) {
         val activity = activeActivity ?: return
         activity.runOnUiThread { completedState.value = done }
+    }
+
+    @JvmStatic
+    fun goToPage(page: Int, done: Boolean) {
+        val activity = activeActivity ?: return
+        val safePage = page.coerceIn(1, Quran.PAGE_COUNT)
+        activity.runOnUiThread {
+            completedState.value = done
+            requestedPageState.value = safePage
+        }
     }
 
     @JvmStatic
@@ -436,6 +448,7 @@ object KhatmaMushafComposeOverlay {
 @Composable
 private fun NativeMushafScreen(
     initialPage: Int,
+    requestedPage: Int,
     isPageCompleted: Boolean,
     highlightColor: String,
     initialMarksJson: String,
@@ -495,6 +508,12 @@ private fun NativeMushafScreen(
             .build()
     }
 
+    LaunchedEffect(requestedPage) {
+        val targetPage = requestedPage.coerceIn(1, Quran.PAGE_COUNT) - 1
+        if (pagerState.currentPage != targetPage) {
+            pagerState.scrollToPage(targetPage)
+        }
+    }
     LaunchedEffect(currentPage) {
         onPageChanged(currentPage)
     }

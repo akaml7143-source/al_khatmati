@@ -147,9 +147,9 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   html.includes("window.khatmaMushafNativeEvent = function") &&
   html.includes("eventName === 'complete'") &&
   html.includes("eventName === 'bookmark'") &&
-  html.includes("heart.addEventListener('click', (event) => {") &&
-  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
-  html.includes("else togglePage(page);") &&
+  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("openMushafPage(page);") &&
+  !html.includes("else togglePage(page);") &&
   mushafNative.includes('MushafPager(') &&
   mushafNative.includes('tajweed = false') &&
   mushafNative.includes('naturalMadd = false') &&
@@ -161,6 +161,7 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   mushafBridge.includes('public void open(') && mushafBridge.includes('String marksJson') &&
   mushafBridge.includes('public void setDone(boolean done)') &&
   mushafBridge.includes('public void setBookmarks(String bookmarksJson)') &&
+  mushafBridge.includes('public void goToPage(int page, boolean done)') &&
   mushafBridge.includes('public void close()') &&
   mushafConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') &&
   mushafConfig.includes('buildFeatures { compose true }') &&
@@ -199,10 +200,11 @@ check('Native completion and bookmarks stay linked to the existing student recor
   html.includes('function updateMushafCompletionState()') &&
   html.includes('window.KhatmaMushafNative?.setDone(completed)') &&
   html.includes('window.KhatmaMushafNative?.setBookmarks(JSON.stringify(bookmarks))') &&
-  html.includes('reopenMushafAfterCompletion = true') &&
-  html.includes('if (reopenMushafAfterCompletion)') &&
-  html.includes('if (page < TOTAL_PAGES) openMushafPage(page + 1)') &&
-  html.includes('if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)') &&
+  html.includes("if (eventName === 'complete')") &&
+  html.includes('completePageToggle(completedPage)') &&
+  html.includes('window.KhatmaMushafNative?.goToPage(nextPage, nextDone)') &&
+  mushafNative.includes('LaunchedEffect(requestedPage)') &&
+  mushafNative.includes('pagerState.scrollToPage(targetPage)') &&
   html.includes('student.completedPages = [...next].sort((a, b) => a - b)') &&
   !html.includes("requestPin('heart'") &&
   !html.includes('adminAccessGranted'));
@@ -634,9 +636,9 @@ check('Completed and empty heart glyphs stay the same 36px with a subtle no-scal
   heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
-  html.includes("heart.addEventListener('click', (event) => {") &&
-  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
-  html.includes("else togglePage(page);"));
+  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("openMushafPage(page);") &&
+  !html.includes("else togglePage(page);"));
 check('All four working screens share the same full-height independent scroll model',
   ['#attendance-screen.active','#students-screen.active','#certificate-screen.active','#settings-screen.active']
     .every((selector) => adminCss.includes(selector)) &&
@@ -800,9 +802,9 @@ check('The student name itself stays visible as a direct hearts link and the pen
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('Tapping a numbered heart opens the original native Mushaf with tactile feedback and preserves student completion',
   html.includes("heart.className = 'heart-page'") &&
-  html.includes("heart.addEventListener('click', (event) => {") &&
-  html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);") &&
-  html.includes("else togglePage(page);") &&
+  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("openMushafPage(page);") &&
+  !html.includes("else togglePage(page);") &&
   html.includes('window.KhatmaMushafNative') &&
   html.includes('JSON.stringify(student.mushafMarks)') && html.includes('String(student.id)') &&
   html.includes("eventName === 'complete'") &&
@@ -872,6 +874,19 @@ check('Attendance v4 recalculates capacity from saved names and IDs, preserving 
   html.includes('const hasOneValidOpenRow') &&
   html.includes('attendanceNamesAreComplete(nameList, populatedCount)') &&
   html.includes('const nextCount = previousCount + 1'));
+check('Saved backups support individual deletion and the saved list fits about two compact rows',
+  html.includes('data-backup-delete') &&
+  html.includes('deleteBackupFile(fileName)') &&
+  nativeScript.includes('public String deleteBackupFile(String fileName)') &&
+  heartCss.includes('max-height:100px!important') &&
+  heartCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))!important'));
+check('Notification controls open Android settings, request permission and detect blocked channels',
+  html.includes('backup-notification-settings-btn') &&
+  html.includes('requestNotificationPermission()') &&
+  nativeScript.includes('openAppNotificationSettings()') &&
+  nativeScript.includes('areNotificationsEnabled()') &&
+  nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
+
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');

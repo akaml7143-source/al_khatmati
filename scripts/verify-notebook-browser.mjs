@@ -119,6 +119,7 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeBridge.includes('KhatmaMushafComposeOverlay.show')||
  !nativeBridge.includes('setDone')||
  !nativeBridge.includes('setBookmarks')||
+ !nativeBridge.includes('goToPage(int page, boolean done)')||
  !nativeConfig.includes('com.github.sherifshabans:mushaf-text:1.4.1') ||
  !nativeConfig.includes('sana_alexandria.ttf') ||
  !nativeMushaf.includes('juzArabicOrdinal(juz)') ||
@@ -131,17 +132,19 @@ if(!nativeMushaf.includes('MushafPager(')||
  !nativeMushaf.includes('"أتممت القراءة"') ||
  !nativeMushaf.includes('onClose(currentPage)') ||
  !nativeMushaf.includes('onComplete(currentPage)') ||
- !html.includes('if (page < TOTAL_PAGES) openMushafPage(page + 1)') ||
- !html.includes('if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)') ||
+ !html.includes('window.KhatmaMushafNative?.goToPage(nextPage, nextDone)') ||
+ !nativeMushaf.includes('LaunchedEffect(requestedPage)') ||
+ !nativeMushaf.includes('pagerState.scrollToPage(targetPage)') ||
+ !nativeMushaf.includes('requestedPageState.value = safePage') ||
  nativeMushaf.includes('Icons.Outlined.Check') ||
  nativeMushaf.includes('Icons.Outlined.MoreVert') ||
  nativeMushaf.includes('Icons.Outlined.Bookmark') ||
  nativeMushaf.includes('Slider(') ||
  nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
-if(!html.includes("heart.addEventListener('click', (event) => {")||
- !html.includes("if (event.target.closest('.heart-page-number')) openMushafPage(page);")||
- !html.includes("else togglePage(page);")||
+if(!html.includes("heart.addEventListener('click', () => {")||
+ !html.includes("openMushafPage(page);")||
+ html.includes("else togglePage(page);")||
  !html.includes('window.KhatmaMushafNative')||
  !html.includes('window.khatmaMushafNativeEvent')||
  !html.includes("eventName === 'complete'")||
@@ -726,7 +729,7 @@ check(vp.label+': the Mushaf footer has return and completion buttons with equal
  nativeMushaf.includes('Arrangement.SpaceBetween')&&
  nativeMushaf.includes('"الرجوع للقلوب"')&&nativeMushaf.includes('"أتممت القراءة"')&&
  nativeMushaf.includes('onClose(currentPage)')&&nativeMushaf.includes('onComplete(currentPage)')&&
- html.includes('openMushafPage(page + 1)'),
+ html.includes('window.KhatmaMushafNative?.goToPage(nextPage, nextDone)'),
  'two app-style buttons floated to page edges / 34dp height / 44dp equal page margins / next-page action');
 await page.emulateMedia({reducedMotion:'reduce'});
 const firstHeart=await page.$('#heart-pages-grid .heart-page:first-child');
@@ -739,6 +742,13 @@ check(vp.label+': reduced-motion disables heart pulse',reducedMotion==='none',re
 } finally {
  await browser.close();
 }
+if(!html.includes('data-backup-delete')||
+ !html.includes('backup-notification-settings-btn')||
+ !html.includes('requestNotificationPermission()')||
+ !heartCss.includes('max-height:100px!important')||
+ !heartCss.includes('grid-template-columns:repeat(4,minmax(0,1fr))!important'))
+ throw new Error('Backup deletion, two-record list or notification settings are missing.');
+
 const failed=results.filter(x=>!x.ok);
 process.stdout.write('\n604-heart and admin responsive regression: '+(results.length-failed.length)+' PASS / '+failed.length+' FAIL\n');
 if(failed.length){

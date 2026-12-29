@@ -658,3 +658,16 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 #certificate-screen .heart-page:not(.is-completed) .heart-page-number{
   color:#1D1D1B!important;
 }
+
+
+/* Build 751: compact backup list, delete controls and notification preferences. */
+#settings-screen.backup-dashboard-open .backup-saved-panel{flex:0 0 auto!important;max-height:142px!important;overflow:hidden!important}
+#settings-screen.backup-dashboard-open .backup-list{display:grid!important;grid-auto-rows:minmax(0,1fr);gap:3px!important;min-height:0!important;max-height:100px!important;overflow-y:auto!important;overscroll-behavior:contain}
+#settings-screen.backup-dashboard-open .backup-record{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;min-width:0;padding:4px 5px!important;background:#F8F7F3;border:1px solid #E1DED7;border-radius:7px}
+#settings-screen.backup-dashboard-open .backup-record-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;line-height:1.05}
+#settings-screen.backup-dashboard-open .backup-record-heading strong{min-width:0;font-size:10px!important;line-height:1.05;white-space:nowrap}
+#settings-screen.backup-dashboard-open .backup-record-heading small{min-width:0;font-size:9px!important;line-height:1.05;white-space:nowrap;text-align:left}
+#settings-screen.backup-dashboard-open .backup-record-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;min-width:0}
+#settings-screen.backup-dashboard-open .backup-record-actions button{box-sizing:border-box;min-width:0;width:100%;height:22px!important;min-height:22px!important;max-height:22px!important;margin:0;padding:2px 1px!important;font-size:9px!important;line-height:1;white-space:nowrap}
+#settings-screen.backup-dashboard-open .backup-record-actions button.danger{color:#8B1E24!important;background:#FFF4F2!important;border:1px solid #E2B9B5!important}
+#settings-screen.backup-dashboard-open #backup-notification-settings-btn{font-size:11px!important;padding-inline:5px!important}

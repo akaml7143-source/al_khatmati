@@ -42,6 +42,11 @@ public final class KhatmaMushafNativeBridge {
     }
 
     @JavascriptInterface
+    public void goToPage(int page, boolean done) {
+        KhatmaMushafComposeOverlay.goToPage(page, done);
+    }
+
+    @JavascriptInterface
     public void close() {
         KhatmaMushafComposeOverlay.closeFromWeb();
     }

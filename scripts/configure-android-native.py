@@ -154,6 +154,9 @@ activity_source = f'''package {package_name};
 
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -169,6 +172,19 @@ public class MainActivity extends BridgeActivity {{
             && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {{
             requestPermissions(new String[]{{Manifest.permission.POST_NOTIFICATIONS}}, 8217);
         }}
+    }}
+
+    public void openAppNotificationSettings() {{
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 26) {{
+            intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+        }} else {{
+            intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:" + getPackageName()));
+        }}
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
     }}
 
     @Override
@@ -326,6 +342,17 @@ public final class KhatmaBackupBridge {
     }
 
     @JavascriptInterface
+    public String deleteBackupFile(String fileName) {
+        try {
+            File file = backupFile(fileName);
+            if (!file.isFile()) return "NOT_FOUND";
+            return file.delete() ? "OK" : "ERROR";
+        } catch (Exception error) {
+            return "ERROR";
+        }
+    }
+
+    @JavascriptInterface
     public String listBackupFiles() {
         try {
             File[] files = backupDirectory().listFiles((directory, name) -> validName(name));
@@ -454,6 +481,18 @@ public final class KhatmaBackupBridge {
         } catch (Exception error) {
             return "ERROR";
         }
+    }
+
+    @JavascriptInterface
+    public String requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33
+            && activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            activity.runOnUiThread(activity::requestWeeklyBackupNotificationPermission);
+            return "REQUESTED";
+        }
+        activity.runOnUiThread(activity::openAppNotificationSettings);
+        return "SETTINGS";
     }
 
     @JavascriptInterface
@@ -669,6 +708,12 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
             result.put("snapshotUpdatedAt", preferences.getLong("snapshot_updated_at", 0L));
             boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
                 || context.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (notificationManager == null || !notificationManager.areNotificationsEnabled()) notificationsAllowed = false;
+            if (Build.VERSION.SDK_INT >= 26 && notificationManager != null) {
+                NotificationChannel channel = notificationManager.getNotificationChannel(CHANNEL_ID);
+                if (channel != null && channel.getImportance() == NotificationManager.IMPORTANCE_NONE) notificationsAllowed = false;
+            }
             result.put("notificationsAllowed", notificationsAllowed);
             return result.toString();
         } catch (Exception error) {
