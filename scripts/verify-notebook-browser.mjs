@@ -144,7 +144,8 @@ if(!nativeMushaf.includes('MushafPager(')||
  nativeMushaf.includes('Slider(') ||
  nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
-if(!html.includes('let mushafOpening = false;')||!html.includes('|| mushafOpening) return;' )||\n !html.includes("heart.addEventListener('click', () => {")||
+if(!html.includes('let mushafOpening = false;')||!html.includes('|| mushafOpening) return;' )||
+ !html.includes("heart.addEventListener('click', () => {")||
  !html.includes("openMushafPage(page);")||
  html.includes("else togglePage(page);")||
  !html.includes('window.KhatmaMushafNative')||
@@ -645,6 +646,8 @@ try{
    columns:gridStyle.gridTemplateColumns.trim().split(/\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
    scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
    numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,emptyOutline:emptyStyle.filter,
+    firstPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-one')),
+    secondPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-two')),
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
    glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
@@ -694,8 +697,9 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.emptyStrokeColor==='rgb(191, 195, 188)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(29, 29, 27)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
-check(vp.label+': completed hearts have varied heartbeat timings',
- heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied,JSON.stringify(heartMetrics));
+check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
+ heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
+ heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
 check(vp.label+': student/date header and footer stay fixed without title/progress labels',
