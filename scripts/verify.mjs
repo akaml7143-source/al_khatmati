@@ -340,23 +340,23 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('604 hearts match Sana Al-Ayat: seven square columns, white outlined empty hearts, burgundy completed hearts and pulse',
+check('604 hearts use seven square columns, a clearly outlined empty glyph and completed-only varied pulse',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
+  heartCss.includes('#certificate-screen .heart-pages-grid{display:grid!important;') &&
   heartCss.includes('grid-template-columns:repeat(7,minmax(0,1fr))!important;') &&
-  heartCss.includes('column-gap:8px!important;') &&
-  heartCss.includes('row-gap:8px!important;') &&
+  heartCss.includes('gap:8px!important;') &&
   heartCss.includes('aspect-ratio:1/1!important;') &&
   heartCss.includes('padding:6px 18px 32px!important;') &&
-  heartCss.includes('background-color:#fff!important;') &&
-  heartCss.includes('background-color:#8B0000!important;') &&
-  heartCss.includes('filter:drop-shadow(0 0 1px #E3E1D8)!important;') &&
-  heartCss.includes('-webkit-mask-image:url("data:image/svg+xml,') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
+  heartCss.includes('color:#fff!important;') &&
+  heartCss.includes('color:#8B0000!important;') &&
+  !heartCss.includes('data:image/svg+xml') &&
   heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('font-weight:500!important;') &&
   heartCss.includes('color:#1D1D1B!important;') &&
-  heartCss.includes('animation:khatma-heart-beat-soft') &&
-  heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.03))') &&
+  heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
+  heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
 check('Android launcher icon is generated from the supplied image and linked to the installed app',
   existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
@@ -386,7 +386,7 @@ check('Returning from the native Quran to hearts hides the overlay immediately',
 check('Opening a Quran page avoids repeated full-student synchronous serialization',
   html.includes('if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();') &&
   html.includes('Avoid serializing every student'));
-check('Application controls use the glass treatment without animating all 604 hearts',
+check('Application controls use the glass treatment while only completed heart glyphs animate',
   heartCss.includes('backdrop-filter:blur(12px) saturate(145%)') &&
   heartCss.includes('#attendance-screen button:not(.attendance-serial)') &&
   heartCss.includes('#attendance-screen .attendance-bottom-nav > button.bottom-nav-btn') &&
@@ -395,15 +395,13 @@ check('Application controls use the glass treatment without animating all 604 he
   heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#edit-name-modal button') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{') &&
-  heartCss.includes('font-size:36px!important;') &&
-  heartCss.includes('width:36px!important;') &&
-  heartCss.includes('height:36px!important;') &&
+  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes('color:#8B0000!important;') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}') &&
-  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6!important;') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}') &&
-  heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:13px!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important}') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
+  heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
+  heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'));
 check('1798325656825.jpg is the validated Android and PWA icon and is cached offline',
@@ -632,14 +630,18 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   html.includes('function flushPendingHeartSave()') &&
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
-  heartCss.includes('#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}'));
-check('Completed and empty heart glyphs stay the same 36px with a subtle no-scale heartbeat',
-  heartCss.includes('font-size:36px!important;') &&
-  heartCss.includes('width:36px!important;') &&
-  heartCss.includes('height:36px!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8B0000!important;') &&
+  heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;')); 
+check('Empty and completed hearts share one visible glyph; pulse is gentle, varied and reduced-motion aware',
+  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
+  heartCss.includes('width:100%!important;') &&
+  heartCss.includes('height:100%!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
+  heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
+  heartCss.includes('@media(prefers-reduced-motion:reduce)') &&
+  html.includes('const beatStrength = 1.04 + (page % 6) * 0.004;') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
   html.includes("heart.addEventListener('click', () => {") &&
   html.includes("openMushafPage(page);") &&
@@ -685,11 +687,11 @@ check('The original swipe animation keyframe remains present',
 check('The home artwork and dedicated 604-heart stylesheet remain intact',
   css.slice(0, adminAt).includes('.welcome-hero-image') &&
   css.slice(0, adminAt).includes('.swipe-control') &&
-  heartCss.includes('.heart-pages-grid{display:grid;') &&
+  heartCss.includes('#certificate-screen .heart-pages-grid{display:grid!important;') &&
   heartCss.includes('.heart-page-number') &&
   heartCss.includes('.heart-page.is-completed .heart-page-glyph') &&
-  heartCss.includes('@keyframes khatma-heart-beat') &&
-  heartCss.includes('@keyframes khatma-heart-pop') &&
+  heartCss.includes('@keyframes khatma-heart-beat-soft{') &&
+  heartCss.includes('@media(prefers-reduced-motion:reduce)') &&
   !css.includes('.tree-leaf-shape') &&
   !css.includes('@keyframes tree-water-drop-fall') &&
   !adminCss.includes('#welcome-screen'));
