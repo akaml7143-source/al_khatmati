@@ -1,95 +1,22 @@
-/* Responsive 604-heart grid and compact backup settings page. */
 #certificate-screen .heart-stage{display:flex;flex:0 0 auto;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:clamp(270px,58dvh,620px);min-height:270px;margin:0 auto;overflow:hidden}
-#certificate-screen .heart-pages-scroll{display:block;box-sizing:border-box;width:100%;height:100%;min-height:0;padding:4px 2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#fff}
-#certificate-screen .heart-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));grid-auto-rows:43px;align-items:center;justify-items:center;gap:2px;width:100%;min-height:100%;margin:0 auto}
-#certificate-screen button.heart-page{position:relative;display:grid;grid-template:1fr/1fr;place-items:center;box-sizing:border-box;width:100%;height:41px;min-width:0;min-height:41px;max-height:41px;margin:0;padding:0;color:#111;background:transparent;border:0;border-radius:9px;box-shadow:none;touch-action:manipulation;overflow:visible}
-#certificate-screen button.heart-page{overflow:hidden}
-#certificate-screen button.heart-page:focus-visible{outline:2px solid #D8C39E;outline-offset:0}
-#certificate-screen .heart-page-glyph{grid-area:1/1;display:block;color:#7C898C;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:30px;font-weight:400;line-height:1;transform-origin:center;transition:font-size .2s ease,transform .2s ease}
-#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#000;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:11px;font-weight:900;line-height:1;text-align:center;pointer-events:none}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{font-family:Georgia,"Times New Roman",serif;color:#8B0000;font-size:30px;animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
-#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff;text-shadow:none}
-#certificate-screen .heart-page-pulse .heart-page-glyph{animation:khatma-heart-pop .68s ease-out 1!important}
-
-
-@keyframes khatma-heart-beat{0%,100%{transform:scale(1)}7%{transform:scale(var(--heart-beat-peak-one,1.04))}14%{transform:scale(1)}20%{transform:scale(var(--heart-beat-peak-two,1.055))}27%{transform:scale(1)}}
-@keyframes khatma-heart-pop{0%{transform:scale(1)}34%{transform:scale(1.38)}72%{transform:scale(.94)}100%{transform:scale(1)}}
-#settings-screen #settings-detail-backup{box-sizing:border-box;width:100%;max-width:100%;margin:10px 0 0;padding:12px}
-#settings-screen .backup-summary{margin:0 0 10px;padding:8px 10px;color:#656D70;background:#F8F7F3;border:1px solid #E1DED7;border-radius:9px;font-size:13px;line-height:1.45}
-#settings-screen .backup-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px;width:100%;min-width:0}
-#settings-screen .backup-panel{box-sizing:border-box;min-width:0;margin:0;padding:10px;background:#fff;border:1px solid #E1DED7;border-radius:10px}
-#settings-screen .backup-panel-title{margin:0 0 7px;color:#13465E;font-size:15px;font-weight:900}
-#settings-screen .backup-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
-#settings-screen .backup-panel .backup-field{gap:4px;min-width:0;margin:0 0 7px}
-#settings-screen .backup-panel .backup-field label{font-size:12px}
-#settings-screen .backup-panel input:not([type=checkbox]){height:36px;min-height:36px;padding:6px 8px;font-size:13px}
-#settings-screen .backup-panel input[type=file]{height:auto;min-height:36px;padding:5px;font-size:11px}
-#settings-screen .backup-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-#settings-screen .backup-actions .backup-action{flex:1 1 105px;width:auto;min-width:0;min-height:36px;margin:0;padding:6px 8px;font-size:13px}
-#settings-screen .backup-help{margin:6px 0 0!important;color:#656D70;font-size:11px;line-height:1.35}
-#settings-screen .backup-reminder-panel>p{margin:0 0 8px!important;color:#222629;font-size:13px;line-height:1.5}
-#settings-screen .backup-status{margin:7px 0 0;padding:7px 8px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-#settings-screen .backup-list{max-height:118px;overflow-y:auto;overscroll-behavior:contain}
-#settings-screen .backup-record{gap:6px;padding:7px}
-#settings-screen .backup-record-actions button{min-height:32px;padding:5px 7px;font-size:12px}
 #settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
-@media(max-width:560px){#settings-screen .backup-workspace{grid-template-columns:minmax(0,1fr);gap:7px}#settings-screen .backup-panel{padding:9px}#settings-screen .backup-list{max-height:92px}#certificate-screen .heart-pages-grid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));grid-auto-rows:41px}#certificate-screen button.heart-page{height:39px;min-height:39px;max-height:39px}#certificate-screen .heart-page-glyph{font-size:29px}#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:35px}}
-@media(max-width:360px){#settings-screen .backup-field-grid{grid-template-columns:minmax(0,1fr)}}
-@media(orientation:landscape) and (max-height:600px){#certificate-screen .heart-stage{height:clamp(250px,66dvh,420px)}#settings-screen .backup-panel{padding:7px}#settings-screen .backup-summary{margin-bottom:6px;padding:5px 7px}}
-@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page-glyph,#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important;transition:none!important}}
+@media(orientation:landscape) and (max-height:600px){#certificate-screen .heart-stage{height:clamp(250px,66dvh,420px)}}
 
-
-/* Build 538: fixed petrol name/date card, borderless hearts and compact backup. */
 #certificate-screen .certificate-sticky-header{position:relative;z-index:8;display:flex;flex:0 0 auto;flex-direction:column;gap:4px;box-sizing:border-box;width:min(100%,1000px);margin:0 auto;padding:7px 10px;color:#fff;background:#13465E;border:1px solid #13465E;border-radius:12px;box-shadow:none}
 
 #certificate-screen .student-meta.student-meta-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;margin:0;padding:0;color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;font-size:14px;font-weight:800}
-#certificate-screen .student-meta-card .meta-name,#certificate-screen .student-meta-card .meta-date{min-width:0;color:#fff;overflow-wrap:anywhere}
+#certificate-screen .student-meta-card .meta-name,
+#certificate-screen .student-meta-card .meta-date{min-width:0;color:#fff;overflow-wrap:anywhere}
 #certificate-screen .student-meta-card .meta-date{text-align:left;white-space:nowrap}
-#certificate-screen .student-meta-card .meta-name span,#certificate-screen .student-meta-card .meta-date span{color:#fff!important;font-weight:900}
+#certificate-screen .student-meta-card .meta-name span,
+#certificate-screen .student-meta-card .meta-date span{color:#fff!important;font-weight:900}
 #certificate-screen .certificate-scroll{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;margin:7px auto 0;padding:0;overflow:hidden;background:#fff;border:0;box-shadow:none}
 #certificate-screen #certificate{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;height:100%;margin:0;padding:0;overflow:hidden;background:#fff;border:0;border-radius:0;box-shadow:none}
 
 #certificate-screen .heart-stage{display:flex;flex:1 1 0;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:auto;min-height:130px;margin:0 auto;overflow:hidden;background:#fff;border:0}
-#certificate-screen .heart-pages-scroll{display:block;flex:1 1 auto;box-sizing:border-box;width:100%;height:100%;min-height:0;margin:0;padding:4px 2px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:#fff;border:0}
-#certificate-screen .heart-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));grid-auto-rows:46px;align-items:center;justify-items:center;gap:1px;width:100%;min-height:100%;margin:0 auto;padding:0;background:#fff}
-#certificate-screen button.heart-page{position:relative;display:grid;grid-template:1fr/1fr;place-items:center;box-sizing:border-box;width:100%;height:44px;min-width:0;min-height:44px;max-height:44px;margin:0;padding:0;color:#111;background:transparent;border:0;border-width:0;border-radius:0;box-shadow:none;touch-action:manipulation;overflow:visible}
-#certificate-screen button.heart-page:focus-visible{outline:1px solid #D8C39E;outline-offset:0;border-radius:10px}
-#certificate-screen .heart-page-glyph{grid-area:1/1;display:block;color:#fff;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:32px;font-weight:400;line-height:1;transform-origin:center;transition:font-size .2s ease,transform .2s ease;filter:drop-shadow(0 0 1px #7C898C)}
-#certificate-screen .heart-page-number{grid-area:1/1;position:relative;z-index:2;display:block;max-width:100%;color:#000!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif;font-size:12px;font-weight:900;line-height:1;text-align:center;pointer-events:none;text-shadow:none}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:42px;animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s);filter:none}
-#certificate-screen .heart-page-pulse .heart-page-glyph{animation:khatma-heart-pop .68s ease-out 1!important}
 
-#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
-#settings-screen.backup-dashboard-open{overflow:hidden!important;overscroll-behavior:none}
-#settings-screen.backup-dashboard-open .settings-screen-card{display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:100%;margin:0 auto;padding:7px 8px 0;overflow:hidden}
-#settings-screen.backup-dashboard-open .settings-page-heading{display:none}
-#settings-screen.backup-dashboard-open #settings-detail-backup{display:flex;flex:1 1 auto;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:100%;margin:0;padding:4px 0 0;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none}
-#settings-screen.backup-dashboard-open #settings-detail-backup>.settings-detail-title{flex:0 0 auto;margin:0 0 4px!important;color:#222629;font-size:17px;line-height:1.15;text-align:center}
-#settings-screen.backup-dashboard-open .backup-summary{flex:0 0 auto;margin:0 0 6px;padding:4px 7px;color:#656D70;background:#F8F7F3;border:1px solid #E1DED7;border-radius:7px;font-size:12px;line-height:1.2;text-align:center}
-#settings-screen.backup-dashboard-open .backup-workspace{display:grid;flex:1 1 auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px;width:100%;min-width:0;min-height:0;overflow:hidden}
-#settings-screen.backup-dashboard-open .backup-panel{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;min-height:0;margin:0;padding:7px;overflow:hidden;background:#fff;border:1px solid #E1DED7;border-radius:9px}
-#settings-screen.backup-dashboard-open .backup-panel-title{flex:0 0 auto;margin:0 0 5px;color:#13465E;font-size:14px;font-weight:900;line-height:1.1}
-#settings-screen.backup-dashboard-open .backup-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field{display:flex;flex-direction:column;gap:2px;min-width:0;margin:0 0 4px}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field label{margin:0;font-size:11px;line-height:1.1}
-#settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){box-sizing:border-box;width:100%;height:30px;min-height:30px;max-height:30px;margin:0;padding:4px 6px;font-size:12px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:30px;min-height:30px;max-height:30px;padding:2px;font-size:10px}
-#settings-screen.backup-dashboard-open .backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;margin-top:2px}
-#settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{box-sizing:border-box;flex:1 1 auto;width:100%;min-width:0;height:30px;min-height:30px;max-height:30px;margin:0;padding:3px 5px;font-size:12px;line-height:1.05;white-space:normal}
-#settings-screen.backup-dashboard-open .backup-help{flex:0 0 auto;margin:4px 0 0!important;color:#656D70;font-size:10px;line-height:1.15}
-#settings-screen.backup-dashboard-open .backup-reminder-panel>p{flex:0 0 auto;margin:1px 0 5px!important;color:#222629;font-size:12px;line-height:1.2}
-#settings-screen.backup-dashboard-open #backup-weekly-status{flex:0 0 auto;max-height:28px;margin:5px 0 0;padding:4px 5px;font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#settings-screen.backup-dashboard-open .backup-list{display:grid;flex:1 1 auto;gap:4px;min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
-#settings-screen.backup-dashboard-open .backup-record{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;padding:5px;background:#F8F7F3;border:1px solid #E1DED7;border-radius:7px}
-#settings-screen.backup-dashboard-open .backup-record>div:first-child{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-record>div:first-child strong{font-size:11px;line-height:1.1}
-#settings-screen.backup-dashboard-open .backup-record small{font-size:10px;white-space:nowrap}
-#settings-screen.backup-dashboard-open .backup-record-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-record-actions button{box-sizing:border-box;min-width:0;height:27px;min-height:27px;max-height:27px;margin:0;padding:2px 3px;font-size:10px;line-height:1;white-space:normal}
-#settings-screen.backup-dashboard-open .backup-empty{padding:7px;font-size:11px;line-height:1.2}
-#settings-screen.backup-dashboard-open #backup-status{flex:0 0 auto;max-height:32px;margin:4px 0 0;padding:4px 7px;font-size:11px;line-height:1.15;overflow:auto}
-@media(max-width:560px){#certificate-screen .heart-pages-grid{grid-template-columns:repeat(auto-fill,minmax(37px,1fr));grid-auto-rows:46px}#certificate-screen button.heart-page{height:44px;min-height:44px;max-height:44px}#certificate-screen .heart-page-glyph{font-size:31px}#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:40px}#settings-screen.backup-dashboard-open .settings-screen-card{padding:6px 6px 0}#settings-screen.backup-dashboard-open .backup-panel{padding:6px}}
-@media(max-width:360px){#settings-screen.backup-dashboard-open .backup-create-panel .backup-field-grid{grid-template-columns:minmax(0,1fr)}#certificate-screen .heart-pages-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));grid-auto-rows:44px}#certificate-screen button.heart-page{height:42px;min-height:42px;max-height:42px}#certificate-screen .heart-page-glyph{font-size:29px}#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:38px}}
+#certificate-screen .bottom-nav,
+#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
 @media(orientation:landscape) and (max-height:600px){
 #certificate-screen .certificate-sticky-header{gap:2px;padding:4px 8px}
 
@@ -97,91 +24,8 @@
 #certificate-screen .certificate-scroll{margin-top:4px}
 
 #certificate-screen .heart-stage{min-height:100px}
-
-#certificate-screen .heart-pages-grid{grid-auto-rows:40px}
-#certificate-screen button.heart-page{height:38px;min-height:38px;max-height:38px}
-#certificate-screen .heart-page-glyph{font-size:27px}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:36px}
-#settings-screen.backup-dashboard-open .settings-screen-card{padding:2px 4px 0}
-#settings-screen.backup-dashboard-open #settings-detail-backup{padding:0}
-#settings-screen.backup-dashboard-open #settings-detail-backup>.settings-detail-title{margin:0 0 1px!important;font-size:13px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-summary{display:none}
-#settings-screen.backup-dashboard-open .backup-workspace{gap:2px}
-#settings-screen.backup-dashboard-open .backup-panel{padding:3px}
-#settings-screen.backup-dashboard-open .backup-panel-title{margin:0 0 2px;font-size:12px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field{gap:1px;margin:0 0 1px}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field label{font-size:9px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){height:23px;min-height:23px;max-height:23px;padding:2px 4px;font-size:10px}
-#settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:23px;min-height:23px;max-height:23px;padding:1px;font-size:9px}
-#settings-screen.backup-dashboard-open .backup-actions{gap:2px;margin-top:1px}
-#settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{height:23px;min-height:23px;max-height:23px;padding:2px 3px;font-size:10px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-help{margin-top:2px!important;font-size:8px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-reminder-panel>p{margin:0 0 2px!important;font-size:10px;line-height:1}
-#settings-screen.backup-dashboard-open #backup-weekly-status{max-height:18px;margin-top:2px;padding:2px;font-size:9px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-record-actions{gap:2px}
-#settings-screen.backup-dashboard-open .backup-record-actions button{height:20px;min-height:20px;max-height:20px;padding:1px 2px;font-size:8px}
-#settings-screen.backup-dashboard-open #backup-status{max-height:20px;margin-top:2px;padding:2px;font-size:9px;line-height:1}
-}
-@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page-glyph,#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important;transition:none!important}}
-
-
-/* Build 551: four separate vertical backup cards and instant heart feedback. */
-#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
-
-#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;flex:1 1 0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;align-content:stretch;align-items:stretch;gap:5px;width:100%;min-width:0;min-height:0;max-height:100%;padding:0!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important}
-#settings-screen.backup-dashboard-open .backup-panel{display:flex;flex-direction:column;align-self:stretch;box-sizing:border-box;min-width:0;min-height:0;height:auto!important;margin:0;padding:6px 8px!important;overflow:hidden!important;background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important;box-shadow:0 2px 7px rgba(15,55,74,.07)!important}
-#settings-screen.backup-dashboard-open .backup-panel+.backup-panel{border-top:1px solid #E1DED9!important}
-#settings-screen.backup-dashboard-open .backup-panel-title{flex:0 0 auto;margin:0 0 3px;color:#13465E;font-size:13px;font-weight:900;line-height:1.05}
-#settings-screen.backup-dashboard-open .backup-field-grid,#settings-screen.backup-dashboard-open .backup-restore-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field{display:flex;flex-direction:column;gap:2px;min-width:0;margin:0 0 3px}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field label{margin:0;font-size:10px;line-height:1.05}
-#settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){box-sizing:border-box;width:100%;height:27px;min-height:27px;max-height:27px;margin:0;padding:3px 6px;font-size:11px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:27px;min-height:27px;max-height:27px;padding:2px;font-size:10px}
-#settings-screen.backup-dashboard-open .backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;margin-top:1px}
-#settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{box-sizing:border-box;flex:1 1 auto;width:100%;min-width:0;height:27px;min-height:27px;max-height:27px;margin:0;padding:3px 5px;font-size:11px;line-height:1;white-space:normal}
-#settings-screen.backup-dashboard-open .backup-help{flex:0 0 auto;margin:3px 0 0!important;font-size:9px;line-height:1.05}
-#settings-screen.backup-dashboard-open .backup-reminder-panel>p{flex:0 0 auto;margin:0 0 3px!important;font-size:11px;line-height:1.1}
-#settings-screen.backup-dashboard-open #backup-weekly-status{flex:0 0 auto;max-height:19px;margin:3px 0 0;padding:2px 5px;font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#settings-screen.backup-dashboard-open .backup-saved-panel{display:flex;flex:1 1 auto;flex-direction:column}
-#settings-screen.backup-dashboard-open .backup-list{display:grid;flex:1 1 0;gap:3px;min-height:20px;max-height:100%;overflow-y:auto;overscroll-behavior:contain}
-#settings-screen.backup-dashboard-open .backup-record{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0;padding:4px;background:#F8F7F3;border:1px solid #E1DED7;border-radius:7px}
-#settings-screen.backup-dashboard-open .backup-record>div:first-child{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-record>div:first-child strong{font-size:10px;line-height:1.05}
-#settings-screen.backup-dashboard-open .backup-record small{font-size:9px;white-space:nowrap}
-#settings-screen.backup-dashboard-open .backup-record-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-width:0}
-#settings-screen.backup-dashboard-open .backup-record-actions button{box-sizing:border-box;min-width:0;height:23px;min-height:23px;max-height:23px;margin:0;padding:2px;font-size:9px;line-height:1;white-space:normal}
-#settings-screen.backup-dashboard-open .backup-empty{padding:4px;font-size:10px;line-height:1.1}
-#settings-screen.backup-dashboard-open .backup-restore-panel>.backup-panel-title,#settings-screen.backup-dashboard-open .backup-restore-panel>.backup-action{grid-column:1/-1}
-#settings-screen.backup-dashboard-open #backup-status{flex:0 0 auto;max-height:25px;margin:3px 0 0;padding:3px 6px;font-size:10px;line-height:1.1;overflow:auto}
-#certificate-screen button.heart-page{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#certificate-screen .heart-page-glyph{transition:none!important}
-#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important;transition:none!important}
-#certificate-screen .heart-page-pulse .heart-page-glyph{animation:none!important}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;transition:none!important}
-@media(max-width:360px){#settings-screen.backup-dashboard-open .settings-screen-card{padding-inline:4px}#settings-screen.backup-dashboard-open .backup-workspace{gap:4px}#settings-screen.backup-dashboard-open .backup-panel{padding:4px 5px!important}#settings-screen.backup-dashboard-open .backup-panel-title{font-size:12px}#settings-screen.backup-dashboard-open .backup-restore-panel{column-gap:4px}}
-@media(orientation:landscape) and (max-height:560px){
-#settings-screen.backup-dashboard-open .settings-screen-card{padding:2px 4px 0}
-#settings-screen.backup-dashboard-open #settings-detail-backup{padding:0}
-#settings-screen.backup-dashboard-open #settings-detail-backup>.settings-detail-title{margin:0 0 1px!important;font-size:11px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-summary{display:none}
-#settings-screen.backup-dashboard-open .backup-workspace{grid-template-rows:max-content max-content minmax(22px,1fr) max-content!important;gap:3px}
-#settings-screen.backup-dashboard-open .backup-panel{padding:2px 5px!important}
-#settings-screen.backup-dashboard-open .backup-panel-title{margin:0 0 1px;font-size:10px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-field-grid{gap:3px}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field{gap:1px;margin:0 0 1px}
-#settings-screen.backup-dashboard-open .backup-panel .backup-field label{font-size:8px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){height:20px;min-height:20px;max-height:20px;padding:2px 4px;font-size:9px}
-#settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:20px;min-height:20px;max-height:20px;padding:1px;font-size:8px}
-#settings-screen.backup-dashboard-open .backup-actions{gap:3px;margin-top:0}
-#settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{height:20px;min-height:20px;max-height:20px;padding:2px;font-size:9px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-help{display:none}
-#settings-screen.backup-dashboard-open .backup-reminder-panel>p{margin:0 0 1px!important;font-size:9px;line-height:1}
-#settings-screen.backup-dashboard-open #backup-weekly-status{max-height:12px;margin:1px 0 0;padding:1px 3px;font-size:8px;line-height:1}
-#settings-screen.backup-dashboard-open .backup-record-actions button{height:18px;min-height:18px;max-height:18px;font-size:8px}
 }
 
-
-/* Build 558: compact floating footer buttons and four responsive application statistics. */
 #attendance-screen .attendance-bottom-nav,
 #students-screen .students-bottom-nav,
 #certificate-screen > .bottom-nav,
@@ -235,24 +79,20 @@
 }
 @media(max-width:360px){
   #attendance-screen .attendance-bottom-nav,
-  #students-screen .students-bottom-nav,
-  #certificate-screen > .bottom-nav,
-  #settings-screen .settings-bottom-nav{gap:6px!important;padding-inline:3px!important}
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav{gap:6px!important;padding-inline:3px!important}
   #attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
-  #students-screen .students-bottom-nav > .bottom-nav-btn,
-  #certificate-screen > .bottom-nav > .bottom-nav-btn,
-  #settings-screen .settings-bottom-nav > .bottom-nav-btn{width:130px!important;min-width:130px!important;padding-inline:5px!important;font-size:12px!important}
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn{width:130px!important;min-width:130px!important;padding-inline:5px!important;font-size:12px!important}
 }
 
-
-/* Keep settings subpage navigation the same compact floating width as other footers. */
-#settings-screen.manage-dashboard-open .settings-bottom-nav,
-#settings-screen.backup-dashboard-open .settings-bottom-nav{
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
   right:8px!important;left:8px!important;width:auto!important;padding:0 4px!important;
   bottom:env(safe-area-inset-bottom,0px)!important;
 }
-#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn,
-#settings-screen.backup-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
   flex:0 1 145px!important;width:clamp(130px,38vw,145px)!important;
   min-width:130px!important;max-width:145px!important;height:34px!important;
   min-height:34px!important;max-height:34px!important;margin:0!important;
@@ -261,16 +101,11 @@
   box-shadow:0 3px 9px rgba(15,55,74,.13)!important;font-size:13px!important;
 }
 
-/* Quran pages are drawn by the original native Mushaf engine, not WebView CSS. */
-
-
-/* Build 579: wider application footer buttons with a consistent 12px gap. */
 #attendance-screen .attendance-bottom-nav,
 #students-screen .students-bottom-nav,
 #certificate-screen > .bottom-nav,
 #settings-screen .settings-bottom-nav,
-#settings-screen.manage-dashboard-open .settings-bottom-nav,
-#settings-screen.backup-dashboard-open .settings-bottom-nav{
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
   gap:12px!important;
   justify-content:space-between!important;
 }
@@ -278,8 +113,7 @@
 #students-screen .students-bottom-nav > .bottom-nav-btn,
 #certificate-screen > .bottom-nav > .bottom-nav-btn,
 #settings-screen .settings-bottom-nav > .bottom-nav-btn,
-#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn,
-#settings-screen.backup-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
   flex:0 1 165px!important;
   width:clamp(155px,42vw,170px)!important;
   min-width:min(155px,calc((100vw - 48px)/2))!important;
@@ -287,26 +121,17 @@
 }
 @media(max-width:360px){
   #attendance-screen .attendance-bottom-nav,
-  #students-screen .students-bottom-nav,
-  #certificate-screen > .bottom-nav,
-  #settings-screen .settings-bottom-nav,
-  #settings-screen.manage-dashboard-open .settings-bottom-nav,
-  #settings-screen.backup-dashboard-open .settings-bottom-nav{
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav,
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
     gap:12px!important;
     padding-inline:4px!important;
   }
 }
 
-/* Only completed hearts animate; animating all 604 cells makes scrolling unnecessarily heavy. */
-#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:khatma-heart-beat var(--heart-beat-duration,3.2s) ease-in-out infinite;animation-delay:var(--heart-beat-delay,0s)}
-@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}}
-
-
-/* Build 597: translucent glass controls across the working screens. Keep each
-   control's original dimensions, radius, typography and page-specific identity. */
 #attendance-screen button:not(.attendance-serial),
 #students-screen button,
-#certificate-screen button:not(.heart-page),
 #settings-screen button,
 #student-add-overlay button,
 #edit-name-modal button,
@@ -321,7 +146,6 @@
 #attendance-screen button.primary-btn,
 #students-screen button.primary-btn,
 #settings-screen button.primary-btn,
-#settings-screen button.backup-action:not(.secondary),
 #student-add-overlay button.primary-btn,
 #student-add-overlay .date-picker-toolbar button,
 #pin-modal .pin-actions button{
@@ -350,17 +174,15 @@
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   #attendance-screen button:not(.attendance-serial),
-  #students-screen button,
-  #certificate-screen button:not(.heart-page),
-  #settings-screen button,
-  #student-add-overlay button,
-  #edit-name-modal button,
-  #pin-modal button{
+#students-screen button,
+#settings-screen button,
+#student-add-overlay button,
+#edit-name-modal button,
+#pin-modal button{
     background-color:rgba(255,255,255,.88)!important;
   }
 }
 
-/* Keep the signature swipe-to-enter control intact while giving its handle a glass finish. */
 #welcome-screen .swipe-thumb{
   -webkit-backdrop-filter:blur(9px) saturate(150%)!important;
   backdrop-filter:blur(9px) saturate(150%)!important;
@@ -369,8 +191,7 @@
   border-color:rgba(247,227,171,.82)!important;
   box-shadow:0 3px 12px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.42)!important;
 }
-/* Keep touch scrolling native and momentum-based in long app lists. */
-#certificate-screen .heart-pages-scroll,
+
 #students-screen .students-list,
 #attendance-screen .attendance-rows,
 #settings-screen .manage-students-content{
@@ -378,13 +199,11 @@
   overscroll-behavior-y:contain;
 }
 
-/* Higher-specificity glass overrides for primary navigation and card-like buttons. */
 #attendance-screen .attendance-bottom-nav > button.bottom-nav-btn,
 #students-screen .students-bottom-nav > button.bottom-nav-btn,
 #certificate-screen > .bottom-nav > button.bottom-nav-btn,
 #settings-screen .settings-bottom-nav > button.bottom-nav-btn,
 #settings-screen.manage-dashboard-open .settings-bottom-nav > button.bottom-nav-btn,
-#settings-screen.backup-dashboard-open .settings-bottom-nav > button.bottom-nav-btn,
 #students-screen button.student-open.student-open-table,
 #students-screen .students-header-actions button.students-add-btn,
 #students-screen button.student-search-toggle,
@@ -397,20 +216,10 @@
   box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
 }
 
-/* FINAL HEART STATE OVERRIDES: identical glyph size and high-contrast page numbers. */
-#certificate-screen .heart-page-glyph,#certificate-screen .heart-page.is-completed .heart-page-glyph{font-size:31px!important}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8B0000!important}
-#certificate-screen .heart-page:not(.is-completed) .heart-page-number{color:#000!important;text-shadow:none!important}
-#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}
-
-/* Student-name cells are solid white, not translucent glass. */
 #students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}
 
-/* Screens with a single return control keep that control centered. */
 #settings-screen .settings-bottom-nav{justify-content:center!important}
 
-
-/* Unified search controls: attendance and student list use the same size, icon and surface. */
 #attendance-screen button#attendance-search-toggle,
 #students-screen button#student-search-toggle{
   display:inline-flex!important;
@@ -447,140 +256,6 @@
   stroke-linejoin:round!important;
 }
 
-/* The empty and completed heart use one identical glyph and font size.
-   Only fill and number colour change, matching the supplied reference. */
-#certificate-screen .heart-page-glyph{
-  font-family:Georgia,"Times New Roman",serif!important;
-  font-size:34px!important;
-  line-height:1!important;
-  color:#fff!important;
-  -webkit-text-stroke:1.35px #DADBD6;
-  text-shadow:none!important;
-  filter:none!important;
-  transition:none!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  font-family:Georgia,"Times New Roman",serif!important;
-  font-size:34px!important;
-  color:#8B0000!important;
-  -webkit-text-stroke:0 transparent;
-  filter:none!important;
-  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
-  animation-delay:var(--heart-beat-delay,0s)!important;
-}
-#certificate-screen .heart-page-number{
-  color:#000!important;
-  font-size:13px!important;
-  text-shadow:none!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-number{
-  color:#fff!important;
-  text-shadow:none!important;
-}
-@keyframes khatma-heart-beat-soft{
-  0%,100%{transform:scale(1)}
-  7%{transform:scale(1.012)}
-  14%{transform:scale(1)}
-  20%{transform:scale(1.018)}
-  27%{transform:scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
-}
-
-
-/* Fixed 34px empty and completed hearts; completed hearts pulse without scaling. */
-#certificate-screen .heart-page-glyph,
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  box-sizing:border-box;
-  width:34px!important;
-  height:34px!important;
-  font-size:34px!important;
-  line-height:34px!important;
-  transform:none!important;
-  transition:none!important;
-  transform-origin:center center;
-}
-#certificate-screen .heart-page-glyph{
-  font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
-  color:#fff!important;
-  -webkit-text-stroke:0 transparent!important;
-  text-shadow:none!important;
-  filter:none!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  font-family:Georgia,"Times New Roman",serif!important;
-  color:#8B0000!important;
-  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
-  animation-delay:var(--heart-beat-delay,0s)!important;
-}
-#certificate-screen .heart-page-number{
-  pointer-events:auto!important;
-  cursor:pointer;
-  z-index:3;
-}
-#certificate-screen .heart-page.is-completed .heart-page-number{
-  color:#fff!important;
-  text-shadow:none!important;
-}
-@keyframes khatma-heart-beat-soft{
-  0%,100%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-  8%{opacity:.95;text-shadow:0 0 2px rgba(139,0,0,.45)}
-  16%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-  23%{opacity:.91;text-shadow:0 0 3px rgba(139,0,0,.58)}
-  34%,100%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-}
-@media(prefers-reduced-motion:reduce){
-  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
-}
-
-/* BUILD 734 REQUESTED REFINEMENTS: one heart glyph at one fixed size in both states. */
-#certificate-screen .heart-page-glyph,
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:36px!important;
-  min-width:36px!important;
-  max-width:36px!important;
-  height:36px!important;
-  min-height:36px!important;
-  max-height:36px!important;
-  margin:0!important;
-  padding:0!important;
-  font-family:Georgia,"Times New Roman",serif!important;
-  font-size:36px!important;
-  font-weight:400!important;
-  line-height:36px!important;
-  transform:none!important;
-  transition:none!important;
-  transform-origin:center center!important;
-  text-shadow:none!important;
-  filter:none!important;
-}
-#certificate-screen .heart-page-glyph{
-  color:#fff!important;
-  -webkit-text-stroke:1.35px #DADBD6!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  color:#8B0000!important;
-  -webkit-text-stroke:0 transparent!important;
-  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
-  animation-delay:var(--heart-beat-delay,0s)!important;
-}
-@keyframes khatma-heart-beat-soft{
-  0%,100%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-  8%{opacity:.94;text-shadow:0 0 2px rgba(139,0,0,.42)}
-  16%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-  23%{opacity:.90;text-shadow:0 0 3px rgba(139,0,0,.52)}
-  34%,100%{opacity:1;text-shadow:0 0 0 rgba(139,0,0,0)}
-}
-@media(prefers-reduced-motion:reduce){
-  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
-}
-
-/* BUILD 736 FIX: override the legacy welcome glass-handle rule with the requested monochrome swipe thumb. */
 body[data-app-theme="white"] #welcome-screen .swipe-thumb{
   color:#000!important;
   background:#fff!important;
@@ -595,79 +270,83 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 }
 
 
-/* Build 742: Sana Al-Ayat seven-column square hearts with a gentle pulse for completed pages. */
-#certificate-screen .heart-pages-scroll{
-  box-sizing:border-box!important;padding:6px 18px 32px!important;
-  overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;
-}
+/* Unified heart rendering: an actual glyph, not an SVG mask. */
+#certificate-screen .heart-pages-scroll{box-sizing:border-box!important;padding:6px 18px 32px!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 #certificate-screen .heart-pages-scroll::-webkit-scrollbar{display:none!important}
-#certificate-screen .heart-pages-grid{
-  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
-  grid-auto-rows:min-content!important;align-items:start!important;justify-items:stretch!important;
-  column-gap:8px!important;row-gap:8px!important;gap:8px!important;
-  box-sizing:border-box!important;width:100%!important;min-height:100%!important;
-  margin:0 auto!important;padding:0!important;overflow:visible!important;
-}
-#certificate-screen button.heart-page{
-  position:relative!important;display:grid!important;grid-template:1fr/1fr!important;place-items:center!important;
-  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
-  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;
-  margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;
-}
-#certificate-screen .heart-page-glyph,
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  grid-area:1/1!important;display:block!important;box-sizing:border-box!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;
-  margin:0!important;padding:0!important;color:transparent!important;font-size:0!important;line-height:0!important;
-  background-color:#fff!important;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath fill='black' d='M50 88 C44 81 8 54 4 32 C0 10 26 1 50 25 C74 1 100 10 96 32 C92 54 56 81 50 88 Z'/%3E%3C/svg%3E")!important;
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath fill='black' d='M50 88 C44 81 8 54 4 32 C0 10 26 1 50 25 C74 1 100 10 96 32 C92 54 56 81 50 88 Z'/%3E%3C/svg%3E")!important;
-  -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
-  -webkit-mask-position:center!important;mask-position:center!important;
-  -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
-  transform:scale(1)!important;transform-origin:center center!important;transition:none!important;
-  filter:drop-shadow(0 0 1px #E3E1D8)!important;animation:none!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
-  background-color:#8B0000!important;filter:none!important;
-  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
-  animation-delay:var(--heart-beat-delay,0s)!important;
-}
-#certificate-screen .heart-page-number{
-  grid-area:1/1!important;position:relative!important;z-index:3!important;display:block!important;
-  box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:0!important;
-  color:#1D1D1B!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif!important;
-  font-size:16px!important;font-weight:500!important;line-height:1!important;text-align:center!important;
-  text-shadow:none!important;pointer-events:auto!important;cursor:pointer!important;transform:translateY(1px)!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important;text-shadow:none!important}
-@keyframes khatma-heart-beat-soft{
-  0%,100%{transform:scale(1)}
-  7%{transform:scale(var(--heart-beat-peak-one,1.03))}
-  14%{transform:scale(1)}
-  21%{transform:scale(var(--heart-beat-peak-two,1.045))}
-  29%{transform:scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
-}
+#certificate-screen .heart-pages-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:min-content!important;align-items:start!important;justify-items:stretch!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;min-height:100%!important;margin:0 auto!important;padding:0!important;overflow:visible!important}
+#certificate-screen button.heart-page{position:relative!important;display:grid!important;grid-template:1fr/1fr!important;place-items:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;overflow:visible!important;color:inherit!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#certificate-screen .heart-page-glyph{grid-area:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(27px,8vw,44px)!important;font-weight:400!important;line-height:1!important;-webkit-text-stroke:1.35px #DADBD6!important;text-shadow:none!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;transform:none;transform-origin:center;transition:none!important;animation:none!important;z-index:1!important;pointer-events:none!important}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8B0000!important;-webkit-text-stroke:0 transparent!important;animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;animation-delay:var(--heart-beat-delay,0s)!important}
+#certificate-screen .heart-page-number{grid-area:1/1!important;position:relative!important;z-index:3!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;color:#1D1D1B!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1!important;text-align:center!important;text-shadow:none!important;pointer-events:none!important;transform:translateY(1px)!important}
+#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important}
+@keyframes khatma-heart-beat-soft{0%,100%{transform:scale(1)}7%{transform:scale(var(--heart-beat-peak-one,1.03))}14%{transform:scale(1)}21%{transform:scale(var(--heart-beat-peak-two,1.045))}29%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}}
 
-/* Build 748: give the uncompleted page number the exact Sana Al-Ayat ink color. */
-#certificate-screen .heart-page:not(.is-completed) .heart-page-number{
-  color:#1D1D1B!important;
-}
-
-
-/* Build 751: compact backup list, delete controls and notification preferences. */
-#settings-screen.backup-dashboard-open .backup-saved-panel{flex:0 0 auto!important;max-height:142px!important;overflow:hidden!important}
-#settings-screen.backup-dashboard-open .backup-list{display:grid!important;grid-auto-rows:minmax(0,1fr);gap:3px!important;min-height:0!important;max-height:100px!important;overflow-y:auto!important;overscroll-behavior:contain}
-#settings-screen.backup-dashboard-open .backup-record{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;min-width:0;padding:4px 5px!important;background:#F8F7F3;border:1px solid #E1DED7;border-radius:7px}
-#settings-screen.backup-dashboard-open .backup-record-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;line-height:1.05}
-#settings-screen.backup-dashboard-open .backup-record-heading strong{min-width:0;font-size:10px!important;line-height:1.05;white-space:nowrap}
-#settings-screen.backup-dashboard-open .backup-record-heading small{min-width:0;font-size:9px!important;line-height:1.05;white-space:nowrap;text-align:left}
-#settings-screen.backup-dashboard-open .backup-record-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;min-width:0}
-#settings-screen.backup-dashboard-open .backup-record-actions button{box-sizing:border-box;min-width:0;width:100%;height:22px!important;min-height:22px!important;max-height:22px!important;margin:0;padding:2px 1px!important;font-size:9px!important;line-height:1;white-space:nowrap}
+/* Four equal backup cards: a 1×4 portrait layout and a 2×2 short-landscape layout. */
+#settings-screen.backup-dashboard-open{overflow:hidden!important;overscroll-behavior:none}
+#settings-screen.backup-dashboard-open .settings-screen-card{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0 auto!important;padding:6px 8px 0!important;overflow:hidden!important}
+#settings-screen.backup-dashboard-open .settings-page-heading{display:none!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:4px 0 0!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup>.settings-detail-title{flex:0 0 auto!important;margin:0 0 4px!important;color:#222629!important;font-size:16px!important;line-height:1.1!important;text-align:center!important}
+#settings-screen.backup-dashboard-open .backup-summary{flex:0 0 auto!important;margin:0 0 5px!important;padding:3px 6px!important;color:#656D70!important;background:#F8F7F3!important;border:1px solid #E1DED7!important;border-radius:7px!important;font-size:10px!important;line-height:1.15!important;text-align:center!important}
+#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;flex:1 1 0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;align-content:stretch!important;gap:5px!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:100%!important;padding:0!important;overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important}
+#settings-screen.backup-dashboard-open .backup-panel{display:flex!important;flex-direction:column!important;align-self:stretch!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:6px 8px!important;overflow:hidden!important;background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important;box-shadow:0 2px 7px rgba(15,55,74,.07)!important}
+#settings-screen.backup-dashboard-open .backup-panel-title{flex:0 0 auto!important;margin:0 0 4px!important;color:#13465E!important;font-size:13px!important;font-weight:900!important;line-height:1.05!important}
+#settings-screen.backup-dashboard-open .backup-passphrase-note{flex:1 1 auto!important;min-height:0!important;margin:0 0 4px!important;color:#656D70!important;font-size:11px!important;line-height:1.2!important}
+#settings-screen.backup-dashboard-open .backup-field-grid,#settings-screen.backup-dashboard-open .backup-restore-panel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;min-width:0!important}
+#settings-screen.backup-dashboard-open .backup-panel .backup-field{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important;margin:0 0 3px!important}
+#settings-screen.backup-dashboard-open .backup-panel .backup-field label{margin:0!important;font-size:10px!important;line-height:1.05!important}
+#settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){box-sizing:border-box!important;width:100%!important;min-width:0!important;height:26px!important;min-height:26px!important;max-height:26px!important;margin:0!important;padding:3px 6px!important;font-size:11px!important;line-height:1!important}
+#settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:26px!important;min-height:26px!important;max-height:26px!important;padding:2px!important;font-size:10px!important}
+#settings-screen.backup-dashboard-open .backup-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;min-width:0!important;margin-top:auto!important}
+#settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{display:inline-flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:30px!important;min-height:30px!important;max-height:30px!important;margin:0!important;padding:3px 4px!important;font-size:11px!important;line-height:1.05!important;white-space:nowrap!important}
+#settings-screen.backup-dashboard-open .backup-help{flex:0 0 auto!important;margin:3px 0 0!important;color:#656D70!important;font-size:9px!important;line-height:1.05!important}
+#settings-screen.backup-dashboard-open .backup-reminder-panel>p{flex:0 0 auto!important;margin:0 0 4px!important;color:#222629!important;font-size:11px!important;line-height:1.1!important}
+#settings-screen.backup-dashboard-open .backup-reminder-panel .backup-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;margin-top:0!important}
+#settings-screen.backup-dashboard-open .backup-reminder-panel .backup-actions .backup-action{height:27px!important;min-height:27px!important;max-height:27px!important;padding:2px!important;font-size:9px!important}
+#settings-screen.backup-dashboard-open #backup-weekly-status{flex:0 0 auto!important;max-height:25px!important;margin:4px 0 0!important;padding:3px 5px!important;font-size:10px!important;line-height:1.1!important;white-space:normal!important;overflow:hidden!important}
+#settings-screen.backup-dashboard-open .backup-saved-panel{overflow:hidden!important}
+#settings-screen.backup-dashboard-open .backup-list{display:grid!important;flex:1 1 0!important;grid-auto-rows:minmax(0,1fr)!important;gap:4px!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#settings-screen.backup-dashboard-open .backup-record{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;min-width:0!important;padding:4px 5px!important;background:#F8F7F3!important;border:1px solid #E1DED7!important;border-radius:7px!important}
+#settings-screen.backup-dashboard-open .backup-record-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;min-width:0!important;line-height:1.05!important}
+#settings-screen.backup-dashboard-open .backup-record-heading strong{min-width:0!important;font-size:10px!important;line-height:1.05!important;white-space:nowrap!important}
+#settings-screen.backup-dashboard-open .backup-record-heading small{min-width:0!important;font-size:9px!important;line-height:1.05!important;white-space:nowrap!important;text-align:left!important}
+#settings-screen.backup-dashboard-open .backup-record-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;min-width:0!important}
+#settings-screen.backup-dashboard-open .backup-record-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:22px!important;min-height:22px!important;max-height:22px!important;margin:0!important;padding:1px 3px!important;font-size:9px!important;line-height:1!important;white-space:nowrap!important}
 #settings-screen.backup-dashboard-open .backup-record-actions button.danger{color:#8B1E24!important;background:#FFF4F2!important;border:1px solid #E2B9B5!important}
-#settings-screen.backup-dashboard-open #backup-notification-settings-btn{font-size:11px!important;padding-inline:5px!important}
+#settings-screen.backup-dashboard-open .backup-empty{padding:5px!important;font-size:10px!important;line-height:1.1!important}
+#settings-screen.backup-dashboard-open .backup-restore-panel>.backup-panel-title,#settings-screen.backup-dashboard-open .backup-restore-panel>.backup-action{grid-column:1/-1!important}
+#settings-screen.backup-dashboard-open .backup-restore-panel .backup-field{min-width:0!important}
+#settings-screen.backup-dashboard-open #backup-status{flex:0 0 auto!important;max-height:24px!important;margin:3px 0 0!important;padding:3px 6px!important;font-size:10px!important;line-height:1.1!important;overflow:auto!important}
+#settings-screen.backup-dashboard-open .settings-bottom-nav{right:8px!important;left:8px!important;width:auto!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:0 4px!important;justify-content:center!important}
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{flex:0 1 165px!important;width:clamp(155px,42vw,170px)!important;min-width:min(155px,calc((100vw - 48px)/2))!important;max-width:170px!important;height:34px!important;min-height:34px!important;max-height:34px!important}
+@media(max-width:560px){
+  #certificate-screen .heart-page-glyph{font-size:clamp(27px,8vw,38px)!important}
+  #settings-screen.backup-dashboard-open .settings-screen-card{padding:4px 5px 0!important}
+  #settings-screen.backup-dashboard-open .backup-panel{padding:5px 6px!important}
+}
+@media(max-width:360px){
+  #certificate-screen .heart-page-glyph{font-size:28px!important}
+  #settings-screen.backup-dashboard-open .backup-workspace{gap:4px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #certificate-screen .heart-pages-scroll{padding:4px 18px 26px!important}
+  #certificate-screen .heart-page-glyph{font-size:clamp(24px,5vh,32px)!important}
+  #settings-screen.backup-dashboard-open .settings-screen-card{padding:2px 4px 0!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup{padding-top:1px!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup>.settings-detail-title{margin-bottom:2px!important;font-size:13px!important}
+  #settings-screen.backup-dashboard-open .backup-summary{display:none!important}
+  #settings-screen.backup-dashboard-open .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+  #settings-screen.backup-dashboard-open .backup-panel{padding:4px 5px!important}
+  #settings-screen.backup-dashboard-open .backup-panel-title{margin-bottom:2px!important;font-size:11px!important}
+  #settings-screen.backup-dashboard-open .backup-passphrase-note{font-size:9px!important}
+  #settings-screen.backup-dashboard-open .backup-panel .backup-field{gap:1px!important;margin-bottom:1px!important}
+  #settings-screen.backup-dashboard-open .backup-panel .backup-field label{font-size:8px!important}
+  #settings-screen.backup-dashboard-open .backup-panel input:not([type=checkbox]){height:21px!important;min-height:21px!important;max-height:21px!important;font-size:9px!important}
+  #settings-screen.backup-dashboard-open .backup-panel input[type=file]{height:21px!important;min-height:21px!important;max-height:21px!important}
+  #settings-screen.backup-dashboard-open .backup-actions .backup-action,#settings-screen.backup-dashboard-open .backup-panel>.backup-action{height:22px!important;min-height:22px!important;max-height:22px!important;font-size:9px!important}
+  #settings-screen.backup-dashboard-open .backup-reminder-panel .backup-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #settings-screen.backup-dashboard-open #backup-weekly-status{max-height:19px!important;font-size:9px!important}
+  #settings-screen.backup-dashboard-open .backup-record-actions button{height:20px!important;min-height:20px!important;max-height:20px!important;font-size:8px!important}
+  #settings-screen.backup-dashboard-open #backup-status{max-height:18px!important;font-size:8px!important}
+}

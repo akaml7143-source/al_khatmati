@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=15">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=16">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -206,10 +206,7 @@
           <div class="backup-workspace">
             <div class="backup-panel backup-create-panel">
               <h4 class="backup-panel-title">إنشاء وتنزيل</h4>
-              <div class="backup-field-grid">
-                <div class="backup-field"><label for="backup-create-password">رمز الحماية</label><input id="backup-create-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="٨ إلى ١٦ رقماً"></div>
-                <div class="backup-field"><label for="backup-confirm-password">تأكيد الرمز</label><input id="backup-confirm-password" type="password" inputmode="numeric" minlength="8" maxlength="16" autocomplete="new-password" placeholder="أعد إدخال الرمز"></div>
-              </div>
+              <p class="backup-passphrase-note">رمز النسخ محفوظ تلقائياً ومخفي. لا يظهر على الشاشة.</p>
               <div class="backup-actions"><button id="backup-create-btn" class="backup-action" type="button">إنشاء نسخة</button><button id="backup-download-latest-btn" class="backup-action secondary" type="button">تنزيل النسخة</button></div>
               <p class="backup-help">كل تنزيل يحدّث الملف نفسه ويستبدل النسخة السابقة.</p>
             </div>
@@ -226,7 +223,7 @@
             <div class="backup-panel backup-restore-panel">
               <h4 class="backup-panel-title">استعادة نسخة</h4>
               <div class="backup-field"><label for="backup-import-file">ملف النسخة</label><input id="backup-import-file" class="backup-file-input" type="file" accept=".khatmati,.json,application/json,application/octet-stream"></div>
-              <div class="backup-field"><label for="backup-restore-password">رمز الحماية</label><input id="backup-restore-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="128" placeholder="أدخل الرمز"></div>
+              <div class="backup-field"><label for="backup-restore-password">رمز الحماية</label><input id="backup-restore-password" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="8" maxlength="64" placeholder="الرمز محفوظ ومخفي"></div>
               <button id="backup-restore-file-btn" class="backup-action secondary" type="button">فحص واستعادة</button>
             </div>
           </div>
@@ -1569,6 +1566,7 @@
     const BACKUP_SCHEMA_VERSION = 1;
     const BACKUP_KDF_ITERATIONS = 310000;
     const BACKUP_MAX_FILE_BYTES = 25 * 1024 * 1024;
+    const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991';
 
     function isBackupStorageKey(key) {
       return key !== 'khatma_backup_email_v1' && (key === STORAGE_KEY
@@ -1578,15 +1576,27 @@
     }
 
     function normalizeBackupCode(value) {
-      return String(value || '')
+      return String(value || '').trim()
         .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
         .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
     }
 
     function validateNewBackupCode(value) {
       const code = normalizeBackupCode(value);
-      if (!/^[0-9]{8,16}$/.test(code)) throw new Error('رمز الحماية يجب أن يتكوّن من ٨ إلى ١٦ رقماً.');
+      if (!/^[A-Za-z0-9._-]{8,64}$/.test(code)) {
+        throw new Error('رمز الحماية يجب أن يتكوّن من ٨ إلى ٦٤ حرفاً أو رقماً دون مسافات.');
+      }
       return code;
+    }
+
+    function fillDefaultBackupPassphrase() {
+      const input = $('backup-restore-password');
+      if (input && !input.value) input.value = BACKUP_DEFAULT_PASSPHRASE;
+    }
+
+    function backupPassphraseForRestore() {
+      const entered = normalizeBackupCode($('backup-restore-password')?.value);
+      return entered || BACKUP_DEFAULT_PASSPHRASE;
     }
 
     function setBackupStatus(message, isError = false) {
@@ -1740,7 +1750,9 @@
     }
 
     async function restoreEncryptedBackupText(fileText, password) {
-      if (!normalizeBackupCode(password) || normalizeBackupCode(password).length < 8) throw new Error('أدخل رمز حماية النسخة (٨ أرقام على الأقل).');
+      if (!/^[A-Za-z0-9._-]{8,64}$/.test(normalizeBackupCode(password))) {
+        throw new Error('أدخل رمز حماية النسخة: ٨ أحرف أو أرقام على الأقل.');
+      }
       let envelope;
       try { envelope = JSON.parse(fileText); }
       catch (_) { throw new Error('الملف المحدد ليس ملف نسخة احتياطية صالحاً.'); }
@@ -1850,9 +1862,7 @@
     }
 
     async function createLocalBackup() {
-      const password = validateNewBackupCode($('backup-create-password').value);
-      const confirmation = normalizeBackupCode($('backup-confirm-password').value);
-      if (password !== confirmation) throw new Error('رمزا الحماية غير متطابقين.');
+      const password = validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE);
       const bridge = requireBackupBridge();
       setBackupStatus('يجري تشفير بيانات التطبيق وحفظ النسخة على الجهاز…');
       const envelope = await encryptBackupPayload(collectBackupPayload(), password);
@@ -1860,8 +1870,7 @@
       if (fileBytes.length > BACKUP_MAX_FILE_BYTES) throw new Error('حجم النسخة أكبر من الحد المسموح.');
       const fileName = 'khatmati_backup_latest.khatmati';
       if (bridge.saveBackupFile(fileName, bytesToBase64(fileBytes)) !== 'OK') throw new Error('تعذر حفظ النسخة داخل مساحة التطبيق الخاصة.');
-      $('backup-create-password').value = '';
-      $('backup-confirm-password').value = '';
+      fillDefaultBackupPassphrase();
       setBackupStatus('تم إنشاء نسخة مشفّرة كاملة منذ ١٥/١٢/٢٠٢٦ وحفظها على الجهاز.');
       renderBackupList();
     }
@@ -1952,11 +1961,8 @@
       syncWeeklyBackupSnapshot();
       refreshWeeklyBackupStatus();
       $('backup-weekly-enable-btn').addEventListener('click', async () => {
-        const passwordInput = $('backup-create-password').value;
-        const confirmation = normalizeBackupCode($('backup-confirm-password').value);
         try {
-          const password = validateNewBackupCode(passwordInput);
-          if (password !== confirmation) throw new Error('رمزا الحماية غير متطابقين.');
+          const password = validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE);
           const bridge = weeklyBackupBridge();
           const storage = collectBackupPayload().storage;
           if (bridge.updateWeeklyBackupSnapshot(JSON.stringify(storage)) !== 'OK') {
@@ -1967,8 +1973,7 @@
           if (bridge.configureWeeklyBackup(bytesToBase64(salt), bytesToBase64(key)) !== 'OK') {
             throw new Error('تعذر تفعيل الجدولة الأسبوعية. تحقق من أذونات الإشعارات ومساحة الجهاز.');
           }
-          $('backup-create-password').value = '';
-          $('backup-confirm-password').value = '';
+          fillDefaultBackupPassphrase();
           setBackupStatus('تم تفعيل النسخ التلقائي المشفّر. سيحافظ على نسخة كاملة من البيانات اليومية.');
           refreshWeeklyBackupStatus();
           renderBackupList();
@@ -2010,14 +2015,14 @@
     async function restoreLocalBackup(fileName) {
       const encoded = requireBackupBridge().readBackupFile(fileName);
       if (!encoded) throw new Error('تعذر قراءة ملف النسخة المحفوظة.');
-      await restoreEncryptedBackupText(new TextDecoder().decode(base64ToBytes(encoded)), $('backup-restore-password').value);
+      await restoreEncryptedBackupText(new TextDecoder().decode(base64ToBytes(encoded)), backupPassphraseForRestore());
     }
 
     async function importAndRestoreBackupFile() {
       const file = $('backup-import-file').files && $('backup-import-file').files[0];
       if (!file) throw new Error('اختر ملف النسخة الاحتياطية أولاً.');
       if (file.size > BACKUP_MAX_FILE_BYTES) throw new Error('حجم الملف أكبر من الحد المسموح.');
-      await restoreEncryptedBackupText(await file.text(), $('backup-restore-password').value);
+      await restoreEncryptedBackupText(await file.text(), backupPassphraseForRestore());
     }
 
     function downloadBackupToDevice(fileName) {
@@ -2031,6 +2036,7 @@
 
     function initializeBackupControls() {
       localStorage.removeItem('khatma_backup_email_v1');
+      fillDefaultBackupPassphrase();
       $('backup-download-latest-btn').addEventListener('click', () => {
         try {
           const records = JSON.parse(requireBackupBridge().listBackupFiles());
