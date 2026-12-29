@@ -546,8 +546,8 @@ const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
 const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
 const preservedVisualCss = adminAt >= 0 ? css.slice(0, adminAt) : '';
 const allowedAdminColors = new Set([
-  '#F3F1EC','#FFFFFF','#F8F7F3','#222629','#656D70','#13465E','#0F374A',
-  '#D8C39E','#E1DED7','#EEECE6','#FBFAF7','#16803D','#9B4747','#F7F0ED','#08090B'
+  '#F5F2E8','#FFFFFF','#FFFEF9','#F1F0E9','#174B50','#778486','#075B63','#073D4A',
+  '#D9EEEA','#E5E0CE','#EDF0DF','#FFFEFA','#315B57','#8B5548','#F9EDE4','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
   css.length < 80000 && heartCss.length < 50000 && countCssBraces(css) && countCssBraces(heartCss));
@@ -572,11 +572,11 @@ check('Original Markazi ZIP remains preserved; APK uses four Arabic web weights 
   ].every((path) => fontInstaller.includes(path)));
 check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
   adminAt >= 0 &&
-  ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-card-soft:#F8F7F3',
-   '--admin-ink:#222629','--admin-muted:#656D70','--admin-petrol:#13465E',
-   '--admin-petrol-deep:#0F374A','--admin-sand:#D8C39E','--admin-line:#E1DED7',
-   '--admin-soft:#EEECE6','--admin-field:#FBFAF7','--admin-success:#16803D',
-   '--admin-danger:#9B4747','--admin-danger-bg:#F7F0ED']
+  ['--admin-canvas:#F5F2E8','--admin-paper:#FFFEF9','--admin-contrast:#FFFFFF','--admin-card-soft:#F1F0E9',
+   '--admin-ink:#174B50','--admin-muted:#778486','--admin-petrol:#075B63',
+   '--admin-petrol-deep:#073D4A','--admin-sand:#D9EEEA','--admin-line:#E5E0CE',
+   '--admin-soft:#EDF0DF','--admin-field:#FFFEFA','--admin-success:#315B57',
+   '--admin-danger:#8B5548','--admin-danger-bg:#F9EDE4']
     .every((token) => adminCss.includes(token)) &&
   adminColors.every((color) => allowedAdminColors.has(color)));
 check('Legacy CSS palettes and retired selectors are absent',
@@ -736,13 +736,13 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=137') &&
+  fontInstaller.includes('design-system.css?v=138') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=137') &&
+  html.includes('assets/design-system.css?v=138') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=18') &&
-  fontInstaller.includes('heart-backup-ui.css?v=18') &&
+  sw.includes('./assets/design-system.css?v=138') &&
+  sw.includes('./assets/heart-backup-ui.css?v=19') &&
+  fontInstaller.includes('heart-backup-ui.css?v=19') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
@@ -756,8 +756,8 @@ check('The attendance note keeps readable RTL text on the visible right and expa
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
-  manifest.background_color === '#F3F1EC' &&
-  manifest.theme_color === '#F3F1EC');
+  manifest.background_color === '#F5F2E8' &&
+  manifest.theme_color === '#F5F2E8');
 
 
 check('Attendance uses one CSS contract and measured 10px gaps above and below the paper',
@@ -817,7 +817,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=137"'));
+  html.includes('href="assets/design-system.css?v=138"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

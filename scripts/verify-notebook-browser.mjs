@@ -24,7 +24,7 @@ if(at<0||css.length>=80000)throw new Error('Missing or oversized consolidated ad
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
-for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-petrol:#13465E','--admin-control-height:34px','--admin-field-height:36px'])
+for(const token of ['--admin-canvas:#F5F2E8','--admin-paper:#FFFEF9','--admin-petrol:#075B63','--admin-control-height:34px','--admin-field-height:36px'])
  if(!admin.includes(token))throw new Error('Missing admin token: '+token);
 if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||
  base.includes('.page-cell')||base.includes('.pages-grid')||base.includes('.heart-anatomy-image'))
@@ -244,7 +244,7 @@ try{
    check(vp.label+': '+name+' keeps the shared fixed viewport frame',
     screen.position==='fixed'&&screen.width===expectedWidth&&screen.height===vp.height&&screen.top==='0px'&&screen.bottom==='0px');
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
-   check(vp.label+': '+name+' uses a petrol card with white text',surface.background==='rgb(19, 70, 94)'&&surface.color==='rgb(255, 255, 255)'&&surface.border==='1px'&&surface.radius>=12);
+   check(vp.label+': '+name+' uses the warm backup palette',surface.background==='rgb(255, 254, 249)'&&surface.color==='rgb(23, 75, 80)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
    const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),railLeft:Math.round(rail.left),railRight:Math.round(rail.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
@@ -349,11 +349,12 @@ try{
       orderedRows,cardOrder,width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       viewportWidth:window.innerWidth,screenLeft:screenRect.left,screenRight:screenRect.right,screenFrameWidth:screenRect.width,
       fullViewportFrame:Math.abs(screenRect.left)<1&&screenRect.right>=window.innerWidth-1&&screenRect.width>=window.innerWidth-1,
-      scrollablePage:getComputedStyle(screen).overflowY==='auto',
+      pageDoesNotScroll:getComputedStyle(screen).overflowY==='hidden'&&screen.scrollHeight<=screen.clientHeight+1,
       workspaceVisible:workspace.getBoundingClientRect().height>0&&ws.overflowY==='visible',
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 254, 249)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
       hero:!!hero&&hero.getBoundingClientRect().height>=95&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
       savedListScroll:listStyle.overflowY==='auto'&&listStyle.maxHeight==='92px'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
+      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
@@ -361,7 +362,7 @@ try{
       panel:!detail.hidden};
     });
     check(vp.label+': backup page matches the supplied reference with four ordered cards and a compact saved list',
-     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.scrollablePage&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }

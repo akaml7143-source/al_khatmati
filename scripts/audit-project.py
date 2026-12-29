@@ -41,7 +41,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=18"' not in html:
+if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=19"' not in html:
     raise SystemExit("HTML does not link the current CSS versions v137 and v18.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -57,20 +57,21 @@ if marker not in css:
     raise SystemExit("The v2 administrative stylesheet block is missing.")
 admin_css = css[css.rfind(marker):]
 palette = {
-    "--admin-canvas": "#F3F1EC",
-    "--admin-paper": "#FFFFFF",
-    "--admin-card-soft": "#F8F7F3",
-    "--admin-ink": "#222629",
-    "--admin-muted": "#656D70",
-    "--admin-petrol": "#13465E",
-    "--admin-petrol-deep": "#0F374A",
-    "--admin-sand": "#D8C39E",
-    "--admin-line": "#E1DED7",
-    "--admin-soft": "#EEECE6",
-    "--admin-field": "#FBFAF7",
-    "--admin-success": "#16803D",
-    "--admin-danger": "#9B4747",
-    "--admin-danger-bg": "#F7F0ED",
+    "--admin-canvas": "#F5F2E8",
+    "--admin-paper": "#FFFEF9",
+    "--admin-contrast": "#FFFFFF",
+    "--admin-card-soft": "#F1F0E9",
+    "--admin-ink": "#174B50",
+    "--admin-muted": "#778486",
+    "--admin-petrol": "#075B63",
+    "--admin-petrol-deep": "#073D4A",
+    "--admin-sand": "#D9EEEA",
+    "--admin-line": "#E5E0CE",
+    "--admin-soft": "#EDF0DF",
+    "--admin-field": "#FFFEFA",
+    "--admin-success": "#315B57",
+    "--admin-danger": "#8B5548",
+    "--admin-danger-bg": "#F9EDE4",
 }
 for token, value in palette.items():
     if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", admin_css, re.I):
@@ -105,9 +106,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=18'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v135';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=19'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=18"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=19"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -121,7 +122,7 @@ if not all(token in icon_generator for token in (
     raise SystemExit("Android launcher and adaptive icons are not generated from the supplied app icon.")
 if "python scripts/generate-android-icons.py" not in (ROOT / ".github" / "workflows" / "build-apk.yml").read_text(encoding="utf-8"):
     raise SystemExit("Android launcher icon generation is missing from the APK workflow.")
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F1EC" or manifest.get("theme_color") != "#F3F1EC":
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F5F2E8" or manifest.get("theme_color") != "#F5F2E8":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 native_setup = (ROOT / "scripts" / "configure-android-native.py").read_text(encoding="utf-8")
 if not all(token in native_setup for token in (
