@@ -330,6 +330,7 @@ try{
      const list=document.getElementById('backup-list');
      list.innerHTML=Array.from({length:5},(_,i)=>'<div class="backup-record"><div class="backup-record-heading"><strong>نسخة '+(i+1)+'</strong><small>تاريخ اختباري</small></div><div class="backup-record-actions"><button>استعادة</button><button>تنزيل</button><button>مشاركة</button><button class="danger">حذف</button></div></div>').join('');
      const ws=getComputedStyle(workspace);
+     const screenRect=screen.getBoundingClientRect();
      const rects=panels.map(panel=>panel.getBoundingClientRect());
      const styles=panels.map(panel=>getComputedStyle(panel));
      const twoColumns=window.innerWidth>=700;
@@ -346,6 +347,8 @@ try{
        ? Math.abs(rects[0].width-rects[1].width)<2&&Math.abs(rects[2].width-rects[3].width)<2
        : Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
       orderedRows,cardOrder,width:screen.clientWidth,scrollWidth:screen.scrollWidth,
+      viewportWidth:window.innerWidth,screenLeft:screenRect.left,screenRight:screenRect.right,screenFrameWidth:screenRect.width,
+      fullViewportFrame:Math.abs(screenRect.left)<1&&screenRect.right>=window.innerWidth-1&&screenRect.width>=window.innerWidth-1,
       scrollablePage:getComputedStyle(screen).overflowY==='auto',
       workspaceVisible:workspace.getBoundingClientRect().height>0&&ws.overflowY==='visible',
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 254, 249)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
@@ -358,7 +361,7 @@ try{
       panel:!detail.hidden};
     });
     check(vp.label+': backup page matches the supplied reference with four ordered cards and a compact saved list',
-     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.scrollablePage&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.scrollablePage&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }

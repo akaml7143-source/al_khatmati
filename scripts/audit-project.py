@@ -127,12 +127,13 @@ native_setup = (ROOT / "scripts" / "configure-android-native.py").read_text(enco
 if not all(token in native_setup for token in (
     'resizeableActivity", "false"', 'supportsPictureInPicture", "false"',
     "PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES", 'android.supports_size_changes',
+    'value", "true")',
     'full-screen single-pane reader/attendance workspace',
     "onTopResumedActivityChanged", "isInMultiWindowMode()",
     "requestFullscreenMode(Activity.FULLSCREEN_MODE_REQUEST_ENTER",
-    "KhatmaWindowMode"
+    "requestFullscreenFromUserGesture", "KhatmaWindowMode"
 )):
-    raise SystemExit("Android multi-window blocking and runtime full-screen recovery are incomplete.")
+    raise SystemExit("Android size-change compatibility and user-triggered full-screen recovery are incomplete.")
 if "verify-apk-window-mode.py" not in (ROOT / ".github" / "workflows" / "build-apk.yml").read_text(encoding="utf-8"):
     raise SystemExit("The final packaged APK manifest is not being checked for the full-screen policy.")
 if "const TOTAL_PAGES = 604" not in html:

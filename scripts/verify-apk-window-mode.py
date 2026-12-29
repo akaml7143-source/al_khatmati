@@ -47,8 +47,8 @@ size_changes = next(
      and node.attrib.get(ANDROID + "name") == "android.supports_size_changes"),
     None,
 )
-if size_changes is None or size_changes.attrib.get(ANDROID + "value") != "false":
-    fail("android.supports_size_changes is not false")
+if size_changes is None or size_changes.attrib.get(ANDROID + "value") != "true":
+    fail("android.supports_size_changes must be true to prevent size-compat letterboxing")
 
 activities = [
     node for node in application.iter()
@@ -87,4 +87,4 @@ if launcher.attrib.get(ANDROID + "supportsPictureInPicture") != "false":
     fail("launcher activity still supports picture-in-picture")
 
 print("PASS: final APK manifest opts out of manufacturer resizability overrides.")
-print("PASS: application and launcher activity are non-resizable; size-change and picture-in-picture are disabled.")
+print("PASS: application and launcher are non-resizable, support size changes, and disable picture-in-picture.")

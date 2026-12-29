@@ -104,7 +104,9 @@ if existing_resize_property is None:
     existing_resize_property = ET.SubElement(application, "property")
 existing_resize_property.set(f"{{{ANDROID_NS}}}name", resize_override_property)
 existing_resize_property.set(f"{{{ANDROID_NS}}}value", "false")
-# Explicitly reject size-change compatibility metadata as well.
+# Keep multi-window disabled, but allow real configuration-size changes.
+# This prevents size-compat letterboxing on devices that apply
+# FORCE_NON_RESIZE_APP compatibility behavior.
 size_changes_metadata = "android.supports_size_changes"
 existing_size_metadata = next(
     (item for item in list(application)
@@ -115,7 +117,7 @@ existing_size_metadata = next(
 if existing_size_metadata is None:
     existing_size_metadata = ET.SubElement(application, "meta-data")
 existing_size_metadata.set(f"{{{ANDROID_NS}}}name", size_changes_metadata)
-existing_size_metadata.set(f"{{{ANDROID_NS}}}value", "false")
+existing_size_metadata.set(f"{{{ANDROID_NS}}}value", "true")
 provider_authority = f"{APP_ID}.fileprovider"
 provider = next(
     (item for item in list(application)
@@ -197,6 +199,7 @@ import android.os.Bundle;
 import android.os.OutcomeReceiver;
 import android.util.Log;
 import android.view.View;
+import android.webkit.JavascriptInterface;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.WebView;
@@ -204,39 +207,47 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {{
     private boolean fullscreenRequestPending = false;
+    private boolean activityTopResumed = false;
     private int fullscreenRequestAttempts = 0;
 
-    // If Android/Samsung has already opened this activity in split-screen or a
-    // floating multi-window, explicitly ask Android 14+ to restore full-screen.
-    // This runs only when the activity becomes top-resumed (the launch/focus
-    // event), as required by Activity.requestFullscreenMode().
     @Override
     public void onTopResumedActivityChanged(boolean isTopResumedActivity) {{
         super.onTopResumedActivityChanged(isTopResumedActivity);
-        if (!isTopResumedActivity
-            || Build.VERSION.SDK_INT < 34
+        activityTopResumed = isTopResumedActivity;
+        if (isTopResumedActivity) requestFullScreenIfPossible("top-resumed");
+    }}
+
+    private void requestFullScreenIfPossible(String source) {{
+        if (Build.VERSION.SDK_INT < 34
+            || !activityTopResumed
             || !isInMultiWindowMode()
             || fullscreenRequestPending
-            || fullscreenRequestAttempts >= 2) {{
+            || fullscreenRequestAttempts >= 3) {{
             return;
         }}
-
         fullscreenRequestPending = true;
         fullscreenRequestAttempts++;
-        Log.i("KhatmaWindowMode", "Requesting full-screen from multi-window; attempt=" + fullscreenRequestAttempts);
+        Log.i("KhatmaWindowMode", "Requesting full-screen; source=" + source + "; attempt=" + fullscreenRequestAttempts);
         requestFullscreenMode(Activity.FULLSCREEN_MODE_REQUEST_ENTER, new OutcomeReceiver<Void, Throwable>() {{
             @Override
             public void onResult(Void result) {{
                 fullscreenRequestPending = false;
                 Log.i("KhatmaWindowMode", "Android approved the full-screen request.");
             }}
-
             @Override
             public void onError(Throwable error) {{
                 fullscreenRequestPending = false;
-                Log.w("KhatmaWindowMode", "Android rejected the full-screen request.", error);
+                Log.w("KhatmaWindowMode", "Android rejected the full-screen request: " + error.getMessage(), error);
             }}
         }});
+    }}
+
+    // Called from the actual Backup-menu tap in the WebView.
+    private final class KhatmaWindowModeBridge {{
+        @JavascriptInterface
+        public void requestFullscreenFromUserGesture() {{
+            runOnUiThread(() -> requestFullScreenIfPossible("backup-page-user-tap"));
+        }}
     }}
 
     public void requestWeeklyBackupNotificationPermission() {{
@@ -286,6 +297,7 @@ public class MainActivity extends BridgeActivity {{
         webView.setHapticFeedbackEnabled(true);
         webView.addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics");
         webView.addJavascriptInterface(new KhatmaBackupBridge(this), "KhatmaBackup");
+        webView.addJavascriptInterface(new KhatmaWindowModeBridge(), "KhatmaWindowMode");
         // addJavascriptInterface becomes visible to page scripts after a page load.
         webView.post(webView::reload);
     }}
@@ -1026,8 +1038,8 @@ if checked_root_application := check_root.find("application"):
          and item.attrib.get(f"{{{ANDROID_NS}}}name") == "android.supports_size_changes"),
         None
     )
-    if checked_metadata is None or checked_metadata.attrib.get(f"{{{ANDROID_NS}}}value") != "false":
-        raise SystemExit("Android size-change metadata must remain disabled")
+    if checked_metadata is None or checked_metadata.attrib.get(f"{{{ANDROID_NS}}}value") != "true":
+        raise SystemExit("Android supports_size_changes must be true to prevent size-compat letterboxing")
 else:
     raise SystemExit("Android application manifest node is missing")
 if not (JAVA_ROOT / "KhatmaHapticsBridge.java").is_file():

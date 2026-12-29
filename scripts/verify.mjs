@@ -435,6 +435,13 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:380px)'));
+check('Backup screen uses the full Android WebView viewport, not a centered content frame',
+  heartCss.includes('#settings-screen.active.backup-dashboard-open{') &&
+  heartCss.includes('left:0!important;') &&
+  heartCss.includes('right:0!important;') &&
+  heartCss.includes('transform:none!important;') &&
+  heartCss.includes('width:100vw!important;') &&
+  heartCss.includes('max-width:100vw!important;'));
 check('Backup page follows the supplied reference with a teal hero, four ordered cards and mobile scrolling',
   html.includes('class="backup-hero"') &&
   html.includes('class="backup-title-icon"') &&
@@ -513,18 +520,21 @@ check('Native Android setup retains vibration permission, keyboard handling and 
   nativeScript.includes('VIBRATE') &&
   nativeScript.includes('SOFT_INPUT_ADJUST_NOTHING') &&
   nativeScript.includes('KhatmaBackupBridge'));
-check('Android activity opts out of manufacturer resizing overrides and requests full-screen recovery from split-screen',
+check('Android disables multi-window while allowing size changes and user-triggered full-screen recovery',
   nativeScript.includes('resizeableActivity", "false"') &&
   nativeScript.includes('supportsPictureInPicture", "false"') &&
   nativeScript.includes('PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES') &&
   nativeScript.includes('android.supports_size_changes') &&
+  nativeScript.includes('value", "true")') &&
   nativeScript.includes('full-screen single-pane reader/attendance workspace') &&
   nativeScript.includes('onTopResumedActivityChanged') &&
   nativeScript.includes('isInMultiWindowMode()') &&
   nativeScript.includes('requestFullscreenMode(Activity.FULLSCREEN_MODE_REQUEST_ENTER') &&
-  nativeScript.includes('Build.VERSION.SDK_INT < 34') &&
+  nativeScript.includes('requestFullscreenFromUserGesture') &&
   nativeScript.includes('KhatmaWindowMode') &&
   nativeScript.includes('may open in a half-width multi-window'));
+check('Opening the backup page requests full-screen through the native bridge',
+  html.includes("window.KhatmaWindowMode.requestFullscreenFromUserGesture()"));
 check('Capacitor build targets the correct Android application and web directory',
   config.appId === 'com.akaml7143.alkhatmati' &&
   config.appName === 'الختمة الفردية' &&

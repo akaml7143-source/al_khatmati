@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=137">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=17">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=18">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -1593,6 +1593,11 @@
       if (panel === 'manage' && Date.now() >= manageAccessUntil) {
         requestPin('manage-students');
         return;
+      }
+      if (panel === 'backup' && window.KhatmaWindowMode
+          && typeof window.KhatmaWindowMode.requestFullscreenFromUserGesture === 'function') {
+        try { window.KhatmaWindowMode.requestFullscreenFromUserGesture(); }
+        catch (error) { console.warn('تعذر طلب ملء الشاشة من النظام:', error); }
       }
       showSettingsPanel(panel);
       if (panel === 'manage') renderManageStudents();
