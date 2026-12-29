@@ -434,7 +434,7 @@ check('Backup create, download, reminder and restore are arranged in one respons
   html.includes('class="backup-passphrase-note"') && html.includes('id="backup-download-latest-btn"') &&
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
-  heartCss.includes('#settings-screen.backup-dashboard-open .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:380px)'));
+  heartCss.includes('#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{display:grid!important;') && heartCss.includes('@media(max-width:380px)'));
 check('Backup page follows the supplied reference with a teal hero, four ordered cards and mobile scrolling',
   html.includes('class="backup-hero"') &&
   html.includes('class="backup-title-icon"') &&
