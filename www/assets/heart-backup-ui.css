@@ -653,3 +653,8 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 @media(prefers-reduced-motion:reduce){
   #certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}
 }
+
+/* Build 748: give the uncompleted page number the exact Sana Al-Ayat ink color. */
+#certificate-screen .heart-page:not(.is-completed) .heart-page-number{
+  color:#1D1D1B!important;
+}
