@@ -142,7 +142,7 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
 if 'grid-template-columns:repeat(7,minmax(0,1fr))!important' not in heart_css or 'column-gap:8px!important' not in heart_css or 'row-gap:8px!important' not in heart_css or 'aspect-ratio:1/1!important' not in heart_css or 'padding:6px 18px 32px!important' not in heart_css or 'background-color:#fff!important' not in heart_css or 'background-color:#8B0000!important' not in heart_css or '-webkit-mask-image:url("data:image/svg+xml,' not in heart_css or 'color:#1D1D1B!important' not in heart_css or 'font-size:16px!important' not in heart_css:
-        raise SystemExit("The 604 hearts must match Sana Al-Ayat: seven columns, square cells, 8px gaps, 18px side padding, 32px bottom padding, exact white/burgundy colors and black/white numbers.")
+    raise SystemExit("The 604 hearts must match Sana Al-Ayat: seven columns, square cells, 8px gaps, 18px side padding, 32px bottom padding, exact white/burgundy colors and black/white numbers.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, direct black pencil or removed eraser menu is incomplete.")
 if not all(token in native_mushaf for token in (
