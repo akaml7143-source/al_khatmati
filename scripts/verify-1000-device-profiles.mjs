@@ -7,7 +7,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const heartCss=await readFile(resolve(root,'www/assets/heart-backup-ui.css'),'utf8');
-const markup=html.replace(/<script\\b[\\s\\S]*?<\\/script>/gi,'').replace(/<link\\b[^>]*>/gi,'');
+const markup=html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
 const dprs=[1,1.25,1.5,2,2.625,3,3.5,4];
 
 function makeProfile(index){
@@ -26,10 +26,10 @@ function makeProfile(index){
 const profiles=Array.from({length:1000},(_,i)=>makeProfile(i));
 const unique=new Set(profiles.map(p=>p.width+'x'+p.height+'@'+p.density));
 if(profiles.length!==1000||unique.size!==1000)throw new Error('The 1000 screen profiles are not all distinct.');
-const results=[];
+
 const failures=[];
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-let completed=0;
+let checked=0;
 try{
   for(let batch=0;batch<dprs.length;batch++){
     const density=dprs[batch];
@@ -42,7 +42,7 @@ try{
       colorScheme:'light'
     });
     await page.setContent(markup,{waitUntil:'domcontentloaded'});
-    await page.addStyleTag({content:css+'\\n'+heartCss});
+    await page.addStyleTag({content:css+'\n'+heartCss});
     await page.evaluate(()=>{
       document.body.dataset.appTheme='white';
       document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
@@ -102,7 +102,7 @@ try{
         const completedNumberStyle=getComputedStyle(firstNumber);
         return {
           count:hearts.length,
-          columns:gridStyle.gridTemplateColumns.trim().split(/\\s+/).length,
+          columns:gridStyle.gridTemplateColumns.trim().split(/\s+/).length,
           gap:gridStyle.columnGap,
           rowGap:gridStyle.rowGap,
           cellWidth:cell.width,
@@ -148,7 +148,7 @@ try{
         metrics.completedNumberColor==='rgb(255, 255, 255)',
         metrics.emptyNumberColor==='rgb(29, 29, 27)',
         metrics.heartbeat==='khatma-heart-beat-soft',
-        Math.abs(metrics.dpr-density)<0.001,
+        Math.abs(metrics.dpr-profile.density)<0.001,
         metrics.orientation===profile.orientation,
         metrics.docWidth<=metrics.viewportWidth+1,
         metrics.gridLeft>=metrics.stageLeft-1&&metrics.gridRight<=metrics.stageRight+1,
@@ -157,21 +157,21 @@ try{
         metrics.footerLeft>=-1&&metrics.footerRight<=metrics.viewportWidth+1,
         metrics.footerBottom<=metrics.screenHeight+1
       ];
-      const ok=checks.every(Boolean);
-      completed++;
-      if(!ok&&failures.length<50)failures.push({profile,metrics,failedChecks:checks.map((v,i)=>v?null:i).filter(v=>v!==null)});
+      checked++;
+      if(!checks.every(Boolean)&&failures.length<50){
+        failures.push({profile,metrics,failedChecks:checks.map((ok,i)=>ok?null:i).filter(i=>i!==null)});
+      }
     }
     await page.close();
-    results.push({density,profiles:125});
   }
 }finally{
   await browser.close();
 }
-const passed=completed-failures.length;
-process.stdout.write('1000 responsive device profiles checked across 8 pixel densities.\\n');
-process.stdout.write('DPR groups: '+results.map(x=>x.density+'x ('+x.profiles+')').join(', ')+'\\n');
-process.stdout.write('RESULT: '+(failures.length===0?'1000/1000 PASS':'FAILED; '+failures.length+' issue samples captured')+'\\n');
+
+process.stdout.write('1000 responsive device profiles checked across 8 pixel densities.\n');
+process.stdout.write('Unique profiles: '+unique.size+'; portrait: 500; landscape: 500.\n');
+process.stdout.write('RESULT: '+(failures.length===0?'1000/1000 PASS':'FAILED; issue samples captured: '+failures.length)+'\n');
 if(failures.length){
-  process.stdout.write(JSON.stringify(failures.slice(0,12),null,2)+'\\n');
+  process.stdout.write(JSON.stringify(failures.slice(0,12),null,2)+'\n');
   process.exitCode=1;
 }
