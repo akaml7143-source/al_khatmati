@@ -209,6 +209,15 @@ check('Native completion and bookmarks stay linked to the existing student recor
   html.includes('student.completedPages = [...next].sort((a, b) => a - b)') &&
   !html.includes("requestPin('heart'") &&
   !html.includes('adminAccessGranted'));
+check('Opening the Mushaf is guarded against repeated taps and heart buttons give immediate feedback',
+  html.includes('let mushafOpening = false;') &&
+  html.includes('|| mushafOpening) return;') &&
+  html.includes('mushafOpening = true;') &&
+  html.includes("if (eventName === 'page') {\n        mushafOpening = false;") &&
+  html.includes("if (eventName === 'close') {\n        mushafOpening = false;") &&
+  html.includes('mushafOpening = false;\n      nativeMushafVisible = false;') &&
+  heartCss.includes('#certificate-screen button.heart-page:active{transform:scale(.96)!important}') &&
+  heartCss.includes('transition:transform 120ms ease-out!important'));
 check('The four-digit PIN is restricted to student information and never blocks reading or shows completion popups',
   html.includes("if (action !== 'manage-students') return;") &&
   html.includes("requestPin('manage-students')") &&
@@ -902,7 +911,11 @@ check('Pinned upstream Quran corpus and renderer tests are included in release v
   quranAudit.includes('TajweedRenderTest') &&
   quranAudit.includes('MushafRenderHarness') &&
   quranAudit.includes('-Pmushaf.pages=1,50,604') &&
-  quranAudit.includes('maven-central.storage-download.googleapis.com'));
+  quranAudit.includes('maven-central.storage-download.googleapis.com') &&
+  quranAudit.includes('2977bbf22668ed266df65443e636008b423eed0c') &&
+  quranAudit.includes('1171e6d80d958086a1e6bfca260ab805cb2286ae') &&
+  quranAudit.includes('including all Arabic marks') &&
+  quranAudit.includes('byte-for-byte'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
