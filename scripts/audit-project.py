@@ -146,7 +146,7 @@ if not all(token in heart_css for token in (
     'gap:8px!important','aspect-ratio:1/1!important','padding:6px 18px 32px!important',
     '-webkit-mask-image:none!important','mask-image:none!important',
     'font-family:Georgia,"Times New Roman",serif!important',
-    '-webkit-text-stroke:1.35px #DADBD6!important',
+    '-webkit-text-stroke:1.55px #BFC3BC!important',
     'font-size:clamp(27px,8vw,44px)!important',
     'color:#8B0000!important','color:#1D1D1B!important','font-size:16px!important'
 )) or 'data:image/svg+xml' in heart_css or heart_css.count('@keyframes khatma-heart-beat-soft') != 1:
@@ -237,7 +237,7 @@ if not all(token in heart_css for token in (
     "#students-screen button#student-search-toggle",
     "border-radius:10px!important;",
     "font-size:clamp(27px,8vw,44px)!important;",
-    "-webkit-text-stroke:1.35px #DADBD6!important;",
+    "-webkit-text-stroke:1.55px #BFC3BC!important;",
     "-webkit-mask-image:none!important;",
     "color:#8B0000!important",
     "gap:12px!important;",
