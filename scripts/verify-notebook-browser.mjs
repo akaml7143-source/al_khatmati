@@ -334,8 +334,8 @@ try{
      const styles=panels.map(panel=>getComputedStyle(panel));
      const shortLandscape=window.innerWidth>window.innerHeight&&window.innerHeight<=560;
      const listStyle=getComputedStyle(list);
-     return {columns:ws.gridTemplateColumns.trim().split(/\\s+/).length,
-      rows:ws.gridTemplateRows.trim().split(/\\s+/).length,
+     return {columns:ws.gridTemplateColumns.trim().split(/\s+/).length,
+      rows:ws.gridTemplateRows.trim().split(/\s+/).length,
       expectedColumns:shortLandscape?2:1,expectedRows:shortLandscape?2:4,
       equalCardWidths:Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
       equalCardHeights:Math.max(...rects.map(r=>r.height))-Math.min(...rects.map(r=>r.height))<2,
