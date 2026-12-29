@@ -276,6 +276,8 @@ if heart_css.count("@keyframes khatma-heart-beat-soft{") != 1:
     raise SystemExit("The 604-heart grid must define exactly one heartbeat animation.")
 if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility = android.view.View.INVISIBLE" not in native_mushaf or "old.postOnAnimation" not in native_mushaf or "showHeartsView(true)" not in html:
     raise SystemExit("Returning from the native Mushaf must expose the hearts screen before overlay disposal.")
+if "let mushafOpening = false;" not in html or "|| mushafOpening) return;" not in html or "mushafOpening = true;" not in html or "mushafOpening = false;" not in html:
+    raise SystemExit("Repeated heart taps must not rebuild the native Mushaf overlay while it is opening.")
 if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not in html:
     raise SystemExit("Opening an unchanged Quran page must not serialize every student record.")
 if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" in heart_css:
