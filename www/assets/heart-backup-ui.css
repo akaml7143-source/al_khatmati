@@ -496,3 +496,15 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 @media(prefers-reduced-motion:reduce){
   #settings-screen.backup-dashboard-open *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* Preserve the original heart-size rules on compact and landscape phones. */
+@media(max-width:560px){
+  #certificate-screen .heart-page-glyph{font-size:clamp(27px,8vw,38px)!important}
+}
+@media(max-width:360px){
+  #certificate-screen .heart-page-glyph{font-size:28px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #certificate-screen .heart-pages-scroll{padding:4px 18px 26px!important}
+  #certificate-screen .heart-page-glyph{font-size:clamp(24px,5vh,32px)!important}
+}
