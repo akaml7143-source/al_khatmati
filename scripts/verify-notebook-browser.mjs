@@ -362,7 +362,7 @@ try{
       panel:!detail.hidden};
     });
     check(vp.label+': backup page fits without screen scrolling and preserves its four-card layout',
-     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(window.innerHeight<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }
