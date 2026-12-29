@@ -41,7 +41,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=15"' not in html:
+if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=16"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -105,9 +105,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=15'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=16'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=15"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=16"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -141,8 +141,16 @@ if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" 
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
     raise SystemExit("The embedded Thuluth typeface and its licence notice are missing.")
-if 'grid-template-columns:repeat(7,minmax(0,1fr))!important' not in heart_css or 'column-gap:8px!important' not in heart_css or 'row-gap:8px!important' not in heart_css or 'aspect-ratio:1/1!important' not in heart_css or 'padding:6px 18px 32px!important' not in heart_css or 'background-color:#fff!important' not in heart_css or 'background-color:#8B0000!important' not in heart_css or '-webkit-mask-image:url("data:image/svg+xml,' not in heart_css or 'color:#1D1D1B!important' not in heart_css or 'font-size:16px!important' not in heart_css:
-    raise SystemExit("The 604 hearts must match Sana Al-Ayat: seven columns, square cells, 8px gaps, 18px side padding, 32px bottom padding, exact white/burgundy colors and black/white numbers.")
+if not all(token in heart_css for token in (
+    'grid-template-columns:repeat(7,minmax(0,1fr))!important',
+    'gap:8px!important','aspect-ratio:1/1!important','padding:6px 18px 32px!important',
+    '-webkit-mask-image:none!important','mask-image:none!important',
+    'font-family:Georgia,"Times New Roman",serif!important',
+    '-webkit-text-stroke:1.35px #DADBD6!important',
+    'font-size:clamp(27px,8vw,44px)!important',
+    'color:#8B0000!important','color:#1D1D1B!important','font-size:16px!important'
+)) or 'data:image/svg+xml' in heart_css or heart_css.count('@keyframes khatma-heart-beat-soft') != 1:
+    raise SystemExit("The 604 hearts require one visible heart glyph style without an SVG mask.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
     raise SystemExit("Mushaf read-state control, direct black pencil or removed eraser menu is incomplete.")
 if not all(token in native_mushaf for token in (
@@ -240,6 +248,12 @@ if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
+quran_audit = (ROOT / "scripts" / "verify-mushaf-source.py").read_text(encoding="utf-8")
+if not all(token in quran_audit for token in (
+    'VERSION_TAG = "1.4.1"', "MushafLayoutTest", "TajweedAnnotatorTest",
+    "TajweedRenderTest", "MushafDecorationHarness", "-Pmushaf.pages=1,2,76,604"
+)):
+    raise SystemExit("The upstream Quran source/layout/Tajweed audit is not pinned to the app renderer.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):
     raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
 if any(token not in heart_css for token in (".heart-pages-grid{display:grid;", ".heart-page-glyph", ".heart-page-number", ".heart-page.is-completed .heart-page-glyph", "@keyframes khatma-heart-beat", "@keyframes khatma-heart-pop", "@media(prefers-reduced-motion:reduce)", "#certificate-screen .heart-page.is-completed .heart-page-glyph{", "animation-delay:var(--heart-beat-delay,0s)")):
@@ -268,10 +282,32 @@ if "SELECTED_FONT_PATHS" not in font_installer or "markazi-text/web/markazi-text
 backup_start = html.find('<section id="settings-detail-backup"')
 backup_end = html.find('</section>', backup_start)
 backup_html = html[backup_start:backup_end] if backup_start >= 0 and backup_end > backup_start else ""
-if not backup_html or any(token not in backup_html for token in ('class="backup-workspace"', 'id="backup-create-password"', 'id="backup-download-latest-btn"', 'id="backup-weekly-enable-btn"', 'id="backup-list"', 'id="backup-import-file"', 'id="backup-restore-file-btn"')):
-    raise SystemExit("The one-page backup, reminder, download and restore controls are incomplete.")
-if any(token not in heart_css for token in (".backup-workspace{display:grid!important;", ".backup-panel{display:flex;flex-direction:column;align-self:stretch;", "@media(orientation:landscape) and (max-height:560px)", "#settings-screen .settings-bottom-nav{height:44px", "grid-template-columns:minmax(0,1fr)!important;", "grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important;", "flex:1 1 0!important", "background:transparent!important;border:0!important;border-radius:0!important", "background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important", "font-size:31px!important;transition:none!important")):
-    raise SystemExit("The four full-height vertical backup cards, equal heart size or responsive footer is missing.")
+if not backup_html or any(token not in backup_html for token in (
+    'class="backup-workspace"', 'class="backup-passphrase-note"',
+    'id="backup-download-latest-btn"', 'id="backup-weekly-enable-btn"',
+    'id="backup-list"', 'id="backup-import-file"', 'id="backup-restore-password"',
+    'id="backup-restore-file-btn"'
+)):
+    raise SystemExit("Backup, reminder, download and restore controls are incomplete.")
+if 'id="backup-create-password"' in html or 'id="backup-confirm-password"' in html:
+    raise SystemExit("Obsolete backup create-code inputs remain.")
+if "const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'" not in html or "validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE)" not in html or "backupPassphraseForRestore()" not in html:
+    raise SystemExit("The fixed hidden backup passphrase is not wired.")
+if 'id="backup-restore-password" type="password"' not in backup_html or 'placeholder="الرمز محفوظ ومخفي"' not in backup_html:
+    raise SystemExit("The restore passphrase must stay masked.")
+if not all(token in heart_css for token in (
+    ".backup-workspace{display:grid!important;",
+    "grid-template-rows:repeat(4,minmax(0,1fr))!important",
+    "grid-template-columns:repeat(2,minmax(0,1fr))!important",
+    "grid-template-rows:repeat(2,minmax(0,1fr))!important",
+    "grid-auto-rows:minmax(58px,auto)!important",
+    ".backup-panel{display:flex!important;", ".backup-list{display:grid!important;",
+    ".backup-record-actions{display:grid!important;",
+    "#settings-screen.backup-dashboard-open .settings-bottom-nav"
+)):
+    raise SystemExit("Backup panels need consistent responsive dimensions and internal list scrolling.")
+if heart_css.count("#settings-screen.backup-dashboard-open .backup-workspace{") != 1 or heart_css.count("#certificate-screen .heart-page-glyph{") != 1:
+    raise SystemExit("Duplicate backup workspace or base heart glyph layers remain.")
 if "settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')" not in html or "#settings-screen.manage-dashboard-open .settings-bottom-nav{position:fixed!important" not in css:
     raise SystemExit("The student information page's fixed bottom navigation is missing.")
 if "function flushPendingHeartSave()" not in html or "window.addEventListener('pagehide', flushPendingHeartSave)" not in html or "function pulsePageCell(" in html:

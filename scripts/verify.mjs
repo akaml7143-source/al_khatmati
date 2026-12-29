@@ -20,6 +20,7 @@ const sw = read('www/sw.js');
 const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
 const nativeScript = read('scripts/configure-android-native.py');
+const quranAudit = read('scripts/verify-mushaf-source.py');
 const fontInstaller = read('scripts/install-markazi-text-font.py');
 const iconGenerator = read('scripts/generate-android-icons.py');
 const assetAudit = read('scripts/audit-assets.py');
@@ -419,7 +420,7 @@ check('Home art and swipe entry remain present and unchanged in the HTML structu
   html.includes('id="enter-button"'));
 check('Backup create, download, reminder and restore are arranged in one responsive page',
   html.includes('class="backup-workspace"') && html.includes('class="backup-panel backup-create-panel"') &&
-  html.includes('id="backup-create-password"') && html.includes('id="backup-download-latest-btn"') &&
+  html.includes('class="backup-passphrase-note"') && html.includes('id="backup-download-latest-btn"') &&
   html.includes('id="backup-weekly-enable-btn"') && html.includes('id="backup-import-file"') &&
   html.includes('id="backup-restore-file-btn"') &&
   heartCss.includes('.backup-workspace{display:grid;') && heartCss.includes('@media(max-width:560px)'));
@@ -427,7 +428,9 @@ check('Backup page fills the screen as four separate vertical cards without page
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
   heartCss.includes("#settings-screen.backup-dashboard-open{overflow:hidden!important") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
-  heartCss.includes("grid-template-rows:max-content max-content minmax(34px,1fr) max-content!important") &&
+  heartCss.includes("grid-template-rows:repeat(4,minmax(0,1fr))!important") &&
+  heartCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important") &&
+  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))!important") &&
   heartCss.includes("flex:1 1 0!important") &&
   heartCss.includes("background:transparent!important;border:0!important;border-radius:0!important") &&
   heartCss.includes("background:#fff!important;border:1px solid #E1DED9!important;border-radius:9px!important") &&
@@ -437,16 +440,13 @@ check('Backup page fills the screen as four separate vertical cards without page
 check('Unread and completed hearts use one identical glyph, typeface and 36px box; only the fill changes',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
-  heartCss.includes("font-size:36px!important;") &&
-  heartCss.includes("width:36px!important;") &&
-  heartCss.includes("height:36px!important;") &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
+  heartCss.includes("font-size:clamp(27px,8vw,44px)!important;") &&
   heartCss.includes("-webkit-text-stroke:1.35px #DADBD6!important;") &&
-  heartCss.includes("color:#8B0000!important") &&
-  heartCss.includes("color:#000!important") &&
-  heartCss.includes("color:#fff!important") &&
-  heartCss.includes("animation:khatma-heart-beat-soft") &&
-  heartCss.includes("transform:none!important;") &&
+  heartCss.includes("-webkit-mask-image:none!important;") &&
+  heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
+  heartCss.includes("color:#8B0000!important") && heartCss.includes("color:#fff!important") &&
+  heartCss.includes("animation:khatma-heart-beat-soft") && heartCss.includes("transform:none;") &&
   html.includes('class="student-meta student-meta-card"') &&
   !html.includes('id="heart-pen-toggle"') &&
   !html.includes('id="heart-mushaf-theme-toggle"'));
@@ -463,15 +463,17 @@ check('Settings back remains fixed at 44px on the home and all settings subpages
   css.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav') &&
   css.includes('height:44px;min-height:44px;max-height:44px') &&
   heartCss.includes('#settings-screen .settings-bottom-nav{height:44px'));
-check('Backup removes email and uses a numeric code with a cumulative date range',
+check('Backup uses one hidden alphanumeric passphrase and keeps restore masked',
   !html.includes('id="backup-email"') &&
   !html.includes('sendLatestBackupToEmail') &&
-  html.includes('validateNewBackupCode') &&
-  html.includes("backupStartDate: '2026-12-15'") &&
-  html.includes('backupEndDate') &&
+  html.includes("const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'") &&
+  html.includes("validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE)") &&
+  html.includes('fillDefaultBackupPassphrase()') && html.includes('backupPassphraseForRestore()') &&
+  html.includes('type="password" inputmode="text"') && html.includes('maxlength="64"') &&
+  !html.includes('id="backup-create-password"') && !html.includes('id="backup-confirm-password"') &&
+  html.includes("backupStartDate: '2026-12-15'") && html.includes('backupEndDate') &&
   html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'") &&
-  !nativeScript.includes('shareBackupFileToEmail') &&
-  !nativeScript.includes('Intent.EXTRA_EMAIL'));
+  !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
 check('Backup download uses a fixed filename and replaces older Downloads copy',
   html.includes('backup-download-latest-btn') &&
   html.includes('khatmati_backup_latest.khatmati') &&
@@ -695,8 +697,8 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=137') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=137') &&
-  sw.includes('./assets/heart-backup-ui.css?v=15') &&
-  fontInstaller.includes('heart-backup-ui.css?v=15') &&
+  sw.includes('./assets/heart-backup-ui.css?v=16') &&
+  fontInstaller.includes('heart-backup-ui.css?v=16') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
@@ -887,6 +889,14 @@ check('Notification controls open Android settings, request permission and detec
   nativeScript.includes('areNotificationsEnabled()') &&
   nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
 
+check('Pinned upstream Quran corpus and renderer tests are included in release verification',
+  buildWorkflow.includes('python scripts/verify-mushaf-source.py') &&
+  quranAudit.includes('VERSION_TAG = "1.4.1"') &&
+  quranAudit.includes('MushafLayoutTest') &&
+  quranAudit.includes('TajweedAnnotatorTest') &&
+  quranAudit.includes('TajweedRenderTest') &&
+  quranAudit.includes('MushafDecorationHarness') &&
+  quranAudit.includes('-Pmushaf.pages=1,2,76,604'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
