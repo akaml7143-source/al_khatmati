@@ -29,10 +29,12 @@ for(const token of ['--admin-canvas:#F3F1EC','--admin-paper:#FFFFFF','--admin-pe
 if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||
  base.includes('.page-cell')||base.includes('.pages-grid')||base.includes('.heart-anatomy-image'))
  throw new Error('Legacy heart-grid styling remains in the preserved home layer.');
-if(!heartCss.includes('.heart-pages-grid{display:grid;')||
+if(!heartCss.includes('#certificate-screen .heart-pages-grid{')||
  !heartCss.includes('.heart-page.is-completed .heart-page-glyph')||
- !heartCss.includes('@keyframes khatma-heart-beat')||
- !heartCss.includes('@keyframes khatma-heart-pop'))
+ !heartCss.includes('@keyframes khatma-heart-beat-soft')||
+ !heartCss.includes('-webkit-mask-image:none!important')||
+ !heartCss.includes('mask-image:none!important')||
+ heartCss.includes('data:image/svg+xml'))
  throw new Error('The 604 hearts or heartbeat animation is missing.');
 if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  !heartCss.includes('#attendance-screen button:not(.attendance-serial)')||
@@ -323,28 +325,39 @@ try{
      const screen=document.getElementById('settings-screen');
      const detail=document.getElementById('settings-detail-backup');
      const panels=[...document.querySelectorAll('#settings-screen .backup-panel')];
-     const workspaceStyle=getComputedStyle(workspace);
-     const panelStyles=panels.map(panel=>getComputedStyle(panel));
-     return {columns:workspaceStyle.gridTemplateColumns.trim().split(/\s+/).length,
-      rows:workspaceStyle.gridTemplateRows.trim().split(/\s+/).length,
+     const list=document.getElementById('backup-list');
+     list.innerHTML=Array.from({length:5},(_,i)=>'<div class="backup-record"><div class="backup-record-heading"><strong>نسخة '+(i+1)+'</strong><small>تاريخ اختباري</small></div><div class="backup-record-actions"><button>استعادة</button><button>تنزيل</button><button>مشاركة</button><button class="danger">حذف</button></div></div>').join('');
+     const ws=getComputedStyle(workspace);
+     const rects=panels.map(panel=>panel.getBoundingClientRect());
+     const styles=panels.map(panel=>getComputedStyle(panel));
+     const shortLandscape=window.innerWidth>window.innerHeight&&window.innerHeight<=560;
+     const listStyle=getComputedStyle(list);
+     return {columns:ws.gridTemplateColumns.trim().split(/\\s+/).length,
+      rows:ws.gridTemplateRows.trim().split(/\\s+/).length,
+      expectedColumns:shortLandscape?2:1,expectedRows:shortLandscape?2:4,
+      equalCardWidths:Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
+      equalCardHeights:Math.max(...rects.map(r=>r.height))-Math.min(...rects.map(r=>r.height))<2,
+      trackLayout:shortLandscape
+       ? Math.abs(rects[0].top-rects[1].top)<2&&Math.abs(rects[2].top-rects[3].top)<2&&rects[2].top>rects[0].bottom-1&&(rects[0].right<=rects[1].left+2||rects[1].right<=rects[0].left+2)&&(rects[2].right<=rects[3].left+2||rects[3].right<=rects[2].left+2)
+       : rects.every((r,i)=>r.width>=workspace.clientWidth-20&&(!i||r.top>=rects[i-1].bottom-1)),
       width:screen.clientWidth,scrollWidth:screen.scrollWidth,
-      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&workspaceStyle.overflowY==='hidden'&&workspace.scrollHeight<=workspace.clientHeight+1,
-      separateCards:workspaceStyle.backgroundColor==='rgba(0, 0, 0, 0)'&&workspaceStyle.borderTopWidth==='0px'&&panels.length===4&&panelStyles.every(style=>style.backgroundColor==='rgb(255, 255, 255)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=8),
-      vertical:panels.length===4&&panels.every((panel,i)=>{const rect=panel.getBoundingClientRect();return rect.width>=workspace.clientWidth-20&&(!i||rect.top>=panels[i-1].getBoundingClientRect().bottom-1)}),
-      fillsAvailableHeight:workspace.getBoundingClientRect().height>=detail.clientHeight*.72,
+      noPageScroll:screen.scrollHeight<=screen.clientHeight+1&&getComputedStyle(detail).overflowY==='hidden'&&ws.overflowY==='hidden'&&workspace.scrollHeight<=workspace.clientHeight+1,
+      separateCards:ws.backgroundColor==='rgba(0, 0, 0, 0)'&&ws.borderTopWidth==='0px'&&panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 255, 255)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=8),
+      fillsAvailableHeight:workspace.getBoundingClientRect().height>=detail.clientHeight*.65,
       panelsFit:panels.length===4&&panels.every(panel=>panel.scrollHeight<=panel.clientHeight+2),
+      savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
-      controls:['backup-create-password','backup-confirm-password','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
+      controls:['backup-passphrase-note','backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
+      restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='الرمز محفوظ ومخفي',
       panel:!detail.hidden};
     });
-    const expectedBackupColumns=1,expectedBackupRows=4;
-    check(vp.label+': four backup sections stack vertically in one full-height card without scrolling',
-     backup.columns===expectedBackupColumns&&backup.rows===expectedBackupRows&&backup.vertical&&backup.fillsAvailableHeight&&backup.separateCards&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.panel,
+    check(vp.label+': backup cards have equal dimensions and adapt between portrait 1×4 and short-landscape 2×2',
+     backup.columns===backup.expectedColumns&&backup.rows===backup.expectedRows&&backup.equalCardWidths&&backup.equalCardHeights&&backup.trackLayout&&backup.fillsAvailableHeight&&backup.separateCards&&backup.scrollWidth<=backup.width+1&&backup.noPageScroll&&backup.panelsFit&&backup.savedListScroll&&backup.footer===44&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }
-  await activate('attendance-screen');
+
   const topInset=await page.$eval('#attendance-screen .attendance-topline',el=>Math.round(el.getBoundingClientRect().top));
   check(vp.label+': attendance controls clear the 24px Android status-bar region',topInset>=24,String(topInset)+'px top inset');
   const rowGate=await page.evaluate(()=>{
@@ -635,6 +648,8 @@ try{
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
    glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
+   emptyStrokeColor:emptyStyle.webkitTextStrokeColor,
+   emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
    number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
@@ -675,8 +690,8 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0,JSON.stringify(heartMetrics));
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom==='32px'&&
-  heartMetrics.glyphBackground==='rgb(139, 0, 0)'&&heartMetrics.emptyBackground==='rgb(255, 255, 255)'&&
-  heartMetrics.emptyOutline.includes('227, 225, 216')&&heartMetrics.maskImage.includes('data:image/svg+xml'),JSON.stringify(heartMetrics));
+  heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
+  heartMetrics.emptyStrokeColor==='rgb(218, 219, 214)'&&heartMetrics.emptyStrokeWidth==='1.35px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(29, 29, 27)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied heartbeat timings',

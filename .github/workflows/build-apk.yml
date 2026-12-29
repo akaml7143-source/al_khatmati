@@ -139,6 +139,8 @@ jobs:
           sha256sum android/app/src/main/res/font/khatma_thuluth.ttf
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
+      - name: Verify full Quran corpus, Tajweed and rendered Mushaf pages
+        run: python scripts/verify-mushaf-source.py
       - name: Audit whole project, source syntax and local references
         run: |
           set -euo pipefail
