@@ -186,6 +186,7 @@ package_name = package_match.group(1) if package_match else APP_ID
 activity_source = f'''package {package_name};
 
 import android.Manifest;
+import android.app.Activity;
 import android.content.pm.PackageManager;
 import android.content.Intent;
 import android.net.Uri;
@@ -193,6 +194,8 @@ import android.provider.Settings;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -200,6 +203,42 @@ import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {{
+    private boolean fullscreenRequestPending = false;
+    private int fullscreenRequestAttempts = 0;
+
+    // If Android/Samsung has already opened this activity in split-screen or a
+    // floating multi-window, explicitly ask Android 14+ to restore full-screen.
+    // This runs only when the activity becomes top-resumed (the launch/focus
+    // event), as required by Activity.requestFullscreenMode().
+    @Override
+    public void onTopResumedActivityChanged(boolean isTopResumedActivity) {{
+        super.onTopResumedActivityChanged(isTopResumedActivity);
+        if (!isTopResumedActivity
+            || Build.VERSION.SDK_INT < 34
+            || !isInMultiWindowMode()
+            || fullscreenRequestPending
+            || fullscreenRequestAttempts >= 2) {{
+            return;
+        }}
+
+        fullscreenRequestPending = true;
+        fullscreenRequestAttempts++;
+        Log.i("KhatmaWindowMode", "Requesting full-screen from multi-window; attempt=" + fullscreenRequestAttempts);
+        requestFullscreenMode(Activity.FULLSCREEN_MODE_REQUEST_ENTER, new OutcomeReceiver<Void, Throwable>() {{
+            @Override
+            public void onResult(Void result) {{
+                fullscreenRequestPending = false;
+                Log.i("KhatmaWindowMode", "Android approved the full-screen request.");
+            }}
+
+            @Override
+            public void onError(Throwable error) {{
+                fullscreenRequestPending = false;
+                Log.w("KhatmaWindowMode", "Android rejected the full-screen request.", error);
+            }}
+        }});
+    }}
+
     public void requestWeeklyBackupNotificationPermission() {{
         if (Build.VERSION.SDK_INT >= 33
             && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {{
@@ -951,6 +990,13 @@ if not any(
     raise SystemExit("Android VIBRATE permission was not added")
 if not main_activity.is_file() or "KhatmaHaptics" not in main_activity.read_text(encoding="utf-8"):
     raise SystemExit("MainActivity did not install the haptics bridge")
+main_activity_text = main_activity.read_text(encoding="utf-8")
+if not all(token in main_activity_text for token in (
+    "onTopResumedActivityChanged", "isInMultiWindowMode()",
+    "requestFullscreenMode(Activity.FULLSCREEN_MODE_REQUEST_ENTER",
+    "Build.VERSION.SDK_INT < 34", "KhatmaWindowMode"
+)):
+    raise SystemExit("MainActivity does not request Android 14+ full-screen when launched inside multi-window")
 if "SOFT_INPUT_ADJUST_NOTHING" not in main_activity.read_text(encoding="utf-8"):
     raise SystemExit("MainActivity does not preserve the display viewport while the keyboard is open")
 checked_launcher = next(
