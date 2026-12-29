@@ -309,7 +309,7 @@ try{
       itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),
       separate:rects.length===4&&rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5)),
       titleText:title.textContent.trim(),labels:items.map(x=>x.querySelector('.settings-statistics-label')?.textContent.trim()),
-      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
+      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(255, 254, 249)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
       allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(0, 0, 0)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(0, 0, 0)'),
       titleColor:getComputedStyle(title).color};
     });

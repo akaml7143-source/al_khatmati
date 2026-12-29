@@ -537,7 +537,7 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
 
 /* Build 801: fit the backup dashboard inside one viewport without page scrolling. */
 #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex:0 0 96px!important;min-height:96px!important;margin:3px 10px 0!important;padding:10px 68px 35px 12px!important}
-#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{flex:1 1 auto!important;min-height:0!important;grid-template-rows:auto!important;align-content:start!important;gap:7px!important;padding:7px 12px 4px!important;overflow:hidden!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{flex:1 1 auto!important;min-height:0!important;grid-template-rows:auto!important;align-content:start!important;gap:7px!important;padding:7px 12px 4px!important;overflow:visible!important}
 #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{min-height:0!important;padding:8px 10px!important;overflow:hidden!important}
 #settings-screen.backup-dashboard-open #settings-detail-backup .backup-create-panel{min-height:104px!important}
 #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel{min-height:116px!important}
@@ -560,7 +560,7 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
 #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:32px!important;min-height:32px!important;max-height:32px!important;padding:4px 6px!important;font-size:10px!important}
 #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:34px!important}
 #settings-screen.backup-dashboard-open .settings-bottom-nav{bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}
-@media(max-width:600px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:88px!important;min-height:88px!important}#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{gap:6px!important;padding:6px 10px 3px!important}}
+@media(max-width:600px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:96px!important;min-height:96px!important}#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{gap:6px!important;padding:6px 10px 3px!important}}
 @media(min-width:700px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;align-content:start!important}}
 @media(orientation:landscape) and (max-height:560px){
  #settings-screen.backup-dashboard-open{padding-top:calc(max(env(safe-area-inset-top,0px),20px) + 1px)!important;padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}
