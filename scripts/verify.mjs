@@ -586,6 +586,9 @@ check('All application footer buttons are 155–170px wide with a 12px gap; the 
   heartCss.includes('min-width:min(155px,calc((100vw - 48px)/2))!important;') &&
   heartCss.includes('max-width:170px!important;') &&
   heartCss.includes('height:34px!important;') &&
+  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
+  heartCss.includes('-webkit-mask-image:none!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 
