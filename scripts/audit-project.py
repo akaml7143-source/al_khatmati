@@ -41,7 +41,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=14"' not in html:
+if 'href="assets/design-system.css?v=137"' not in html or 'href="assets/heart-backup-ui.css?v=15"' not in html:
     raise SystemExit("HTML does not link the current CSS v126.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -105,9 +105,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=14'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v134';") or "'./assets/design-system.css?v=137'" not in sw or "'./assets/heart-backup-ui.css?v=15'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=14"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=137"' not in font_installer or '"./assets/heart-backup-ui.css?v=15"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -131,8 +131,8 @@ if any(token in html for token in ("قلوب الختمة", "tree-progress", "he
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
 if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '♥';", "function applyHeartPageState(heart, page, isDone)", "if (glyph) glyph.textContent = '♥';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
     raise SystemExit("Stable heart glyph, red completed state, targeted page update or durable pending save is incomplete.")
-if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', (event) => {", "if (event.target.closest('.heart-page-number')) openMushafPage(page);", "else togglePage(page);")):
-    raise SystemExit("Heart taps must mark pages and page-number taps must open the native Mushaf.")
+if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => {", "openMushafPage(page);")) or "else togglePage(page);" in html:
+    raise SystemExit("Every heart tap must open its matching native Mushaf page without marking it complete.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
 native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
 mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
@@ -215,11 +215,15 @@ if any(token in native_mushaf for token in (
 )):
     raise SystemExit("A removed Mushaf page control or dark bottom bar has returned.")
 if not all(token in html for token in (
-    "if (page < TOTAL_PAGES) openMushafPage(page + 1)",
-    "if (currentMushafPage < TOTAL_PAGES) openMushafPage(currentMushafPage + 1)",
-    "reopenMushafAfterCompletion = true"
+    "if (eventName === 'complete')",
+    "completePageToggle(completedPage)",
+    "window.KhatmaMushafNative?.goToPage(nextPage, nextDone)"
+)) or not all(token in native_mushaf for token in (
+    "requestedPageState.value = safePage",
+    "LaunchedEffect(requestedPage)",
+    "pagerState.scrollToPage(targetPage)"
 )):
-    raise SystemExit("Completing a Quran page no longer advances to the next page for the same student.")
+    raise SystemExit("Completing a Quran page must advance inside the current native pager without closing its overlay.")
 if not all(token in heart_css for token in (
     "#attendance-screen button#attendance-search-toggle",
     "#students-screen button#student-search-toggle",
@@ -232,7 +236,7 @@ if not all(token in heart_css for token in (
     "max-width:170px!important;"
 )):
     raise SystemExit("Application footer buttons are not 155–170px wide with 12px spacing.")
-if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "closeFromWeb", "boolean nightMode", "boolean startWithPen")):
+if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "goToPage", "closeFromWeb", "boolean nightMode", "boolean startWithPen")):
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
