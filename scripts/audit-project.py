@@ -278,6 +278,8 @@ if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility
     raise SystemExit("Returning from the native Mushaf must expose the hearts screen before overlay disposal.")
 if "let mushafOpening = false;" not in html or "|| mushafOpening) return;" not in html or "mushafOpening = true;" not in html or "mushafOpening = false;" not in html:
     raise SystemExit("Repeated heart taps must not rebuild the native Mushaf overlay while it is opening.")
+if "if (!student) {" not in html or "تعذّر العثور على سجل الطالب لفتح المصحف." not in html or "تعذّر فتح المصحف. حاول فتح الصفحة مرة أخرى." not in html or "showHeartsView(true);" not in html:
+    raise SystemExit("A failed native Mushaf launch must recover to the heart page and show a useful error.")
 if "if (!hadValidHighlightColor || !hadStoredMushafMarks) saveStudents();" not in html:
     raise SystemExit("Opening an unchanged Quran page must not serialize every student record.")
 if "backdrop-filter:blur(12px) saturate(145%)" not in heart_css or "#attendance-screen button:not(.attendance-serial)" not in heart_css or "#welcome-screen .swipe-thumb" not in heart_css or "#edit-name-modal button" not in heart_css or "#certificate-screen .heart-tools-row" in heart_css:
