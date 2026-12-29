@@ -444,16 +444,17 @@ check('Backup page fills the screen as four separate vertical cards without page
   heartCss.includes("#settings-screen.backup-dashboard-open .backup-panel+.backup-panel") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-screen-card") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{height:44px"));
-check('Unread and completed hearts use one identical glyph, typeface and 36px box; only the fill changes',
+check('Unread and completed hearts use one responsive glyph, visible outline and burgundy pulse',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes("font-size:clamp(27px,8vw,44px)!important;") &&
-  heartCss.includes("-webkit-text-stroke:1.35px #DADBD6!important;") &&
+  heartCss.includes("-webkit-text-stroke:1.55px #BFC3BC!important;") &&
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("color:#8B0000!important") && heartCss.includes("color:#fff!important") &&
-  heartCss.includes("animation:khatma-heart-beat-soft") && heartCss.includes("transform:none;") &&
+  heartCss.includes("animation:khatma-heart-beat-soft") &&
+  heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
   html.includes('class="student-meta student-meta-card"') &&
   !html.includes('id="heart-pen-toggle"') &&
   !html.includes('id="heart-mushaf-theme-toggle"'));
@@ -595,7 +596,7 @@ check('All application footer buttons are 155–170px wide with a 12px gap; the 
   heartCss.includes('height:34px!important;') &&
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('-webkit-mask-image:none!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.35px #DADBD6!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 
