@@ -218,6 +218,10 @@ check('Opening the Mushaf is guarded against repeated taps and heart buttons giv
   html.includes('mushafOpening = false;\n      nativeMushafVisible = false;') &&
   heartCss.includes('#certificate-screen button.heart-page:active{transform:scale(.96)!important}') &&
   heartCss.includes('transition:transform 120ms ease-out!important'));
+check('Mushaf launch failures restore the heart page and do not keep the tap lock',
+  html.includes("if (!student) {\n        showFeedback('تعذّر العثور على سجل الطالب لفتح المصحف.', 'error');") &&
+  html.includes('try {\n        bridge.open(') &&
+  html.includes("showHeartsView(true);\n        showFeedback('تعذّر فتح المصحف. حاول فتح الصفحة مرة أخرى.', 'error');"));
 check('The four-digit PIN is restricted to student information and never blocks reading or shows completion popups',
   html.includes("if (action !== 'manage-students') return;") &&
   html.includes("requestPin('manage-students')") &&
