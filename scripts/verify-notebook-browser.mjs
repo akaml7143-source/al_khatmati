@@ -144,7 +144,8 @@ if(!nativeMushaf.includes('MushafPager(')||
  nativeMushaf.includes('Slider(') ||
  nativeMushaf.includes('MushafNight'))
  throw new Error('The original native Sana Al-Ayat renderer is not wired.');
-if(!html.includes('let mushafOpening = false;')||!html.includes('|| mushafOpening) return;' )||\n !html.includes("if (!student) {")||!html.includes('تعذّر العثور على سجل الطالب لفتح المصحف.')||!html.includes('تعذّر فتح المصحف. حاول فتح الصفحة مرة أخرى.')||
+if(!html.includes('let mushafOpening = false;')||!html.includes('|| mushafOpening) return;' )||
+ !html.includes("if (!student) {")||!html.includes('تعذّر العثور على سجل الطالب لفتح المصحف.')||!html.includes('تعذّر فتح المصحف. حاول فتح الصفحة مرة أخرى.')||
  !html.includes("heart.addEventListener('click', () => {")||
  !html.includes("openMushafPage(page);")||
  html.includes("else togglePage(page);")||
