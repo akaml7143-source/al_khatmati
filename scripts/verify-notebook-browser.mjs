@@ -626,7 +626,7 @@ try{
    glyphWidth:glyphRect.width,emptyWidth:emptyGlyphRect.width,glyphHeight:glyphRect.height,emptyHeight:emptyGlyphRect.height,
    cellWidth:cellRect.width,cellHeight:cellRect.height,emptyCellWidth:emptyCellRect.width,emptyCellHeight:emptyCellRect.height,
    glyphCssWidth:parseFloat(firstStyle.width),glyphCssHeight:parseFloat(firstStyle.height),
-   columns:gridStyle.gridTemplateColumns.trim().split(/\\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
+   columns:gridStyle.gridTemplateColumns.trim().split(/\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
    scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
    numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,emptyOutline:emptyStyle.filter,
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
