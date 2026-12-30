@@ -362,7 +362,7 @@ check('604 hearts use seven square columns, a clearly outlined empty glyph and c
   heartCss.includes('gap:8px!important;') &&
   heartCss.includes('aspect-ratio:1/1!important;') &&
   heartCss.includes('padding:6px 18px 32px!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
   heartCss.includes('color:#F5F2E8!important;') &&
   heartCss.includes('color:#6B2638!important;') &&
   !heartCss.includes('data:image/svg+xml') &&
