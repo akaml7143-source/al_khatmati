@@ -234,13 +234,12 @@ private fun MushafMoonButton(
     nightMode: Boolean,
     onClick: () -> Unit
 ) {
-    val frame = if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)
     Box(
         modifier = Modifier
             .size(34.dp)
             .clip(RoundedCornerShape(9.dp))
-            .background(if (selected) Color(0xFFE9F1E8) else Color.White)
-            .border(1.dp, frame, RoundedCornerShape(9.dp))
+            .background(MushafPetrol)
+            .border(1.dp, MushafPetrol, RoundedCornerShape(9.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
