@@ -580,7 +580,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=7') &&
+  html.includes('assets/palette-silver-burgundy.css?v=8') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
@@ -759,10 +759,10 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
   sw.includes('./assets/heart-backup-ui.css?v=20') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=7') &&
-  html.includes('assets/palette-silver-burgundy.css?v=7') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=8') &&
+  html.includes('assets/palette-silver-burgundy.css?v=8') &&
   fontInstaller.includes('heart-backup-ui.css?v=20') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=7') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=8') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
