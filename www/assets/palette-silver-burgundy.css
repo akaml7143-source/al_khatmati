@@ -196,3 +196,33 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
   box-shadow:0 3px 12px rgba(0,0,0,.34)!important;text-shadow:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
+
+/* User-selectable application accent palettes; original crimson is the clean-install default. */
+:root[data-color-theme="green"]{--app-burgundy:#276749;--app-accent:#276749}
+:root[data-color-theme="sand"]{--app-burgundy:#A98243;--app-accent:#A98243}
+:root[data-color-theme="crimson"]{--app-burgundy:#6B2638;--app-accent:#6B2638}
+:root[data-color-theme="green"] #attendance-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #students-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #settings-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#276749!important}
+:root[data-color-theme="sand"] #attendance-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #students-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #settings-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#A98243!important}
+:root[data-color-theme="green"] #attendance-screen button.primary-btn,:root[data-color-theme="green"] #students-screen button.primary-btn,:root[data-color-theme="green"] #settings-screen button.primary-btn,:root[data-color-theme="green"] #welcome-screen .swipe-thumb,:root[data-color-theme="green"] #certificate-screen > .bottom-nav > .bottom-nav-btn{background:#276749!important;border-color:#276749!important}
+:root[data-color-theme="sand"] #attendance-screen button.primary-btn,:root[data-color-theme="sand"] #students-screen button.primary-btn,:root[data-color-theme="sand"] #settings-screen button.primary-btn,:root[data-color-theme="sand"] #welcome-screen .swipe-thumb,:root[data-color-theme="sand"] #certificate-screen > .bottom-nav > .bottom-nav-btn{background:#A98243!important;border-color:#A98243!important}
+:root[data-color-theme="green"] #attendance-screen button:not(.attendance-serial),:root[data-color-theme="green"] #students-screen button,:root[data-color-theme="green"] #settings-screen button,:root[data-color-theme="green"] #student-add-overlay button,:root[data-color-theme="green"] #edit-name-modal button,:root[data-color-theme="green"] #pin-modal button,:root[data-color-theme="green"] #attendance-note-overlay button{color:#276749!important;border-color:rgba(39,103,73,.48)!important}
+:root[data-color-theme="sand"] #attendance-screen button:not(.attendance-serial),:root[data-color-theme="sand"] #students-screen button,:root[data-color-theme="sand"] #settings-screen button,:root[data-color-theme="sand"] #student-add-overlay button,:root[data-color-theme="sand"] #edit-name-modal button,:root[data-color-theme="sand"] #pin-modal button,:root[data-color-theme="sand"] #attendance-note-overlay button{color:#8A682F!important;border-color:rgba(169,130,67,.5)!important}
+:root[data-color-theme="green"] #attendance-screen button.primary-btn,:root[data-color-theme="green"] #settings-screen button.primary-btn,:root[data-color-theme="green"] #attendance-note-overlay button:first-child{background:#276749!important;color:#fff!important}
+:root[data-color-theme="sand"] #attendance-screen button.primary-btn,:root[data-color-theme="sand"] #settings-screen button.primary-btn,:root[data-color-theme="sand"] #attendance-note-overlay button:first-child{background:#A98243!important;color:#fff!important}
+#settings-screen .settings-menu-card{background:#6B2638!important;color:#fff!important}
+#settings-screen .settings-menu-card strong,#settings-screen .settings-menu-card small,#settings-screen .settings-menu-card .arrow{color:#fff!important}
+#settings-screen .app-theme-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+#settings-screen .app-theme-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;border-radius:14px;background:#fff!important;color:#171717!important;font-weight:700}
+#settings-screen .app-theme-choice.selected{outline:2px solid var(--app-burgundy,#6B2638);outline-offset:2px}
+#settings-screen .theme-swatch{display:block;width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.16)}
+#settings-screen .theme-swatch-green{background:#276749}#settings-screen .theme-swatch-sand{background:#A98243}#settings-screen .theme-swatch-crimson{background:#6B2638}
+#settings-screen .theme-help{color:#171717!important;line-height:1.7}
+#settings-screen .backup-new-code-fields{margin:12px 0}
+#settings-screen .backup-new-code-fields input{width:100%;min-width:0;box-sizing:border-box}
+#attendance-note-overlay .attendance-note-actions button{background:#6B2638!important;color:#fff!important;border:1px solid #6B2638!important}
+#certificate-screen .heart-page-glyph{color:#fff!important;-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;-webkit-text-stroke:0 transparent!important}
+:root[data-color-theme="green"] #certificate-screen .heart-page-glyph{-webkit-text-stroke-color:rgba(39,103,73,.62)!important}
+:root[data-color-theme="green"] #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#276749!important}
+:root[data-color-theme="sand"] #certificate-screen .heart-page-glyph{-webkit-text-stroke-color:rgba(169,130,67,.66)!important}
+:root[data-color-theme="sand"] #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#A98243!important}
