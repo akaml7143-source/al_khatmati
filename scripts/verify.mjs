@@ -22,6 +22,7 @@ const manifest = readJson('www/manifest.webmanifest');
 const config = readJson('capacitor.config.json');
 const nativeScript = read('scripts/configure-android-native.py');
 const quranAudit = read('scripts/verify-mushaf-source.py');
+const quranLock = read('scripts/mushaf-integrity.lock.json');
 const fontInstaller = read('scripts/install-markazi-text-font.py');
 const iconGenerator = read('scripts/generate-android-icons.py');
 const assetAudit = read('scripts/audit-assets.py');
@@ -132,7 +133,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = '🤍';") && html.includes("if (glyph) glyph.textContent = '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
+  html.includes("glyph.textContent = '🤍';") && html.includes("if (glyph) glyph.textContent = isDone ? '❤️' : '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
   html.includes('function updateSinglePageState(student, page)') &&
@@ -274,7 +275,7 @@ check('Student-specific green Mushaf pen marks remain saved by page and student 
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   mushafNative.includes('MushafPenButton(') &&
   mushafNative.includes('text = "✏︎"') &&
-  mushafNative.includes('color = Color.White') && mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
+  mushafNative.includes('color = Color.White') && mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
   !mushafNative.includes('MushafQButton(') &&
   !mushafNative.includes('markMenuExpanded') &&
   !mushafNative.includes('Text("الممحاة') &&
@@ -356,7 +357,7 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('studentId: String'));
 check('604 hearts use seven square columns, a empty 🤍 and completed blood-burgundy ❤️ and completed-only varied pulse',
   html.includes("glyph.textContent = '🤍';") &&
-  html.includes("if (glyph) glyph.textContent = '🤍';") &&
+  html.includes("if (glyph) glyph.textContent = isDone ? '❤️' : '🤍';") &&
   heartCss.includes('#certificate-screen .heart-pages-grid{display:grid!important;') &&
   heartCss.includes('grid-template-columns:repeat(7,minmax(0,1fr))!important;') &&
   heartCss.includes('gap:8px!important;') &&
@@ -467,14 +468,14 @@ check('Backup page has four cards and a balanced two-row iPad layout with a burg
   heartCss.includes("height:44px!important"));
 check('Heart grid fills the available width and uses ivory outlines with dark-burgundy completed state',
   html.includes("glyph.textContent = '🤍';") &&
-  html.includes("if (glyph) glyph.textContent = '🤍';") &&
+  html.includes("if (glyph) glyph.textContent = isDone ? '❤️' : '🤍';") &&
   heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
   heartCss.includes("font-size:clamp(27px,7.8vw,42px)!important;") &&
   heartCss.includes("-webkit-text-stroke:0 transparent!important;") &&
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
-  heartCss.includes("color:#6B2638!important") && heartCss.includes("color:#F5F2E8!important") &&
+  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("color:#171717!important;background:#F5F2E8!important;") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
   html.includes('class="student-meta student-meta-card"') &&
@@ -591,7 +592,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   html.includes('assets/palette-silver-burgundy.css?v=9') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
-  mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
+  mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
   mushafNative.includes('containerColor = MushafPetrol') &&
   mushafNative.includes('text = toArabicDigits(currentPage)') &&
   mushafNative.includes('color = Color(0xFF171717)'));
@@ -961,19 +962,25 @@ check('Notification controls open Android settings, request permission and detec
   nativeScript.includes('areNotificationsEnabled()') &&
   nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
 
-check('Pinned upstream Quran corpus and renderer tests are included in release verification',
+check('Immutable Quran text, layout and font lock runs three complete 604-page audits',
   buildWorkflow.includes('python scripts/verify-mushaf-source.py') &&
-  quranAudit.includes('VERSION_TAG = "1.4.1"') &&
+  quranAudit.includes('VERSION_TAG = LOCK["upstream"]["tag"]') &&
   quranAudit.includes('MushafLayoutTest') &&
   quranAudit.includes('TajweedAnnotatorTest') &&
   quranAudit.includes('TajweedRenderTest') &&
   quranAudit.includes('MushafRenderHarness') &&
-  quranAudit.includes('-Pmushaf.pages=1,50,604') &&
+  quranAudit.includes('-Pmushaf.pages=1-604') &&
+  quranAudit.includes('FULL_AUDIT_PASSES') &&
   quranAudit.includes('maven-central.storage-download.googleapis.com') &&
   quranAudit.includes('2977bbf22668ed266df65443e636008b423eed0c') &&
   quranAudit.includes('1171e6d80d958086a1e6bfca260ab805cb2286ae') &&
-  quranAudit.includes('including all Arabic marks') &&
-  quranAudit.includes('byte-for-byte'));
+  quranAudit.includes('1584d9248d22af73e336310d1017ffe0e801b38c') &&
+  quranAudit.includes('git hash-object') &&
+  quranAudit.includes('actual_blob != expected_blob') &&
+  quranLock.includes('all Arabic marks') &&
+  quranLock.includes('9dce5d622a4c3505baebeefba807671bfb5de117') &&
+  quranLock.includes('"pageCount": 604') &&
+  quranLock.includes('"fullAuditPasses": 3'));
 const failed = results.filter((result) => !result.passed);
 process.stdout.write('\nSource and functional verification: ' +
   (results.length - failed.length) + ' PASS / ' + failed.length + ' FAIL\n');
