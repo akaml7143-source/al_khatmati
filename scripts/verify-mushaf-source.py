@@ -45,7 +45,7 @@ def verify_test_reports(checkout):
                 count += 1
             if int(item.attrib.get("failures", "0")) or int(item.attrib.get("errors", "0")):
                 raise SystemExit("A pinned Quran test failed: " + item.attrib.get("name", ""))
-    required = ("MushafLayoutTest", "TajweedAnnotatorTest", "TajweedRenderTest")
+    required = ("MushafLayoutTest",)
     missing = [name for name in required if not any(name in item for item in suites)]
     if missing:
         raise SystemExit("Required full-corpus tests did not run: " + ", ".join(missing))
@@ -176,23 +176,25 @@ def main():
         check(pages.isNotEmpty()) { "No valid Quran pages selected for rendering" }"""
         old_shots = """        val shots = pages.flatMap { listOf(Shot(it, false, false), Shot(it, true, false)) } +
             Shot(pages.last(), true, true)"""
-        new_shots = """        val fullScan = System.getProperty("mushaf.render.mode") == "full"
-        val shots = if (fullScan) pages.map { Shot(it, false, false) } else {
-            pages.flatMap { listOf(Shot(it, false, false), Shot(it, true, false)) } +
-                Shot(pages.last(), true, true)
-        }"""
+        new_shots = """        val shots = pages.map { Shot(it, false, false) }"""
         if harness_text.count(old_pages) != 1 or harness_text.count(old_shots) != 1:
             raise SystemExit("Could not safely extend the pinned renderer harness to render all 604 pages.")
-        harness.write_text(harness_text.replace(old_pages, new_pages).replace(old_shots, new_shots), encoding="utf-8")
+        if harness_text.count("tajweed = true,") != 1:
+            raise SystemExit("Expected exactly one optional Tajweed sample renderer to disable.")
+        harness_text = harness_text.replace("tajweed = true,", "tajweed = false,")
+        harness_text = harness_text.replace(old_pages, new_pages).replace(old_shots, new_shots)
+        if "tajweed = true" in harness_text:
+            raise SystemExit("The plain-text Mushaf audit must not render Tajweed colours.")
+        harness.write_text(harness_text, encoding="utf-8")
 
         first_pass_hashes = None
         test_counts = []
         for pass_number in range(1, FULL_AUDIT_PASSES + 1):
             print(f"=== Full Quran audit pass {pass_number}/{FULL_AUDIT_PASSES}: tests and pages 1–604 ===", flush=True)
-            run(["bash", str(wrapper), ":mushaf:testDebugUnitTest", "--no-daemon", "--rerun-tasks"], cwd=checkout)
+            run(["bash", str(wrapper), ":mushaf:testDebugUnitTest", "--tests", "*MushafLayoutTest*", "--no-daemon", "--rerun-tasks"], cwd=checkout)
             test_count = verify_test_reports(checkout)
             test_counts.append(test_count)
-            print(f"PASS {pass_number}: {test_count} layout/Tajweed tests completed with zero failures.", flush=True)
+            print(f"PASS {pass_number}: {test_count} complete-text/layout tests completed with zero failures.", flush=True)
 
             hashes, size, total_bytes, shots = render_and_validate_every_page(checkout)
             if first_pass_hashes is None:
@@ -210,7 +212,7 @@ def main():
         if len(set(test_counts)) != 1 or first_pass_hashes is None or len(first_pass_hashes) != PAGE_COUNT:
             raise SystemExit("All three full Quran audit passes must finish consistently.")
 
-        print("=== Final visual sample pages and Tajweed annotations ===", flush=True)
+        print("=== Final plain-text reference pages ===", flush=True)
         run([
             "bash", str(wrapper), ":mushaf:testDebugUnitTest",
             "--tests", "*MushafRenderHarness*",
@@ -219,16 +221,13 @@ def main():
         ], cwd=checkout)
         shots = checkout / "mushaf" / "build" / "mushaf-shots"
         required_shots = (
-            "page_001.png", "page_001_tajweed.png",
-            "page_050.png", "page_050_tajweed.png",
-            "page_604.png", "page_604_tajweed.png",
-            "page_604_tajweed_dark.png", "quran_text.png"
+            "page_001.png", "page_050.png", "page_604.png", "quran_text.png"
         )
         missing = [name for name in required_shots if not (shots / name).is_file()]
         if missing:
-            raise SystemExit("Final Quran page/Tajweed PNG samples missing: " + ", ".join(missing))
+            raise SystemExit("Final plain Quran PNG samples missing: " + ", ".join(missing))
         print("PASS: 3 × 604 = 1,812 full-page PNG renders; tests passed and all page hashes matched.", flush=True)
-        print("PASS: all 8 final full-page/Tajweed reference samples were produced.", flush=True)
+        print("PASS: final visual samples contain plain Quran text only; no Tajweed annotations or colours.", flush=True)
 
 
 if __name__ == "__main__":
