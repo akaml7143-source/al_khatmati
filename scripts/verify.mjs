@@ -413,7 +413,7 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes('color:#6B2638!important;') &&
   paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:#171717!important;background:#F5F2E8!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
@@ -462,7 +462,7 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   html.includes("if (glyph) glyph.textContent = '♥';") &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes("font-size:clamp(27px,8vw,44px)!important;") &&
-  heartCss.includes("-webkit-text-stroke:1.55px #6B2638!important;") &&
+  heartCss.includes("-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;") &&
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
@@ -580,7 +580,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=5') &&
+  html.includes('assets/palette-silver-burgundy.css?v=7') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
@@ -639,7 +639,7 @@ check('All application footer buttons are 155–170px wide with a 12px gap; the 
   heartCss.includes('height:34px!important;') &&
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('-webkit-mask-image:none!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 
@@ -693,7 +693,7 @@ check('Empty and completed hearts share one visible glyph; pulse is gentle, vari
   heartCss.includes('width:100%!important;') &&
   heartCss.includes('height:100%!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)') &&
@@ -758,11 +758,11 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=138') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
-  sw.includes('./assets/heart-backup-ui.css?v=19') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=5') &&
-  html.includes('assets/palette-silver-burgundy.css?v=5') &&
-  fontInstaller.includes('heart-backup-ui.css?v=19') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=5') &&
+  sw.includes('./assets/heart-backup-ui.css?v=20') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=7') &&
+  html.includes('assets/palette-silver-burgundy.css?v=7') &&
+  fontInstaller.includes('heart-backup-ui.css?v=20') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=7') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
