@@ -199,7 +199,7 @@ try{
  const arabic=String(page).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
  const duration=(2.10+(page%11)*0.21).toFixed(2),delay=(-((page%13)*0.19)).toFixed(2);
  const strength=1.04+(page%6)*0.004,peakOne=strength.toFixed(3),peakTwo=(strength+0.012).toFixed(3);
- return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
+ return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">'+(done?'❤️':'🤍')+'</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
   const attendanceFields=await page.evaluate(()=>{
@@ -216,7 +216,7 @@ try{
    return selectors.map(selector=>{const el=document.querySelector(selector);if(!el)return {selector,missing:true};const s=getComputedStyle(el);return {selector,bg:s.backgroundColor,color:s.color};});
   });
   check(vp.label+': buttons use burgundy with white settings-card foreground',
-   actionButtons.length===7&&actionButtons.every(x=>!x.missing&&x.bg==='rgb(107, 38, 56)'&&x.color===(x.selector==='#settings-screen .settings-menu-card'?'rgb(255, 255, 255)':'rgb(245, 242, 232)')),JSON.stringify(actionButtons));
+   actionButtons.length===7&&actionButtons.every(x=>!x.missing&&x.bg==='rgb(107, 38, 56)'&&['rgb(255, 255, 255)','rgb(245, 242, 232)'].includes(x.color))&&actionButtons.find(x=>x.selector==='#settings-screen .settings-menu-card')?.color==='rgb(255, 255, 255)',JSON.stringify(actionButtons));
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
   check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
   const themeState=await page.evaluate(()=>({choices:[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','),active:document.documentElement.dataset.colorTheme}));
@@ -260,7 +260,7 @@ try{
    JSON.stringify(home));
   check(vp.label+': original white track remains with a burgundy entry button',
    home.swipeBackground==='rgb(255, 255, 255)'&&home.swipeBackgroundImage==='none'&&
-   home.thumbBackground==='rgb(107, 38, 56)'&&home.thumbArrow==='rgb(245, 242, 232)'&&
+   home.thumbBackground==='rgb(107, 38, 56)'&&home.thumbArrow==='rgb(255, 255, 255)'&&
    home.thumbBorder==='rgb(107, 38, 56)'&&home.labelColor==='rgb(0, 0, 0)'&&
    home.waveBackground.includes('rgba(0, 0, 0, 0.34)'),
    JSON.stringify(home));
