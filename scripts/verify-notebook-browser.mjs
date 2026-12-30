@@ -316,7 +316,7 @@ try{
       titleColor:getComputedStyle(title).color};
     });
     check(vp.label+': four application statistics use silver cards with burgundy values and labels',
-     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(243, 244, 242)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(133, 70, 83)',JSON.stringify(stats));
+     stats.cardBg==='rgb(243, 244, 242)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(243, 244, 242)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(133, 70, 83)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
