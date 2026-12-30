@@ -962,15 +962,19 @@ check('Notification controls open Android settings, request permission and detec
   nativeScript.includes('areNotificationsEnabled()') &&
   nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
 
-check('Immutable Quran text, layout and font lock runs three complete 604-page audits',
+check('Immutable Quran text, layout and font lock runs three complete 604-page plain-text audits',
   buildWorkflow.includes('python scripts/verify-mushaf-source.py') &&
   quranAudit.includes('VERSION_TAG = LOCK["upstream"]["tag"]') &&
-  quranAudit.includes('MushafLayoutTest') &&
-  quranAudit.includes('TajweedAnnotatorTest') &&
-  quranAudit.includes('TajweedRenderTest') &&
+  quranAudit.includes('required = ("MushafLayoutTest",)') &&
   quranAudit.includes('MushafRenderHarness') &&
   quranAudit.includes('-Pmushaf.pages=1-604') &&
   quranAudit.includes('FULL_AUDIT_PASSES') &&
+  quranAudit.includes('shots = pages.map { Shot(it, false, false) }') &&
+  quranAudit.includes('tajweed = false,') &&
+  quranAudit.includes('if "tajweed = true" in harness_text') &&
+  quranAudit.includes('=== Final plain-text reference pages ===') &&
+  quranAudit.includes('PASS: 3 × 604 = 1,812 full-page PNG renders; tests passed and all page hashes matched.') &&
+  quranAudit.includes('PASS: final visual samples contain plain Quran text only; no Tajweed annotations or colours.') &&
   quranAudit.includes('maven-central.storage-download.googleapis.com') &&
   quranAudit.includes('2977bbf22668ed266df65443e636008b423eed0c') &&
   quranAudit.includes('1171e6d80d958086a1e6bfca260ab805cb2286ae') &&
