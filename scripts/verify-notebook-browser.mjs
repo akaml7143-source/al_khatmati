@@ -12,7 +12,8 @@ const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt')
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss+'\n'+paletteCss;
-if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||paletteCss.includes('#welcome-screen'))throw new Error('Approved ivory/burgundy/black theme is missing or changes the original home screen.');
+const homeSwipeRule=paletteCss.match(/#welcome-screen \.swipe-thumb\{[^}]*\}/)?.[0]||'';
+if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||!homeSwipeRule.includes('background:#6B2638')||paletteCss.replace(homeSwipeRule,'').includes('#welcome-screen'))throw new Error('Approved palette or home button scope is incorrect.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
@@ -200,6 +201,23 @@ try{
  return '<button type="button" class="heart-page '+(done?'is-completed':'')+'" data-page="'+page+'" aria-label="الصفحة '+arabic+' - '+(done?'مكتملة':'غير مكتملة')+'" aria-pressed="'+done+'" style="--heart-beat-duration:'+duration+'s;--heart-beat-delay:'+delay+'s;--heart-beat-peak-one:'+peakOne+';--heart-beat-peak-two:'+peakTwo+'"><span class="heart-page-glyph">♥</span><span class="heart-page-number">'+arabic+'</span></button>';
 }).join('');
   });
+  const attendanceFields=await page.evaluate(()=>{
+   const input=document.querySelector('#attendance-rows .attendance-name-input');
+   const link=document.querySelector('#attendance-rows .attendance-name-link');
+   const studentName=document.querySelector('#students-list .student-name');
+   const style=el=>{const s=getComputedStyle(el);return {bg:s.backgroundColor,color:s.color,height:parseFloat(s.height),radius:parseFloat(s.borderTopLeftRadius),border:s.borderTopWidth,font:s.fontSize};};
+   return {input:style(input),link:style(link),studentName:style(studentName)};
+  });
+  check(vp.label+': attendance name fields match students-list ivory boxes and black type',
+   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===40&&x.radius>=8&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+  const actionButtons=await page.evaluate(()=>{
+   const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#students-screen #students-settings-button','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#settings-screen #backup-create-btn'];
+   return selectors.map(selector=>{const el=document.querySelector(selector);if(!el)return {selector,missing:true};const s=getComputedStyle(el);return {selector,bg:s.backgroundColor,color:s.color};});
+  });
+  check(vp.label+': buttons across home, attendance, students, hearts and settings use burgundy',
+   actionButtons.length===7&&actionButtons.every(x=>!x.missing&&x.bg==='rgb(107, 38, 56)'&&x.color==='rgb(245, 242, 232)'),JSON.stringify(actionButtons));
+  const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
+  check(vp.label+': settings menu order is students, backup, about after statistics',settingsOrder==='manage,backup,about',settingsOrder);
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
@@ -222,10 +240,10 @@ try{
    home.fit===(vp.width/vp.height>=0.6?'contain':'cover')&&home.width===vp.width&&
    home.heroWidth===vp.width&&home.heroHeight===vp.height&&home.swipeRadius==='999px',
    JSON.stringify(home));
-  check(vp.label+': white swipe track has a black wave, black arrow and black circular outline',
+  check(vp.label+': original white track remains with a burgundy entry button',
    home.swipeBackground==='rgb(255, 255, 255)'&&home.swipeBackgroundImage==='none'&&
-   home.thumbBackground==='rgb(255, 255, 255)'&&home.thumbArrow==='rgb(0, 0, 0)'&&
-   home.thumbBorder==='rgb(0, 0, 0)'&&home.labelColor==='rgb(0, 0, 0)'&&
+   home.thumbBackground==='rgb(107, 38, 56)'&&home.thumbArrow==='rgb(245, 242, 232)'&&
+   home.thumbBorder==='rgb(107, 38, 56)'&&home.labelColor==='rgb(0, 0, 0)'&&
    home.waveBackground.includes('rgba(0, 0, 0, 0.34)'),
    JSON.stringify(home));
 
@@ -664,11 +682,11 @@ try{
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
    emptyStrokeColor:emptyStyle.webkitTextStrokeColor,
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
-   hasHeading:!!header.querySelector('h2'),hasProgress:!!screen.querySelector('.tree-progress'),
+   hasHeading:!!header.querySelector('.heart-heading-title'),headingText:header.querySelector('.heart-heading-title')?.textContent.trim(),headingColor:getComputedStyle(header.querySelector('.heart-heading-title')).color,headerPosition:getComputedStyle(header).position,headerBorderStyle:getComputedStyle(header).borderTopStyle,headerBorderColor:getComputedStyle(header).borderTopColor,hasProgress:!!screen.querySelector('.tree-progress'),
    hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!header.querySelector('.student-meta-card'),
    glyphTransform:firstStyle.transform,emptyTransform:getComputedStyle(emptyGlyph).transform,
    gridWidth:Math.round(gridRect.width),heartScrollWidth:Math.round(scrollRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
@@ -706,18 +724,18 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
   heartMetrics.glyphColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStyleColor==='rgb(245, 242, 232)'&&
   heartMetrics.emptyStrokeColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
-check(vp.label+': empty hearts use burgundy outlines and numbers; completed hearts use burgundy fill and silver numbers',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+check(vp.label+': all heart numbers are black on ivory badges',
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(23, 23, 23)'&&heartMetrics.numberBadgeBg==='rgb(245, 242, 232)'&&heartMetrics.completedNumberBg==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': student/date header and footer stay fixed without title/progress labels',
-  !heartMetrics.hasHeading&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
+check(vp.label+': decorative heart heading stays fixed above the grid with black text and burgundy double frame',
+  heartMetrics.hasHeading&&heartMetrics.headingText==='متابعة الختمة القرآنية'&&heartMetrics.headingColor==='rgb(23, 23, 23)'&&heartMetrics.headerPosition==='sticky'&&heartMetrics.headerBorderStyle==='double'&&heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
   heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&
   Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(245, 242, 232)'&&
-  heartMetrics.headerBg==='rgb(107, 38, 56)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
+  heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');

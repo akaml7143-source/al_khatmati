@@ -274,7 +274,7 @@ check('Student-specific green Mushaf pen marks remain saved by page and student 
   html.includes('student.mushafMarks = normalizeMushafMarks') &&
   mushafNative.includes('MushafPenButton(') &&
   mushafNative.includes('text = "✏︎"') &&
-  mushafNative.includes('color = Color.Black') &&
+  mushafNative.includes('color = Color.White') && mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
   !mushafNative.includes('MushafQButton(') &&
   !mushafNative.includes('markMenuExpanded') &&
   !mushafNative.includes('Text("الممحاة') &&
@@ -412,7 +412,7 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes('color:#6B2638!important;') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important}') &&
+  paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:#171717!important;background:#F5F2E8!important;') &&
   heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
@@ -579,7 +579,16 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
   html.includes('assets/palette-silver-burgundy.css?v=2') &&
-  !paletteCss.includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
+  paletteCss.includes('#welcome-screen .swipe-thumb{') && !paletteCss.replace(/#welcome-screen \.swipe-thumb\{[^}]*\}/,'').includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
+check('Native Quran buttons use the same deep burgundy and the current page digit is black',
+  mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
+  mushafNative.includes('containerColor = MushafPetrol') &&
+  mushafNative.includes('text = toArabicDigits(currentPage)') &&
+  mushafNative.includes('color = Color(0xFF171717)'));
+check('Heart heading has a fixed burgundy double frame and black title',
+  html.includes('<h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>') &&
+  paletteCss.includes('border:3px double #6B2638!important;') &&
+  paletteCss.includes('color:#171717!important;background:#F5F2E8!important;'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
