@@ -82,8 +82,7 @@
 
 
 /* Final specificity layer: keep all functional controls deep burgundy over older glass styles. */
-body[data-app-theme="white"] #welcome-screen .swipe-thumb,
-#welcome-screen #enter-button{
+body[data-app-theme="white"] #welcome-screen .swipe-thumb{
   color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
   background-image:none!important;border:2px solid #6B2638!important;
   border-color:#6B2638!important;box-shadow:0 3px 12px rgba(0,0,0,.34)!important;
