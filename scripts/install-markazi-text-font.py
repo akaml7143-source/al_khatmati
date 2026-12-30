@@ -119,7 +119,7 @@ if "Vahid" in html or "vahid-fonts" in html:
 sw = SW.read_text(encoding="utf-8")
 # Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
-    "./", "./index.html", "./assets/design-system.css?v=138", "./assets/heart-backup-ui.css?v=20", "./assets/palette-silver-burgundy.css?v=8", "./date-utils.js", "./student-ranking.js",
+    "./", "./index.html", "./assets/design-system.css?v=138", "./assets/heart-backup-ui.css?v=21", "./assets/palette-silver-burgundy.css?v=9", "./date-utils.js", "./student-ranking.js",
     "./attendance-student-link.js", "./attendance-statistics.js", "./manifest.webmanifest", "./assets/1798325656825.jpg", "./assets/k8u.png",
     "./assets/markazi-text-fonts/fonts.css"
 ]

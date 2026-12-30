@@ -18,7 +18,9 @@ NATIVE_BRIDGE = ROOT / "native" / "KhatmaMushafNativeBridge.java"
 THULUTH_FONT = ROOT / "android" / "app" / "src" / "main" / "res" / "font" / "khatma_thuluth.ttf"
 THULUTH_LICENSE = ROOT / "android" / "app" / "src" / "main" / "assets" / "fonts" / "THOLOTH-COPYING.txt"
 MUSHAF_CONFIG = ROOT / "scripts" / "configure-mushaf-compose.py"
-REQUIRED = (HTML, CSS, HEART_CSS, PALETTE_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, ROOT / "package.json")
+MUSHAF_LOCK_PATH = ROOT / "scripts" / "mushaf-integrity.lock.json"
+MUSHAF_VERIFY_PATH = ROOT / "scripts" / "verify-mushaf-source.py"
+REQUIRED = (HTML, CSS, HEART_CSS, PALETTE_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, MUSHAF_LOCK_PATH, MUSHAF_VERIFY_PATH, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
@@ -32,6 +34,19 @@ manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 font_installer = (ROOT / "scripts" / "install-markazi-text-font.py").read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
+mushaf_lock = json.loads(MUSHAF_LOCK_PATH.read_text(encoding="utf-8"))
+expected_mushaf_assets = {
+    "mushaf/src/main/assets/mushaf/hafs.tsv": "2977bbf22668ed266df65443e636008b423eed0c",
+    "mushaf/src/main/assets/mushaf/layout.txt": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
+    "mushaf/src/main/res/font/uthmanic_hafs.ttf": "1584d9248d22af73e336310d1017ffe0e801b38c",
+}
+if mushaf_lock.get("pageCount") != 604 or mushaf_lock.get("fullAuditPasses") != 3:
+    raise SystemExit("The immutable Quran lock must enforce 604 pages and three complete audit passes.")
+if mushaf_lock.get("upstream", {}).get("tag") != "1.4.1" or mushaf_lock.get("upstream", {}).get("commit") != "9dce5d622a4c3505baebeefba807671bfb5de117":
+    raise SystemExit("The pinned Quran renderer tag/commit changed without explicit review.")
+if {item["path"]: item["gitBlobSha1"] for item in mushaf_lock.get("upstream", {}).get("assets", [])} != expected_mushaf_assets:
+    raise SystemExit("Quran text, Madinah layout or Uthmanic Hafs font differs from the immutable lock.")
+
 
 if len(css) > 80000:
     raise SystemExit("The consolidated design stylesheet exceeds 80 KB.")
@@ -43,7 +58,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=20"' not in html or 'href="assets/palette-silver-burgundy.css?v=8"' not in html:
+if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=21"' not in html or 'href="assets/palette-silver-burgundy.css?v=9"' not in html:
     raise SystemExit("HTML does not link the current design-system, heart-layout and burgundy palette CSS versions.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -80,9 +95,9 @@ for token, value in palette.items():
         raise SystemExit(f"Incorrect palette token: {token}={value}")
 # The base stylesheet retains legacy fallback declarations; validate the active theme layer.
 theme_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", palette_css)}
-if not theme_hexes.issubset({"#F5F2E8", "#6B2638", "#171717", "#276749", "#A98243", "#8A682F"}):
+if not theme_hexes.issubset({"#F5F2E8", "#6B2638", "#171717", "#276749", "#A98243", "#8A682F", "#4B1B28", "#256B54", "#174835", "#8A6A35", "#60461F", "#8F001A", "#FFFFFF", "#C6531B", "#85310D"}):
     raise SystemExit("The active theme layer contains a colour outside the approved ivory, black, burgundy, green and sand palette.")
-if not all(token in palette_css for token in ("--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717")):
+if not all(token in palette_css for token in ("--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717", ':root[data-color-theme="orange"]{--app-accent:#C6531B')):
     raise SystemExit("The approved ivory, burgundy and black theme values are incomplete.")
 
 for required in (
@@ -110,9 +125,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v139';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=20'" not in sw or "'./assets/palette-silver-burgundy.css?v=8'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v140';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=21'" not in sw or "'./assets/palette-silver-burgundy.css?v=9'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=20"' not in font_installer or '"./assets/palette-silver-burgundy.css?v=8"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=21"' not in font_installer or '"./assets/palette-silver-burgundy.css?v=9"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -147,7 +162,7 @@ if 'id="heart-pages-scroll"' not in html or 'id="heart-pages-grid"' not in html:
     raise SystemExit("The numbered 604-heart grid is missing.")
 if any(token in html for token in ("قلوب الختمة", "tree-progress", "heart-page-feedback", "كل قلب يمثّل صفحة من القرآن الكريم", "مكتملة وقلبها معلّم بالفعل")):
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
-if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '♥';", "function applyHeartPageState(heart, page, isDone)", "if (glyph) glyph.textContent = '♥';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
+if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '🤍';", "function applyHeartPageState(heart, page, isDone)", "if (glyph) glyph.textContent = '🤍';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
     raise SystemExit("Stable heart glyph, red completed state, targeted page update or durable pending save is incomplete.")
 if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => {", "openMushafPage(page);")) or "else togglePage(page);" in html:
     raise SystemExit("Every heart tap must open its matching native Mushaf page without marking it complete.")
@@ -163,10 +178,10 @@ if not all(token in heart_css for token in (
     'grid-template-columns:repeat(7,minmax(0,1fr))!important',
     'gap:8px!important','aspect-ratio:1/1!important','padding:6px 18px 32px!important',
     '-webkit-mask-image:none!important','mask-image:none!important',
-    'font-family:Georgia,"Times New Roman",serif!important',
-    '-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important',
-    'font-size:clamp(27px,8vw,44px)!important',
-    'color:#6B2638!important','color:#171717!important','font-size:16px!important'
+    'font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important',
+    '-webkit-text-stroke:0 transparent!important',
+    'font-size:clamp(27px,7.8vw,42px)!important',
+    'color:#8F001A!important','color:#171717!important','font-size:16px!important'
 )) or 'data:image/svg+xml' in heart_css or heart_css.count('@keyframes khatma-heart-beat-soft') != 1:
     raise SystemExit("The 604 hearts require one visible heart glyph style without an SVG mask.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
@@ -254,10 +269,10 @@ if not all(token in heart_css for token in (
     "#attendance-screen button#attendance-search-toggle",
     "#students-screen button#student-search-toggle",
     "border-radius:10px!important;",
-    "font-size:clamp(27px,8vw,44px)!important;",
-    "-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;",
+    "font-size:clamp(27px,7.8vw,42px)!important;",
+    "-webkit-text-stroke:0 transparent!important;",
     "-webkit-mask-image:none!important;",
-    "color:#6B2638!important",
+    "color:#8F001A!important",
     "gap:12px!important;",
     "justify-content:space-between!important;",
     "width:clamp(155px,42vw,170px)!important;",
@@ -270,8 +285,8 @@ if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
 quran_audit = (ROOT / "scripts" / "verify-mushaf-source.py").read_text(encoding="utf-8")
 if not all(token in quran_audit for token in (
-    'VERSION_TAG = "1.4.1"', "MushafLayoutTest", "TajweedAnnotatorTest",
-    "TajweedRenderTest", "MushafRenderHarness", "-Pmushaf.pages=1,50,604", "maven-central.storage-download.googleapis.com"
+    'VERSION_TAG = LOCK["upstream"]["tag"]', "MushafLayoutTest", "TajweedAnnotatorTest",
+    "TajweedRenderTest", "MushafRenderHarness", "-Pmushaf.pages=1-604", "FULL_AUDIT_PASSES", "uthmanic_hafs.ttf", "maven-central.storage-download.googleapis.com"
 )):
     raise SystemExit("The upstream Quran source/layout/Tajweed audit is not pinned to the app renderer.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):

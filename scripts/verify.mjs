@@ -132,7 +132,7 @@ check('The application creates 604 hearts with immediate colour updates and dura
   html.includes("const grid = $('heart-pages-grid')") &&
   html.includes("heart.className = 'heart-page'") &&
   html.includes("number.textContent = arabicDigits(page)") &&
-  html.includes("glyph.textContent = '♥';") && html.includes("if (glyph) glyph.textContent = '♥';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
+  html.includes("glyph.textContent = '🤍';") && html.includes("if (glyph) glyph.textContent = '🤍';") && !html.includes('\u2764\uFE0F\u200D\uD83E\uDE79') &&
   html.includes('function flushPendingHeartSave()') &&
   html.includes('function queuePendingHeartSave(student, before)') &&
   html.includes('function updateSinglePageState(student, page)') &&
@@ -354,17 +354,17 @@ check('Student-owned highlight color and page-keyed marks remain persisted',
   mushafNative.includes('updated[currentPage] = updated[currentPage].orEmpty() + finished') &&
   mushafNative.includes('onMarksChanged(serializeMushafMarks(updated))') &&
   mushafNative.includes('studentId: String'));
-check('604 hearts use seven square columns, a clearly outlined empty glyph and completed-only varied pulse',
-  html.includes("glyph.textContent = '♥';") &&
-  html.includes("if (glyph) glyph.textContent = '♥';") &&
+check('604 hearts use seven square columns, a empty 🤍 and completed blood-burgundy ❤️ and completed-only varied pulse',
+  html.includes("glyph.textContent = '🤍';") &&
+  html.includes("if (glyph) glyph.textContent = '🤍';") &&
   heartCss.includes('#certificate-screen .heart-pages-grid{display:grid!important;') &&
   heartCss.includes('grid-template-columns:repeat(7,minmax(0,1fr))!important;') &&
   heartCss.includes('gap:8px!important;') &&
   heartCss.includes('aspect-ratio:1/1!important;') &&
   heartCss.includes('padding:6px 18px 32px!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
-  heartCss.includes('color:#F5F2E8!important;') &&
-  heartCss.includes('color:#6B2638!important;') &&
+  heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
+  heartCss.includes('color:#171717!important;') &&
+  heartCss.includes('color:#8F001A!important;') &&
   !heartCss.includes('data:image/svg+xml') &&
   heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('font-weight:500!important;') &&
@@ -372,6 +372,12 @@ check('604 hearts use seven square columns, a clearly outlined empty glyph and c
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
+check('Four selectable palettes include orange and update native Mushaf accent',
+  html.includes("orange: { label: 'برتقالي', color: '#C6531B' }") &&
+  html.includes('data-color-choice="orange"') &&
+  paletteCss.includes(':root[data-color-theme="orange"]{--app-accent:#C6531B') &&
+  html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
+  mushafNative.includes('fun updateAccentColor(accentColor: String)'));
 check('Android launcher icon is generated from the supplied image and linked to the installed app',
   existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
   manifest.icons.some((item) => item.src === './assets/1798325656825.jpg') &&
@@ -409,11 +415,11 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('#welcome-screen .swipe-thumb') &&
   heartCss.includes('#edit-name-modal button') &&
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{') &&
-  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
-  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('color:#6B2638!important;') &&
+  heartCss.includes('font-size:clamp(27px,7.8vw,42px)!important;') &&
+  heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
+  heartCss.includes('color:#8F001A!important;') &&
   paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:#171717!important;background:#F5F2E8!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
+  heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
@@ -458,11 +464,11 @@ check('Backup page has four cards and a balanced two-row iPad layout with a burg
   paletteCss.includes("background:#6B2638!important") &&
   heartCss.includes("height:44px!important"));
 check('Heart grid fills the available width and uses ivory outlines with dark-burgundy completed state',
-  html.includes("glyph.textContent = '♥';") &&
-  html.includes("if (glyph) glyph.textContent = '♥';") &&
-  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes("font-size:clamp(27px,8vw,44px)!important;") &&
-  heartCss.includes("-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;") &&
+  html.includes("glyph.textContent = '🤍';") &&
+  html.includes("if (glyph) glyph.textContent = '🤍';") &&
+  heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
+  heartCss.includes("font-size:clamp(27px,7.8vw,42px)!important;") &&
+  heartCss.includes("-webkit-text-stroke:0 transparent!important;") &&
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
@@ -580,7 +586,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=8') &&
+  html.includes('assets/palette-silver-burgundy.css?v=9') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
@@ -637,9 +643,9 @@ check('All application footer buttons are 155–170px wide with a 12px gap; the 
   heartCss.includes('min-width:min(155px,calc((100vw - 48px)/2))!important;') &&
   heartCss.includes('max-width:170px!important;') &&
   heartCss.includes('height:34px!important;') &&
-  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
+  heartCss.includes('font-size:clamp(27px,7.8vw,42px)!important;') &&
   heartCss.includes('-webkit-mask-image:none!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
+  heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 
@@ -686,14 +692,14 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   html.includes('function flushPendingHeartSave()') &&
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8F001A!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;')); 
 check('Empty and completed hearts share one visible glyph; pulse is gentle, varied and reduced-motion aware',
-  heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
+  heartCss.includes('font-size:clamp(27px,7.8vw,42px)!important;') &&
   heartCss.includes('width:100%!important;') &&
   heartCss.includes('height:100%!important;') &&
-  heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important;') &&
+  heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
+  heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)') &&
@@ -758,11 +764,11 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/design-system.css?v=138') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
-  sw.includes('./assets/heart-backup-ui.css?v=20') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=8') &&
-  html.includes('assets/palette-silver-burgundy.css?v=8') &&
-  fontInstaller.includes('heart-backup-ui.css?v=20') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=8') &&
+  sw.includes('./assets/heart-backup-ui.css?v=21') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=9') &&
+  html.includes('assets/palette-silver-burgundy.css?v=9') &&
+  fontInstaller.includes('heart-backup-ui.css?v=21') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));

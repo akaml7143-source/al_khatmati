@@ -633,3 +633,22 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:44px!important}
 }
+
+/* Final emoji state contract: empty 🤍, completed blood-burgundy ❤️. */
+#certificate-screen .heart-page-glyph{
+  font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;
+  color:#fff!important;-webkit-text-stroke:0 transparent!important;
+  font-size:clamp(27px,7.8vw,42px)!important;font-weight:400!important;
+  filter:none!important;text-shadow:none!important;background:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  color:#8F001A!important;-webkit-text-stroke:0 transparent!important;
+  filter:saturate(1.8) brightness(.58) contrast(1.1)!important;
+  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
+  animation-delay:var(--heart-beat-delay,0s)!important;
+}
+#certificate-screen .heart-page-number,
+#certificate-screen .heart-page.is-completed .heart-page-number{
+  color:#171717!important;background:#F5F2E8!important;
+}

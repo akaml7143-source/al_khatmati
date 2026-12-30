@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "policy": "IMMUTABLE. App updates must not change Quran text, Arabic vocalization, Madinah page/line layout or the Uthmanic Hafs typeface. Any source or packaged APK hash mismatch stops the build. Modification requires the user's explicit request and a separately reviewed lock revision.",
+  "pageCount": 604,
+  "fullAuditPasses": 3,
+  "readerTajweedColoring": false,
+  "upstream": {
+    "repository": "https://github.com/sherifshabans/mushaf-text.git",
+    "tag": "1.4.1",
+    "commit": "9dce5d622a4c3505baebeefba807671bfb5de117",
+    "assets": [
+      {
+        "path": "mushaf/src/main/assets/mushaf/hafs.tsv",
+        "gitBlobSha1": "2977bbf22668ed266df65443e636008b423eed0c",
+        "purpose": "Uthmanic Hafs text including all Arabic marks"
+      },
+      {
+        "path": "mushaf/src/main/assets/mushaf/layout.txt",
+        "gitBlobSha1": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
+        "purpose": "Madinah 604-page line layout"
+      },
+      {
+        "path": "mushaf/src/main/res/font/uthmanic_hafs.ttf",
+        "gitBlobSha1": "1584d9248d22af73e336310d1017ffe0e801b38c",
+        "purpose": "KFGQPC Uthmanic Hafs Quran font"
+      }
+    ]
+  }
+}

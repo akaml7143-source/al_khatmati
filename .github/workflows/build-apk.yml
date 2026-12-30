@@ -219,6 +219,35 @@ jobs:
           fi
           "$APK_ANALYZER" manifest print "$APK" > "$RUNNER_TEMP/final-apk-manifest.xml"
           python scripts/verify-apk-window-mode.py "$RUNNER_TEMP/final-apk-manifest.xml"
+      - name: Verify locked Quran text, Madinah layout and Uthmanic font inside APK
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import subprocess, zipfile
+          apk = "android/app/build/outputs/apk/release/Al-Khatmati.apk"
+          expected = {
+              "assets/mushaf/hafs.tsv": "2977bbf22668ed266df65443e636008b423eed0c",
+              "assets/mushaf/layout.txt": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
+              "res/font/uthmanic_hafs.ttf": "1584d9248d22af73e336310d1017ffe0e801b38c",
+          }
+          with zipfile.ZipFile(apk) as archive:
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit("APK ZIP integrity error: " + bad)
+              names = set(archive.namelist())
+              for path, expected_blob in expected.items():
+                  if path not in names:
+                      raise SystemExit("Locked Quran asset missing from final APK: " + path)
+                  data = archive.read(path)
+                  actual = subprocess.run(
+                      ["git", "hash-object", "--stdin"], input=data,
+                      check=True, capture_output=True
+                  ).stdout.decode().strip()
+                  if actual != expected_blob:
+                      raise SystemExit("Quran text/layout/font inside APK differs from the immutable lock: " + path)
+                  print(f"PASS APK asset: {path} ({len(data):,} bytes; exact immutable hash matched)")
+          print("PASS final APK contains the exact pinned Quran text, 604-page layout and Uthmanic Hafs font.")
+          PY
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:

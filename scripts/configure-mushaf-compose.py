@@ -8,6 +8,13 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "capacitor.config.json").read_text(encoding="utf-8"))
 APP_ID = str(CONFIG.get("appId", "")).strip()
+LOCK_PATH = ROOT / "scripts" / "mushaf-integrity.lock.json"
+LOCK = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+if LOCK.get("pageCount") != 604 or LOCK.get("fullAuditPasses") != 3:
+    raise SystemExit("The immutable Quran lock must pin 604 pages and three complete verification passes.")
+if LOCK.get("upstream", {}).get("tag") != "1.4.1" or LOCK.get("upstream", {}).get("commit") != "9dce5d622a4c3505baebeefba807671bfb5de117":
+    raise SystemExit("The Quran source, layout and font lock cannot change during Android configuration.")
+
 if not APP_ID or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+", APP_ID):
     raise SystemExit("Invalid Capacitor appId.")
 

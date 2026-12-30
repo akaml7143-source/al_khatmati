@@ -203,11 +203,12 @@
 
         <section id="settings-detail-theme" class="settings-detail" hidden>
           <h3 class="settings-detail-title">تغيير الألوان</h3>
-          <p class="theme-help">اختر أحد الألوان الثلاثة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
+          <p class="theme-help">اختر أحد الألوان الأربعة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
           <div class="app-theme-choices" role="group" aria-label="ألوان التطبيق">
             <button type="button" class="app-theme-choice" data-color-choice="green"><span class="theme-swatch theme-swatch-green"></span><span>أخضر</span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sand"><span class="theme-swatch theme-swatch-sand"></span><span>ذهبي رملي</span></button>
             <button type="button" class="app-theme-choice" data-color-choice="crimson"><span class="theme-swatch theme-swatch-crimson"></span><span>قرمزي</span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="orange"><span class="theme-swatch theme-swatch-orange"></span><span>برتقالي</span></button>
           </div>
         </section>
 
@@ -2154,7 +2155,8 @@
     const APP_COLOR_THEMES = {
       green: { label: 'أخضر', color: '#256B54' },
       sand: { label: 'ذهبي رملي', color: '#8A6A35' },
-      crimson: { label: 'قرمزي', color: '#6B2638' }
+      crimson: { label: 'قرمزي', color: '#6B2638' },
+      orange: { label: 'برتقالي', color: '#C6531B' }
     };
     function updateBrowserThemeColor() {
       const meta = document.querySelector('meta[name="theme-color"]');

@@ -220,7 +220,20 @@ try{
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
   check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
   const themeState=await page.evaluate(()=>({choices:[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','),active:document.documentElement.dataset.colorTheme}));
-  check(vp.label+': three selectable color themes and preserved crimson default',themeState.choices==='green,sand,crimson'&&themeState.active==='crimson',JSON.stringify(themeState));
+  check(vp.label+': four selectable color themes and preserved crimson default',themeState.choices==='green,sand,crimson,orange'&&themeState.active==='crimson',JSON.stringify(themeState));
+  const paletteModes=await page.evaluate(()=>{
+   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)'};
+   const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card'];
+   const result={};
+   for(const [theme,color] of Object.entries(expected)){
+    document.documentElement.dataset.colorTheme=theme;
+    result[theme]=selectors.map(selector=>({selector,color:getComputedStyle(document.querySelector(selector)).backgroundColor,expected:color}));
+   }
+   document.documentElement.dataset.colorTheme='crimson';
+   return result;
+  });
+  check(vp.label+': four palettes apply to home, attendance, students, hearts and settings',
+   Object.values(paletteModes).every(items=>items.every(x=>x.color===x.expected)),JSON.stringify(paletteModes));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const measure=selector=>page.$eval(selector,el=>{
@@ -687,7 +700,7 @@ try{
     firstPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-one')),
     secondPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-two')),
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
-   glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,
+   glyphBackground:firstStyle.backgroundColor,emptyBackground:emptyStyle.backgroundColor,firstFilter:firstStyle.filter,
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
    emptyStrokeColor:emptyStyle.webkitTextStrokeColor,
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
@@ -729,10 +742,11 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   Math.abs(heartMetrics.cellWidth-heartMetrics.emptyCellWidth)<0.5&&
   Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0&&heartMetrics.gridWidth>=heartMetrics.stageWidth-40&&heartMetrics.heartScrollWidth>=heartMetrics.stageWidth-1,JSON.stringify(heartMetrics));
- check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
+ check(vp.label+': Emoji states 🤍/❤️ show a white empty heart and blood-burgundy completion',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
-  heartMetrics.glyphColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
-  heartMetrics.emptyStrokeColor==='rgba(107, 38, 56, 0.62)'&&heartMetrics.emptyStrokeWidth==='1.15px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
+  heartMetrics.glyph==='❤️'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphColor==='rgb(143, 0, 26)'&&
+  heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.emptyStrokeWidth==='0px'&&
+  heartMetrics.maskImage==='none'&&heartMetrics.firstFilter.includes('saturate(1.8)'),JSON.stringify(heartMetrics));
 check(vp.label+': all heart numbers are black on ivory badges',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(23, 23, 23)'&&heartMetrics.numberBadgeBg==='rgb(245, 242, 232)'&&heartMetrics.completedNumberBg==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
