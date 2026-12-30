@@ -105,8 +105,8 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 
 
 
-#students-screen .heart-count-circle{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--admin-petrol);border-radius:50%;color:var(--admin-petrol);background:#fff}
-#students-screen button.student-open.student-open-table{background:#fff!important;color:var(--admin-ink)!important;border:1px solid var(--admin-line)!important;border-radius:7px}
+#students-screen .heart-count-circle{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--admin-petrol);border-radius:50%;color:var(--admin-petrol);background:#F5F2E8}
+#students-screen button.student-open.student-open-table{background:#F5F2E8!important;color:var(--admin-ink)!important;border:1px solid var(--admin-line)!important;border-radius:7px}
 #students-screen .student-name{color:var(--admin-ink)!important}
 /* QURAN KHATMA PROGRESS — shared 604-page completion bar */
 #certificate-screen .certificate-scroll{display:flex;flex-direction:column;align-items:stretch}
@@ -115,7 +115,7 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 .tree-progress-copy span{color:var(--admin-muted);white-space:nowrap}
 /* Settings contrast: white statistics rectangles with pure-black labels and student names. */
 #settings-screen .settings-statistics-card{background:#fff!important}
-#settings-screen .settings-statistics-item{background:#fff!important}
+#settings-screen .settings-statistics-item{background:#F5F2E8!important}
 #settings-screen .settings-statistics-title,
 #settings-screen .settings-statistics-value,
 #settings-screen .settings-statistics-label,
@@ -128,7 +128,7 @@ body:has(>main.app-shell>#attendance-screen.active) main.app-shell{width:100%;ma
 #settings-screen .settings-statistics-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:8px!important}
 #settings-screen .settings-statistics-card{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important;row-gap:8px!important}
 #settings-screen .settings-statistics-item{box-sizing:border-box;min-width:0;margin:0!important}
-#settings-screen .settings-statistics-item{background:#fff!important;border:1px solid var(--admin-line)!important;border-radius:10px!important;box-shadow:0 3px 10px rgba(15,55,74,.08)!important}
+#settings-screen .settings-statistics-item{background:#F5F2E8!important;border:1px solid var(--admin-line)!important;border-radius:10px!important;box-shadow:0 3px 10px rgba(15,55,74,.08)!important}
 #settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label,#settings-screen .student-manage-name{color:#000!important}
 
 

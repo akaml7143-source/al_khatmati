@@ -362,13 +362,13 @@ check('604 hearts use seven square columns, a clearly outlined empty glyph and c
   heartCss.includes('gap:8px!important;') &&
   heartCss.includes('aspect-ratio:1/1!important;') &&
   heartCss.includes('padding:6px 18px 32px!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
-  heartCss.includes('color:#fff!important;') &&
-  heartCss.includes('color:#8B0000!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
+  heartCss.includes('color:#F5F2E8!important;') &&
+  heartCss.includes('color:#6B2638!important;') &&
   !heartCss.includes('data:image/svg+xml') &&
   heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('font-weight:500!important;') &&
-  heartCss.includes('color:#1D1D1B!important;') &&
+  heartCss.includes('color:#171717!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
@@ -411,9 +411,9 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{') &&
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('color:#8B0000!important;') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#fff!important}') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
+  heartCss.includes('color:#6B2638!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important}') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   !heartCss.includes('text-shadow:0 0 2px #fff,0 0 4px #fff') &&
@@ -603,7 +603,7 @@ check('Application statistics provide four equal white tiles with black text',
   html.includes('إحصائيات التطبيق') && !html.includes('إحصائيات الختمة') &&
   ['total-students-stat','total-pages-stat','work-days-stat','completed-khatmas-stat'].every(id => html.includes('id="' + id + '"')) &&
   css.includes('#settings-screen .settings-statistics-card{background:transparent!important;') &&
-  css.includes('#settings-screen .settings-statistics-item{background:#fff!important;') &&
+  css.includes('#settings-screen .settings-statistics-item{background:#F5F2E8!important;') &&
   css.includes('border:1px solid var(--admin-line)!important;') &&
   css.includes('#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value') &&
   css.includes('#settings-screen .student-manage-name{color:#000!important}') &&
@@ -623,7 +623,7 @@ check('All application footer buttons are 155–170px wide with a 12px gap; the 
   heartCss.includes('height:34px!important;') &&
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('-webkit-mask-image:none!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
   heartCss.includes('box-shadow:0 3px 9px rgba(15,55,74,.13)!important;') &&
   !heartCss.includes('#welcome-screen .bottom-nav-btn'));
 
@@ -670,14 +670,14 @@ check('Heart colouring updates immediately and pending page data is flushed dura
   html.includes('function flushPendingHeartSave()') &&
   html.includes("window.addEventListener('pagehide', flushPendingHeartSave)") &&
   !html.includes('pulsePageCell(') &&
-  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8B0000!important;') &&
+  heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;')); 
 check('Empty and completed hearts share one visible glyph; pulse is gentle, varied and reduced-motion aware',
   heartCss.includes('font-size:clamp(27px,8vw,44px)!important;') &&
   heartCss.includes('width:100%!important;') &&
   heartCss.includes('height:100%!important;') &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
-  heartCss.includes('-webkit-text-stroke:1.55px #BFC3BC!important;') &&
+  heartCss.includes('-webkit-text-stroke:1.55px #6B2638!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)') &&

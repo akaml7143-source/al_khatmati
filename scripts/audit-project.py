@@ -164,9 +164,9 @@ if not all(token in heart_css for token in (
     'gap:8px!important','aspect-ratio:1/1!important','padding:6px 18px 32px!important',
     '-webkit-mask-image:none!important','mask-image:none!important',
     'font-family:Georgia,"Times New Roman",serif!important',
-    '-webkit-text-stroke:1.55px #BFC3BC!important',
+    '-webkit-text-stroke:1.55px #6B2638!important',
     'font-size:clamp(27px,8vw,44px)!important',
-    'color:#8B0000!important','color:#1D1D1B!important','font-size:16px!important'
+    'color:#6B2638!important','color:#171717!important','font-size:16px!important'
 )) or 'data:image/svg+xml' in heart_css or heart_css.count('@keyframes khatma-heart-beat-soft') != 1:
     raise SystemExit("The 604 hearts require one visible heart glyph style without an SVG mask.")
 if "الصفحة مقروءة" not in native_mushaf or "MushafPenButton(" not in native_mushaf or 'text = "✏︎"' not in native_mushaf or "color = Color.Black" not in native_mushaf or "markMenuExpanded" in native_mushaf or "الممحاة" in native_mushaf or "BlendMode.Clear" not in native_mushaf:
@@ -255,9 +255,9 @@ if not all(token in heart_css for token in (
     "#students-screen button#student-search-toggle",
     "border-radius:10px!important;",
     "font-size:clamp(27px,8vw,44px)!important;",
-    "-webkit-text-stroke:1.55px #BFC3BC!important;",
+    "-webkit-text-stroke:1.55px #6B2638!important;",
     "-webkit-mask-image:none!important;",
-    "color:#8B0000!important",
+    "color:#6B2638!important",
     "gap:12px!important;",
     "justify-content:space-between!important;",
     "width:clamp(155px,42vw,170px)!important;",
@@ -353,9 +353,9 @@ if "settingsScreen.classList.toggle('manage-dashboard-open', panel === 'manage')
     raise SystemExit("The student information page's fixed bottom navigation is missing.")
 if "function flushPendingHeartSave()" not in html or "window.addEventListener('pagehide', flushPendingHeartSave)" not in html or "function pulsePageCell(" in html:
     raise SystemExit("Immediate heart update and durable pending-save flush are missing.")
-if "#students-screen button.student-open.student-open-table{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;text-align:right!important;" not in css or "#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}" not in heart_css:
+if "#students-screen button.student-open.student-open-table{display:flex!important;align-items:center!important;justify-content:flex-start!important;direction:rtl!important;text-align:right!important;" not in css or "#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}" not in heart_css:
     raise SystemExit("Student names must begin at the right edge of the RTL name cell.")
-if "#settings-screen .settings-statistics-card{background:transparent!important;" not in css or "#settings-screen .settings-statistics-item{background:#fff!important;" not in css:
+if "#settings-screen .settings-statistics-card{background:transparent!important;" not in css or "#settings-screen .settings-statistics-item{background:#F5F2E8!important;" not in css:
     raise SystemExit("Statistics must use separate white cards rather than a single white wrapper.")
 if "#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label" not in css:
     raise SystemExit("Statistics heading, numbers and labels must remain black.")
@@ -419,7 +419,7 @@ if "min-height:calc(100dvh - 64px - max(env(safe-area-inset-top,0px),24px) - env
     raise SystemExit("Settings card height must account for both safe areas and the 44px footer.")
 if ".heart-count-circle" not in css or "heartCount.className = 'heart-count-circle'" not in html:
     raise SystemExit("Student rows must display completed-read totals in matching circular counters.")
-if "background:#fff!important" not in css or "student-row-check" in html or "#students-screen button.student-open.student-open-table{background:#fff!important;" not in heart_css:
+if "background:#fff!important" not in css or "student-row-check" in html or "#students-screen button.student-open.student-open-table{background:#F5F2E8!important;" not in heart_css:
     raise SystemExit("Student name cells must be white and legacy checkbox squares must be removed.")
 if 'aria-label="التسلسل، الاسم الثلاثي، قرأ"' not in html or 'student-ranking-check' not in html:
     raise SystemExit("Student reading heading must be «قرأ» with a green check.")
