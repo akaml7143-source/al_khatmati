@@ -295,3 +295,18 @@ html[data-color-theme] body #certificate-screen .heart-page-number,
 html[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{
   color:#171717!important;background:#F5F2E8!important;
 }
+
+/* Final palette consistency: one accent shade across home, hearts, dialogs and Quran controls. */
+html:root[data-color-theme] body #welcome-screen .swipe-thumb.swipe-thumb,
+html:root[data-color-theme] body #certificate-screen>.bottom-nav>button.bottom-nav-btn.bottom-nav-btn{
+  background:var(--app-accent)!important;background-color:var(--app-accent)!important;
+  border-color:var(--app-accent)!important;color:#fff!important;background-image:none!important;
+}
+html:root[data-color-theme] body #certificate-screen .heart-heading-title{
+  color:#171717!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{
+    animation:none!important;animation-delay:0s!important;
+  }
+}
