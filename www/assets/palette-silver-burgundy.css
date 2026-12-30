@@ -229,3 +229,11 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 :root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#276749!important;color:#fff!important;border-color:#276749!important}
 :root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#A98243!important;color:#fff!important;border-color:#A98243!important}
 :root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#6B2638!important;color:#fff!important;border-color:#6B2638!important}
+
+/* High-specificity settings-card label contrast and selected accent background. */
+html body #settings-screen button.settings-menu-card{background:#6B2638!important;color:#fff!important;border-color:#6B2638!important}
+html body #settings-screen button.settings-menu-card strong,
+html body #settings-screen button.settings-menu-card small,
+html body #settings-screen button.settings-menu-card .arrow{color:#fff!important}
+html[data-color-theme="green"] body #settings-screen button.settings-menu-card{background:#276749!important;border-color:#276749!important}
+html[data-color-theme="sand"] body #settings-screen button.settings-menu-card{background:#A98243!important;border-color:#A98243!important}
