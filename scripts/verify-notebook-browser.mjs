@@ -14,7 +14,7 @@ const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose
 const allCss=css+'\n'+heartCss+'\n'+paletteCss;
 if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||paletteCss.includes('#welcome-screen'))throw new Error('Approved ivory/burgundy/black theme is missing or changes the original home screen.');
 
-if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}')||
+if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
  !heartCss.includes('justify-content:space-between!important;')||
  !heartCss.includes('width:clamp(155px,42vw,170px)!important;')||
