@@ -48,3 +48,33 @@
 #student-add-overlay :is(.modal-card,.student-registration-form,.date-picker-panel),#edit-name-modal :is(.modal-card,.modal-content),#pin-modal :is(.modal-card,.modal-content){
  color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.26)!important;
 }
+
+/* The heart tracker is an app page (not the Quran reader): use the approved palette
+   while retaining the existing heart grid geometry, glyph size and pulse animation. */
+#certificate-screen .certificate-scroll,
+#certificate-screen #certificate,
+#certificate-screen .heart-stage,
+#certificate-screen .heart-pages-grid{
+ background-color:#F3F4F2!important;
+ background-image:none!important;
+}
+#certificate-screen .heart-page{
+ color:#854653!important;
+ background-color:#F3F4F2!important;
+ background-image:none!important;
+ border-color:#854653!important;
+}
+#certificate-screen .heart-page .heart-page-glyph,
+#certificate-screen .heart-page .heart-page-number{
+ color:#854653!important;
+}
+#certificate-screen .heart-page.is-completed{
+ color:#F3F4F2!important;
+ background-color:#854653!important;
+ background-image:none!important;
+ border-color:#854653!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph,
+#certificate-screen .heart-page.is-completed .heart-page-number{
+ color:#F3F4F2!important;
+}
