@@ -24,6 +24,7 @@
 #students-screen .student-manage-name,#students-screen .student-name{color:#171717!important;}
 #students-screen .student-ranking-check,#settings-screen .settings-statistics-title{color:#6B2638!important;}
 #settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label{color:#171717!important;}
+#settings-screen .student-manage-name{color:#171717!important;}
 #student-add-overlay,#edit-name-modal,#pin-modal{color:#171717!important;background:#F5F2E8!important;}
 #student-add-overlay :is(.modal-card,.student-registration-form,.date-picker-panel),#edit-name-modal :is(.modal-card,.modal-content),#pin-modal :is(.modal-card,.modal-content){color:#171717!important;background:#F5F2E8!important;border-color:rgba(107,38,56,.34)!important;}
 #settings-screen.backup-dashboard-open,#settings-screen.backup-dashboard-open #settings-detail-backup,#settings-screen.backup-dashboard-open .backup-workspace{color:#171717!important;background:#F5F2E8!important;background-image:none!important;}
@@ -50,7 +51,7 @@
 #certificate-screen .certificate-sticky-header{color:#F5F2E8!important;background:#6B2638!important;border-color:#6B2638!important;}
 #certificate-screen .student-meta-card,#certificate-screen .student-meta-card :is(.meta-name,.meta-date,span){color:#F5F2E8!important;}
 #certificate-screen .certificate-scroll,#certificate-screen #certificate,#certificate-screen .heart-stage,#certificate-screen .heart-pages-scroll{background:#F5F2E8!important;background-image:none!important;}
-#certificate-screen .heart-page-glyph{color:#F5F2E8!important;-webkit-text-stroke:1.65px #6B2638!important;}
+#certificate-screen .heart-page-glyph{color:#F5F2E8!important;-webkit-text-stroke:1.55px #6B2638!important;}
 #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;-webkit-text-stroke:0 transparent!important;}
 #certificate-screen .heart-page-number{color:#171717!important;}
 #certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important;}

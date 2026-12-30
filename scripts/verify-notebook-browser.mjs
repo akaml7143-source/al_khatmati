@@ -282,7 +282,7 @@ try{
      nameColor:getComputedStyle(row.querySelector('.student-manage-name')).color
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
-    check(vp.label+': student names use the approved burgundy palette',manager.nameColor==='rgb(23, 23, 23)',JSON.stringify(manager));
+    check(vp.label+': student names use the approved black text palette',manager.nameColor==='rgb(23, 23, 23)',JSON.stringify(manager));
     const manageFooter=await page.evaluate(()=>{
      const screen=document.getElementById('settings-screen'),detail=document.getElementById('settings-detail-manage');
      document.getElementById('settings-home').hidden=true;
@@ -356,7 +356,7 @@ try{
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(245, 242, 232)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
       hero:!!hero&&hero.getBoundingClientRect().height>=(window.innerHeight<=560?55:(window.innerWidth<=600?85:95))&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
       savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
-      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsFill:!twoColumns||Math.min(...rects.map(r=>r.height))>=Math.max(180,window.innerHeight*.22),footerTop:nav.getBoundingClientRect().top,
+      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsFill:!(window.innerWidth>=700&&window.innerHeight>=700)||Math.min(...rects.map(r=>r.height))>=Math.max(180,window.innerHeight*.22),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
