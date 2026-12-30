@@ -185,6 +185,7 @@ try{
    heartCss.includes('max-width:170px!important;'),
    '155–170px / 12px');
   await page.evaluate(()=>{
+   document.documentElement.dataset.colorTheme='crimson';
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
@@ -386,7 +387,7 @@ try{
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
-      restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='••••',
+      restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='أدخل رمز النسخة',
       panel:!detail.hidden};
     });
     check(vp.label+': backup page fills the viewport without scrolling and uses balanced iPad cards',
@@ -730,8 +731,8 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0&&heartMetrics.gridWidth>=heartMetrics.stageWidth-40&&heartMetrics.heartScrollWidth>=heartMetrics.stageWidth-1,JSON.stringify(heartMetrics));
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
-  heartMetrics.glyphColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStyleColor==='rgb(245, 242, 232)'&&
-  heartMetrics.emptyStrokeColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
+  heartMetrics.glyphColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
+  heartMetrics.emptyStrokeColor==='rgba(107, 38, 56, 0.62)'&&heartMetrics.emptyStrokeWidth==='1.15px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': all heart numbers are black on ivory badges',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(23, 23, 23)'&&heartMetrics.numberBadgeBg==='rgb(245, 242, 232)'&&heartMetrics.completedNumberBg==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
