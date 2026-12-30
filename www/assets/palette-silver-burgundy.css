@@ -58,7 +58,7 @@
 #certificate-screen button:focus-visible,#attendance-screen button:focus-visible,#students-screen button:focus-visible,#settings-screen button:focus-visible{outline:2px solid #6B2638!important;outline-offset:2px!important;}
 
 /* User-requested burgundy buttons, black digits and a fixed decorative heart heading. */
-#welcome-screen .swipe-thumb{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border:2px solid #6B2638!important;}
+#welcome-screen .swipe-thumb{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border:2px solid #6B2638!important;box-shadow:0 3px 12px rgba(0,0,0,.34)!important;text-shadow:none!important;}
 #attendance-screen button:not(.attendance-serial),#students-screen button:not(.student-open-table),#certificate-screen>.bottom-nav>.bottom-nav-btn,#settings-screen button,#student-add-overlay button:not(#student-date-trigger),#edit-name-modal button,#pin-modal button,#attendance-note-overlay button{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;box-shadow:0 3px 9px rgba(107,38,56,.18)!important;}
 #attendance-screen button svg,#students-screen button svg,#settings-screen button svg,#student-add-overlay button svg,#edit-name-modal button svg,#pin-modal button svg{color:#F5F2E8!important;stroke:currentColor!important;}
 #attendance-screen .attendance-name-input,#attendance-screen a.attendance-name-link{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px 10px!important;color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.36)!important;border-radius:8px!important;box-shadow:none!important;font-size:16px!important;font-weight:800!important;line-height:1.5!important;text-align:right!important;text-decoration:none!important;}
@@ -82,12 +82,6 @@
 
 
 /* Final specificity layer: keep all functional controls deep burgundy over older glass styles. */
-body[data-app-theme="white"] #welcome-screen .swipe-thumb{
-  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
-  background-image:none!important;border:2px solid #6B2638!important;
-  border-color:#6B2638!important;box-shadow:0 3px 12px rgba(0,0,0,.34)!important;
-  text-shadow:none!important; -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
 #students-screen .students-header-actions button.students-add-btn,
 #students-screen button.student-search-toggle,
 #students-screen button#students-settings-button,
