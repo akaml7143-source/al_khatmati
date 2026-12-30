@@ -1,97 +1,57 @@
-/* Approved two-colour palette: silver-white + quiet burgundy.
-   Deliberately colour-only. Existing layout, spacing, sizing and placement stay unchanged.
-   The original black welcome artwork and 604-heart completion colours are preserved. */
-:root,body{
- --app-silver:#F3F4F2;
- --app-burgundy:#854653;
- --admin-canvas:#F3F4F2;
- --admin-paper:#F3F4F2;
- --admin-contrast:#F3F4F2;
- --admin-card-soft:#F3F4F2;
- --admin-ink:#854653;
- --admin-muted:#854653;
- --admin-petrol:#854653;
- --admin-petrol-deep:#854653;
- --admin-sand:#F3F4F2;
- --admin-line:rgba(133,70,83,.26);
- --admin-soft:#F3F4F2;
- --admin-field:#F3F4F2;
- --admin-success:#854653;
- --admin-danger:#854653;
- --admin-danger-bg:#F3F4F2;
+/* Ivory, deep burgundy and black. Colour-only layer; existing page geometry stays unchanged. */
+:root{
+ --app-ivory:#F5F2E8;--app-burgundy:#6B2638;--app-black:#171717;
+ --admin-canvas:#F5F2E8;--admin-paper:#F5F2E8;--admin-contrast:#F5F2E8;--admin-card-soft:#F5F2E8;
+ --admin-ink:#171717;--admin-muted:#171717;--admin-petrol:#6B2638;--admin-petrol-deep:#6B2638;
+ --admin-sand:#F5F2E8;--admin-line:#6B2638;--admin-soft:#F5F2E8;--admin-field:#F5F2E8;
+ --admin-success:#6B2638;--admin-danger:#6B2638;--admin-danger-bg:#F5F2E8;
+ --admin-shadow:0 8px 24px rgba(23,23,23,.08);
 }
-#attendance-screen.active,#students-screen.active,#settings-screen.active{
- color:#854653!important;background:#F3F4F2!important;
-}
-#attendance-screen :not(svg),#students-screen :not(svg),#settings-screen :not(svg){color:#854653!important;}
-#attendance-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"],[class*="hero"]),
-#students-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"]),
-#settings-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"],[class*="hero"]){
- color:#854653!important;background-color:#F3F4F2!important;background-image:none!important;border-color:rgba(133,70,83,.26)!important;
-}
-#attendance-screen button:not(.attendance-serial),#students-screen button,#settings-screen button,#student-add-overlay button,#edit-name-modal button,#pin-modal button{
- color:#854653!important;background-color:#F3F4F2!important;background-image:none!important;border-color:rgba(133,70,83,.38)!important;
-}
-#attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn,#student-add-overlay button.primary-btn,#student-add-overlay .date-picker-toolbar button,#pin-modal .pin-actions button{
- color:#F3F4F2!important;background-color:#854653!important;background-image:none!important;border-color:#854653!important;
-}
-#attendance-screen :is(input,textarea,select),#students-screen :is(input,textarea,select),#settings-screen :is(input,textarea,select),#student-add-overlay :is(input,textarea,select),#edit-name-modal :is(input,textarea,select),#pin-modal :is(input,textarea,select){
- color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.38)!important;
-}
-#attendance-screen svg,#students-screen svg,#settings-screen svg{color:#854653;}
-#certificate-screen.active{background:#F3F4F2!important;color:#854653!important;}
-#certificate-screen :is(.certificate-sticky-header,.student-meta-card,.certificate-title,.certificate-subtitle,.certificate-heading){
- color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.26)!important;
-}
-#certificate-screen > .bottom-nav .bottom-nav-btn{color:#854653!important;background:#F3F4F2!important;border-color:rgba(133,70,83,.38)!important;}
-#student-add-overlay,#edit-name-modal,#pin-modal{color:#854653!important;background-color:#F3F4F2!important;}
-#student-add-overlay :is(.modal-card,.student-registration-form,.date-picker-panel),#edit-name-modal :is(.modal-card,.modal-content),#pin-modal :is(.modal-card,.modal-content){
- color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.26)!important;
-}
-
-/* The heart tracker is an app page (not the Quran reader): use the approved palette
-   while retaining the existing heart grid geometry, glyph size and pulse animation. */
-#certificate-screen .certificate-scroll,
-#certificate-screen #certificate,
-#certificate-screen .heart-stage,
-#certificate-screen .heart-pages-grid{
- background-color:#F3F4F2!important;
- background-image:none!important;
-}
-#certificate-screen .heart-page{
- color:#854653!important;
- background-color:#F3F4F2!important;
- background-image:none!important;
- border-color:#854653!important;
-}
-#certificate-screen .heart-page .heart-page-glyph,
-#certificate-screen .heart-page .heart-page-number{
- color:#854653!important;
-}
-#certificate-screen .heart-page.is-completed{
- color:#F3F4F2!important;
- background-color:#854653!important;
- background-image:none!important;
- border-color:#854653!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph,
-#certificate-screen .heart-page.is-completed .heart-page-number{
- color:#F3F4F2!important;
-}
-
-/* Stronger, more specific override for the name cell that had an older white fill. */
-#students-screen button.student-open.student-open-table{
- color:#854653!important;background-color:#F3F4F2!important;background-image:none!important;border-color:rgba(133,70,83,.26)!important;
-}
-/* Hearts use the same two-colour palette; grid sizing and heartbeat keyframes remain in heart-backup-ui.css. */
-#certificate-screen #heart-pages-scroll{background-color:#F3F4F2!important;background-image:none!important;}
-#certificate-screen .heart-page .heart-page-glyph{
- color:#F3F4F2!important;
- -webkit-text-stroke-color:#854653!important;
-}
-#certificate-screen .heart-page.is-completed .heart-page-glyph{
- color:#854653!important;
- -webkit-text-stroke-color:#854653!important;
-}
-#certificate-screen .heart-page .heart-page-number{color:#854653!important;}
-#certificate-screen .heart-page.is-completed .heart-page-number{color:#F3F4F2!important;}
+#attendance-screen.active,#students-screen.active,#certificate-screen.active,#settings-screen.active{color:#171717!important;background:#F5F2E8!important;}
+#attendance-screen.active::before,#students-screen.active::before,#certificate-screen.active::before,#settings-screen.active::before{background:#6B2638!important;}
+#attendance-screen,#students-screen,#settings-screen{color:#171717!important;background:#F5F2E8!important;}
+#attendance-screen :is(h1,h2,h3,h4),#students-screen :is(h1,h2,h3,h4),#settings-screen :is(h1,h2,h3,h4),#certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#6B2638!important;}
+#attendance-screen :is(p,label,small,strong),#students-screen :is(p,label,small,strong),#settings-screen :is(p,label,small,strong){color:#171717;}
+#attendance-screen :is(.attendance-paper,.attendance-card,.attendance-table-wrap,.attendance-note-card),
+#students-screen :is(.students-screen-content,.students-paper,.students-card,.student-list-card),
+#settings-screen :is(.settings-screen-card,.settings-menu-card,.settings-detail,.settings-card,.settings-statistics-card,.settings-statistics-item,.backup-panel,.backup-hero),
+#certificate-screen :is(.certificate-scroll,#certificate,.heart-stage,.heart-pages-scroll,.heart-pages-grid){color:#171717!important;background-color:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.34)!important;}
+#attendance-screen button:not(.attendance-serial),#students-screen button,#settings-screen button,#student-add-overlay button,#edit-name-modal button,#pin-modal button,#certificate-screen > .bottom-nav > .bottom-nav-btn{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border:1px solid rgba(107,38,56,.42)!important;box-shadow:none!important;}
+#attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn,#student-add-overlay button.primary-btn,#student-add-overlay .date-picker-toolbar button,#pin-modal .pin-actions button,#certificate-screen > .bottom-nav > .bottom-nav-btn{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;}
+#attendance-screen :is(input,textarea,select),#students-screen :is(input,textarea,select),#settings-screen :is(input,textarea,select),#student-add-overlay :is(input,textarea,select),#edit-name-modal :is(input,textarea,select),#pin-modal :is(input,textarea,select){color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.42)!important;}
+#attendance-screen svg,#students-screen svg,#settings-screen svg{color:#6B2638;}
+#students-screen button.student-open.student-open-table{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.28)!important;}
+#students-screen .student-manage-name,#students-screen .student-name{color:#171717!important;}
+#students-screen .student-ranking-check,#settings-screen .settings-statistics-title{color:#6B2638!important;}
+#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label{color:#171717!important;}
+#student-add-overlay,#edit-name-modal,#pin-modal{color:#171717!important;background:#F5F2E8!important;}
+#student-add-overlay :is(.modal-card,.student-registration-form,.date-picker-panel),#edit-name-modal :is(.modal-card,.modal-content),#pin-modal :is(.modal-card,.modal-content){color:#171717!important;background:#F5F2E8!important;border-color:rgba(107,38,56,.34)!important;}
+#settings-screen.backup-dashboard-open,#settings-screen.backup-dashboard-open #settings-detail-backup,#settings-screen.backup-dashboard-open .backup-workspace{color:#171717!important;background:#F5F2E8!important;background-image:none!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .settings-detail-title{color:#F5F2E8!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{color:#171717!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-summary-icon{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.38)!important;box-shadow:0 4px 12px rgba(23,23,23,.07)!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{color:#6B2638!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-help{color:#171717!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note span,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time span{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;box-shadow:none!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action.secondary{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-empty,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.34)!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{color:#F5F2E8!important;background:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error .backup-status-icon{color:#6B2638!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button.danger{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{color:#171717!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{color:#171717!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input[type=file]::file-selector-button{color:#F5F2E8!important;background:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{color:#F5F2E8!important;background:#6B2638!important;border-color:#6B2638!important;box-shadow:none!important;}
+#certificate-screen .certificate-sticky-header{color:#F5F2E8!important;background:#6B2638!important;border-color:#6B2638!important;}
+#certificate-screen .student-meta-card,#certificate-screen .student-meta-card :is(.meta-name,.meta-date,span){color:#F5F2E8!important;}
+#certificate-screen .certificate-scroll,#certificate-screen #certificate,#certificate-screen .heart-stage,#certificate-screen .heart-pages-scroll{background:#F5F2E8!important;background-image:none!important;}
+#certificate-screen .heart-page-glyph{color:#F5F2E8!important;-webkit-text-stroke:1.65px #6B2638!important;}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;-webkit-text-stroke:0 transparent!important;}
+#certificate-screen .heart-page-number{color:#171717!important;}
+#certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important;}
+#certificate-screen button:focus-visible,#attendance-screen button:focus-visible,#students-screen button:focus-visible,#settings-screen button:focus-visible{outline:2px solid #6B2638!important;outline-offset:2px!important;}

@@ -12,7 +12,7 @@ const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt')
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss+'\n'+paletteCss;
-if(!paletteCss.includes('--app-silver:#F3F4F2')||!paletteCss.includes('--app-burgundy:#854653')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||paletteCss.includes('#welcome-screen'))throw new Error('Approved two-colour theme is missing or changes the original home screen.');
+if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||paletteCss.includes('#welcome-screen'))throw new Error('Approved ivory/burgundy/black theme is missing or changes the original home screen.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
@@ -26,7 +26,7 @@ if(at<0||css.length>=80000)throw new Error('Missing or oversized consolidated ad
 const base=css.slice(0,at),admin=css.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
-for(const token of ['--admin-canvas:#F5F2E8','--admin-paper:#FFFEF9','--admin-petrol:#075B63','--admin-control-height:34px','--admin-field-height:36px'])
+for(const token of ['--admin-canvas:#F5F2E8','--admin-paper:#F5F2E8','--admin-petrol:#6B2638','--admin-control-height:34px','--admin-field-height:36px'])
  if(!admin.includes(token))throw new Error('Missing admin token: '+token);
 if(!base.includes('@keyframes swipe-wave-pulse')||!base.includes('.welcome-hero-image')||
  base.includes('.page-cell')||base.includes('.pages-grid')||base.includes('.heart-anatomy-image'))
@@ -168,8 +168,8 @@ try{
  const viewports=[
   {width:393,height:852,label:'phone portrait'},
   {width:393,height:876,label:'Galaxy A23 screenshot viewport'},
-  {width:800,height:1100,label:'tablet portrait'},
-  {width:1180,height:820,label:'tablet landscape'},
+  {width:768,height:1024,label:'iPad portrait'},
+  {width:1024,height:768,label:'iPad landscape'},
   {width:844,height:390,label:'phone landscape'}
  ];
  for(const vp of viewports){
@@ -246,7 +246,7 @@ try{
    check(vp.label+': '+name+' keeps the shared fixed viewport frame',
     screen.position==='fixed'&&screen.width===expectedWidth&&screen.height===vp.height&&screen.top==='0px'&&screen.bottom==='0px');
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
-   check(vp.label+': '+name+' uses the warm backup palette',surface.background==='rgb(243, 244, 242)'&&surface.color==='rgb(133, 70, 83)'&&surface.border==='1px'&&surface.radius>=12);
+   check(vp.label+': '+name+' uses the warm backup palette',surface.background==='rgb(245, 242, 232)'&&surface.color==='rgb(23, 23, 23)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
    const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),railLeft:Math.round(rail.left),railRight:Math.round(rail.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
@@ -282,7 +282,7 @@ try{
      nameColor:getComputedStyle(row.querySelector('.student-manage-name')).color
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
-    check(vp.label+': student names use the approved burgundy palette',manager.nameColor==='rgb(133, 70, 83)',JSON.stringify(manager));
+    check(vp.label+': student names use the approved burgundy palette',manager.nameColor==='rgb(23, 23, 23)',JSON.stringify(manager));
     const manageFooter=await page.evaluate(()=>{
      const screen=document.getElementById('settings-screen'),detail=document.getElementById('settings-detail-manage');
      document.getElementById('settings-home').hidden=true;
@@ -311,12 +311,12 @@ try{
       itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),
       separate:rects.length===4&&rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5)),
       titleText:title.textContent.trim(),labels:items.map(x=>x.querySelector('.settings-statistics-label')?.textContent.trim()),
-      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(243, 244, 242)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
-      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(133, 70, 83)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(133, 70, 83)'),
+      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(245, 242, 232)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
+      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(23, 23, 23)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(23, 23, 23)'),
       titleColor:getComputedStyle(title).color};
     });
     check(vp.label+': four application statistics use silver cards with burgundy values and labels',
-     stats.cardBg==='rgb(243, 244, 242)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(243, 244, 242)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(133, 70, 83)',JSON.stringify(stats));
+     stats.cardBg==='rgb(245, 242, 232)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(245, 242, 232)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(107, 38, 56)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
@@ -353,18 +353,18 @@ try{
       fullViewportFrame:Math.abs(screenRect.left)<1&&screenRect.right>=window.innerWidth-1&&screenRect.width>=window.innerWidth-1,
       pageDoesNotScroll:getComputedStyle(screen).overflowY==='hidden'&&screen.scrollHeight<=screen.clientHeight+1,
       workspaceVisible:workspace.getBoundingClientRect().height>0&&ws.overflowY==='visible',
-      separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(255, 254, 249)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
+      separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(245, 242, 232)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
       hero:!!hero&&hero.getBoundingClientRect().height>=(window.innerHeight<=560?55:(window.innerWidth<=600?85:95))&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
       savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
-      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),footerTop:nav.getBoundingClientRect().top,
+      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsFill:!twoColumns||Math.min(...rects.map(r=>r.height))>=Math.max(180,window.innerHeight*.22),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='••••',
       panel:!detail.hidden};
     });
-    check(vp.label+': backup page fits without screen scrolling and preserves its four-card layout',
-     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(vp.height<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+    check(vp.label+': backup page fills the viewport without scrolling and uses balanced iPad cards',
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.tabletCardsFill&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(vp.height<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }
@@ -608,9 +608,9 @@ try{
     nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
-  check(vp.label+': reading heading uses the burgundy icon colour',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(133, 70, 83)',JSON.stringify(readHeading));
+  check(vp.label+': reading heading uses the burgundy icon colour',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(107, 38, 56)',JSON.stringify(readHeading));
   check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(243, 244, 242)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(245, 242, 232)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
@@ -642,7 +642,7 @@ try{
  const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
  const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
- const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
+ const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),scrollRect=scroll.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
  const glyphRect=firstGlyph.getBoundingClientRect(),emptyGlyphRect=emptyGlyph.getBoundingClientRect();
  const cellRect=first.getBoundingClientRect(),emptyCellRect=empty.getBoundingClientRect();
  const gridStyle=getComputedStyle(grid),scrollStyle=getComputedStyle(scroll);
@@ -671,7 +671,7 @@ try{
    hasHeading:!!header.querySelector('h2'),hasProgress:!!screen.querySelector('.tree-progress'),
    hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!header.querySelector('.student-meta-card'),
    glyphTransform:firstStyle.transform,emptyTransform:getComputedStyle(emptyGlyph).transform,
-   gridWidth:Math.round(gridRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
+   gridWidth:Math.round(gridRect.width),heartScrollWidth:Math.round(scrollRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
    headerBg:getComputedStyle(header).backgroundColor,headerRadius:getComputedStyle(header).borderRadius,
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
    overflow:gridRect.left<stageRect.left-1||gridRect.right>stageRect.right+1||
@@ -701,13 +701,13 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   Math.abs(heartMetrics.emptyCellWidth/heartMetrics.emptyCellHeight-1)<0.03&&
   Math.abs(heartMetrics.cellWidth-heartMetrics.emptyCellWidth)<0.5&&
   Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
-  heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0,JSON.stringify(heartMetrics));
+  heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0&&heartMetrics.gridWidth>=heartMetrics.stageWidth-40&&heartMetrics.heartScrollWidth>=heartMetrics.stageWidth-1,JSON.stringify(heartMetrics));
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
-  heartMetrics.glyphColor==='rgb(133, 70, 83)'&&heartMetrics.emptyStyleColor==='rgb(243, 244, 242)'&&
-  heartMetrics.emptyStrokeColor==='rgb(133, 70, 83)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
+  heartMetrics.glyphColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStyleColor==='rgb(245, 242, 232)'&&
+  heartMetrics.emptyStrokeColor==='rgb(107, 38, 56)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': empty hearts use burgundy outlines and numbers; completed hearts use burgundy fill and silver numbers',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(133, 70, 83)'&&heartMetrics.completedNumberColor==='rgb(243, 244, 242)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
@@ -716,8 +716,8 @@ check(vp.label+': heart grid stays within the screen and scrolls internally',
 check(vp.label+': student/date header and footer stay fixed without title/progress labels',
   !heartMetrics.hasHeading&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
   heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&
-  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(243, 244, 242)'&&
-  heartMetrics.headerBg==='rgb(243, 244, 242)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
+  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(245, 242, 232)'&&
+  heartMetrics.headerBg==='rgb(107, 38, 56)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');

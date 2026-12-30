@@ -443,28 +443,30 @@ check('Backup screen uses the full Android WebView viewport, not a centered cont
   heartCss.includes('transform:none!important;') &&
   heartCss.includes('width:100vw!important;') &&
   heartCss.includes('max-width:100vw!important;'));
-check('Backup page follows the supplied reference with a teal hero, four ordered cards and mobile scrolling',
+check('Backup page has four cards and a balanced two-row iPad layout with a burgundy hero',
   html.includes('class="backup-hero"') &&
   html.includes('class="backup-title-icon"') &&
   html.includes('class="backup-restore-fields"') &&
   html.includes("settingsScreen.classList.toggle('backup-dashboard-open', panel === 'backup')") &&
   heartCss.includes("#settings-screen.backup-dashboard-open{") &&
   heartCss.includes("overflow-y:auto!important") &&
-  heartCss.includes("linear-gradient(125deg,#073D4A") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
   heartCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important") &&
+  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))!important") &&
   heartCss.includes("max-height:92px!important") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") &&
+  paletteCss.includes("background:#6B2638!important") &&
   heartCss.includes("height:44px!important"));
-check('Unread and completed hearts use one responsive glyph, visible outline and burgundy pulse',
+check('Heart grid fills the available width and uses ivory outlines with dark-burgundy completed state',
   html.includes("glyph.textContent = '♥';") &&
   html.includes("if (glyph) glyph.textContent = '♥';") &&
   heartCss.includes('font-family:Georgia,"Times New Roman",serif!important;') &&
   heartCss.includes("font-size:clamp(27px,8vw,44px)!important;") &&
-  heartCss.includes("-webkit-text-stroke:1.55px #BFC3BC!important;") &&
+  heartCss.includes("-webkit-text-stroke:1.55px #6B2638!important;") &&
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
-  heartCss.includes("color:#8B0000!important") && heartCss.includes("color:#fff!important") &&
+  heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
+  heartCss.includes("color:#6B2638!important") && heartCss.includes("color:#F5F2E8!important") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
   html.includes('class="student-meta student-meta-card"') &&
@@ -547,11 +549,11 @@ const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
 const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
 const preservedVisualCss = adminAt >= 0 ? css.slice(0, adminAt) : '';
 const allowedAdminColors = new Set([
-  '#F5F2E8','#FFFFFF','#FFFEF9','#F1F0E9','#174B50','#778486','#075B63','#073D4A',
+  '#F5F2E8','#6B2638','#171717','#FFFFFF','#FFFEF9','#F1F0E9','#174B50','#778486','#075B63','#073D4A',
   '#D9EEEA','#E5E0CE','#EDF0DF','#FFFEFA','#315B57','#8B5548','#F9EDE4','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 80000 && heartCss.length < 50000 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 80000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
@@ -571,12 +573,12 @@ check('Original Markazi ZIP remains preserved; APK uses four Arabic web weights 
     'markazi-text/web/markazi-text-600-arabic.woff2',
     'markazi-text/web/markazi-text-700-arabic.woff2'
   ].every((path) => fontInstaller.includes(path)));
-check('Admin layout remains intact and all inner app pages use only silver-white and quiet burgundy',
+check('Inner pages use ivory, dark burgundy and black without changing layout tokens',
   adminAt >= 0 &&
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
-  ['--app-silver:#F3F4F2','--app-burgundy:#854653','--admin-canvas:#F3F4F2','--admin-ink:#854653','--admin-petrol:#854653']
+  ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=1') &&
+  html.includes('assets/palette-silver-burgundy.css?v=2') &&
   !paletteCss.includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
@@ -741,10 +743,10 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
   sw.includes('./assets/heart-backup-ui.css?v=19') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=1') &&
-  html.includes('assets/palette-silver-burgundy.css?v=1') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=2') &&
+  html.includes('assets/palette-silver-burgundy.css?v=2') &&
   fontInstaller.includes('heart-backup-ui.css?v=19') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=1') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=2') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
@@ -758,8 +760,8 @@ check('The attendance note keeps readable RTL text on the visible right and expa
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
-  manifest.background_color === '#F3F4F2' &&
-  manifest.theme_color === '#F3F4F2');
+  manifest.background_color === '#F5F2E8' &&
+  manifest.theme_color === '#F5F2E8');
 
 
 check('Attendance uses one CSS contract and measured 10px gaps above and below the paper',
