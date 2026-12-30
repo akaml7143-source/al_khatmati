@@ -590,7 +590,7 @@ check('Heart heading has a fixed burgundy double frame and black title',
   paletteCss.includes('border:3px double #6B2638!important;') &&
   paletteCss.includes('color:#171717!important;background:#F5F2E8!important;'));
 check('Burgundy controls override legacy glass and white-mode rules',
-  paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') &&
+  paletteCss.includes('#welcome-screen .swipe-thumb{') &&
   paletteCss.includes('#students-screen .students-header-actions button.students-add-btn') &&
   paletteCss.includes('#settings-screen button.settings-menu-card') &&
   paletteCss.includes('#certificate-screen>.bottom-nav>button.bottom-nav-btn'));
