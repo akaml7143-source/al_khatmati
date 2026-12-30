@@ -12,6 +12,7 @@ const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
 const heartCss = read('www/assets/heart-backup-ui.css');
+const paletteCss = read('www/assets/palette-silver-burgundy.css');
 const mushafNative = read('native/MushafComposeOverlay.kt');
 const mushafBridge = read('native/KhatmaMushafNativeBridge.java');
 const mushafConfig = read('scripts/configure-mushaf-compose.py');
@@ -570,15 +571,13 @@ check('Original Markazi ZIP remains preserved; APK uses four Arabic web weights 
     'markazi-text/web/markazi-text-600-arabic.woff2',
     'markazi-text/web/markazi-text-700-arabic.woff2'
   ].every((path) => fontInstaller.includes(path)));
-check('Admin pages use only the approved ivory, white, petrol, sand and status colours',
+check('Admin layout remains intact and all inner app pages use only silver-white and quiet burgundy',
   adminAt >= 0 &&
-  ['--admin-canvas:#F5F2E8','--admin-paper:#FFFEF9','--admin-contrast:#FFFFFF','--admin-card-soft:#F1F0E9',
-   '--admin-ink:#174B50','--admin-muted:#778486','--admin-petrol:#075B63',
-   '--admin-petrol-deep:#073D4A','--admin-sand:#D9EEEA','--admin-line:#E5E0CE',
-   '--admin-soft:#EDF0DF','--admin-field:#FFFEFA','--admin-success:#315B57',
-   '--admin-danger:#8B5548','--admin-danger-bg:#F9EDE4']
-    .every((token) => adminCss.includes(token)) &&
-  adminColors.every((color) => allowedAdminColors.has(color)));
+  ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
+  ['--app-silver:#F3F4F2','--app-burgundy:#854653','--admin-canvas:#F3F4F2','--admin-ink:#854653','--admin-petrol:#854653']
+    .every((token) => paletteCss.includes(token)) &&
+  html.includes('assets/palette-silver-burgundy.css?v=1') &&
+  !paletteCss.includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
@@ -742,7 +741,10 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
   sw.includes('./assets/heart-backup-ui.css?v=19') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=1') &&
+  html.includes('assets/palette-silver-burgundy.css?v=1') &&
   fontInstaller.includes('heart-backup-ui.css?v=19') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=1') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
@@ -756,8 +758,8 @@ check('The attendance note keeps readable RTL text on the visible right and expa
 check('PWA application name and launch colours match the app identity',
   manifest.name === 'الختمة الفردية' &&
   manifest.short_name === 'الختمة الفردية' &&
-  manifest.background_color === '#F5F2E8' &&
-  manifest.theme_color === '#F5F2E8');
+  manifest.background_color === '#F3F4F2' &&
+  manifest.theme_color === '#F3F4F2');
 
 
 check('Attendance uses one CSS contract and measured 10px gaps above and below the paper',

@@ -10,6 +10,7 @@ WWW = ROOT / "www"
 HTML = WWW / "index.html"
 CSS = WWW / "assets" / "design-system.css"
 HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
+PALETTE_CSS = WWW / "assets" / "palette-silver-burgundy.css"
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
 NATIVE_MUSHAF = ROOT / "native" / "MushafComposeOverlay.kt"
@@ -17,7 +18,7 @@ NATIVE_BRIDGE = ROOT / "native" / "KhatmaMushafNativeBridge.java"
 THULUTH_FONT = ROOT / "android" / "app" / "src" / "main" / "res" / "font" / "khatma_thuluth.ttf"
 THULUTH_LICENSE = ROOT / "android" / "app" / "src" / "main" / "assets" / "fonts" / "THOLOTH-COPYING.txt"
 MUSHAF_CONFIG = ROOT / "scripts" / "configure-mushaf-compose.py"
-REQUIRED = (HTML, CSS, HEART_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, ROOT / "package.json")
+REQUIRED = (HTML, CSS, HEART_CSS, PALETTE_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
@@ -25,6 +26,7 @@ for path in REQUIRED:
 html = HTML.read_text(encoding="utf-8")
 css = CSS.read_text(encoding="utf-8")
 heart_css = HEART_CSS.read_text(encoding="utf-8")
+palette_css = PALETTE_CSS.read_text(encoding="utf-8")
 sw = SW.read_text(encoding="utf-8")
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
@@ -106,9 +108,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v135';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=19'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v135';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=19'" not in sw or "'./assets/palette-silver-burgundy.css?v=1'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=19"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=19"' not in font_installer or '"./assets/palette-silver-burgundy.css?v=1"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -454,7 +456,7 @@ for raw in re.findall(r"""['"]([^'"]+)['"]""", shell.group(1)):
     check_local_ref(raw, "service-worker APP_SHELL")
 
 depth = 0
-for char in css + "\n" + heart_css:
+for char in css + "\n" + heart_css + "\n" + palette_css:
     if char == "{": depth += 1
     elif char == "}":
         depth -= 1

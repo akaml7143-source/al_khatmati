@@ -7,10 +7,12 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const heartCss=await readFile(resolve(root,'www/assets/heart-backup-ui.css'),'utf8');
+const paletteCss=await readFile(resolve(root,'www/assets/palette-silver-burgundy.css'),'utf8');
 const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt'),'utf8');
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
-const allCss=css+'\n'+heartCss;
+const allCss=css+'\n'+heartCss+'\n'+paletteCss;
+if(!paletteCss.includes('--app-silver:#F3F4F2')||!paletteCss.includes('--app-burgundy:#854653')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||paletteCss.includes('#welcome-screen'))throw new Error('Approved two-colour theme is missing or changes the original home screen.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#fff!important;background-color:#fff!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
