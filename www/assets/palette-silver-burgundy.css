@@ -139,8 +139,8 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb,
 #attendance-screen .attendance-name-input,
 #attendance-screen a.attendance-name-link{
   box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  height:40px!important;min-height:40px!important;max-height:40px!important;
-  padding:5px 10px!important;color:#171717!important;background:#F5F2E8!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  padding:4px 9px!important;color:#171717!important;background:#F5F2E8!important;
   border:1px solid rgba(107,38,56,.42)!important;border-radius:8px!important;
   box-shadow:none!important;font-size:16px!important;font-weight:800!important;
   line-height:1.45!important;text-align:right!important;text-decoration:none!important;
