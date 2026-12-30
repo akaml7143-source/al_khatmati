@@ -104,8 +104,10 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val MushafGold = Color(0xFF6B2638)
-private val MushafPetrol = Color(0xFF6B2638)
+private val MushafAccentState: MutableState<Color> = mutableStateOf(Color(0xFF6B2638))
+private val MushafGold: Color get() = MushafAccentState.value
+private val MushafPetrol: Color get() = MushafAccentState.value
+private fun parseMushafAccentColor(value: String): Color = try { Color(android.graphics.Color.parseColor(value)) } catch (_: Exception) { Color(0xFF6B2638) }
 private val MushafInk = Color(0xFF171717)
 private val MushafHighlightGreen = Color(0xFF35A853)
 private const val MushafHighlightGreenHex = "#35A853"
@@ -271,11 +273,12 @@ object KhatmaMushafComposeOverlay {
         studentId: String,
         highlightColor: String,
         marksJson: String,
+        accentColor: String,
         nightMode: Boolean,
         startWithPen: Boolean
     ) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson, nightMode, startWithPen) }
+            activity.runOnUiThread { show(activity, webView, page, done, bookmarksJson, studentId, highlightColor, marksJson, accentColor, nightMode, startWithPen) }
             return
         }
 
@@ -286,6 +289,7 @@ object KhatmaMushafComposeOverlay {
         completedState.value = done
         requestedPageState.value = page.coerceIn(1, Quran.PAGE_COUNT)
         bookmarksState.value = parseBookmarks(bookmarksJson)
+        MushafAccentState.value = parseMushafAccentColor(accentColor)
 
         val view = ComposeView(activity)
         view.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
@@ -345,6 +349,13 @@ object KhatmaMushafComposeOverlay {
         )
         view.isFocusableInTouchMode = true
         view.requestFocus()
+    }
+
+    @JvmStatic
+    fun updateAccentColor(accentColor: String) {
+        val activity = activeActivity ?: return
+        val color = parseMushafAccentColor(accentColor)
+        activity.runOnUiThread { MushafAccentState.value = color }
     }
 
     @JvmStatic

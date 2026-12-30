@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
   <link rel="stylesheet" href="assets/design-system.css?v=138">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=20">
-  <link rel="stylesheet" href="assets/palette-silver-burgundy.css?v=8">
+  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=21">
+  <link rel="stylesheet" href="assets/palette-silver-burgundy.css?v=9">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -2152,8 +2152,8 @@
     }
 
     const APP_COLOR_THEMES = {
-      green: { label: 'أخضر', color: '#276749' },
-      sand: { label: 'ذهبي رملي', color: '#A98243' },
+      green: { label: 'أخضر', color: '#256B54' },
+      sand: { label: 'ذهبي رملي', color: '#8A6A35' },
       crimson: { label: 'قرمزي', color: '#6B2638' }
     };
     function updateBrowserThemeColor() {
@@ -2170,6 +2170,7 @@
       }
       updateBrowserThemeColor();
       updateThemeChoiceState();
+      try { window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color); } catch (_) {}
     }
     function updateThemeChoiceState() {
       const active = document.documentElement.dataset.colorTheme || 'crimson';
@@ -2356,7 +2357,7 @@
         const glyph = document.createElement('span');
         glyph.className = 'heart-page-glyph';
         glyph.setAttribute('aria-hidden', 'true');
-        glyph.textContent = '♥';
+        glyph.textContent = '🤍';
         const number = document.createElement('span');
         number.className = 'heart-page-number';
         number.setAttribute('aria-hidden', 'true');
@@ -2500,6 +2501,7 @@
           String(student.id),
           highlightColor,
           JSON.stringify(student.mushafMarks),
+          APP_COLOR_THEMES[document.documentElement.dataset.colorTheme || 'crimson'].color,
           getMushafNightMode(),
           getMushafPenEnabled()
         );
@@ -2602,7 +2604,7 @@
       const pageLabel = arabicDigits(page);
       const glyph = heart.querySelector('.heart-page-glyph');
       heart.classList.toggle('is-completed', isDone);
-      if (glyph) glyph.textContent = '♥';
+      if (glyph) glyph.textContent = isDone ? '❤️' : '🤍';
       heart.setAttribute('aria-pressed', String(isDone));
       const description = isDone
         ? ' - مكتملة. اضغط لفتح المصحف'

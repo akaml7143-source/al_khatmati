@@ -20,15 +20,21 @@ public final class KhatmaMushafNativeBridge {
         String studentId,
         String highlightColor,
         String marksJson,
+        String accentColor,
         boolean nightMode,
         boolean startWithPen
     ) {
         activity.runOnUiThread(() ->
             KhatmaMushafComposeOverlay.show(
                 activity, webView, page, done, bookmarksJson, studentId,
-                highlightColor, marksJson, nightMode, startWithPen
+                highlightColor, marksJson, accentColor, nightMode, startWithPen
             )
         );
+    }
+
+    @JavascriptInterface
+    public void setAccentColor(String accentColor) {
+        KhatmaMushafComposeOverlay.updateAccentColor(accentColor);
     }
 
     @JavascriptInterface

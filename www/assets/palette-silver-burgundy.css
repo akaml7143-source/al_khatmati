@@ -237,3 +237,22 @@ html body #settings-screen button.settings-menu-card small,
 html body #settings-screen button.settings-menu-card .arrow{color:#fff!important}
 html[data-color-theme="green"] body #settings-screen button.settings-menu-card{background:#276749!important;border-color:#276749!important}
 html[data-color-theme="sand"] body #settings-screen button.settings-menu-card{background:#A98243!important;border-color:#A98243!important}
+
+/* Unified app-wide palette, including the home swipe control and dialogs. */
+:root{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
+:root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835}
+:root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F}
+:root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen,#certificate-screen) :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:var(--app-accent)!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen,#certificate-screen) :is(button.primary-btn,.bottom-nav-btn:not(.student-open-table),.settings-menu-card){background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important;background-image:none!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen) button:not(.attendance-serial):not(.student-open-table):not(.app-theme-choice){border-color:var(--app-accent)!important}
+html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button{background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important}
+html[data-color-theme] body :is(#student-add-overlay,#edit-name-modal,#pin-modal) button{border-color:var(--app-accent)!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen) :is(input,textarea,select){accent-color:var(--app-accent)!important;border-color:var(--app-accent)!important}
+html[data-color-theme] body #settings-screen .settings-menu-card :is(strong,small,.arrow){color:#fff!important}
+html[data-color-theme] body #settings-screen .theme-swatch-green{background:#256B54!important}
+html[data-color-theme] body #settings-screen .theme-swatch-sand{background:#8A6A35!important}
+html[data-color-theme] body #settings-screen .theme-swatch-crimson{background:#6B2638!important}
+html[data-color-theme] body #welcome-screen .swipe-thumb{background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important}
+html[data-color-theme] body #certificate-screen .heart-page-glyph{font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;-webkit-text-stroke:0 transparent!important}
+html[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8F001A!important;filter:saturate(1.8) brightness(.58) contrast(1.1)!important}
