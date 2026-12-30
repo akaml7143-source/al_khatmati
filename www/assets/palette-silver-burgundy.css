@@ -180,11 +180,11 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb,
 #certificate-screen .certificate-sticky-header::after{color:#6B2638!important;font-size:20px!important;}
 #settings-screen #settings-detail-statistics .settings-statistics-card{
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:9px!important;background:transparent!important;border:0!important;
+  gap:9px!important;background:#F5F2E8!important;border:0!important;
   padding:0!important;box-shadow:none!important;
 }
 #settings-screen #settings-detail-statistics .settings-statistics-title{
-  grid-column:1/-1!important;color:#171717!important;text-align:center!important;
+  grid-column:1/-1!important;color:#6B2638!important;text-align:center!important;
 }
 #settings-screen #settings-detail-statistics .settings-statistics-item{
   min-width:0!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.34)!important;
