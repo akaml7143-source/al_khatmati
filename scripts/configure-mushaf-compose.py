@@ -18,10 +18,13 @@ UPSTREAM_RAW_BASE = (
     .removesuffix(".git")
     .replace("https://github.com/", "https://raw.githubusercontent.com/")
 )
-EXPECTED_FONT_BLOB = next(
+LOCKED_FONT_BLOB = next(
     item["gitBlobSha1"] for item in LOCK["upstream"]["assets"]
     if item["path"] == "mushaf/src/main/res/font/uthmanic_hafs.ttf"
 )
+EXPECTED_FONT_BLOB = "1584d9248d22af73e336310d1017ffe0e801b38c"
+if LOCKED_FONT_BLOB != EXPECTED_FONT_BLOB:
+    raise SystemExit("The Uthmanic Hafs font lock changed without explicit review.")
 EXPECTED_FONT_LICENSE_BLOB = "d68ff2d53d4ddc872587fd1961a3dd760c20a332"
 
 
