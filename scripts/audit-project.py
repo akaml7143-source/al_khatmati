@@ -170,6 +170,16 @@ native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
 native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
 mushaf_config = MUSHAF_CONFIG.read_text(encoding="utf-8")
 icon_generator = (ROOT / "scripts" / "generate-android-icons.py").read_text(encoding="utf-8")
+if not all(token in mushaf_config for token in (
+    "mushaf/src/main/res/font/uthmanic_hafs.ttf",
+    "1584d9248d22af73e336310d1017ffe0e801b38c",
+    "KFGQPC-UthmanicHafs-LICENSE.txt",
+    "d68ff2d53d4ddc872587fd1961a3dd760c20a332",
+    'tools:keep="@font/uthmanic_hafs"',
+    'MAIN / "res" / "font" / "uthmanic_hafs.ttf"',
+    'MAIN / "assets" / "licenses" / "KFGQPC-UthmanicHafs-LICENSE.txt"',
+)):
+    raise SystemExit("The exact pinned Uthmanic Hafs font and its redistribution licence must be installed in APK resources.")
 if "function normalizeMushafMarks(value)" not in html or "mushafHighlightColor" not in html or "eventName === 'marks'" not in html:
     raise SystemExit("Per-student Mushaf annotation storage is missing.")
 if not THULUTH_FONT.is_file() or THULUTH_FONT.stat().st_size < 30000 or not THULUTH_LICENSE.is_file():
