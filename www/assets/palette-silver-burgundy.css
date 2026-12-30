@@ -189,3 +189,9 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb,
   min-width:0!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.34)!important;
   border-radius:12px!important;
 }
+
+/* Calendar numerals stay black and readable while the calendar frame remains burgundy. */
+#student-add-overlay .date-picker-days button,
+#student-add-overlay .date-picker-days button.selected{
+  color:#171717!important;background:#F5F2E8!important;border:1px solid #6B2638!important;
+}
