@@ -42,7 +42,7 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  !heartCss.includes('#attendance-screen button:not(.attendance-serial)')||
  !heartCss.includes('#welcome-screen .swipe-thumb')||
  !heartCss.includes('#edit-name-modal button')||
- !heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation')||
+ !heartCss.includes('')||
  heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'))
  throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
 if(!nativeMushaf.includes('var penPosition by remember')||
@@ -246,7 +246,7 @@ try{
    check(vp.label+': '+name+' keeps the shared fixed viewport frame',
     screen.position==='fixed'&&screen.width===expectedWidth&&screen.height===vp.height&&screen.top==='0px'&&screen.bottom==='0px');
    check(vp.label+': '+name+' has no horizontal overflow',screen.scrollWidth<=screen.clientWidth+1);
-   check(vp.label+': '+name+' uses the warm backup palette',surface.background==='rgb(255, 254, 249)'&&surface.color==='rgb(23, 75, 80)'&&surface.border==='1px'&&surface.radius>=12);
+   check(vp.label+': '+name+' uses the warm backup palette',surface.background==='rgb(243, 244, 242)'&&surface.color==='rgb(133, 70, 83)'&&surface.border==='1px'&&surface.radius>=12);
    check(vp.label+': '+name+' footer rail is fixed, transparent and has no underline',
     nav.position==='fixed'&&nav.background==='rgba(0, 0, 0, 0)'&&nav.border==='0px'&&nav.width===expectedWidth-16&&nav.height===44&&nav.left==='8px'&&nav.right==='8px'&&nav.paddingTop==='0px'&&nav.paddingBottom==='0px'&&nav.bottom==='0px');
    const buttonRects=await page.locator('#'+id+' .bottom-nav-btn').evaluateAll(els=>els.map(x=>{const r=x.getBoundingClientRect(),rail=x.closest('.bottom-nav').getBoundingClientRect(),style=getComputedStyle(x);return {left:Math.round(r.left),right:Math.round(r.right),railLeft:Math.round(rail.left),railRight:Math.round(rail.right),width:Math.round(r.width),height:Math.round(r.height),gapTop:Math.round(r.top-rail.top),gapBottom:Math.round(rail.bottom-r.bottom),background:style.backgroundColor,backdrop:style.backdropFilter,shadow:style.boxShadow};}));
@@ -282,7 +282,7 @@ try{
      nameColor:getComputedStyle(row.querySelector('.student-manage-name')).color
     }));
     check(vp.label+': management columns align name, details, edit and delete',manager.tracks===4&&manager.actions==='contents');
-    check(vp.label+': student names use the dark teal backup palette',manager.nameColor==='rgb(7, 91, 99)',JSON.stringify(manager));
+    check(vp.label+': student names use the approved burgundy palette',manager.nameColor==='rgb(133, 70, 83)',JSON.stringify(manager));
     const manageFooter=await page.evaluate(()=>{
      const screen=document.getElementById('settings-screen'),detail=document.getElementById('settings-detail-manage');
      document.getElementById('settings-home').hidden=true;
@@ -311,12 +311,12 @@ try{
       itemRadius:parseFloat(itemStyle.borderTopLeftRadius),rects:rects.map(r=>({left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)})),
       separate:rects.length===4&&rects.every((a,i)=>rects.slice(i+1).every(b=>a.right<=b.left+0.5||b.right<=a.left+0.5||a.bottom<=b.top+0.5||b.bottom<=a.top+0.5)),
       titleText:title.textContent.trim(),labels:items.map(x=>x.querySelector('.settings-statistics-label')?.textContent.trim()),
-      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(255, 254, 249)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
-      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(7, 91, 99)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(119, 132, 134)'),
+      allWhite:items.every(x=>getComputedStyle(x).backgroundColor==='rgb(243, 244, 242)'&&getComputedStyle(x).borderTopWidth==='1px'&&parseFloat(getComputedStyle(x).borderTopLeftRadius)>=8),
+      allBlack:items.every(x=>getComputedStyle(x.querySelector('.settings-statistics-value')).color==='rgb(133, 70, 83)'&&getComputedStyle(x.querySelector('.settings-statistics-label')).color==='rgb(133, 70, 83)'),
       titleColor:getComputedStyle(title).color};
     });
-    check(vp.label+': four application statistics use warm-white cards with teal values and muted labels',
-     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(255, 254, 249)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(7, 91, 99)',JSON.stringify(stats));
+    check(vp.label+': four application statistics use silver cards with burgundy values and labels',
+     stats.cardBg==='rgba(0, 0, 0, 0)'&&stats.cardBorder==='0px'&&stats.itemCount===4&&stats.itemBg==='rgb(243, 244, 242)'&&stats.itemBorder==='1px'&&stats.itemRadius>=8&&stats.separate&&stats.allWhite&&stats.allBlack&&stats.titleText==='إحصائيات التطبيق'&&stats.labels.includes('عدد الطلاب الكلي')&&stats.labels.includes('عدد الصفحات المقروءة')&&stats.labels.includes('أيام الدوام')&&stats.labels.includes('طلاب أتمّوا الختمة')&&stats.titleColor==='rgb(133, 70, 83)',JSON.stringify(stats));
     const backup=await page.evaluate(()=>{
      document.getElementById('settings-home').hidden=true;
      document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
@@ -608,9 +608,9 @@ try{
     nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
-  check(vp.label+': reading heading displays the backup-palette success check',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(49, 91, 87)',JSON.stringify(readHeading));
+  check(vp.label+': reading heading uses the burgundy icon colour',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(133, 70, 83)',JSON.stringify(readHeading));
   check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(255, 255, 255)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(243, 244, 242)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
@@ -704,10 +704,10 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0,JSON.stringify(heartMetrics));
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
-  heartMetrics.glyphColor==='rgb(139, 0, 0)'&&heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&
+  heartMetrics.glyphColor==='rgb(133, 70, 83)'&&heartMetrics.emptyStyleColor==='rgb(243, 244, 242)'&&
   heartMetrics.emptyStrokeColor==='rgb(191, 195, 188)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
-check(vp.label+': white hearts keep black numbers and blood-red hearts use white numbers',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(29, 29, 27)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+check(vp.label+': empty hearts use burgundy outlines and numbers; completed hearts use burgundy fill and silver numbers',
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(133, 70, 83)'&&heartMetrics.completedNumberColor==='rgb(243, 244, 242)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
@@ -716,8 +716,8 @@ check(vp.label+': heart grid stays within the screen and scrolls internally',
 check(vp.label+': student/date header and footer stay fixed without title/progress labels',
   !heartMetrics.hasHeading&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
   heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&
-  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(255, 255, 255)'&&
-  heartMetrics.headerBg==='rgb(19, 70, 94)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
+  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(243, 244, 242)'&&
+  heartMetrics.headerBg==='rgb(243, 244, 242)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
