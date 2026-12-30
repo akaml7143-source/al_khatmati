@@ -229,6 +229,7 @@ jobs:
               "assets/mushaf/hafs.tsv": "2977bbf22668ed266df65443e636008b423eed0c",
               "assets/mushaf/layout.txt": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
               "res/font/uthmanic_hafs.ttf": "1584d9248d22af73e336310d1017ffe0e801b38c",
+              "assets/licenses/KFGQPC-UthmanicHafs-LICENSE.txt": "d68ff2d53d4ddc872587fd1961a3dd760c20a332",
           }
           with zipfile.ZipFile(apk) as archive:
               bad = archive.testzip()
@@ -246,7 +247,7 @@ jobs:
                   if actual != expected_blob:
                       raise SystemExit("Quran text/layout/font inside APK differs from the immutable lock: " + path)
                   print(f"PASS APK asset: {path} ({len(data):,} bytes; exact immutable hash matched)")
-          print("PASS final APK contains the exact pinned Quran text, 604-page layout and Uthmanic Hafs font.")
+          print("PASS final APK contains the exact pinned Quran text, 604-page layout, Uthmanic Hafs font and its original licence.")
           PY
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
