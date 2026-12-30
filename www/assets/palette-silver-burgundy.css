@@ -188,3 +188,11 @@
 #student-add-overlay .date-picker-days button.selected{
   color:#171717!important;background:#F5F2E8!important;border:1px solid #6B2638!important;
 }
+
+/* Preserve the high-specificity home swipe override over the legacy white-mode rules. */
+body[data-app-theme="white"] #welcome-screen .swipe-thumb{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border:2px solid #6B2638!important;border-color:#6B2638!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.34)!important;text-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
