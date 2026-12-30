@@ -329,12 +329,13 @@ if not backup_html or any(token not in backup_html for token in (
     'id="backup-restore-file-btn"'
 )):
     raise SystemExit("Backup, reminder, download and restore controls are incomplete.")
-if 'id="backup-create-password"' in html or 'id="backup-confirm-password"' in html:
-    raise SystemExit("Obsolete backup create-code inputs remain.")
-if "const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'" not in html or "validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE)" not in html or "backupPassphraseForRestore()" not in html:
-    raise SystemExit("The fixed hidden backup passphrase is not wired.")
-if 'id="backup-restore-password" type="password"' not in backup_html or 'placeholder="••••"' not in backup_html:
-    raise SystemExit("The restore passphrase must stay masked.")
+if not all(token in backup_html for token in (
+    'id="backup-create-password"', 'id="backup-confirm-password"',
+    'function backupPassphraseForCreation()', 'تأكيد الرمز غير مطابق',
+    'id="backup-restore-password" type="password"',
+    'placeholder="أدخل رمز النسخة"'
+)) or "BACKUP_DEFAULT_PASSPHRASE" in html or "fillDefaultBackupPassphrase" in html:
+    raise SystemExit("Backup must leave the restore field blank and require a new confirmed user-defined code for creation.")
 if not all(token in heart_css for token in (
     ".backup-hero{", ".backup-workspace{display:grid!important;",
     "grid-template-columns:minmax(0,1fr)!important;",
