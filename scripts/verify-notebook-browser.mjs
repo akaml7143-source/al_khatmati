@@ -60,7 +60,7 @@ if(!nativeMushaf.includes('val markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
  !nativeMushaf.includes('angleDelta.coerceIn(-30f, 30f) * 0.38f')||
  !nativeMushaf.includes('shape = RoundedCornerShape(9.dp)')||
- !nativeMushaf.includes('containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent')||
+ !nativeMushaf.includes('containerColor = MushafPetrol')||
  !nativeMushaf.includes('val buttonWidth = minOf(132.dp')||
  !nativeMushaf.includes('var penMode by remember')||
  !nativeMushaf.includes('grabsEraser && !grabsNib -> MushafTool.Eraser')||
@@ -76,7 +76,7 @@ if(!nativeMushaf.includes('.pointerInput(activeTool, currentPage, mushafMarks)')
  throw new Error('The pen gesture must not restart when the nib position changes.');
 if(!nativeMushaf.includes('MushafPenButton(')||nativeMushaf.includes('MushafQButton(')||
  nativeMushaf.includes('MushafToolButton(')||!nativeMushaf.includes('text = "✏︎"')||
- !nativeMushaf.includes('color = Color.Black')||nativeMushaf.includes('markMenuExpanded')||
+ !nativeMushaf.includes('color = Color.White')||!nativeMushaf.includes('.background(MushafPetrol)')||nativeMushaf.includes('markMenuExpanded')||
  nativeMushaf.includes('Text("الممحاة')||!nativeMushaf.includes('markerLengthPx = 184.dp.toPx()')||
  !nativeMushaf.includes('markerHeight = 40.dp.toPx()')||
  !nativeMushaf.includes('val smoothingFactor = if (movementPx > 18.dp.toPx()) 0.94f else 0.84f')||
@@ -108,7 +108,7 @@ if(footerToolsAt<0||penFooterAt<0||moonFooterAt<0||completeFooterAt<0||
  !(penFooterAt<completeFooterAt&&moonFooterAt<completeFooterAt)||
  !nativeMushaf.includes('nightMode = nightMode')||
  !nativeMushaf.includes('RoundedCornerShape(9.dp)')||
- !nativeMushaf.includes('color = Color.Black')||
+ !nativeMushaf.includes('color = Color.White')||!nativeMushaf.includes('.background(MushafPetrol)')||
  nativeMushaf.includes('Toast.makeText'))
  throw new Error('Pencil and moon must be black framed controls centred in the Mushaf footer, without a completion Toast.');
 if(html.includes("requestPin('heart'")||html.includes('adminAccessGranted')||
