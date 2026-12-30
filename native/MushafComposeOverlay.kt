@@ -1079,16 +1079,28 @@ private fun NativeMushafScreen(
                             onClick = {
                                 dialog = ""
                                 scope.launch { pagerState.animateScrollToPage(surah.startPage - 1) }
-                            },
-                            modifier = Modifier.fillMaxWidth()
+                            }
                         ) {
-                            Text(
-                                text = surah.nameArabic + "   ·   " + toArabicDigits(surah.startPage),
-                                fontFamily = SanaArabicFont,
+                            Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.Right,
-                                color = Color(0xFF171717)
-                            )
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = surah.nameArabic,
+                                    fontFamily = SanaArabicFont,
+                                    color = Color.White
+                                )
+                                Text(
+                                    text = toArabicDigits(surah.startPage),
+                                    fontFamily = SanaArabicFont,
+                                    modifier = Modifier
+                                        .background(Color(0xFFF5F2E8), CircleShape)
+                                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                                    color = Color(0xFF171717),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
