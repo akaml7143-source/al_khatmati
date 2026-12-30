@@ -975,7 +975,7 @@ check('Immutable Quran text, layout and font lock runs three complete 604-page a
   quranAudit.includes('2977bbf22668ed266df65443e636008b423eed0c') &&
   quranAudit.includes('1171e6d80d958086a1e6bfca260ab805cb2286ae') &&
   quranAudit.includes('1584d9248d22af73e336310d1017ffe0e801b38c') &&
-  quranAudit.includes('git hash-object') &&
+  quranAudit.includes('"hash-object"') &&
   quranAudit.includes('actual_blob != expected_blob') &&
   quranLock.includes('all Arabic marks') &&
   quranLock.includes('9dce5d622a4c3505baebeefba807671bfb5de117') &&
