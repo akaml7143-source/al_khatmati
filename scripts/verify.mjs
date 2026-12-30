@@ -485,14 +485,16 @@ check('Settings back remains fixed at 44px on the home and all settings subpages
   css.includes('#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav') &&
   css.includes('height:44px;min-height:44px;max-height:44px') &&
   heartCss.includes('#settings-screen .settings-bottom-nav{height:44px'));
-check('Backup uses one hidden alphanumeric passphrase and keeps restore masked',
+check('Backup creates a new user-defined passphrase and leaves all code fields empty',
   !html.includes('id="backup-email"') &&
   !html.includes('sendLatestBackupToEmail') &&
-  html.includes("const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991'") &&
-  html.includes("validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE)") &&
-  html.includes('fillDefaultBackupPassphrase()') && html.includes('backupPassphraseForRestore()') &&
-  html.includes('type="password" inputmode="text"') && html.includes('maxlength="64"') &&
-  !html.includes('id="backup-create-password"') && !html.includes('id="backup-confirm-password"') &&
+  !html.includes('BACKUP_DEFAULT_PASSPHRASE') &&
+  !html.includes('fillDefaultBackupPassphrase') &&
+  html.includes('id="backup-create-password"') &&
+  html.includes('id="backup-confirm-password"') &&
+  html.includes('function backupPassphraseForCreation()') &&
+  html.includes('تأكيد الرمز غير مطابق') &&
+  html.includes("return validateNewBackupCode($('backup-restore-password')?.value || '')") &&
   html.includes("backupStartDate: '2026-12-15'") && html.includes('backupEndDate') &&
   html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'") &&
   !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
