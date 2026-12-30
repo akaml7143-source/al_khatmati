@@ -377,7 +377,9 @@ check('Four selectable palettes include orange and update native Mushaf accent',
   html.includes('data-color-choice="orange"') &&
   paletteCss.includes(':root[data-color-theme="orange"]{--app-accent:#C6531B') &&
   html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
-  mushafNative.includes('fun updateAccentColor(accentColor: String)'));
+  mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
+  mushafNative.includes('secondary = MushafGold,') &&
+  !mushafNative.includes('secondary = Color(0xFFD6B66F),'));
 check('Android launcher icon is generated from the supplied image and linked to the installed app',
   existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
   manifest.icons.some((item) => item.src === './assets/1798325656825.jpg') &&

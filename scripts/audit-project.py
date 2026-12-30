@@ -281,6 +281,8 @@ if not all(token in heart_css for token in (
     raise SystemExit("Application footer buttons are not 155–170px wide with 12px spacing.")
 if not all(token in native_bridge for token in ("KhatmaMushafComposeOverlay.show", "setDone", "setBookmarks", "goToPage", "closeFromWeb", "boolean nightMode", "boolean startWithPen")):
     raise SystemExit("Native Mushaf page/complete/bookmark bridge is incomplete.")
+if "secondary = MushafGold," not in native_mushaf or "secondary = Color(0xFFD6B66F)," in native_mushaf:
+    raise SystemExit("Native Quran secondary controls must follow the selected app accent, not a fixed gold colour.")
 if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
 quran_audit = (ROOT / "scripts" / "verify-mushaf-source.py").read_text(encoding="utf-8")

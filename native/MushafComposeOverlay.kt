@@ -300,7 +300,7 @@ object KhatmaMushafComposeOverlay {
                 colorScheme = if (liveNightMode) {
                     darkColorScheme(
                         primary = MushafPetrol,
-                        secondary = Color(0xFFD6B66F),
+                        secondary = MushafGold,
                         surface = mushafPalette.paper,
                         onSurface = Color(0xFFF1EEE7)
                     )
