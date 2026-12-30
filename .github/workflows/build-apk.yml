@@ -139,7 +139,7 @@ jobs:
           sha256sum android/app/src/main/res/font/khatma_thuluth.ttf
       - name: Audit supplied image files and Markazi Text font archive
         run: python scripts/audit-assets.py
-      - name: Verify full Quran corpus, Tajweed and rendered Mushaf pages
+      - name: Verify complete Quran text, vocalization and uncolored 604-page Mushaf
         run: python scripts/verify-mushaf-source.py
       - name: Audit whole project, source syntax and local references
         run: |
@@ -150,7 +150,7 @@ jobs:
           node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
-      - name: Verify petrol cards, fixed 44px settings footer, responsive backup page, 604 numbered hearts and varied heartbeat animation in Chromium
+      - name: Verify four unified palettes, responsive settings, 604 emoji hearts and heartbeat behavior in Chromium
         run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |
