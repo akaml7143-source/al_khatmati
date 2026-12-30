@@ -287,10 +287,13 @@ if "com.github.sherifshabans:mushaf-text:1.4.1" not in mushaf_config:
     raise SystemExit("The original mushaf-text 1.4.1 renderer dependency is missing.")
 quran_audit = (ROOT / "scripts" / "verify-mushaf-source.py").read_text(encoding="utf-8")
 if not all(token in quran_audit for token in (
-    'VERSION_TAG = LOCK["upstream"]["tag"]', "MushafLayoutTest", "TajweedAnnotatorTest",
-    "TajweedRenderTest", "MushafRenderHarness", "-Pmushaf.pages=1-604", "FULL_AUDIT_PASSES", "uthmanic_hafs.ttf", "maven-central.storage-download.googleapis.com"
+    'VERSION_TAG = LOCK["upstream"]["tag"]', 'required = ("MushafLayoutTest",)',
+    'tajweed = false,', 'if "tajweed = true" in harness_text',
+    "MushafRenderHarness", "-Pmushaf.pages=1-604", "FULL_AUDIT_PASSES",
+    "uthmanic_hafs.ttf", "maven-central.storage-download.googleapis.com",
+    "plain-text reference pages", "3 × 604 = 1,812"
 )):
-    raise SystemExit("The upstream Quran source/layout/Tajweed audit is not pinned to the app renderer.")
+    raise SystemExit("The plain-text Quran source/layout audit is not pinned to the immutable app renderer.")
 if any(token in html + sw + heart_css for token in ("mushaf-reader.js", "quran-pages.json", "quran-uthmani-kitab.txt")):
     raise SystemExit("The retired manual WebView Mushaf renderer or generated JSON data is still referenced.")
 required_heart_rules = (
