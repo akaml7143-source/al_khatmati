@@ -331,10 +331,9 @@ if not backup_html or any(token not in backup_html for token in (
     raise SystemExit("Backup, reminder, download and restore controls are incomplete.")
 if not all(token in backup_html for token in (
     'id="backup-create-password"', 'id="backup-confirm-password"',
-    'function backupPassphraseForCreation()', 'تأكيد الرمز غير مطابق',
     'id="backup-restore-password" type="password"',
     'placeholder="أدخل رمز النسخة"'
-)) or "BACKUP_DEFAULT_PASSPHRASE" in html or "fillDefaultBackupPassphrase" in html:
+)) or "function backupPassphraseForCreation()" not in html or "تأكيد الرمز غير مطابق" not in html or "BACKUP_DEFAULT_PASSPHRASE" in html or "fillDefaultBackupPassphrase" in html:
     raise SystemExit("Backup must leave the restore field blank and require a new confirmed user-defined code for creation.")
 if not all(token in heart_css for token in (
     ".backup-hero{", ".backup-workspace{display:grid!important;",
