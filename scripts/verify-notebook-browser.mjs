@@ -277,7 +277,7 @@ try{
     ? Math.abs((orderedRects[0].left+orderedRects[0].right)/2-(orderedRects[0].railLeft+orderedRects[0].railRight)/2)<=1
     : leftEdgeGap>=3&&leftEdgeGap<=8&&rightEdgeGap>=3&&rightEdgeGap<=8&&interButtonGap>=12;
    check(vp.label+': '+name+' footer buttons are 130–170px wide, 34px high and placed at opposite edges',
-    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgba(255, 255, 255, 0.58)'&&x.backdrop.includes('blur(12px)')&&x.backdrop.includes('saturate(')&&x.shadow!=='none')&&floatedToOppositeSides,
+    buttonRects.length===expectedFooterCount&&buttonRects.every(x=>x.width>=130&&x.width<=170&&x.height===34&&x.gapTop>=4&&x.gapTop<=6&&x.gapBottom>=4&&x.gapBottom<=6&&x.background==='rgb(107, 38, 56)'&&x.backdrop==='none'&&x.shadow.includes('rgba(107, 38, 56'))&&floatedToOppositeSides,
     JSON.stringify(buttonRects));
    const edgeSpacing=await page.evaluate(({id,cardSelector})=>{
     const screen=document.getElementById(id),card=document.querySelector(cardSelector),nav=document.querySelector('#'+id+' .bottom-nav');
