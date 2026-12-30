@@ -1,15 +1,57 @@
 #!/usr/bin/env python3
 """Install the original Sana Al-Ayat native Mushaf renderer in the Capacitor app."""
 from pathlib import Path
+import hashlib
 import json
 import re
 import shutil
+import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "capacitor.config.json").read_text(encoding="utf-8"))
 APP_ID = str(CONFIG.get("appId", "")).strip()
 LOCK_PATH = ROOT / "scripts" / "mushaf-integrity.lock.json"
 LOCK = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+UPSTREAM_COMMIT = LOCK["upstream"]["commit"]
+UPSTREAM_REPOSITORY = LOCK["upstream"]["repository"].removesuffix(".git")
+EXPECTED_FONT_BLOB = next(
+    item["gitBlobSha1"] for item in LOCK["upstream"]["assets"]
+    if item["path"] == "mushaf/src/main/res/font/uthmanic_hafs.ttf"
+)
+EXPECTED_FONT_LICENSE_BLOB = "d68ff2d53d4ddc872587fd1961a3dd760c20a332"
+
+
+def git_blob_sha1(data: bytes) -> str:
+    header = f"blob {len(data)}\\0".encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def fetch_pinned_upstream_file(relative_path: str, expected_blob: str) -> bytes:
+    url = (
+        f"{UPSTREAM_REPOSITORY}/raw/{UPSTREAM_COMMIT}/"
+        f"{relative_path}"
+    )
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Al-Khatmati-Pinned-Mushaf-Asset-Audit/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            data = response.read()
+    except Exception as error:
+        raise SystemExit(
+            "Could not retrieve the pinned Mushaf asset "
+            + relative_path + ": " + str(error)
+        )
+    actual = git_blob_sha1(data)
+    if actual != expected_blob:
+        raise SystemExit(
+            "Pinned upstream asset hash mismatch for "
+            + relative_path + " (expected " + expected_blob + ", got " + actual + ")"
+        )
+    return data
+
+
 if LOCK.get("pageCount") != 604 or LOCK.get("fullAuditPasses") != 3:
     raise SystemExit("The immutable Quran lock must pin 604 pages and three complete verification passes.")
 if LOCK.get("upstream", {}).get("tag") != "1.4.1" or LOCK.get("upstream", {}).get("commit") != "9dce5d622a4c3505baebeefba807671bfb5de117":
@@ -189,6 +231,40 @@ for source, target in assets.items():
     if target.read_bytes() != source.read_bytes():
         raise SystemExit(f"Original asset was not copied byte-for-byte: {source.name}")
 
+# The dependency's font can be pruned from an APK resource merge when it is
+# referenced only through a library resource ID. Install the same pinned font
+# in the app module too; the bytes remain completely unmodified.
+uthmanic_font = fetch_pinned_upstream_file(
+    "mushaf/src/main/res/font/uthmanic_hafs.ttf",
+    EXPECTED_FONT_BLOB
+)
+uthmanic_font_path = MAIN / "res" / "font" / "uthmanic_hafs.ttf"
+uthmanic_font_path.parent.mkdir(parents=True, exist_ok=True)
+uthmanic_font_path.write_bytes(uthmanic_font)
+if git_blob_sha1(uthmanic_font_path.read_bytes()) != EXPECTED_FONT_BLOB:
+    raise SystemExit("The installed Uthmanic Hafs font differs from the pinned source.")
+
+uthmanic_license = fetch_pinned_upstream_file(
+    "licenses/KFGQPC-UthmanicHafs-LICENSE.txt",
+    EXPECTED_FONT_LICENSE_BLOB
+)
+uthmanic_license_path = MAIN / "assets" / "licenses" / "KFGQPC-UthmanicHafs-LICENSE.txt"
+uthmanic_license_path.parent.mkdir(parents=True, exist_ok=True)
+uthmanic_license_path.write_bytes(uthmanic_license)
+if git_blob_sha1(uthmanic_license_path.read_bytes()) != EXPECTED_FONT_LICENSE_BLOB:
+    raise SystemExit("The Uthmanic Hafs font licence was not copied unchanged.")
+
+# Preserve the font if Android resource shrinking is enabled in a future build.
+keep_xml = MAIN / "res" / "raw" / "keep.xml"
+keep_xml.parent.mkdir(parents=True, exist_ok=True)
+keep_content = (
+    '<resources xmlns:tools="http://schemas.android.com/tools"\\n'
+    '    tools:keep="@font/uthmanic_hafs" />\\n'
+)
+if keep_xml.exists() and keep_xml.read_text(encoding="utf-8") != keep_content:
+    raise SystemExit("Unexpected existing Android resource keep.xml; refusing to overwrite it.")
+keep_xml.write_text(keep_content, encoding="utf-8")
+
 JAVA_ROOT.mkdir(parents=True, exist_ok=True)
 for name in ("MushafComposeOverlay.kt", "KhatmaMushafNativeBridge.java"):
     source = ROOT / "native" / name
@@ -216,10 +292,17 @@ if "tajweed = false" not in native_source or "MushafPager(" not in native_source
     raise SystemExit("The native reader must use the original printed-page renderer without Tajweed colours.")
 if "sana_alexandria" not in native_source or not (MAIN / "res" / "font" / "sana_alexandria.ttf").is_file():
     raise SystemExit("The original Sana Al-Ayat Alexandria UI font was not installed.")
+if not uthmanic_font_path.is_file() or git_blob_sha1(uthmanic_font_path.read_bytes()) != EXPECTED_FONT_BLOB:
+    raise SystemExit("The exact immutable KFGQPC Uthmanic Hafs font is not installed in app resources.")
+if not uthmanic_license_path.is_file() or git_blob_sha1(uthmanic_license_path.read_bytes()) != EXPECTED_FONT_LICENSE_BLOB:
+    raise SystemExit("The original KFGQPC Uthmanic Hafs font licence is missing or modified.")
+if not keep_xml.is_file() or 'tools:keep="@font/uthmanic_hafs"' not in keep_xml.read_text(encoding="utf-8"):
+    raise SystemExit("Android resource shrinking is not explicitly prevented from removing the Mushaf font.")
 if native_line not in main_activity.read_text(encoding="utf-8"):
     raise SystemExit("MainActivity did not install the native Mushaf bridge.")
 
 print("PASS original mushaf-text 1.4.1 installed with Tajweed colours disabled and the exact 604-page KFGQPC painter.")
 print("PASS original Sana Al-Ayat ap_icon.png, Alexandria variable font and OFL notice copied byte-for-byte.")
+print("PASS exact locked Uthmanic Hafs font and its original KFGQPC licence installed unchanged; Android resource keep rule added.")
 print("PASS Gradle 8.11.1, AGP 8.9.3, Kotlin/Compose 2.0.0, compileSdk 35 and JitPack configured.")
 print("PASS existing student/attendance WebView storage remains untouched; native bridge is attached to the same WebView.")
