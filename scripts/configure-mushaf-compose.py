@@ -22,7 +22,7 @@ EXPECTED_FONT_LICENSE_BLOB = "d68ff2d53d4ddc872587fd1961a3dd760c20a332"
 
 
 def git_blob_sha1(data: bytes) -> str:
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
 
@@ -258,8 +258,8 @@ if git_blob_sha1(uthmanic_license_path.read_bytes()) != EXPECTED_FONT_LICENSE_BL
 keep_xml = MAIN / "res" / "raw" / "keep.xml"
 keep_xml.parent.mkdir(parents=True, exist_ok=True)
 keep_content = (
-    '<resources xmlns:tools="http://schemas.android.com/tools"\\n'
-    '    tools:keep="@font/uthmanic_hafs" />\\n'
+    '<resources xmlns:tools="http://schemas.android.com/tools"\n'
+    '    tools:keep="@font/uthmanic_hafs" />\n'
 )
 if keep_xml.exists() and keep_xml.read_text(encoding="utf-8") != keep_content:
     raise SystemExit("Unexpected existing Android resource keep.xml; refusing to overwrite it.")
