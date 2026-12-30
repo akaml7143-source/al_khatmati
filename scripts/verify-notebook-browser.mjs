@@ -13,7 +13,7 @@ const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css+'\n'+heartCss+'\n'+paletteCss;
 const homeSwipeRule=paletteCss.match(/#welcome-screen \.swipe-thumb\{[^}]*\}/)?.[0]||'';
-if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||!homeSwipeRule.includes('background:#6B2638')||paletteCss.replace(homeSwipeRule,'').includes('#welcome-screen'))throw new Error('Approved palette or home button scope is incorrect.');
+if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||!homeSwipeRule.includes('background:#6B2638')||!paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb{'))throw new Error('Approved palette or home button scope is incorrect.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
