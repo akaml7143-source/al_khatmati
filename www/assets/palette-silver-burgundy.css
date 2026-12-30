@@ -226,3 +226,11 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
 :root[data-color-theme="green"] #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#276749!important}
 :root[data-color-theme="sand"] #certificate-screen .heart-page-glyph{-webkit-text-stroke-color:rgba(169,130,67,.66)!important}
 :root[data-color-theme="sand"] #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#A98243!important}
+
+:root[data-color-theme="green"] #settings-screen .settings-menu-card{background:#276749!important}
+:root[data-color-theme="sand"] #settings-screen .settings-menu-card{background:#A98243!important}
+:root[data-color-theme="green"] #settings-screen .settings-menu-card strong,:root[data-color-theme="green"] #settings-screen .settings-menu-card small,:root[data-color-theme="green"] #settings-screen .settings-menu-card .arrow,:root[data-color-theme="sand"] #settings-screen .settings-menu-card strong,:root[data-color-theme="sand"] #settings-screen .settings-menu-card small,:root[data-color-theme="sand"] #settings-screen .settings-menu-card .arrow{color:#fff!important}
+:root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#276749!important;color:#fff!important;border-color:#276749!important}
+:root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#A98243!important;color:#fff!important;border-color:#A98243!important}
+:root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#6B2638!important;color:#fff!important;border-color:#6B2638!important}
+:root[data-color-theme="crimson"] #certificate-screen .heart-page-glyph{-webkit-text-stroke-color:rgba(107,38,56,.62)!important}
