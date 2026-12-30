@@ -105,8 +105,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private val MushafGold = Color(0xFFB99A5E)
-private val MushafPetrol = Color(0xFF13465E)
-private val MushafInk = Color(0xFF29241D)
+private val MushafPetrol = Color(0xFF6B2638)
+private val MushafInk = Color(0xFF171717)
 private val MushafHighlightGreen = Color(0xFF35A853)
 private const val MushafHighlightGreenHex = "#35A853"
 private val SanaArabicFont = FontFamily(
@@ -210,19 +210,18 @@ private fun MushafPenButton(
     nightMode: Boolean,
     onClick: () -> Unit
 ) {
-    val frame = if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)
     Box(
         modifier = Modifier
             .size(34.dp)
             .clip(RoundedCornerShape(9.dp))
-            .background(if (selected) Color(0xFFE9F1E8) else Color.White)
-            .border(1.dp, frame, RoundedCornerShape(9.dp))
+            .background(MushafPetrol)
+            .border(1.dp, MushafPetrol, RoundedCornerShape(9.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = "✏︎",
-            color = Color.Black,
+            color = Color.White,
             fontSize = 21.sp,
             fontWeight = FontWeight.Bold
         )
@@ -247,7 +246,7 @@ private fun MushafMoonButton(
     ) {
         Text(
             text = if (selected) "☀" else "☾",
-            color = Color.Black,
+            color = Color.White,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold
         )
@@ -297,7 +296,7 @@ object KhatmaMushafComposeOverlay {
             MaterialTheme(
                 colorScheme = if (liveNightMode) {
                     darkColorScheme(
-                        primary = Color(0xFF8EB6C4),
+                        primary = MushafPetrol,
                         secondary = Color(0xFFD6B66F),
                         surface = mushafPalette.paper,
                         onSurface = Color(0xFFF1EEE7)
@@ -905,14 +904,14 @@ private fun NativeMushafScreen(
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .border(1.dp, MushafGold, CircleShape)
-                        .background(mushafPalette.paper)
+                        .border(1.dp, MushafPetrol, CircleShape)
+                        .background(Color(0xFFF5F2E8))
                         .padding(horizontal = 14.dp, vertical = 2.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = toArabicDigits(currentPage),
-                        color = pageInk,
+                        color = Color(0xFF171717),
                         fontFamily = SanaArabicFont,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
@@ -945,10 +944,10 @@ private fun NativeMushafScreen(
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(9.dp),
-                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)),
+                        border = BorderStroke(1.dp, MushafPetrol),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent,
-                            contentColor = if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
+                            containerColor = MushafPetrol,
+                            contentColor = Color.White
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 0.dp,
@@ -995,10 +994,10 @@ private fun NativeMushafScreen(
                             .width(buttonWidth)
                             .height(34.dp),
                         shape = RoundedCornerShape(9.dp),
-                        border = BorderStroke(1.dp, if (nightMode) Color.White.copy(alpha = 0.28f) else MushafPetrol.copy(alpha = 0.28f)),
+                        border = BorderStroke(1.dp, MushafPetrol),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (nightMode) Color(0xFF26353C).copy(alpha = 0.12f) else Color.Transparent,
-                            contentColor = if (isPageCompleted) Color(0xFF16803D) else if (nightMode) Color(0xFFF2EEE5) else MushafPetrol
+                            containerColor = MushafPetrol,
+                            contentColor = Color.White
                         ),
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 0.dp,
@@ -1051,7 +1050,10 @@ private fun NativeMushafScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(
+                    modifier = Modifier.background(MushafPetrol, RoundedCornerShape(8.dp)),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+                    onClick = {
                     val page = parseArabicNumber(pageInput)
                     if (page in 1..Quran.PAGE_COUNT) {
                         scope.launch { pagerState.animateScrollToPage(page - 1) }
@@ -1060,7 +1062,10 @@ private fun NativeMushafScreen(
                 }) { Text("انتقال", fontFamily = SanaArabicFont) }
             },
             dismissButton = {
-                TextButton(onClick = { dialog = "" }) { Text("إلغاء", fontFamily = SanaArabicFont) }
+                TextButton(
+                    modifier = Modifier.background(MushafPetrol, RoundedCornerShape(8.dp)),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+                    onClick = { dialog = "" }) { Text("إلغاء", fontFamily = SanaArabicFont) }
             }
         )
         "surahs" -> AlertDialog(
@@ -1070,6 +1075,8 @@ private fun NativeMushafScreen(
                 LazyColumn(modifier = Modifier.heightIn(max = 490.dp)) {
                     items(Quran.surahs) { surah ->
                         TextButton(
+                            modifier = Modifier.fillMaxWidth().background(MushafPetrol, RoundedCornerShape(8.dp)),
+                            colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                             onClick = {
                                 dialog = ""
                                 scope.launch { pagerState.animateScrollToPage(surah.startPage - 1) }
@@ -1081,14 +1088,17 @@ private fun NativeMushafScreen(
                                 fontFamily = SanaArabicFont,
                                 modifier = Modifier.fillMaxWidth(),
                                 textAlign = TextAlign.Right,
-                                color = pageInk
+                                color = Color(0xFF171717)
                             )
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { dialog = "" }) { Text("إغلاق", fontFamily = SanaArabicFont) }
+                TextButton(
+                    modifier = Modifier.background(MushafPetrol, RoundedCornerShape(8.dp)),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+                    onClick = { dialog = "" }) { Text("إغلاق", fontFamily = SanaArabicFont) }
             }
         )
         "search" -> AlertDialog(
@@ -1114,6 +1124,8 @@ private fun NativeMushafScreen(
             },
             confirmButton = {
                 TextButton(
+                    modifier = Modifier.background(MushafPetrol, RoundedCornerShape(8.dp)),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
                     enabled = searchInput.isNotBlank() && !searchBusy,
                     onClick = {
                         searchBusy = true
@@ -1136,7 +1148,10 @@ private fun NativeMushafScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { dialog = "" }) { Text("إلغاء", fontFamily = SanaArabicFont) }
+                TextButton(
+                    modifier = Modifier.background(MushafPetrol, RoundedCornerShape(8.dp)),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+                    onClick = { dialog = "" }) { Text("إلغاء", fontFamily = SanaArabicFont) }
             }
         )
     }
