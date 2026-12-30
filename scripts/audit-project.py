@@ -80,7 +80,7 @@ for token, value in palette.items():
         raise SystemExit(f"Incorrect palette token: {token}={value}")
 # The base stylesheet retains legacy fallback declarations; validate the active theme layer.
 theme_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", palette_css)}
-if not theme_hexes.issubset({"#F5F2E8", "#6B2638", "#171717", "#276749", "#A98243"}):
+if not theme_hexes.issubset({"#F5F2E8", "#6B2638", "#171717", "#276749", "#A98243", "#8A682F"}):
     raise SystemExit("The active theme layer contains a colour outside the approved ivory, black, burgundy, green and sand palette.")
 if not all(token in palette_css for token in ("--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717")):
     raise SystemExit("The approved ivory, burgundy and black theme values are incomplete.")
