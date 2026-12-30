@@ -42,7 +42,7 @@ if(!heartCss.includes('backdrop-filter:blur(12px) saturate(145%)')||
  !heartCss.includes('#attendance-screen button:not(.attendance-serial)')||
  !heartCss.includes('#welcome-screen .swipe-thumb')||
  !heartCss.includes('#edit-name-modal button')||
- !heartCss.includes('')||
+ !heartCss.includes('#certificate-screen .heart-page.is-completed .heart-page-glyph{animation')||
  heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat'))
  throw new Error('Glass controls or completed-hearts-only animation contract is missing.');
 if(!nativeMushaf.includes('var penPosition by remember')||
@@ -705,7 +705,7 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
  check(vp.label+': Sana padding, white outlined hearts and burgundy completed hearts are applied',
   heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
   heartMetrics.glyphColor==='rgb(133, 70, 83)'&&heartMetrics.emptyStyleColor==='rgb(243, 244, 242)'&&
-  heartMetrics.emptyStrokeColor==='rgb(191, 195, 188)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
+  heartMetrics.emptyStrokeColor==='rgb(133, 70, 83)'&&heartMetrics.emptyStrokeWidth==='1.55px'&&heartMetrics.maskImage==='none',JSON.stringify(heartMetrics));
 check(vp.label+': empty hearts use burgundy outlines and numbers; completed hearts use burgundy fill and silver numbers',
  heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(133, 70, 83)'&&heartMetrics.completedNumberColor==='rgb(243, 244, 242)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
