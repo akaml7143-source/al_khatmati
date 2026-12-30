@@ -125,7 +125,6 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb,
 
 
 /* Build 819 request: consistent burgundy controls, black numerals and attendance name fields. */
-#welcome-screen #enter-button,
 #attendance-screen button:not(.attendance-serial),
 #students-screen button:not(.student-open-table),
 #certificate-screen>.bottom-nav>.bottom-nav-btn,
