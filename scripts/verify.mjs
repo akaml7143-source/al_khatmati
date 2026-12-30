@@ -964,6 +964,11 @@ check('Notification controls open Android settings, request permission and detec
 
 check('Immutable Quran text, layout and font lock runs three complete 604-page plain-text audits',
   buildWorkflow.includes('python scripts/verify-mushaf-source.py') &&
+  mushafConfig.includes("1584d9248d22af73e336310d1017ffe0e801b38c") &&
+  mushafConfig.includes("d68ff2d53d4ddc872587fd1961a3dd760c20a332") &&
+  mushafConfig.includes('tools:keep="@font/uthmanic_hafs"') &&
+  mushafConfig.includes('uthmanic_hafs.ttf') &&
+  mushafConfig.includes('KFGQPC-UthmanicHafs-LICENSE.txt') &&
   quranAudit.includes('VERSION_TAG = LOCK["upstream"]["tag"]') &&
   quranAudit.includes('required = ("MushafLayoutTest",)') &&
   quranAudit.includes('MushafRenderHarness') &&
