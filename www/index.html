@@ -11,7 +11,7 @@
   
   <link rel="stylesheet" href="assets/design-system.css?v=138">
   <link rel="stylesheet" href="assets/heart-backup-ui.css?v=19">
-  <link rel="stylesheet" href="assets/palette-silver-burgundy.css?v=4">
+  <link rel="stylesheet" href="assets/palette-silver-burgundy.css?v=5">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -155,6 +155,15 @@
         </header>
 
         <div id="settings-home" class="settings-menu">
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-statistics" aria-expanded="false" data-settings-panel="statistics"><span><strong><span class="settings-menu-number">١.</span> إحصائيات التطبيق</strong><small>ملخص أعداد الطلاب والصفحات وأيام الدوام والختمات</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong><span class="settings-menu-number">٢.</span> معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong><span class="settings-menu-number">٣.</span> النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong><span class="settings-menu-number">٤.</span> حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong><span class="settings-menu-number">٢.</span> معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong><span class="settings-menu-number">٢.</span> النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong><span class="settings-menu-number">٤.</span> حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
+                  </div>
+        <section id="settings-detail-statistics" class="settings-detail" hidden>
           <section class="settings-statistics-card" aria-label="إحصائيات التطبيق">
             <h3 class="settings-statistics-title">إحصائيات التطبيق</h3>
             <div class="settings-statistics-item">
@@ -174,10 +183,8 @@
               <span class="settings-statistics-label">طلاب أتمّوا الختمة</span>
             </div>
           </section>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong><span class="settings-menu-number">١.</span> معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong><span class="settings-menu-number">٢.</span> النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong><span class="settings-menu-number">٣.</span> حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
-                  </div>
+        </section>
+
         <section id="settings-detail-manage" class="settings-detail" hidden>
           
           <div class="manage-students-toolbar">
@@ -1564,7 +1571,7 @@
     }
     function closeSettings() { showSettingsPanel('home'); showScreen(previousScreenId || 'students-screen'); }
     function showSettingsPanel(panel) {
-      const allowedPanels = ['home', 'manage', 'about', 'backup'];
+      const allowedPanels = ['home', 'statistics', 'manage', 'backup', 'about'];
       if (!allowedPanels.includes(panel)) panel = 'home';
       const backButton = $('close-settings');
       if (backButton) {
@@ -1591,7 +1598,7 @@
       }
     }
     function openSettingsDetail(panel) {
-      if (!['manage', 'about', 'backup'].includes(panel)) return;
+      if (!['statistics', 'manage', 'about', 'backup'].includes(panel)) return;
       if (panel === 'manage' && Date.now() >= manageAccessUntil) {
         requestPin('manage-students');
         return;
@@ -1602,6 +1609,7 @@
         catch (error) { console.warn('تعذر طلب ملء الشاشة من النظام:', error); }
       }
       showSettingsPanel(panel);
+      if (panel === 'statistics') updateSettingsStatistics(false);
       if (panel === 'manage') renderManageStudents();
       if (panel === 'backup') renderBackupList();
       const detail = $('settings-detail-' + panel);
