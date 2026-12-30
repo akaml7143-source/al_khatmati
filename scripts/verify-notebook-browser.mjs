@@ -217,7 +217,7 @@ try{
   check(vp.label+': buttons across home, attendance, students, hearts and settings use burgundy',
    actionButtons.length===7&&actionButtons.every(x=>!x.missing&&x.bg==='rgb(107, 38, 56)'&&x.color==='rgb(245, 242, 232)'),JSON.stringify(actionButtons));
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
-  check(vp.label+': settings menu order is students, backup, about after statistics',settingsOrder==='manage,backup,about',settingsOrder);
+  check(vp.label+': settings menu order is statistics, students, backup, about',settingsOrder==='statistics,manage,backup,about',settingsOrder);
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
@@ -318,6 +318,10 @@ try{
      manageFooter.position==='fixed'&&manageFooter.bottom==='0px'&&manageFooter.height===44&&manageFooter.samePlace&&manageFooter.listScrolls&&manageFooter.screenDoesNotScroll&&manageFooter.visible,
      JSON.stringify(manageFooter));
     const stats=await page.evaluate(()=>{
+     document.getElementById('settings-home').hidden=true;
+     document.querySelectorAll('#settings-screen .settings-detail').forEach(section=>section.hidden=true);
+     document.getElementById('settings-detail-statistics').hidden=false;
+     document.getElementById('settings-screen').classList.add('settings-subpage-open');
      const card=document.querySelector('#settings-screen .settings-statistics-card');
      const title=card.querySelector('.settings-statistics-title');
      const value=card.querySelector('.settings-statistics-value');
