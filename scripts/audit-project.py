@@ -43,8 +43,8 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=19"' not in html or 'href="assets/palette-silver-burgundy.css?v=4"' not in html:
-    raise SystemExit("HTML does not link the current CSS versions v137 and v18.")
+if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=19"' not in html or 'href="assets/palette-silver-burgundy.css?v=5"' not in html:
+    raise SystemExit("HTML does not link the current design-system, heart-layout and burgundy palette CSS versions.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
