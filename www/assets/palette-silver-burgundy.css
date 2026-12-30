@@ -122,3 +122,71 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb,
 #attendance-screen .attendance-name-input:focus{
   border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;
 }
+
+
+/* Build 819 request: consistent burgundy controls, black numerals and attendance name fields. */
+#welcome-screen #enter-button,
+#attendance-screen button:not(.attendance-serial),
+#students-screen button:not(.student-open-table),
+#certificate-screen>.bottom-nav>.bottom-nav-btn,
+#settings-screen button,
+#student-add-overlay button:not(#student-date-trigger),
+#edit-name-modal button,
+#pin-modal button,
+#attendance-note-overlay button{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border-color:#6B2638!important;
+}
+#attendance-screen .attendance-name-input,
+#attendance-screen a.attendance-name-link{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  padding:5px 10px!important;color:#171717!important;background:#F5F2E8!important;
+  border:1px solid rgba(107,38,56,.42)!important;border-radius:8px!important;
+  box-shadow:none!important;font-size:16px!important;font-weight:800!important;
+  line-height:1.45!important;text-align:right!important;text-decoration:none!important;
+}
+#attendance-screen .attendance-name-cell{gap:6px!important;}
+#attendance-screen .attendance-name-input::placeholder{color:#171717!important;opacity:.65!important;}
+#attendance-screen .attendance-name-input:focus{border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;}
+#attendance-screen .attendance-serial,
+#students-screen .serial,
+#students-screen .heart-count-circle,
+#settings-screen .settings-statistics-value,
+#settings-screen .settings-menu-number,
+#certificate-screen .heart-page-number,
+#certificate-screen .student-meta-card .meta-date,
+#attendance-screen .attendance-day-label,
+#attendance-screen .attendance-save-state,
+#student-add-overlay #student-date-trigger,
+#student-add-overlay input[type=number],
+#edit-name-modal input[type=number]{
+  color:#171717!important;
+}
+#settings-screen .settings-menu-number,
+#settings-screen .settings-detail-title .settings-menu-number{
+  color:#171717!important;background:#F5F2E8!important;
+}
+#certificate-screen .certificate-sticky-header{
+  position:sticky!important;top:calc(max(env(safe-area-inset-top,0px),24px) + 2px)!important;
+  z-index:30!important;border:4px double #6B2638!important;border-radius:20px!important;
+  box-shadow:inset 0 0 0 4px rgba(107,38,56,.09),0 5px 14px rgba(23,23,23,.10)!important;
+}
+#certificate-screen .heart-heading-title{
+  color:#171717!important;font-size:clamp(23px,5.6vw,30px)!important;
+  font-weight:950!important;letter-spacing:.1px!important;
+}
+#certificate-screen .certificate-sticky-header::before,
+#certificate-screen .certificate-sticky-header::after{color:#6B2638!important;font-size:20px!important;}
+#settings-screen #settings-detail-statistics .settings-statistics-card{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;background:transparent!important;border:0!important;
+  padding:0!important;box-shadow:none!important;
+}
+#settings-screen #settings-detail-statistics .settings-statistics-title{
+  grid-column:1/-1!important;color:#171717!important;text-align:center!important;
+}
+#settings-screen #settings-detail-statistics .settings-statistics-item{
+  min-width:0!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.34)!important;
+  border-radius:12px!important;
+}
