@@ -41,7 +41,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=19"' not in html:
+if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=19"' not in html or 'href="assets/palette-silver-burgundy.css?v=1"' not in html:
     raise SystemExit("HTML does not link the current CSS versions v137 and v18.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -122,7 +122,7 @@ if not all(token in icon_generator for token in (
     raise SystemExit("Android launcher and adaptive icons are not generated from the supplied app icon.")
 if "python scripts/generate-android-icons.py" not in (ROOT / ".github" / "workflows" / "build-apk.yml").read_text(encoding="utf-8"):
     raise SystemExit("Android launcher icon generation is missing from the APK workflow.")
-if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F5F2E8" or manifest.get("theme_color") != "#F5F2E8":
+if manifest.get("name") != "الختمة الفردية" or manifest.get("background_color") != "#F3F4F2" or manifest.get("theme_color") != "#F3F4F2":
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 native_setup = (ROOT / "scripts" / "configure-android-native.py").read_text(encoding="utf-8")
 if not all(token in native_setup for token in (
