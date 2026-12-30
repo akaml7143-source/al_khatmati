@@ -79,3 +79,46 @@
 #certificate-screen .student-meta.student-meta-card{color:#171717!important;font-size:clamp(15px,3.8vw,18px)!important;font-weight:900!important;}
 #certificate-screen .student-meta-card .meta-name,#certificate-screen .student-meta-card .meta-date,#certificate-screen .student-meta-card .meta-name span,#certificate-screen .student-meta-card .meta-date span{color:#171717!important;font-weight:900!important;}
 #certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.28)!important;border-radius:999px!important;padding:1px 4px!important;line-height:1.1!important;box-shadow:none!important;}
+
+
+/* Final specificity layer: keep all functional controls deep burgundy over older glass styles. */
+body[data-app-theme="white"] #welcome-screen .swipe-thumb,
+#welcome-screen #enter-button{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border:2px solid #6B2638!important;
+  border-color:#6B2638!important;box-shadow:0 3px 12px rgba(0,0,0,.34)!important;
+  text-shadow:none!important; -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#students-screen .students-header-actions button.students-add-btn,
+#students-screen button.student-search-toggle,
+#students-screen button#students-settings-button,
+#students-screen .students-bottom-nav>button.bottom-nav-btn,
+#certificate-screen>.bottom-nav>button.bottom-nav-btn,
+#settings-screen button.settings-menu-card,
+#settings-screen .settings-bottom-nav>button.bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav>button.bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav>button.bottom-nav-btn,
+#attendance-screen .attendance-bottom-nav>button.bottom-nav-btn,
+#attendance-screen button#attendance-search-toggle,
+#students-screen button#student-search-toggle{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border:1px solid #6B2638!important;border-color:#6B2638!important;
+  box-shadow:0 3px 9px rgba(107,38,56,.18)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#students-screen .students-header-actions button.students-add-btn span,
+#settings-screen button.settings-menu-card .arrow,
+#settings-screen button.settings-menu-card strong{color:#F5F2E8!important;}
+#students-screen button.student-search-toggle svg,
+#attendance-screen button#attendance-search-toggle svg,
+#students-screen button#student-search-toggle svg{
+  stroke:#F5F2E8!important;color:#F5F2E8!important;
+}
+#attendance-screen .attendance-name-input,
+#attendance-screen a.attendance-name-link{
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  padding:4px 9px!important;border-radius:8px!important;font-size:16px!important;
+}
+#attendance-screen .attendance-name-input:focus{
+  border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;
+}

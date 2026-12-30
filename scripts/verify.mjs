@@ -578,7 +578,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=3') &&
+  html.includes('assets/palette-silver-burgundy.css?v=4') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && !paletteCss.replace(/#welcome-screen \.swipe-thumb\{[^}]*\}/,'').includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
@@ -589,6 +589,11 @@ check('Heart heading has a fixed burgundy double frame and black title',
   html.includes('<h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>') &&
   paletteCss.includes('border:3px double #6B2638!important;') &&
   paletteCss.includes('color:#171717!important;background:#F5F2E8!important;'));
+check('Burgundy controls override legacy glass and white-mode rules',
+  paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') &&
+  paletteCss.includes('#students-screen .students-header-actions button.students-add-btn') &&
+  paletteCss.includes('#settings-screen button.settings-menu-card') &&
+  paletteCss.includes('#certificate-screen>.bottom-nav>button.bottom-nav-btn'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
@@ -752,10 +757,10 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=138') &&
   sw.includes('./assets/heart-backup-ui.css?v=19') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=3') &&
-  html.includes('assets/palette-silver-burgundy.css?v=3') &&
+  sw.includes('./assets/palette-silver-burgundy.css?v=4') &&
+  html.includes('assets/palette-silver-burgundy.css?v=4') &&
   fontInstaller.includes('heart-backup-ui.css?v=19') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=3') &&
+  fontInstaller.includes('palette-silver-burgundy.css?v=4') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));

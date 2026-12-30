@@ -209,7 +209,7 @@ try{
    return {input:style(input),link:style(link),studentName:style(studentName)};
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
-   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===40&&x.radius>=8&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius>=8&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
   const actionButtons=await page.evaluate(()=>{
    const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#students-screen #students-settings-button','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#settings-screen #backup-create-btn'];
    return selectors.map(selector=>{const el=document.querySelector(selector);if(!el)return {selector,missing:true};const s=getComputedStyle(el);return {selector,bg:s.backgroundColor,color:s.color};});
