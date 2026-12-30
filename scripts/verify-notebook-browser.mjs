@@ -217,7 +217,11 @@ try{
   check(vp.label+': buttons across home, attendance, students, hearts and settings use burgundy',
    actionButtons.length===7&&actionButtons.every(x=>!x.missing&&x.bg==='rgb(107, 38, 56)'&&x.color==='rgb(245, 242, 232)'),JSON.stringify(actionButtons));
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
-  check(vp.label+': settings menu order is statistics, students, backup, about',settingsOrder==='statistics,manage,backup,about',settingsOrder);
+  check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
+  const themeOptions=await page.evaluate(()=>[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','));
+  check(vp.label+': three selectable color themes and preserved crimson default',themeOptions==='green,sand,crimson'&&document.documentElement.dataset.colorTheme==='crimson',themeOptions+'/'+document.documentElement.dataset.colorTheme);
+  const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
+  check(vp.label+': settings cards use white text',settingsLabels);
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
