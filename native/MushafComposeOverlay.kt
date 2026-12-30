@@ -104,7 +104,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val MushafGold = Color(0xFFB99A5E)
+private val MushafGold = Color(0xFF6B2638)
 private val MushafPetrol = Color(0xFF6B2638)
 private val MushafInk = Color(0xFF171717)
 private val MushafHighlightGreen = Color(0xFF35A853)
