@@ -579,7 +579,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
   html.includes('assets/palette-silver-burgundy.css?v=5') &&
-  paletteCss.includes('#welcome-screen .swipe-thumb{') && !paletteCss.replace(/#welcome-screen \.swipe-thumb\{[^}]*\}/,'').includes('#welcome-screen') && !paletteCss.includes('Mushaf'));
+  paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol = Color(0xFF6B2638)') &&
   mushafNative.includes('containerColor = MushafPetrol') &&
@@ -590,7 +590,7 @@ check('Heart heading has a fixed burgundy double frame and black title',
   paletteCss.includes('border:3px double #6B2638!important;') &&
   paletteCss.includes('color:#171717!important;background:#F5F2E8!important;'));
 check('Burgundy controls override legacy glass and white-mode rules',
-  paletteCss.includes('#welcome-screen .swipe-thumb{') &&
+  paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') &&
   paletteCss.includes('#students-screen .students-header-actions button.students-add-btn') &&
   paletteCss.includes('#settings-screen button.settings-menu-card') &&
   paletteCss.includes('#certificate-screen>.bottom-nav>button.bottom-nav-btn'));
