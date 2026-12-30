@@ -1,6 +1,6 @@
 /* Approved two-colour palette: silver-white + quiet burgundy.
    Deliberately colour-only. Existing layout, spacing, sizing and placement stay unchanged.
-   The original black welcome artwork, 604-heart state colours and native Mushaf pages are preserved. */
+   The original black welcome artwork and 604-heart completion colours are preserved. */
 :root,body{
  --app-silver:#F3F4F2;
  --app-burgundy:#854653;
@@ -23,17 +23,17 @@
 #attendance-screen.active,#students-screen.active,#settings-screen.active{
  color:#854653!important;background:#F3F4F2!important;
 }
-#attendance-screen :not(svg),#students-screen :not(svg),#settings-screen :not(svg){color:#854653;}
+#attendance-screen :not(svg),#students-screen :not(svg),#settings-screen :not(svg){color:#854653!important;}
 #attendance-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"],[class*="hero"]),
 #students-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"]),
 #settings-screen :is([class*="paper"],[class*="card"],[class*="panel"],[class*="workspace"],[class*="table"],[class*="menu"],[class*="detail"],[class*="hero"]){
- color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.26)!important;
+ color:#854653!important;background-color:#F3F4F2!important;background-image:none!important;border-color:rgba(133,70,83,.26)!important;
 }
 #attendance-screen button:not(.attendance-serial),#students-screen button,#settings-screen button,#student-add-overlay button,#edit-name-modal button,#pin-modal button{
- color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.38)!important;
+ color:#854653!important;background-color:#F3F4F2!important;background-image:none!important;border-color:rgba(133,70,83,.38)!important;
 }
 #attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn,#student-add-overlay button.primary-btn,#student-add-overlay .date-picker-toolbar button,#pin-modal .pin-actions button{
- color:#F3F4F2!important;background-color:#854653!important;border-color:#854653!important;
+ color:#F3F4F2!important;background-color:#854653!important;background-image:none!important;border-color:#854653!important;
 }
 #attendance-screen :is(input,textarea,select),#students-screen :is(input,textarea,select),#settings-screen :is(input,textarea,select),#student-add-overlay :is(input,textarea,select),#edit-name-modal :is(input,textarea,select),#pin-modal :is(input,textarea,select){
  color:#854653!important;background-color:#F3F4F2!important;border-color:rgba(133,70,83,.38)!important;
