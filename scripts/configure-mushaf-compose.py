@@ -13,7 +13,11 @@ APP_ID = str(CONFIG.get("appId", "")).strip()
 LOCK_PATH = ROOT / "scripts" / "mushaf-integrity.lock.json"
 LOCK = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
 UPSTREAM_COMMIT = LOCK["upstream"]["commit"]
-UPSTREAM_REPOSITORY = LOCK["upstream"]["repository"].removesuffix(".git")
+UPSTREAM_RAW_BASE = (
+    LOCK["upstream"]["repository"]
+    .removesuffix(".git")
+    .replace("https://github.com/", "https://raw.githubusercontent.com/")
+)
 EXPECTED_FONT_BLOB = next(
     item["gitBlobSha1"] for item in LOCK["upstream"]["assets"]
     if item["path"] == "mushaf/src/main/res/font/uthmanic_hafs.ttf"
@@ -28,7 +32,7 @@ def git_blob_sha1(data: bytes) -> str:
 
 def fetch_pinned_upstream_file(relative_path: str, expected_blob: str) -> bytes:
     url = (
-        f"{UPSTREAM_REPOSITORY}/raw/{UPSTREAM_COMMIT}/"
+        f"{UPSTREAM_RAW_BASE}/{UPSTREAM_COMMIT}/"
         f"{relative_path}"
     )
     request = urllib.request.Request(
