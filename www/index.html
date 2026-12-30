@@ -97,7 +97,7 @@
 <header class="students-page-header">
 <h2 id="students-title">قائمة طلّاب</h2>
 <h3 class="students-institute-name">معهد القرآن الكريم في الكميت</h3>
-<p class="students-intro">هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم.</p>
+<p class="students-intro">هنيئا لمن سجّل اسمه في سجل تعلّم القرآن الكريم</p>
 <p class="subtle students-count-line" hidden>عدد الطلاب المسجلين: <strong id="students-count">٠</strong></p>
 </header>
 <div id="student-search-panel" class="student-search-panel" hidden><input id="student-search-input" type="text" inputmode="search" autocomplete="off" placeholder="اكتب الاسم الثلاثي للبحث..." aria-label="البحث عن الاسم الثلاثي"></div>
@@ -155,10 +155,11 @@
         </header>
 
         <div id="settings-home" class="settings-menu">
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-statistics" aria-expanded="false" data-settings-panel="statistics"><span><strong><span class="settings-menu-number">١.</span> إحصائيات التطبيق</strong><small>ملخص أعداد الطلاب والصفحات وأيام الدوام والختمات</small></span><span class="arrow">‹</span></button>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong><span class="settings-menu-number">٢.</span> معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong><span class="settings-menu-number">٣.</span> النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong><span class="settings-menu-number">٤.</span> حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-statistics" aria-expanded="false" data-settings-panel="statistics"><span><strong>إحصائيات التطبيق</strong><small>ملخص أعداد الطلاب والصفحات وأيام الدوام والختمات</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong>معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong>النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-theme" aria-expanded="false" data-settings-panel="theme"><span><strong>تغيير الألوان</strong><small>اختر اللون المناسب لواجهة التطبيق</small></span><span class="arrow">‹</span></button>
+<button class="settings-menu-card" type="button" aria-controls="settings-detail-about" aria-expanded="false" data-settings-panel="about"><span><strong>حول التطبيق</strong><small>معلومات التصميم والحقوق</small></span><span class="arrow">‹</span></button>
 
                   </div>
         <section id="settings-detail-statistics" class="settings-detail" hidden>
@@ -186,7 +187,7 @@
         <section id="settings-detail-manage" class="settings-detail" hidden>
           
           <div class="manage-students-toolbar">
-            <h3 class="settings-detail-title"><span class="settings-menu-number">١.</span> معلومات الطلاب</h3>
+            <h3 class="settings-detail-title">معلومات الطلاب</h3>
             <button id="manage-student-search-toggle" class="attendance-search-toggle manage-student-search-toggle" type="button" aria-label="بحث في معلومات الطلاب" aria-expanded="false" aria-controls="manage-student-search-panel" title="بحث في معلومات الطلاب">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
             </button>
@@ -200,9 +201,19 @@
           <div id="manage-students-content" class="manage-students-content"><div id="manage-students-list"></div></div>
         </section>
 
+        <section id="settings-detail-theme" class="settings-detail" hidden>
+          <h3 class="settings-detail-title">تغيير الألوان</h3>
+          <p class="theme-help">اختر أحد الألوان الثلاثة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
+          <div class="app-theme-choices" role="group" aria-label="ألوان التطبيق">
+            <button type="button" class="app-theme-choice" data-color-choice="green"><span class="theme-swatch theme-swatch-green"></span><span>أخضر</span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="sand"><span class="theme-swatch theme-swatch-sand"></span><span>ذهبي رملي</span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="crimson"><span class="theme-swatch theme-swatch-crimson"></span><span>قرمزي</span></button>
+          </div>
+        </section>
+
         <section id="settings-detail-about" class="settings-detail" hidden>
           
-          <h3 class="settings-detail-title"><span class="settings-menu-number">٣.</span> حول التطبيق</h3>
+          <h3 class="settings-detail-title">حول التطبيق</h3>
           <p>صُمِّم هذا التطبيق بتاريخ ٢٠٢٦/١٢/١٥ ليكون وسيلةً عمليةً أكثر تنظيماً لمتابعة الختمة القرآنية. أسأل الله لي ولكل الطلاب التوفيق في تلاوة القرآن الكريم.</p>
           <p><strong>تصميم: كامل الكميتي</strong></p>
         </section>
@@ -212,7 +223,7 @@
             <div class="backup-hero-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48" focusable="false"><path d="M12 31.5a8.5 8.5 0 0 1 .8-17 12.2 12.2 0 0 1 23.4 3.2 7 7 0 0 1-.2 13.8"/><path d="M24 35V20m-6 6 6-6 6 6"/></svg>
             </div>
-            <h3 class="settings-detail-title"><span class="settings-menu-number">٣.</span> النسخ الاحتياطي والاستعادة</h3>
+            <h3 class="settings-detail-title">النسخ الاحتياطي والاستعادة</h3>
             <p class="backup-summary"><span class="backup-summary-icon" aria-hidden="true">♧</span> نسخة مشفّرة تجمع بيانات الطلاب والإنجاز والحضور والملاحظات.</p>
           </div>
 
@@ -222,7 +233,11 @@
                 <span class="backup-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5a4.5 4.5 0 0 1 .4-9 6.5 6.5 0 0 1 12.4 1.7 3.8 3.8 0 0 1-.1 7.5"/><path d="M12 20V11m-3.5 3.5L12 11l3.5 3.5"/><rect x="15.5" y="14.5" width="6" height="7" rx="1.3"/><path d="M17 14.5v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
                 <span>إنشاء وتنزيل</span>
               </h4>
-              <p class="backup-passphrase-note"><span aria-hidden="true">◉</span> رمز النسخ محفوظ تلقائياً ومخفي. لا يظهر على الشاشة.</p>
+              <p class="backup-passphrase-note">أنشئ رمز حماية جديداً واحفظه في مكان آمن؛ ستحتاجه عند الاستعادة.</p>
+              <div class="backup-restore-fields backup-new-code-fields">
+                <div class="backup-field"><label for="backup-create-password">رمز الحماية الجديد</label><input id="backup-create-password" type="password" inputmode="text" autocomplete="new-password" minlength="8" maxlength="64" placeholder="أنشئ رمزاً جديداً"></div>
+                <div class="backup-field"><label for="backup-confirm-password">تأكيد الرمز</label><input id="backup-confirm-password" type="password" inputmode="text" autocomplete="new-password" minlength="8" maxlength="64" placeholder="أعد كتابة الرمز"></div>
+              </div>
               <div class="backup-actions">
                 <button id="backup-create-btn" class="backup-action" type="button"><span class="backup-button-icon" aria-hidden="true">⇧</span> إنشاء نسخة</button>
                 <button id="backup-download-latest-btn" class="backup-action secondary" type="button"><span class="backup-button-icon" aria-hidden="true">↓</span> تنزيل النسخة</button>
@@ -265,7 +280,7 @@
                 <div class="backup-field backup-code-field">
                   <label for="backup-restore-password">رمز الحماية</label>
                   <div class="backup-password-shell">
-                    <input id="backup-restore-password" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="8" maxlength="64" placeholder="••••" aria-label="رمز الحماية المخفي">
+                    <input id="backup-restore-password" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="8" maxlength="64" placeholder="أدخل رمز النسخة" aria-label="أدخل رمز الحماية">
                     <span class="backup-password-eye" aria-hidden="true">◉</span>
                   </div>
                 </div>
@@ -1569,7 +1584,7 @@
     }
     function closeSettings() { showSettingsPanel('home'); showScreen(previousScreenId || 'students-screen'); }
     function showSettingsPanel(panel) {
-      const allowedPanels = ['home', 'statistics', 'manage', 'backup', 'about'];
+      const allowedPanels = ['home', 'statistics', 'manage', 'backup', 'theme', 'about'];
       if (!allowedPanels.includes(panel)) panel = 'home';
       const backButton = $('close-settings');
       if (backButton) {
@@ -1596,7 +1611,7 @@
       }
     }
     function openSettingsDetail(panel) {
-      if (!['statistics', 'manage', 'about', 'backup'].includes(panel)) return;
+      if (!['statistics', 'manage', 'about', 'backup', 'theme'].includes(panel)) return;
       if (panel === 'manage' && Date.now() >= manageAccessUntil) {
         requestPin('manage-students');
         return;
@@ -1608,6 +1623,7 @@
       }
       showSettingsPanel(panel);
       if (panel === 'statistics') updateSettingsStatistics(false);
+      if (panel === 'theme') updateThemeChoiceState();
       if (panel === 'manage') renderManageStudents();
       if (panel === 'backup') renderBackupList();
       const detail = $('settings-detail-' + panel);
@@ -1619,7 +1635,6 @@
     const BACKUP_SCHEMA_VERSION = 1;
     const BACKUP_KDF_ITERATIONS = 310000;
     const BACKUP_MAX_FILE_BYTES = 25 * 1024 * 1024;
-    const BACKUP_DEFAULT_PASSPHRASE = 'kamel1991';
 
     function isBackupStorageKey(key) {
       return key !== 'khatma_backup_email_v1' && (key === STORAGE_KEY
@@ -1642,14 +1657,15 @@
       return code;
     }
 
-    function fillDefaultBackupPassphrase() {
-      const input = $('backup-restore-password');
-      if (input && !input.value) input.value = BACKUP_DEFAULT_PASSPHRASE;
+    function backupPassphraseForRestore() {
+      return validateNewBackupCode($('backup-restore-password')?.value || '');
     }
 
-    function backupPassphraseForRestore() {
-      const entered = normalizeBackupCode($('backup-restore-password')?.value);
-      return entered || BACKUP_DEFAULT_PASSPHRASE;
+    function backupPassphraseForCreation() {
+      const password = validateNewBackupCode($('backup-create-password')?.value || '');
+      const confirmation = normalizeBackupCode($('backup-confirm-password')?.value || '');
+      if (password !== confirmation) throw new Error('تأكيد الرمز غير مطابق. أعد كتابة الرمز نفسه.');
+      return password;
     }
 
     function setBackupStatus(message, isError = false) {
@@ -1917,7 +1933,7 @@
     }
 
     async function createLocalBackup() {
-      const password = validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE);
+      const password = backupPassphraseForCreation();
       const bridge = requireBackupBridge();
       setBackupStatus('يجري تشفير بيانات التطبيق وحفظ النسخة على الجهاز…');
       const envelope = await encryptBackupPayload(collectBackupPayload(), password);
@@ -1925,8 +1941,9 @@
       if (fileBytes.length > BACKUP_MAX_FILE_BYTES) throw new Error('حجم النسخة أكبر من الحد المسموح.');
       const fileName = 'khatmati_backup_latest.khatmati';
       if (bridge.saveBackupFile(fileName, bytesToBase64(fileBytes)) !== 'OK') throw new Error('تعذر حفظ النسخة داخل مساحة التطبيق الخاصة.');
-      fillDefaultBackupPassphrase();
-      setBackupStatus('تم إنشاء نسخة مشفّرة كاملة منذ ١٥/١٢/٢٠٢٦ وحفظها على الجهاز.');
+      $('backup-create-password').value = '';
+      $('backup-confirm-password').value = '';
+      setBackupStatus('تم إنشاء نسخة مشفّرة بالرمز الجديد وحفظها على الجهاز. احتفظ بالرمز لاستعادة النسخة لاحقاً.');
       renderBackupList();
     }
 
@@ -2018,7 +2035,7 @@
       refreshWeeklyBackupStatus();
       $('backup-weekly-enable-btn').addEventListener('click', async () => {
         try {
-          const password = validateNewBackupCode(BACKUP_DEFAULT_PASSPHRASE);
+          const password = backupPassphraseForCreation();
           const bridge = weeklyBackupBridge();
           const storage = collectBackupPayload().storage;
           if (bridge.updateWeeklyBackupSnapshot(JSON.stringify(storage)) !== 'OK') {
@@ -2029,8 +2046,9 @@
           if (bridge.configureWeeklyBackup(bytesToBase64(salt), bytesToBase64(key)) !== 'OK') {
             throw new Error('تعذر تفعيل الجدولة الأسبوعية. تحقق من أذونات الإشعارات ومساحة الجهاز.');
           }
-          fillDefaultBackupPassphrase();
-          setBackupStatus('تم تفعيل النسخ التلقائي المشفّر. سيحافظ على نسخة كاملة من البيانات اليومية.');
+          $('backup-create-password').value = '';
+          $('backup-confirm-password').value = '';
+          setBackupStatus('تم تفعيل النسخ التلقائي المشفّر باستخدام الرمز الجديد.');
           refreshWeeklyBackupStatus();
           renderBackupList();
         } catch (error) {
@@ -2092,7 +2110,9 @@
 
     function initializeBackupControls() {
       localStorage.removeItem('khatma_backup_email_v1');
-      fillDefaultBackupPassphrase();
+      $('backup-restore-password').value = '';
+      $('backup-create-password').value = '';
+      $('backup-confirm-password').value = '';
       $('backup-download-latest-btn').addEventListener('click', () => {
         try {
           const records = JSON.parse(requireBackupBridge().listBackupFiles());
@@ -2131,19 +2151,50 @@
       });
     }
 
+    const APP_COLOR_THEMES = {
+      green: { label: 'أخضر', color: '#276749' },
+      sand: { label: 'ذهبي رملي', color: '#A98243' },
+      crimson: { label: 'قرمزي', color: '#6B2638' }
+    };
     function updateBrowserThemeColor() {
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', '#F3F4F2');
+      const key = document.documentElement.dataset.colorTheme || 'crimson';
+      if (meta) meta.setAttribute('content', APP_COLOR_THEMES[key]?.color || APP_COLOR_THEMES.crimson.color);
+    }
+    function setAppColorTheme(theme, persist = true) {
+      const key = Object.prototype.hasOwnProperty.call(APP_COLOR_THEMES, theme) ? theme : 'crimson';
+      document.documentElement.dataset.colorTheme = key;
+      if (persist) {
+        try { localStorage.setItem('khatma_color_theme_v1', key); }
+        catch (error) { console.warn('تعذر حفظ لون التطبيق:', error); }
+      }
+      updateBrowserThemeColor();
+      updateThemeChoiceState();
+    }
+    function updateThemeChoiceState() {
+      const active = document.documentElement.dataset.colorTheme || 'crimson';
+      document.querySelectorAll('[data-color-choice]').forEach((button) => {
+        const selected = button.dataset.colorChoice === active;
+        button.classList.toggle('selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
+    function initializeColorThemeChoices() {
+      let saved = 'crimson';
+      try {
+        const stored = localStorage.getItem('khatma_color_theme_v1');
+        if (stored && Object.prototype.hasOwnProperty.call(APP_COLOR_THEMES, stored)) saved = stored;
+      } catch (error) { console.warn('تعذر قراءة لون التطبيق المحفوظ:', error); }
+      setAppColorTheme(saved, false);
+      document.querySelectorAll('[data-color-choice]').forEach((button) => {
+        button.addEventListener('click', () => setAppColorTheme(button.dataset.colorChoice));
+      });
     }
     function applyAppColorTheme() {
-      // Fixed v94 brand marker activates the hard-locked petrol/sand layer.
-      // Home artwork, swipe control and Quran heart grid remain excluded.
       document.documentElement.dataset.designSystem = 'administrative-ledger-v3';
       document.documentElement.dataset.adminLayout = 'admin-v4';
       document.body.dataset.appTheme = 'white';
-      try { localStorage.setItem('khatma_color_theme_v1', 'white'); }
-      catch (error) { console.warn('تعذر حفظ الثيم الأبيض الافتراضي:', error); }
-      updateBrowserThemeColor();
+      initializeColorThemeChoices();
     }
 
     function requestPin(action) {
