@@ -341,8 +341,12 @@ if not all(token in palette_css for token in (
     "html:root[data-color-theme] body #certificate-screen .heart-page-number,",
     "color:var(--app-accent,#6B2638)!important;",
     "color:#FFFFFF!important;",
-    "background:transparent!important;background-color:transparent!important;background-image:none!important;",
-    "border:0!important;border-radius:0!important;box-shadow:none!important;",
+    "background:transparent!important;",
+    "background-color:transparent!important;",
+    "background-image:none!important;",
+    "border:0!important;",
+    "border-radius:0!important;",
+    "box-shadow:none!important;",
 )):
     raise SystemExit("Heart page numbers must appear directly on each glyph without a badge or background.")
 if heart_css.count("@keyframes khatma-heart-beat-soft{") != 1:
