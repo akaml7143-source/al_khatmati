@@ -638,10 +638,15 @@ check('Native Quran buttons use the same deep burgundy and the current page digi
   mushafNative.includes('containerColor = MushafPetrol') &&
   mushafNative.includes('text = toArabicDigits(currentPage)') &&
   mushafNative.includes('color = Color(0xFF171717)'));
-check('Heart heading has a fixed burgundy double frame and black title',
-  html.includes('<h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>') &&
-  paletteCss.includes('border:3px double var(--app-accent,#6B2638)!important;') &&
-  paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;') && paletteCss.includes('background-color:transparent!important;') && paletteCss.includes('background-image:none!important;') && paletteCss.includes('border:0!important;') && paletteCss.includes('border-radius:0!important;') && paletteCss.includes('box-shadow:none!important;'));
+check('Hearts page has only a fixed outer frame and scrollable inner grid with an 8px inset',
+  !html.includes('certificate-sticky-header') && !html.includes('heart-heading-title') &&
+  !html.includes('student-meta-card') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #certificate{') &&
+  paletteCss.includes('border:1.5px solid var(--app-accent)!important;') &&
+  paletteCss.includes('border-radius:14px!important;') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{') &&
+  paletteCss.includes('padding:8px!important;') && paletteCss.includes('overflow:hidden!important;') &&
+  paletteCss.includes('overflow-y:auto!important;'));
 check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
   paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)') &&
@@ -877,8 +882,8 @@ check('Attendance starts with forty full-size rows and scrolls inside its paper 
   css.includes('#attendance-screen .attendance-rows{display:block!important;') &&
   css.includes('overflow-y:auto!important') &&
   css.includes('#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;') &&
-  css.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
-  css.includes('#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;') &&
+  css.includes('#attendance-screen .attendance-name-input{display:block;flex:1 1 auto;box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;max-height:34px;') &&
+  css.includes('#attendance-screen .attendance-name-link{height:34px;min-height:34px;max-height:34px;') &&
   css.includes('#attendance-screen .attendance-serial{width:36px;height:36px;') &&
   css.includes('#attendance-screen .attendance-add-rows'));
 check('Only the student names list scrolls; its title, table headings and bottom buttons remain fixed',
