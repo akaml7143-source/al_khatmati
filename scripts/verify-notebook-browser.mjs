@@ -219,7 +219,7 @@ try{
    return {input:style(input),link:style(link),studentName:style(studentName)};
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
-   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius>=8&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius>=9&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
   const rowDividers=await page.evaluate(()=>{
    const attendanceRow=document.querySelector('#attendance-rows .attendance-row');
    const studentRow=document.querySelector('#students-list .student-entry');
@@ -256,20 +256,27 @@ try{
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
   check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
   const themeState=await page.evaluate(()=>({choices:[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','),active:document.documentElement.dataset.colorTheme}));
-  check(vp.label+': four selectable color themes and preserved crimson default',themeState.choices==='green,sand,crimson,orange'&&themeState.active==='crimson',JSON.stringify(themeState));
+  check(vp.label+': five selectable color themes and preserved crimson default',themeState.choices==='green,sand,crimson,orange,sky'&&themeState.active==='crimson',JSON.stringify(themeState));
   const paletteModes=await page.evaluate(()=>{
-   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)'};
-   const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card'];
+   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+   const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#student-add-overlay #cancel-add-student','#attendance-note-overlay #attendance-note-save','#edit-name-modal button'];
    const result={};
    for(const [theme,color] of Object.entries(expected)){
     document.documentElement.dataset.colorTheme=theme;
-    result[theme]=selectors.map(selector=>({selector,color:getComputedStyle(document.querySelector(selector)).backgroundColor,expected:color}));
+    result[theme]={
+     buttons:selectors.map(selector=>{const el=document.querySelector(selector);return {selector,color:el?getComputedStyle(el).backgroundColor:'missing',missing:!el};}),
+     nameInputBorder:getComputedStyle(document.querySelector('#attendance-screen .attendance-name-input')).borderTopColor,
+     nameLinkBorder:getComputedStyle(document.querySelector('#attendance-screen .attendance-name-link')).borderTopColor
+    };
    }
    document.documentElement.dataset.colorTheme='crimson';
    return result;
   });
-  check(vp.label+': four palettes apply to home, attendance, students, hearts and settings',
-   Object.values(paletteModes).every(items=>items.every(x=>x.color===x.expected)),JSON.stringify(paletteModes));
+  check(vp.label+': five palettes update all major buttons, dialogs and attendance-field borders',
+   Object.entries(paletteModes).every(([theme,mode])=>{
+    const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+    return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder===colors[theme]&&mode.nameLinkBorder===colors[theme];
+   }),JSON.stringify(paletteModes));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const measure=selector=>page.$eval(selector,el=>{
@@ -808,6 +815,25 @@ check(vp.label+': decorative heart heading stays fixed above the grid with black
   Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(245, 242, 232)'&&
   heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
+const hapticMetrics=await page.evaluate(async()=>{
+ const pulses=[];
+ window.KhatmaHaptics={pulse:(duration)=>pulses.push(Number(duration))};
+ const selectors=[
+  '#attendance-screen .attendance-name-input',
+  '#attendance-screen .attendance-serial',
+  '#students-screen .student-entry .serial',
+  '#students-screen .student-entry .heart-count-circle',
+  '#students-screen .student-entry .student-name',
+  '#certificate-screen .heart-page',
+  '#attendance-screen #attendance-prev-day'
+ ];
+ const found=selectors.map(selector=>({selector,element:document.querySelector(selector)}));
+ for(const item of found)if(item.element)item.element.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'touch'}));
+ await new Promise(resolve=>setTimeout(resolve,70));
+ return {allFound:found.every(item=>!!item.element),pulses};
+});
+check(vp.label+': vibration covers buttons, names, sequence numbers, counters and hearts',
+ hapticMetrics.allFound&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===24),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
