@@ -382,10 +382,10 @@ check('604 hearts use seven square columns, a empty 🤍 and completed blood-bur
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
-check('Four selectable palettes include orange and update native Mushaf accent',
-  html.includes("orange: { label: 'برتقالي', color: '#C6531B' }") &&
-  html.includes('data-color-choice="orange"') &&
-  paletteCss.includes(':root[data-color-theme="orange"]{--app-accent:#C6531B') &&
+check('Five selectable palettes include sky blue and update native Mushaf accent',
+  html.includes("sky: { label: 'أزرق سمائي', color: '#247FA6' }") &&
+  html.includes('data-color-choice="sky"') &&
+  paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}') &&
   html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
   mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
   mushafNative.includes('secondary = MushafGold,') &&
@@ -574,6 +574,13 @@ const allowedAdminColors = new Set([
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
   css.length < 170000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
+check('Attendance name fields have full rounded visible outlines and compact spacing',
+  baseCss.includes('#attendance-screen .attendance-name-input,') &&
+  baseCss.includes('#attendance-screen a.attendance-name-link{') &&
+  baseCss.includes('border:1px solid var(--admin-line);') &&
+  baseCss.includes('border-radius:9px;') &&
+  baseCss.includes('background:#F5F2E8;') &&
+  baseCss.includes('gap:5px;'));
 check('Attendance and student-list separator lines are removed while row sizing is preserved',
   baseCss.includes('#attendance-screen .attendance-paper-heading,') &&
   baseCss.includes('#attendance-screen .attendance-row,') &&
@@ -610,10 +617,11 @@ check('Original Markazi ZIP remains preserved; APK uses four Arabic web weights 
 check('Inner pages use ivory, dark burgundy and black without changing layout tokens',
   adminAt >= 0 &&
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
-  ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
+  ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:var(--app-accent)','--admin-line:var(--app-accent)']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/design-system.css?v=140') && !html.includes('palette-silver-burgundy.css') &&
-  paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb'));
+  html.includes('assets/design-system.css?v=141') && !html.includes('palette-silver-burgundy.css') &&
+  paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
+  paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
   mushafNative.includes('containerColor = MushafPetrol') &&
@@ -621,13 +629,15 @@ check('Native Quran buttons use the same deep burgundy and the current page digi
   mushafNative.includes('color = Color(0xFF171717)'));
 check('Heart heading has a fixed burgundy double frame and black title',
   html.includes('<h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>') &&
-  paletteCss.includes('border:3px double #6B2638!important;') &&
+  paletteCss.includes('border:3px double var(--app-accent,#6B2638)!important;') &&
   paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') && paletteCss.includes('border:0!important;border-radius:0!important;'));
-check('Burgundy controls override legacy glass and white-mode rules',
-  paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') &&
-  paletteCss.includes('#students-screen .students-header-actions button.students-add-btn') &&
-  paletteCss.includes('#settings-screen button.settings-menu-card') &&
-  paletteCss.includes('#certificate-screen>.bottom-nav>button.bottom-nav-btn'));
+check('All action buttons and dialogs follow the selected palette',
+  paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
+  paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)') &&
+  paletteCss.includes('html[data-color-theme] body #students-screen button:not(.student-open-table):not(.app-theme-choice)') &&
+  paletteCss.includes('html[data-color-theme] body #settings-screen button:not(.app-theme-choice)') &&
+  paletteCss.includes('html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button') &&
+  paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
@@ -770,6 +780,11 @@ check('Touch ripple and button jiggle remain active on inner-page actions',
   adminCss.includes('button.app-button-press::after') &&
   html.includes("button.classList.add('app-button-press')") &&
   html.includes('vibrate([12, 22, 14])'));
+check('Haptics cover buttons, attendance names and numbers, student counters and hearts',
+  html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')") &&
+  html.includes("vibrate(button ? [12, 22, 14] : 14)") &&
+  !html.includes("openMushafPage(page);\\n          vibrate(14);") &&
+  nativeScript.includes('KhatmaHapticsBridge') && nativeScript.includes('VIBRATE'));
 check('Legacy selectors for attendance, students and settings were removed from the preserved home/heart layer',
   !['.screen:not(.welcome-screen)','.attendance-topline','.attendance-day-nav-btn','.attendance-search-toggle',
     '.bottom-nav-btn','.students-header-actions','.student-manage-row','.students-screen-content',
@@ -789,15 +804,15 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=140') &&
+  fontInstaller.includes('design-system.css?v=141') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=140') &&
+  html.includes('assets/design-system.css?v=141') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=140') &&
+  sw.includes('./assets/design-system.css?v=141') &&
   !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
-  html.includes('assets/design-system.css?v=140') &&
+  html.includes('assets/design-system.css?v=141') &&
   !html.includes('heart-backup-ui.css') && !html.includes('palette-silver-burgundy.css') &&
-  fontInstaller.includes('./assets/design-system.css?v=140') &&
+  fontInstaller.includes('./assets/design-system.css?v=141') &&
   !fontInstaller.includes('./assets/heart-backup-ui.css?v=21') &&
   !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
@@ -874,7 +889,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=140"'));
+  html.includes('href="assets/design-system.css?v=141"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
