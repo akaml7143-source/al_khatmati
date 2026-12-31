@@ -295,7 +295,7 @@ public class MainActivity extends BridgeActivity {{
 
         WebView webView = getBridge().getWebView();
         webView.setHapticFeedbackEnabled(true);
-        webView.addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics");
+        webView.addJavascriptInterface(new KhatmaHapticsBridge(this, webView), "KhatmaHaptics");
         webView.addJavascriptInterface(new KhatmaBackupBridge(this), "KhatmaBackup");
         webView.addJavascriptInterface(new KhatmaWindowModeBridge(), "KhatmaWindowMode");
         // addJavascriptInterface becomes visible to page scripts after a page load.
@@ -307,34 +307,60 @@ main_activity.write_text(activity_source, encoding="utf-8")
 
 bridge_source = f'''package {package_name};
 
-import android.content.Context;
+import android.app.Activity;
 import android.os.Build;
+import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 
 public final class KhatmaHapticsBridge {{
-    private final Context context;
+    private final Activity activity;
+    private final View targetView;
 
-    public KhatmaHapticsBridge(Context context) {{
-        this.context = context.getApplicationContext();
+    public KhatmaHapticsBridge(Activity activity, View targetView) {{
+        this.activity = activity;
+        this.targetView = targetView;
+        this.targetView.setHapticFeedbackEnabled(true);
     }}
 
     @JavascriptInterface
     public void pulse(int durationMs) {{
+        final int duration = Math.max(10, Math.min(90, durationMs));
+        if (Looper.myLooper() == Looper.getMainLooper()) {{
+            pulseOnUiThread(duration);
+        }} else {{
+            activity.runOnUiThread(() -> pulseOnUiThread(duration));
+        }}
+    }}
+
+    private void pulseOnUiThread(int durationMs) {{
+        if (activity.isFinishing() || activity.isDestroyed()) return;
         try {{
-            Vibrator vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+            int feedbackConstant = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1
+                ? HapticFeedbackConstants.KEYBOARD_TAP
+                : HapticFeedbackConstants.VIRTUAL_KEY;
+            if (targetView.performHapticFeedback(
+                feedbackConstant, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING
+            )) return;
+        }} catch (RuntimeException ignored) {{
+            // Fall back to the device vibrator if view feedback is unavailable.
+        }}
+
+        try {{
+            Vibrator vibrator = (Vibrator) activity.getSystemService(Activity.VIBRATOR_SERVICE);
             if (vibrator == null || !vibrator.hasVibrator()) return;
-            long duration = Math.max(10, Math.min(90, durationMs));
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {{
                 vibrator.vibrate(VibrationEffect.createOneShot(
-                    duration, VibrationEffect.DEFAULT_AMPLITUDE
+                    durationMs, VibrationEffect.DEFAULT_AMPLITUDE
                 ));
             }} else {{
-                vibrator.vibrate(duration);
+                vibrator.vibrate(durationMs);
             }}
         }} catch (RuntimeException ignored) {{
-            // Vibration can be unavailable or disabled by the device's system settings.
+            // Vibration is device-dependent and may be disabled by system settings.
         }}
     }}
 }}
