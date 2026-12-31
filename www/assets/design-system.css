@@ -201,3 +201,977 @@ body[data-app-theme="white"] .welcome-screen .swipe-thumb{
 #certificate-screen .student-meta{color:var(--admin-ink)!important;background:var(--admin-soft)!important;border-color:var(--admin-line)!important}
 #certificate-screen .meta-name span,#certificate-screen .meta-date span{color:var(--admin-ink)!important}
 #students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{color:var(--admin-petrol)!important;background:var(--admin-paper)!important;border-color:var(--admin-line)!important}
+
+
+/* ===== Consolidated heart and backup layout rules ===== */
+
+#certificate-screen .heart-stage{display:flex;flex:0 0 auto;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:clamp(270px,58dvh,620px);min-height:270px;margin:0 auto;overflow:hidden}
+#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
+@media(orientation:landscape) and (max-height:600px){#certificate-screen .heart-stage{height:clamp(250px,66dvh,420px)}}
+
+#certificate-screen .certificate-sticky-header{position:relative;z-index:8;display:flex;flex:0 0 auto;flex-direction:column;gap:4px;box-sizing:border-box;width:min(100%,1000px);margin:0 auto;padding:7px 10px;color:#fff;background:#13465E;border:1px solid #13465E;border-radius:12px;box-shadow:none}
+
+#certificate-screen .student-meta.student-meta-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;margin:0;padding:0;color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;font-size:14px;font-weight:800}
+#certificate-screen .student-meta-card .meta-name,
+#certificate-screen .student-meta-card .meta-date{min-width:0;color:#fff;overflow-wrap:anywhere}
+#certificate-screen .student-meta-card .meta-date{text-align:left;white-space:nowrap}
+#certificate-screen .student-meta-card .meta-name span,
+#certificate-screen .student-meta-card .meta-date span{color:#fff!important;font-weight:900}
+#certificate-screen .certificate-scroll{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;margin:7px auto 0;padding:0;overflow:hidden;background:#F5F2E8;border:0;box-shadow:none}
+#certificate-screen #certificate{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;height:100%;margin:0;padding:0;overflow:hidden;background:#F5F2E8;border:0;border-radius:0;box-shadow:none}
+
+#certificate-screen .heart-stage{display:flex;flex:1 1 0;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:auto;min-height:130px;margin:0 auto;overflow:hidden;background:#F5F2E8;border:0}
+
+#certificate-screen .bottom-nav,
+#settings-screen .settings-bottom-nav{height:44px!important;min-height:44px!important;max-height:44px!important}
+@media(orientation:landscape) and (max-height:600px){
+#certificate-screen .certificate-sticky-header{gap:2px;padding:4px 8px}
+
+#certificate-screen .student-meta.student-meta-card{font-size:12px}
+#certificate-screen .certificate-scroll{margin-top:4px}
+
+#certificate-screen .heart-stage{min-height:100px}
+}
+
+#attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav{
+  position:fixed!important;
+  right:8px!important;
+  left:8px!important;
+  bottom:env(safe-area-inset-bottom,0px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  box-sizing:border-box!important;
+  width:auto!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+  padding:0 4px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#settings-screen .settings-bottom-nav{justify-content:center!important}
+#attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn{
+  display:inline-flex!important;
+  flex:0 1 145px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:clamp(130px,38vw,145px)!important;
+  min-width:130px!important;
+  max-width:145px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  color:#13465E!important;
+  background:#FFFFFF!important;
+  border:1px solid rgba(19,70,94,.24)!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(15,55,74,.13)!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  #attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav{gap:6px!important;padding-inline:3px!important}
+  #attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn{width:130px!important;min-width:130px!important;padding-inline:5px!important;font-size:12px!important}
+}
+
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
+  right:8px!important;left:8px!important;width:auto!important;padding:0 4px!important;
+  bottom:env(safe-area-inset-bottom,0px)!important;
+}
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+  flex:0 1 145px!important;width:clamp(130px,38vw,145px)!important;
+  min-width:130px!important;max-width:145px!important;height:34px!important;
+  min-height:34px!important;max-height:34px!important;margin:0!important;
+  color:#13465E!important;background:#FFFFFF!important;
+  border:1px solid rgba(19,70,94,.24)!important;border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(15,55,74,.13)!important;font-size:13px!important;
+}
+
+#attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav,
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
+  gap:12px!important;
+  justify-content:space-between!important;
+}
+#attendance-screen .attendance-bottom-nav > .bottom-nav-btn,
+#students-screen .students-bottom-nav > .bottom-nav-btn,
+#certificate-screen > .bottom-nav > .bottom-nav-btn,
+#settings-screen .settings-bottom-nav > .bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav > .bottom-nav-btn{
+  flex:0 1 165px!important;
+  width:clamp(155px,42vw,170px)!important;
+  min-width:min(155px,calc((100vw - 48px)/2))!important;
+  max-width:170px!important;
+}
+@media(max-width:360px){
+  #attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen > .bottom-nav,
+#settings-screen .settings-bottom-nav,
+#settings-screen.manage-dashboard-open .settings-bottom-nav{
+    gap:12px!important;
+    padding-inline:4px!important;
+  }
+}
+
+#attendance-screen button:not(.attendance-serial),
+#students-screen button,
+#settings-screen button,
+#student-add-overlay button,
+#edit-name-modal button,
+#pin-modal button{
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+  background-color:rgba(255,255,255,.58)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.16))!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
+}
+#attendance-screen button.primary-btn,
+#students-screen button.primary-btn,
+#settings-screen button.primary-btn,
+#student-add-overlay button.primary-btn,
+#student-add-overlay .date-picker-toolbar button,
+#pin-modal .pin-actions button{
+  color:#fff!important;
+  background-color:rgba(19,70,94,.78)!important;
+  background-image:linear-gradient(145deg,rgba(35,91,116,.82),rgba(13,55,77,.76))!important;
+  border-color:rgba(255,255,255,.48)!important;
+}
+#settings-screen .student-manage-actions button.delete,
+#students-screen button.delete{
+  color:#9F3737!important;
+  background-color:rgba(190,66,66,.14)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.62),rgba(238,190,190,.22))!important;
+  border-color:rgba(164,63,63,.28)!important;
+}
+#student-add-overlay .date-picker-days button.selected{
+  background-color:rgba(214,178,94,.48)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.42),rgba(214,178,94,.28))!important;
+  border-color:rgba(173,137,65,.58)!important;
+}
+#attendance-note-overlay .attendance-note-actions button{
+  color:#fff!important;
+  background-color:rgba(19,70,94,.76)!important;
+  background-image:linear-gradient(145deg,rgba(35,91,116,.82),rgba(13,55,77,.76))!important;
+  border-color:rgba(255,255,255,.5)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #attendance-screen button:not(.attendance-serial),
+#students-screen button,
+#settings-screen button,
+#student-add-overlay button,
+#edit-name-modal button,
+#pin-modal button{
+    background-color:rgba(255,255,255,.88)!important;
+  }
+}
+
+#welcome-screen .swipe-thumb{
+  -webkit-backdrop-filter:blur(9px) saturate(150%)!important;
+  backdrop-filter:blur(9px) saturate(150%)!important;
+  background-color:rgba(17,39,61,.76)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.035))!important;
+  border-color:rgba(247,227,171,.82)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+
+#students-screen .students-list,
+#attendance-screen .attendance-rows,
+#settings-screen .manage-students-content{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+
+#attendance-screen .attendance-bottom-nav > button.bottom-nav-btn,
+#students-screen .students-bottom-nav > button.bottom-nav-btn,
+#certificate-screen > .bottom-nav > button.bottom-nav-btn,
+#settings-screen .settings-bottom-nav > button.bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav > button.bottom-nav-btn,
+#students-screen button.student-open.student-open-table,
+#students-screen .students-header-actions button.students-add-btn,
+#students-screen button.student-search-toggle,
+#settings-screen button.settings-menu-card{
+  -webkit-backdrop-filter:blur(12px) saturate(145%)!important;
+  backdrop-filter:blur(12px) saturate(145%)!important;
+  background-color:rgba(255,255,255,.58)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.16))!important;
+  border-color:rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 12px rgba(19,70,94,.12),inset 0 1px 0 rgba(255,255,255,.76)!important;
+}
+
+#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}
+
+#settings-screen .settings-bottom-nav{justify-content:center!important}
+
+#attendance-screen button#attendance-search-toggle,
+#students-screen button#student-search-toggle{
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#13465E!important;
+  background:rgba(255,255,255,.82)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.68))!important;
+  border:1px solid #E1DED7!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 9px rgba(28,52,61,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(130%)!important;
+  backdrop-filter:blur(10px) saturate(130%)!important;
+}
+#attendance-screen button#attendance-search-toggle svg,
+#students-screen button#student-search-toggle svg{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+
+body[data-app-theme="white"] #welcome-screen .swipe-thumb{
+  color:#000!important;
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border:3px solid #000!important;
+  border-color:#000!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.20)!important;
+  text-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+
+
+/* Unified heart rendering: an actual glyph, not an SVG mask. */
+#certificate-screen .heart-pages-scroll{box-sizing:border-box!important;padding:6px 18px 32px!important;background:#F5F2E8!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#certificate-screen .heart-pages-scroll::-webkit-scrollbar{display:none!important}
+#certificate-screen .heart-pages-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:min-content!important;align-items:start!important;justify-items:stretch!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;min-height:100%!important;margin:0 auto!important;padding:0!important;overflow:visible!important}
+#certificate-screen button.heart-page{position:relative!important;display:grid!important;grid-template:1fr/1fr!important;place-items:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;overflow:visible!important;color:inherit!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#certificate-screen .heart-page-glyph{grid-area:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;color:#fff!important;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;font-size:clamp(27px,7.8vw,42px)!important;font-weight:400!important;line-height:1!important;-webkit-text-stroke:0 transparent!important;text-shadow:none!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;transform:none;transform-origin:center;transition:none!important;animation:none!important;z-index:1!important;pointer-events:none!important}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8F001A!important;-webkit-text-stroke:0 transparent!important;filter:saturate(1.8) brightness(.58) contrast(1.1)!important;animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;animation-delay:var(--heart-beat-delay,0s)!important}
+#certificate-screen .heart-page-number{grid-area:1/1!important;position:relative!important;z-index:3!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;color:#171717!important;font-family:"Markazi Text",Tahoma,Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1!important;text-align:center!important;text-shadow:none!important;pointer-events:none!important;transform:translateY(1px)!important}
+#certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important}
+#certificate-screen button.heart-page{transform-origin:center!important;transition:transform 120ms ease-out!important}
+#certificate-screen button.heart-page:active{transform:scale(.96)!important}
+#certificate-screen button.heart-page:focus-visible{outline:2px solid #6B2638!important;outline-offset:1px!important}
+@keyframes khatma-heart-beat-soft{0%,100%{transform:scale(1)}7%{transform:scale(var(--heart-beat-peak-one,1.04))}14%{transform:scale(1)}21%{transform:scale(var(--heart-beat-peak-two,1.055))}29%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#certificate-screen .heart-page.is-completed .heart-page-glyph{animation:none!important}}
+
+/* Backup / restore page — single mobile-first layout, based on the supplied reference. */
+#settings-screen.backup-dashboard-open{
+  display:block!important;box-sizing:border-box!important;position:fixed!important;inset:0!important;z-index:70!important;
+  width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  overflow:hidden!important;overscroll-behavior:none!important;background:#F5F2E8!important;
+  padding-top:calc(max(env(safe-area-inset-top,0px),24px) + 4px)!important;
+  padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;
+}
+#settings-screen.backup-dashboard-open .settings-screen-card{
+  display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;height:100%!important;
+  min-height:0!important;max-height:100%!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#settings-screen.backup-dashboard-open .settings-page-heading{display:none!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:100%!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;background:#F5F2E8!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;min-height:108px!important;margin:5px 14px 0!important;padding:15px 70px 42px 16px!important;
+  overflow:hidden!important;color:#FFF!important;text-align:center!important;
+  background:radial-gradient(circle at 9% 68%,rgba(255,255,255,.15),transparent 26%),radial-gradient(circle at 12% 18%,rgba(255,255,255,.09) 0 1px,transparent 2px),linear-gradient(125deg,#073D4A 0%,#075864 58%,#0B7277 100%)!important;
+  border-radius:22px 22px 18px 18px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero:before{
+  content:""!important;position:absolute!important;left:-28px!important;top:22px!important;width:130px!important;height:72px!important;
+  border-top:1px solid rgba(255,255,255,.24)!important;border-radius:50%!important;transform:rotate(-24deg)!important;
+  box-shadow:0 -7px 0 -6px rgba(255,255,255,.18),0 -14px 0 -13px rgba(255,255,255,.14)!important;pointer-events:none!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .settings-detail-title{
+  position:relative!important;z-index:1!important;display:block!important;flex:1 1 auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;color:#FFF!important;background:transparent!important;border:0!important;
+  font-size:clamp(23px,5.8vw,31px)!important;font-weight:900!important;line-height:1.2!important;text-align:center!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero-icon{
+  position:absolute!important;z-index:2!important;top:15px!important;right:14px!important;display:grid!important;
+  place-items:center!important;width:54px!important;height:54px!important;color:#FFF!important;background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.45)!important;border-radius:50%!important;box-shadow:inset 0 0 12px rgba(255,255,255,.14)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero-icon svg{
+  display:block!important;width:31px!important;height:31px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{
+  position:absolute!important;z-index:2!important;right:14px!important;bottom:9px!important;left:14px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  box-sizing:border-box!important;min-height:30px!important;margin:0!important;padding:5px 9px!important;
+  color:#174B50!important;background:#FBF8E9!important;border:1px solid #E5E0CE!important;border-radius:10px!important;
+  font-size:clamp(10px,2.9vw,13px)!important;font-weight:700!important;line-height:1.25!important;text-align:center!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-summary-icon{flex:0 0 auto!important;color:#075B63!important;font-size:15px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{display:grid!important;position:relative!important;z-index:3!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;grid-auto-rows:auto!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:-1px 0 0!important;padding:10px 15px 8px!important;overflow:visible!important;background:#F5F2E8!important;border:0!important;border-radius:22px 22px 0 0!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:11px 12px!important;overflow:visible!important;color:#174B50!important;background:#FFFEF9!important;
+  border:1px solid rgba(15,91,96,.09)!important;border-radius:15px!important;box-shadow:0 5px 14px rgba(27,67,63,.10)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-create-panel{min-height:116px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel{min-height:129px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-saved-panel{min-height:108px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel{min-height:131px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{
+  display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;margin:0 0 5px!important;padding:0!important;
+  color:#07535E!important;background:transparent!important;border:0!important;font-size:clamp(16px,4.7vw,20px)!important;
+  font-weight:900!important;line-height:1.2!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{
+  display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+  color:#075B63!important;background:linear-gradient(145deg,#D9EEEA,#F4F5E9)!important;border:1px solid #D6E6DF!important;border-radius:10px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{
+  display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p{margin:0 0 5px!important;color:#778486!important;font-size:12px!important;line-height:1.35!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note{
+  display:flex!important;align-items:center!important;gap:6px!important;margin:0 0 5px!important;color:#778486!important;font-size:11px!important;line-height:1.25!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note span{color:#78A9A4!important;font-size:15px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;margin:3px 0!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:40px!important;max-height:none!important;margin:0!important;
+  padding:8px 7px!important;color:#FFF!important;background:linear-gradient(135deg,#08717A,#07535E)!important;
+  border:1px solid #075B63!important;border-radius:12px!important;font-size:clamp(12px,3.6vw,15px)!important;
+  font-weight:900!important;line-height:1.15!important;white-space:normal!important;box-shadow:0 3px 8px rgba(6,74,80,.12)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action.secondary{color:#075B63!important;background:#FFFEF9!important;border-color:#6D9998!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-button-icon{flex:0 0 auto!important;font-size:18px!important;line-height:1!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-help{
+  display:flex!important;align-items:center!important;gap:5px!important;margin:4px 0 0!important;padding-top:5px!important;
+  color:#7D8581!important;border-top:1px solid #ECEBE3!important;font-size:10px!important;line-height:1.25!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time{
+  display:flex!important;align-items:center!important;gap:6px!important;margin:0 0 5px!important;color:#68787A!important;font-size:12px!important;line-height:1.2!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time span{color:#7A9E9B!important;font-size:15px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-actions{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:2px 0 5px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{
+  min-height:34px!important;padding:6px 4px!important;font-size:clamp(10px,2.9vw,12px)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-button-icon{font-size:15px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{
+  display:flex!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  margin:4px 0 0!important;padding:7px 9px!important;color:#315B57!important;background:#EDF0DF!important;border:0!important;
+  border-radius:11px!important;font-size:11px!important;font-weight:700!important;line-height:1.35!important;white-space:normal!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{
+  display:grid!important;place-items:center!important;flex:0 0 27px!important;width:27px!important;height:27px!important;
+  color:#FFF!important;background:linear-gradient(145deg,#D4E8DE,#6DABA4)!important;border-radius:50%!important;font-size:15px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status .backup-weekly-status-text,
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status .backup-status-text{min-width:0!important;flex:1 1 auto!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error{color:#8B5548!important;background:#F9EDE4!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error .backup-status-icon{color:#8B5548!important;background:#F4DCCB!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{
+  display:grid!important;grid-auto-rows:minmax(38px,auto)!important;gap:5px!important;box-sizing:border-box!important;width:100%!important;
+  min-width:0!important;min-height:0!important;max-height:92px!important;margin:0!important;padding:2px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-empty{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+  box-sizing:border-box!important;min-height:72px!important;padding:6px!important;color:#7D8581!important;background:#F1F0E9!important;
+  border:1px dashed #D9DDD4!important;border-radius:12px!important;text-align:center!important;font-size:11px!important;line-height:1.25!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-empty-icon{color:#79A8A2!important;font-size:30px!important;line-height:1!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;min-width:0!important;padding:5px 7px!important;
+  background:#FBFAF5!important;border:1px solid #E4E5DC!important;border-radius:9px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;min-width:0!important;line-height:1.1!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading strong{min-width:0!important;font-size:11px!important;line-height:1.1!important;white-space:nowrap!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading small{min-width:0!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;text-align:left!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;min-width:0!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;min-height:24px!important;margin:0!important;padding:3px 4px!important;
+  font-size:10px!important;line-height:1!important;white-space:nowrap!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button.danger{color:#8B1E24!important;background:#FFF4F2!important;border:1px solid #E2B9B5!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;margin:0 0 7px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field{
+  display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;margin:0!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{
+  color:#174B50!important;font-size:12px!important;font-weight:900!important;line-height:1.15!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{
+  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:38px!important;
+  min-height:38px!important;max-height:38px!important;margin:0!important;padding:5px 7px!important;color:#174B50!important;
+  background:#FFFEFA!important;border:1px solid #9CB6AE!important;border-radius:10px!important;font-family:inherit!important;
+  font-size:11px!important;line-height:1.2!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input[type=file]{
+  padding:4px!important;color:#74817F!important;background:#F8F7F0!important;border-color:#DDDCCD!important;font-size:10px!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input[type=file]::file-selector-button{
+  margin-inline-end:5px!important;padding:6px 8px!important;color:#FFF!important;background:#075B63!important;border:0!important;
+  border-radius:8px!important;font-family:inherit!important;font-size:10px!important;font-weight:800!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-shell{position:relative!important;min-width:0!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-shell input{padding-inline-end:29px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{
+  position:absolute!important;top:50%!important;right:9px!important;transform:translateY(-50%)!important;color:#78A9A4!important;font-size:15px!important;pointer-events:none!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:40px!important;margin:0!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{margin-top:7px!important;padding:5px 8px!important;font-size:10px!important}
+#settings-screen.backup-dashboard-open .settings-bottom-nav{
+  position:fixed!important;right:8px!important;left:8px!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;z-index:95!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:44px!important;
+  max-height:44px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+  flex:0 1 165px!important;width:min(165px,calc(100vw - 40px))!important;min-width:0!important;max-width:165px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:6px 12px!important;
+  color:#07535E!important;background:#FFFEF8!important;border:1px solid #E9E4D6!important;border-radius:13px!important;
+  font-size:14px!important;font-weight:900!important;box-shadow:0 4px 12px rgba(27,67,63,.12)!important;
+}
+@media(min-width:700px){
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{max-width:980px;margin-inline:auto!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding-inline:max(18px,calc((100vw - 980px)/2))!important;
+  }
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel{grid-column:2}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-saved-panel{grid-column:1}
+}
+@media(max-width:380px){
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{padding-inline:9px!important;gap:7px!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{padding:9px 10px!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:31px!important;width:31px!important;height:31px!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-actions{gap:3px!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #settings-screen.backup-dashboard-open *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+/* Preserve the original heart-size rules on compact and landscape phones. */
+@media(max-width:560px){
+  #certificate-screen .heart-page-glyph{font-size:clamp(27px,8vw,38px)!important}
+}
+@media(max-width:360px){
+  #certificate-screen .heart-page-glyph{font-size:28px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #certificate-screen .heart-pages-scroll{padding:4px 18px 26px!important}
+  #certificate-screen .heart-page-glyph{font-size:clamp(24px,5vh,32px)!important}
+}
+/* Build 798: make the backup screen fill the entire Android WebView viewport.
+   This overrides the generic centered screen frame while retaining the card max-widths. */
+#settings-screen.active.backup-dashboard-open{
+  position:fixed!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:100vw!important;
+  margin:0!important;
+}
+body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open){
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:100vw!important;
+}
+body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app-shell{
+  width:100vw!important;
+  min-width:100vw!important;
+  max-width:none!important;
+}
+
+/* Build 801: fit the backup dashboard inside one viewport without page scrolling. */
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex:0 0 96px!important;min-height:96px!important;margin:3px 10px 0!important;padding:10px 68px 35px 12px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{flex:1 1 auto!important;min-height:0!important;grid-template-rows:auto!important;align-content:start!important;gap:7px!important;padding:7px 12px 4px!important;overflow:visible!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{min-height:0!important;padding:8px 10px!important;overflow:hidden!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-create-panel{min-height:104px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel{min-height:116px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-saved-panel{min-height:82px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel{min-height:116px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{margin-bottom:3px!important;font-size:clamp(14px,4vw,19px)!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p{margin-bottom:3px!important;font-size:11px!important;line-height:1.2!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{gap:5px!important;margin:2px 0!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{min-height:34px!important;padding:6px 5px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{min-height:30px!important;padding:5px 3px!important;font-size:10px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{gap:5px!important;margin-top:3px!important;padding:4px 6px!important;font-size:10px!important;line-height:1.2!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{flex-basis:23px!important;width:23px!important;height:23px!important;font-size:13px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{max-height:64px!important;grid-auto-rows:minmax(27px,auto)!important;gap:3px!important;padding:1px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{gap:2px!important;padding:3px 5px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{min-height:21px!important;padding:2px 3px!important;font-size:9px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{gap:6px!important;margin-bottom:5px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field{gap:2px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{font-size:11px!important;line-height:1.05!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:32px!important;min-height:32px!important;max-height:32px!important;padding:4px 6px!important;font-size:10px!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:34px!important}
+#settings-screen.backup-dashboard-open .settings-bottom-nav{bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:600px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:96px!important;min-height:96px!important}#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{gap:6px!important;padding:6px 10px 3px!important}}
+@media(min-width:700px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;align-content:start!important}}
+@media(orientation:landscape) and (max-height:560px){
+ #settings-screen.backup-dashboard-open{padding-top:calc(max(env(safe-area-inset-top,0px),20px) + 1px)!important;padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:58px!important;min-height:58px!important;margin:1px 8px 0!important;padding:4px 56px 22px 8px!important;border-radius:15px 15px 12px 12px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .settings-detail-title{font-size:clamp(17px,4.2vh,21px)!important;line-height:1.05!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero-icon{top:5px!important;right:8px!important;width:38px!important;height:38px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero-icon svg{width:23px!important;height:23px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{right:8px!important;bottom:3px!important;left:8px!important;min-height:17px!important;padding:2px 5px!important;gap:3px!important;font-size:9px!important;line-height:1.05!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:5px 8px 2px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{padding:5px 6px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{gap:4px!important;margin-bottom:2px!important;font-size:12px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:22px!important;width:22px!important;height:22px!important;border-radius:7px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{width:15px!important;height:15px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p{margin-bottom:2px!important;font-size:9px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{gap:3px!important;margin:1px 0!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{min-height:26px!important;padding:3px 3px!important;font-size:10px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time{margin-bottom:2px!important;font-size:9px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{min-height:24px!important;font-size:9px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{padding:2px 4px!important;font-size:8px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{flex-basis:18px!important;width:18px!important;height:18px!important;font-size:10px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{max-height:40px!important;grid-auto-rows:minmax(19px,auto)!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{padding:2px 3px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading strong{font-size:9px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading small{font-size:8px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions{gap:2px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{min-height:17px!important;font-size:8px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{gap:4px!important;margin-bottom:3px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{font-size:9px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:24px!important;min-height:24px!important;max-height:24px!important;font-size:8px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:25px!important}
+ #settings-screen.backup-dashboard-open .settings-bottom-nav{bottom:calc(3px + env(safe-area-inset-bottom,0px))!important;height:38px!important;min-height:38px!important;max-height:38px!important}
+ #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{height:30px!important;min-height:30px!important;max-height:30px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#settings-screen.backup-dashboard-open #settings-detail-backup *{animation:none!important;transition:none!important}}
+
+/* Stretch the actual heart scroller instead of letting it shrink to min-content width. */
+#certificate-screen .heart-pages-scroll{display:block!important;flex:1 1 100%!important;align-self:stretch!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;min-height:0!important}
+#certificate-screen .heart-pages-grid{width:100%!important;min-width:100%!important;max-width:none!important}
+/* iPad layout: four larger backup cards fill two balanced rows. */
+@media(min-width:700px) and (min-height:700px){
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex:0 0 108px!important;min-height:108px!important;margin:8px 18px 0!important;padding:14px 78px 38px 18px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
+  flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;align-items:stretch!important;
+  gap:12px!important;padding:12px 20px 10px!important;overflow:visible!important
+ }
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
+  height:100%!important;min-height:0!important;max-height:none!important;justify-content:space-between!important;
+  padding:14px 16px!important;overflow:hidden!important
+ }
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{gap:10px!important;margin-bottom:8px!important;font-size:clamp(19px,2.1vw,23px)!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:40px!important;width:40px!important;height:40px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{width:24px!important;height:24px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p,
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time{font-size:14px!important;line-height:1.4!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{gap:10px!important;margin:8px 0!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{min-height:44px!important;padding:10px 12px!important;font-size:15px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{min-height:40px!important;padding:8px 5px!important;font-size:12px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,
+ #settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{padding:9px 11px!important;font-size:13px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{flex:1 1 auto!important;max-height:none!important;min-height:0!important;grid-auto-rows:minmax(42px,auto)!important;gap:7px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{padding:8px 10px!important;gap:6px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading strong{font-size:13px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading small{font-size:12px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{min-height:30px!important;font-size:11px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{gap:12px!important;margin:5px 0 10px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{font-size:14px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:44px!important}
+}
+
+/* Final emoji state contract: empty 🤍, completed blood-burgundy ❤️. */
+#certificate-screen .heart-page-glyph{
+  font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;
+  color:#fff!important;-webkit-text-stroke:0 transparent!important;
+  font-size:clamp(27px,7.8vw,42px)!important;font-weight:400!important;
+  filter:none!important;text-shadow:none!important;background:none!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  color:#8F001A!important;-webkit-text-stroke:0 transparent!important;
+  filter:saturate(1.8) brightness(.58) contrast(1.1)!important;
+  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
+  animation-delay:var(--heart-beat-delay,0s)!important;
+}
+#certificate-screen .heart-page-number,
+#certificate-screen .heart-page.is-completed .heart-page-number{
+  color:#171717!important;background:#F5F2E8!important;
+}
+
+
+/* ===== Consolidated ivory and burgundy palette rules ===== */
+
+/* Ivory, deep burgundy and black. Colour-only layer; existing page geometry stays unchanged. */
+:root{
+ --app-ivory:#F5F2E8;--app-burgundy:#6B2638;--app-black:#171717;
+ --admin-canvas:#F5F2E8;--admin-paper:#F5F2E8;--admin-contrast:#F5F2E8;--admin-card-soft:#F5F2E8;
+ --admin-ink:#171717;--admin-muted:#171717;--admin-petrol:#6B2638;--admin-petrol-deep:#6B2638;
+ --admin-sand:#F5F2E8;--admin-line:#6B2638;--admin-soft:#F5F2E8;--admin-field:#F5F2E8;
+ --admin-success:#6B2638;--admin-danger:#6B2638;--admin-danger-bg:#F5F2E8;
+ --admin-shadow:0 8px 24px rgba(23,23,23,.08);
+}
+#attendance-screen.active,#students-screen.active,#certificate-screen.active,#settings-screen.active{color:#171717!important;background:#F5F2E8!important;}
+#attendance-screen.active::before,#students-screen.active::before,#certificate-screen.active::before,#settings-screen.active::before{background:#6B2638!important;}
+#attendance-screen,#students-screen,#settings-screen{color:#171717!important;background:#F5F2E8!important;}
+#attendance-screen :is(h1,h2,h3,h4),#students-screen :is(h1,h2,h3,h4),#settings-screen :is(h1,h2,h3,h4),#certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#6B2638!important;}
+#attendance-screen :is(p,label,small,strong),#students-screen :is(p,label,small,strong),#settings-screen :is(p,label,small,strong){color:#171717;}
+#attendance-screen :is(.attendance-paper,.attendance-card,.attendance-table-wrap,.attendance-note-card),
+#students-screen :is(.students-screen-content,.students-paper,.students-card,.student-list-card),
+#settings-screen :is(.settings-screen-card,.settings-menu-card,.settings-detail,.settings-card,.settings-statistics-card,.settings-statistics-item,.backup-panel,.backup-hero),
+#certificate-screen :is(.certificate-scroll,#certificate,.heart-stage,.heart-pages-scroll,.heart-pages-grid){color:#171717!important;background-color:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.34)!important;}
+#attendance-screen button:not(.attendance-serial),#students-screen button,#settings-screen button,#student-add-overlay button,#edit-name-modal button,#pin-modal button,#certificate-screen > .bottom-nav > .bottom-nav-btn{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border:1px solid rgba(107,38,56,.42)!important;box-shadow:none!important;}
+#attendance-screen button.primary-btn,#students-screen button.primary-btn,#settings-screen button.primary-btn,#student-add-overlay button.primary-btn,#student-add-overlay .date-picker-toolbar button,#pin-modal .pin-actions button,#certificate-screen > .bottom-nav > .bottom-nav-btn{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;}
+#attendance-screen :is(input,textarea,select),#students-screen :is(input,textarea,select),#settings-screen :is(input,textarea,select),#student-add-overlay :is(input,textarea,select),#edit-name-modal :is(input,textarea,select),#pin-modal :is(input,textarea,select){color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.42)!important;}
+#attendance-screen svg,#students-screen svg,#settings-screen svg{color:#6B2638;}
+#students-screen button.student-open.student-open-table{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.28)!important;}
+#students-screen .student-manage-name,#students-screen .student-name{color:#171717!important;}
+#students-screen .student-ranking-check,#settings-screen .settings-statistics-title{color:#6B2638!important;}
+#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label{color:#171717!important;}
+#settings-screen .student-manage-name{color:#171717!important;}
+#student-add-overlay,#edit-name-modal,#pin-modal{color:#171717!important;background:#F5F2E8!important;}
+#student-add-overlay :is(.modal-card,.student-registration-form,.date-picker-panel),#edit-name-modal :is(.modal-card,.modal-content),#pin-modal :is(.modal-card,.modal-content){color:#171717!important;background:#F5F2E8!important;border-color:rgba(107,38,56,.34)!important;}
+#settings-screen.backup-dashboard-open,#settings-screen.backup-dashboard-open #settings-detail-backup,#settings-screen.backup-dashboard-open .backup-workspace{color:#171717!important;background:#F5F2E8!important;background-image:none!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .settings-detail-title{color:#F5F2E8!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{color:#171717!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-summary-icon{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.38)!important;box-shadow:0 4px 12px rgba(23,23,23,.07)!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{color:#6B2638!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-help{color:#171717!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note span,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time span{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;box-shadow:none!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action.secondary{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-empty,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:rgba(107,38,56,.34)!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{color:#F5F2E8!important;background:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error,#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error .backup-status-icon{color:#6B2638!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button,#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button.danger{color:#6B2638!important;background:#F5F2E8!important;background-image:none!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{color:#171717!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{color:#171717!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input[type=file]::file-selector-button{color:#F5F2E8!important;background:#6B2638!important;}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{color:#6B2638!important;}
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{color:#F5F2E8!important;background:#6B2638!important;border-color:#6B2638!important;box-shadow:none!important;}
+#certificate-screen .certificate-sticky-header{color:#F5F2E8!important;background:#6B2638!important;border-color:#6B2638!important;}
+#certificate-screen .student-meta-card,#certificate-screen .student-meta-card :is(.meta-name,.meta-date,span){color:#F5F2E8!important;}
+#certificate-screen .certificate-scroll,#certificate-screen #certificate,#certificate-screen .heart-stage,#certificate-screen .heart-pages-scroll{background:#F5F2E8!important;background-image:none!important;}
+#certificate-screen .heart-page-glyph{color:#F5F2E8!important;-webkit-text-stroke:1.55px #6B2638!important;}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;-webkit-text-stroke:0 transparent!important;}
+#certificate-screen .heart-page-number{color:#171717!important;}
+#certificate-screen .heart-page.is-completed .heart-page-number{color:#F5F2E8!important;}
+#certificate-screen button:focus-visible,#attendance-screen button:focus-visible,#students-screen button:focus-visible,#settings-screen button:focus-visible{outline:2px solid #6B2638!important;outline-offset:2px!important;}
+
+/* User-requested burgundy buttons, black digits and a fixed decorative heart heading. */
+#welcome-screen .swipe-thumb{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border:2px solid #6B2638!important;box-shadow:0 3px 12px rgba(0,0,0,.34)!important;text-shadow:none!important;}
+#attendance-screen button:not(.attendance-serial),#students-screen button:not(.student-open-table),#certificate-screen>.bottom-nav>.bottom-nav-btn,#settings-screen button,#student-add-overlay button:not(#student-date-trigger),#edit-name-modal button,#pin-modal button,#attendance-note-overlay button{color:#F5F2E8!important;background:#6B2638!important;background-image:none!important;border-color:#6B2638!important;box-shadow:0 3px 9px rgba(107,38,56,.18)!important;}
+#attendance-screen button svg,#students-screen button svg,#settings-screen button svg,#student-add-overlay button svg,#edit-name-modal button svg,#pin-modal button svg{color:#F5F2E8!important;stroke:currentColor!important;}
+#attendance-screen .attendance-name-input,#attendance-screen a.attendance-name-link{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px 10px!important;color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.36)!important;border-radius:8px!important;box-shadow:none!important;font-size:16px!important;font-weight:800!important;line-height:1.5!important;text-align:right!important;text-decoration:none!important;}
+#attendance-screen .attendance-name-input:focus{border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;}
+#attendance-screen .attendance-name-input::placeholder{color:#171717!important;opacity:.7!important;}
+#attendance-screen .attendance-serial,#students-screen .serial,#students-screen .heart-count-circle,#settings-screen .settings-statistics-value,#certificate-screen .heart-page-number,#certificate-screen .student-meta-card .meta-date,#attendance-screen .attendance-day-label,#attendance-screen .attendance-save-state,#student-add-overlay #student-date-trigger{color:#171717!important;}
+#attendance-screen .attendance-serial,#students-screen .serial,#students-screen .heart-count-circle{background:#F5F2E8!important;border-color:#6B2638!important;}
+#settings-screen .settings-menu-card strong{color:#F5F2E8!important;}
+#settings-screen .settings-menu-card .settings-menu-number,#settings-screen .settings-detail-title .settings-menu-number{display:inline-block!important;min-width:28px!important;margin-inline-start:3px!important;padding:0 4px!important;color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.24)!important;border-radius:6px!important;text-align:center!important;}
+#student-add-overlay .date-picker-days button{color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.28)!important;}
+#student-add-overlay .date-picker-days button.selected{color:#171717!important;background:rgba(107,38,56,.16)!important;border-color:#6B2638!important;}
+#student-add-overlay #student-date-trigger{color:#171717!important;background:#F5F2E8!important;border-color:#6B2638!important;}
+#certificate-screen .certificate-sticky-header{position:sticky!important;top:calc(max(env(safe-area-inset-top,0px),24px) + 2px)!important;z-index:30!important;box-sizing:border-box!important;width:min(100%,1000px)!important;margin:0 auto 6px!important;padding:9px 14px 11px!important;color:#171717!important;background:#F5F2E8!important;border:3px double #6B2638!important;border-radius:18px!important;box-shadow:inset 0 0 0 4px rgba(107,38,56,.08),0 4px 12px rgba(23,23,23,.08)!important;}
+#certificate-screen .certificate-sticky-header::before,#certificate-screen .certificate-sticky-header::after{position:absolute;z-index:1;color:#6B2638!important;font-size:17px!important;line-height:1!important;pointer-events:none!important;}
+#certificate-screen .certificate-sticky-header::before{content:"❦";top:2px;right:10px;}
+#certificate-screen .certificate-sticky-header::after{content:"❦";bottom:2px;left:10px;}
+#certificate-screen .heart-heading-title{display:block!important;margin:0 0 5px!important;padding:0!important;color:#171717!important;font-size:clamp(20px,4.8vw,24px)!important;font-weight:900!important;line-height:1.25!important;text-align:center!important;}
+#certificate-screen .student-meta.student-meta-card{color:#171717!important;font-size:clamp(15px,3.8vw,18px)!important;font-weight:900!important;}
+#certificate-screen .student-meta-card .meta-name,#certificate-screen .student-meta-card .meta-date,#certificate-screen .student-meta-card .meta-name span,#certificate-screen .student-meta-card .meta-date span{color:#171717!important;font-weight:900!important;}
+#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{color:#171717!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.28)!important;border-radius:999px!important;padding:1px 4px!important;line-height:1.1!important;box-shadow:none!important;}
+
+
+/* Final specificity layer: keep all functional controls deep burgundy over older glass styles. */
+#students-screen .students-header-actions button.students-add-btn,
+#students-screen button.student-search-toggle,
+#students-screen button#students-settings-button,
+#students-screen .students-bottom-nav>button.bottom-nav-btn,
+#certificate-screen>.bottom-nav>button.bottom-nav-btn,
+#settings-screen button.settings-menu-card,
+#settings-screen .settings-bottom-nav>button.bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav>button.bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav>button.bottom-nav-btn,
+#attendance-screen .attendance-bottom-nav>button.bottom-nav-btn,
+#attendance-screen button#attendance-search-toggle,
+#students-screen button#student-search-toggle{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border:1px solid #6B2638!important;border-color:#6B2638!important;
+  box-shadow:0 3px 9px rgba(107,38,56,.18)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#students-screen .students-header-actions button.students-add-btn span,
+#settings-screen button.settings-menu-card .arrow,
+#settings-screen button.settings-menu-card strong{color:#F5F2E8!important;}
+#students-screen button.student-search-toggle svg,
+#attendance-screen button#attendance-search-toggle svg,
+#students-screen button#student-search-toggle svg{
+  stroke:#F5F2E8!important;color:#F5F2E8!important;
+}
+#attendance-screen .attendance-name-input,
+#attendance-screen a.attendance-name-link{
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  padding:4px 9px!important;border-radius:8px!important;font-size:16px!important;
+}
+#attendance-screen .attendance-name-input:focus{
+  border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;
+}
+
+
+/* Build 819 request: consistent burgundy controls, black numerals and attendance name fields. */
+#attendance-screen button:not(.attendance-serial),
+#students-screen button:not(.student-open-table),
+#certificate-screen>.bottom-nav>.bottom-nav-btn,
+#settings-screen button,
+#student-add-overlay button:not(#student-date-trigger),
+#edit-name-modal button,
+#pin-modal button,
+#attendance-note-overlay button{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border-color:#6B2638!important;
+}
+#attendance-screen .attendance-name-input,
+#attendance-screen a.attendance-name-link{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  padding:4px 9px!important;color:#171717!important;background:#F5F2E8!important;
+  border:1px solid rgba(107,38,56,.42)!important;border-radius:8px!important;
+  box-shadow:none!important;font-size:16px!important;font-weight:800!important;
+  line-height:1.45!important;text-align:right!important;text-decoration:none!important;
+}
+#attendance-screen .attendance-name-cell{gap:6px!important;}
+#attendance-screen .attendance-name-input::placeholder{color:#171717!important;opacity:.65!important;}
+#attendance-screen .attendance-name-input:focus{border-color:#6B2638!important;box-shadow:0 0 0 2px rgba(107,38,56,.13)!important;}
+#attendance-screen .attendance-serial,
+#students-screen .serial,
+#students-screen .heart-count-circle,
+#settings-screen .settings-statistics-value,
+#settings-screen .settings-menu-number,
+#certificate-screen .heart-page-number,
+#certificate-screen .student-meta-card .meta-date,
+#attendance-screen .attendance-day-label,
+#attendance-screen .attendance-save-state,
+#student-add-overlay #student-date-trigger,
+#student-add-overlay input[type=number],
+#edit-name-modal input[type=number]{
+  color:#171717!important;
+}
+#settings-screen .settings-menu-number,
+#settings-screen .settings-detail-title .settings-menu-number{
+  color:#171717!important;background:#F5F2E8!important;
+}
+#certificate-screen .certificate-sticky-header{
+  position:sticky!important;top:calc(max(env(safe-area-inset-top,0px),24px) + 2px)!important;
+  z-index:30!important;border:4px double #6B2638!important;border-radius:20px!important;
+  box-shadow:inset 0 0 0 4px rgba(107,38,56,.09),0 5px 14px rgba(23,23,23,.10)!important;
+}
+#certificate-screen .heart-heading-title{
+  color:#171717!important;font-size:clamp(23px,5.6vw,30px)!important;
+  font-weight:950!important;letter-spacing:.1px!important;
+}
+#certificate-screen .certificate-sticky-header::before,
+#certificate-screen .certificate-sticky-header::after{color:#6B2638!important;font-size:20px!important;}
+#settings-screen #settings-detail-statistics .settings-statistics-card{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;background:#F5F2E8!important;border:0!important;
+  padding:0!important;box-shadow:none!important;
+}
+#settings-screen #settings-detail-statistics .settings-statistics-title{
+  grid-column:1/-1!important;color:#6B2638!important;text-align:center!important;
+}
+#settings-screen #settings-detail-statistics .settings-statistics-item{
+  min-width:0!important;background:#F5F2E8!important;border:1px solid rgba(107,38,56,.34)!important;
+  border-radius:12px!important;
+}
+
+/* Calendar numerals stay black and readable while the calendar frame remains burgundy. */
+#student-add-overlay .date-picker-days button,
+#student-add-overlay .date-picker-days button.selected{
+  color:#171717!important;background:#F5F2E8!important;border:1px solid #6B2638!important;
+}
+
+/* Preserve the high-specificity home swipe override over the legacy white-mode rules. */
+body[data-app-theme="white"] #welcome-screen .swipe-thumb{
+  color:#F5F2E8!important;background:#6B2638!important;background-color:#6B2638!important;
+  background-image:none!important;border:2px solid #6B2638!important;border-color:#6B2638!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.34)!important;text-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+
+/* User-selectable application accent palettes; original crimson is the clean-install default. */
+:root[data-color-theme="green"]{--app-burgundy:#276749;--app-accent:#276749}
+:root[data-color-theme="sand"]{--app-burgundy:#A98243;--app-accent:#A98243}
+:root[data-color-theme="crimson"]{--app-burgundy:#6B2638;--app-accent:#6B2638}
+:root[data-color-theme="green"] #attendance-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #students-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #settings-screen :is(h1,h2,h3,h4),:root[data-color-theme="green"] #certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#276749!important}
+:root[data-color-theme="sand"] #attendance-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #students-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #settings-screen :is(h1,h2,h3,h4),:root[data-color-theme="sand"] #certificate-screen :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:#A98243!important}
+:root[data-color-theme="green"] #attendance-screen button.primary-btn,:root[data-color-theme="green"] #students-screen button.primary-btn,:root[data-color-theme="green"] #settings-screen button.primary-btn,:root[data-color-theme="green"] #welcome-screen .swipe-thumb,:root[data-color-theme="green"] #certificate-screen > .bottom-nav > .bottom-nav-btn{background:#276749!important;border-color:#276749!important}
+:root[data-color-theme="sand"] #attendance-screen button.primary-btn,:root[data-color-theme="sand"] #students-screen button.primary-btn,:root[data-color-theme="sand"] #settings-screen button.primary-btn,:root[data-color-theme="sand"] #welcome-screen .swipe-thumb,:root[data-color-theme="sand"] #certificate-screen > .bottom-nav > .bottom-nav-btn{background:#A98243!important;border-color:#A98243!important}
+:root[data-color-theme="green"] #attendance-screen button:not(.attendance-serial),:root[data-color-theme="green"] #students-screen button,:root[data-color-theme="green"] #settings-screen button,:root[data-color-theme="green"] #student-add-overlay button,:root[data-color-theme="green"] #edit-name-modal button,:root[data-color-theme="green"] #pin-modal button,:root[data-color-theme="green"] #attendance-note-overlay button{color:#276749!important;border-color:rgba(39,103,73,.48)!important}
+:root[data-color-theme="sand"] #attendance-screen button:not(.attendance-serial),:root[data-color-theme="sand"] #students-screen button,:root[data-color-theme="sand"] #settings-screen button,:root[data-color-theme="sand"] #student-add-overlay button,:root[data-color-theme="sand"] #edit-name-modal button,:root[data-color-theme="sand"] #pin-modal button,:root[data-color-theme="sand"] #attendance-note-overlay button{color:#8A682F!important;border-color:rgba(169,130,67,.5)!important}
+:root[data-color-theme="green"] #attendance-screen button.primary-btn,:root[data-color-theme="green"] #settings-screen button.primary-btn,:root[data-color-theme="green"] #attendance-note-overlay button:first-child{background:#276749!important;color:#fff!important}
+:root[data-color-theme="sand"] #attendance-screen button.primary-btn,:root[data-color-theme="sand"] #settings-screen button.primary-btn,:root[data-color-theme="sand"] #attendance-note-overlay button:first-child{background:#A98243!important;color:#fff!important}
+#settings-screen .settings-menu-card{background:#6B2638!important;color:#fff!important}
+#settings-screen .settings-menu-card strong,#settings-screen .settings-menu-card small,#settings-screen .settings-menu-card .arrow{color:#fff!important}
+#settings-screen .app-theme-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+#settings-screen .app-theme-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;border-radius:14px;background:#fff!important;color:#171717!important;font-weight:700}
+#settings-screen .app-theme-choice.selected{outline:2px solid var(--app-burgundy,#6B2638);outline-offset:2px}
+#settings-screen .theme-swatch{display:block;width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.16)}
+#settings-screen .theme-swatch-green{background:#256B54}#settings-screen .theme-swatch-sand{background:#8A6A35}#settings-screen .theme-swatch-crimson{background:#6B2638}#settings-screen .theme-swatch-orange{background:#C6531B}
+#settings-screen .theme-help{color:#171717!important;line-height:1.7}
+#settings-screen .backup-new-code-fields{margin:12px 0}
+#settings-screen .backup-new-code-fields input{width:100%;min-width:0;box-sizing:border-box}
+#attendance-note-overlay .attendance-note-actions button{background:#6B2638!important;color:#fff!important;border:1px solid #6B2638!important}
+#certificate-screen .heart-page-glyph{color:#fff!important;-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{color:#6B2638!important;-webkit-text-stroke:0 transparent!important}
+
+:root[data-color-theme="green"] #settings-screen .settings-menu-card{background:#276749!important}
+:root[data-color-theme="sand"] #settings-screen .settings-menu-card{background:#A98243!important}
+:root[data-color-theme="green"] #settings-screen .settings-menu-card strong,:root[data-color-theme="green"] #settings-screen .settings-menu-card small,:root[data-color-theme="green"] #settings-screen .settings-menu-card .arrow,:root[data-color-theme="sand"] #settings-screen .settings-menu-card strong,:root[data-color-theme="sand"] #settings-screen .settings-menu-card small,:root[data-color-theme="sand"] #settings-screen .settings-menu-card .arrow{color:#fff!important}
+:root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="green"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#276749!important;color:#fff!important;border-color:#276749!important}
+:root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="sand"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#A98243!important;color:#fff!important;border-color:#A98243!important}
+:root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button,:root[data-color-theme="crimson"] #attendance-note-overlay .attendance-note-actions button:first-child{background:#6B2638!important;color:#fff!important;border-color:#6B2638!important}
+
+/* High-specificity settings-card label contrast and selected accent background. */
+html body #settings-screen button.settings-menu-card{background:#6B2638!important;color:#fff!important;border-color:#6B2638!important}
+html body #settings-screen button.settings-menu-card strong,
+html body #settings-screen button.settings-menu-card small,
+html body #settings-screen button.settings-menu-card .arrow{color:#fff!important}
+html[data-color-theme="green"] body #settings-screen button.settings-menu-card{background:#276749!important;border-color:#276749!important}
+html[data-color-theme="sand"] body #settings-screen button.settings-menu-card{background:#A98243!important;border-color:#A98243!important}
+
+/* Unified app-wide palette, including the home swipe control and dialogs. */
+:root{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
+:root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835}
+:root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F}
+:root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen,#certificate-screen) :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:var(--app-accent)!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen,#certificate-screen) :is(button.primary-btn,.bottom-nav-btn:not(.student-open-table),.settings-menu-card){background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important;background-image:none!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen) button:not(.attendance-serial):not(.student-open-table):not(.app-theme-choice){border-color:var(--app-accent)!important}
+html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button{background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important}
+html[data-color-theme] body :is(#student-add-overlay,#edit-name-modal,#pin-modal) button{border-color:var(--app-accent)!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen) :is(input,textarea,select){accent-color:var(--app-accent)!important;border-color:var(--app-accent)!important}
+html[data-color-theme] body #settings-screen .settings-menu-card :is(strong,small,.arrow){color:#fff!important}
+html[data-color-theme] body #settings-screen .theme-swatch-green{background:#256B54!important}
+html[data-color-theme] body #settings-screen .theme-swatch-sand{background:#8A6A35!important}
+html[data-color-theme] body #settings-screen .theme-swatch-crimson{background:#6B2638!important}
+html[data-color-theme] body #welcome-screen .swipe-thumb{background:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#fff!important}
+html[data-color-theme] body #certificate-screen .heart-page-glyph{font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;-webkit-text-stroke:0 transparent!important}
+html[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8F001A!important;filter:saturate(1.8) brightness(.58) contrast(1.1)!important}
+
+/* Four app-wide accent palettes. Quran paper and home artwork remain unchanged. */
+:root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835}
+:root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F}
+:root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
+:root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen,#certificate-screen) :is(h1,h2,h3,h4,.certificate-title,.certificate-subtitle){color:var(--app-accent)!important}
+html[data-color-theme] body #welcome-screen .swipe-thumb,
+html[data-color-theme] body #attendance-screen button:not(.attendance-serial),
+html[data-color-theme] body #students-screen button:not(.student-open-table),
+html[data-color-theme] body #settings-screen button:not(.app-theme-choice),
+html[data-color-theme] body #student-add-overlay button:not(#student-date-trigger),
+html[data-color-theme] body #edit-name-modal button,
+html[data-color-theme] body #pin-modal button,
+html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button,
+html[data-color-theme] body #certificate-screen>.bottom-nav>.bottom-nav-btn{
+  background:var(--app-accent)!important;background-color:var(--app-accent)!important;
+  border-color:var(--app-accent)!important;color:#fff!important;background-image:none!important;
+}
+html[data-color-theme] body #settings-screen .settings-menu-card :is(strong,small,.arrow){color:#fff!important}
+html[data-color-theme] body #settings-screen .theme-swatch-green{background:#256B54!important}
+html[data-color-theme] body #settings-screen .theme-swatch-sand{background:#8A6A35!important}
+html[data-color-theme] body #settings-screen .theme-swatch-crimson{background:#6B2638!important}
+html[data-color-theme] body #settings-screen .theme-swatch-orange{background:#C6531B!important}
+html[data-color-theme] body :is(#attendance-screen,#students-screen,#settings-screen) :is(input,textarea,select){accent-color:var(--app-accent)!important;border-color:var(--app-accent)!important}
+html[data-color-theme] body #certificate-screen .heart-page-glyph{
+  color:#fff!important;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;
+  -webkit-text-stroke:0 transparent!important;text-shadow:none!important;filter:none!important;
+}
+html[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{
+  color:#8F001A!important;-webkit-text-stroke:0 transparent!important;
+  filter:saturate(1.8) brightness(.58) contrast(1.1)!important;
+  animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;
+  animation-delay:var(--heart-beat-delay,0s)!important;
+}
+html[data-color-theme] body #certificate-screen .heart-page-number,
+html[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{
+  color:#171717!important;background:#F5F2E8!important;
+}
+
+/* Final palette consistency: one accent shade across home, hearts, dialogs and Quran controls. */
+html:root[data-color-theme] body #welcome-screen .swipe-thumb.swipe-thumb,
+html:root[data-color-theme] body #certificate-screen>.bottom-nav>button.bottom-nav-btn.bottom-nav-btn{
+  background:var(--app-accent)!important;background-color:var(--app-accent)!important;
+  border-color:var(--app-accent)!important;color:#fff!important;background-image:none!important;
+}
+html:root[data-color-theme] body #certificate-screen .heart-heading-title{
+  color:#171717!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{
+    animation:none!important;animation-delay:0s!important;
+  }
+}
