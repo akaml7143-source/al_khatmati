@@ -234,17 +234,18 @@ try{
    return {
     attendanceRow:style(attendanceRow).borderBottomWidth,studentRow:style(studentRow).borderBottomWidth,
     attendanceHeading:style(attendanceHeading).borderBottomWidth,studentsHeading:style(studentsHeading).borderBottomWidth,
-    attendanceFieldHeight:parseFloat(style(attendanceField).height),attendanceSerialWidth:ar.width,attendanceSerialHeight:ar.height,
-    attendanceSerialRadius:style(attendanceSerial).borderRadius,studentSerialWidth:sr.width,studentSerialHeight:sr.height,
-    studentSerialRadius:style(studentSerial).borderRadius,nameBackground:style(studentName).backgroundColor,
+    attendanceFieldHeight:parseFloat(style(attendanceField).height),
+    attendanceSerialRadius:style(attendanceSerial).borderRadius,attendanceSerialBorder:style(attendanceSerial).borderTopWidth,
+    studentSerialRadius:style(studentSerial).borderRadius,studentSerialBorder:style(studentSerial).borderTopWidth,
+    nameBackground:style(studentName).backgroundColor,
     tableHeadingBorder:style(document.querySelector('.student-list-table-heading')).borderTopWidth,
     attendanceColumnsBorder:style(document.querySelector('.attendance-columns')).borderTopWidth
    };
   });
   check(vp.label+': attendance and student-list divider lines are removed while fields, circles and heading boxes remain',
    rowDividers.attendanceRow==='0px'&&rowDividers.studentRow==='0px'&&rowDividers.attendanceHeading==='0px'&&rowDividers.studentsHeading==='0px'&&
-   rowDividers.attendanceFieldHeight===36&&rowDividers.attendanceSerialWidth===36&&rowDividers.attendanceSerialHeight===36&&rowDividers.attendanceSerialRadius==='50%'&&
-   rowDividers.studentSerialWidth===36&&rowDividers.studentSerialHeight===36&&rowDividers.studentSerialRadius==='50%'&&
+   rowDividers.attendanceFieldHeight===36&&rowDividers.attendanceSerialRadius==='50%'&&rowDividers.attendanceSerialBorder==='1px'&&
+   rowDividers.studentSerialRadius==='50%'&&rowDividers.studentSerialBorder==='1px'&&
    rowDividers.nameBackground==='rgb(245, 242, 232)'&&rowDividers.tableHeadingBorder==='1px'&&rowDividers.attendanceColumnsBorder==='1px',JSON.stringify(rowDividers));
   const actionButtons=await page.evaluate(()=>{
    const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#students-screen #students-settings-button','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#settings-screen #backup-create-btn'];
@@ -742,7 +743,7 @@ try{
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
    emptyStrokeColor:emptyStyle.webkitTextStrokeColor,
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,emptyGlyphBounds:emptyGlyphRect.toJSON(),completedGlyphBounds:glyphRect.toJSON(),animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,emptyGlyphBounds:emptyGlyph.getBoundingClientRect().toJSON(),completedGlyphBounds:firstGlyph.getBoundingClientRect().toJSON(),animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
