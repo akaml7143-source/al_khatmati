@@ -1305,3 +1305,19 @@ body #certificate-screen.active .certificate-sticky-header h2.heart-heading-titl
   color:#171717!important;
   border-color:var(--app-accent)!important;
 }
+
+
+/* The settings page has a single back action: center it independently of the two-button rails. */
+html:root[data-color-theme] body #settings-screen.active .settings-bottom-nav{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+}
+html:root[data-color-theme] body #settings-screen.active .settings-bottom-nav>.bottom-nav-btn{
+  flex:0 0 145px!important;
+  width:145px!important;
+  min-width:145px!important;
+  max-width:145px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
