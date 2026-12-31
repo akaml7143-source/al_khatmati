@@ -64,7 +64,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if html.count('href="assets/design-system.css?v=139"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
+if html.count('href="assets/design-system.css?v=140"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
     raise SystemExit("HTML must link one consolidated stylesheet and no retired split CSS layers.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -131,9 +131,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v141';") or "'./assets/design-system.css?v=139'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v142';") or "'./assets/design-system.css?v=140'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=139"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=140"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -329,6 +329,14 @@ required_heart_rules = (
 )
 if any(token not in heart_css for token in required_heart_rules):
     raise SystemExit("The current 604-heart glyph, completed-only varied pulse or reduced-motion rules are incomplete.")
+if not all(token in palette_css for token in (
+    "html:root[data-color-theme] body #certificate-screen .heart-page-number,",
+    "color:var(--app-accent,#6B2638)!important;",
+    "color:#FFFFFF!important;",
+    "background:transparent!important;background-color:transparent!important;background-image:none!important;",
+    "border:0!important;border-radius:0!important;box-shadow:none!important;",
+)):
+    raise SystemExit("Heart page numbers must appear directly on each glyph without a badge or background.")
 if heart_css.count("@keyframes khatma-heart-beat-soft{") != 1:
     raise SystemExit("The 604-heart grid must define exactly one heartbeat animation.")
 if "dismissCurrentViewAfterNavigation()" not in native_mushaf or "old.visibility = android.view.View.INVISIBLE" not in native_mushaf or "old.postOnAnimation" not in native_mushaf or "showHeartsView(true)" not in html:
@@ -426,6 +434,11 @@ if "#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);
     raise SystemExit("Attendance rows have been reduced below the previous 42px row height.")
 if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;" not in css or "#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;" not in css:
     raise SystemExit("Attendance name fields must retain the previous 36px size.")
+no_separator_rule = (
+    "#attendance-screen .attendance-paper-heading,\n#attendance-screen .attendance-row,\n#students-screen .students-page-header,\n#students-screen .student-entry{border-bottom:0!important;}"
+)
+if no_separator_rule not in base_stylesheet:
+    raise SystemExit("Attendance and student-list horizontal separators must be removed without changing row geometry.")
 if "#students-screen.active{position:fixed;" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
     raise SystemExit("The student directory must use the attendance viewport and scroll only its names list.")
 if "#students-screen .students-page-header,#students-screen .student-list-table-heading{flex-shrink:0}" not in css:
