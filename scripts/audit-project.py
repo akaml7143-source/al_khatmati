@@ -64,7 +64,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if html.count('href="assets/design-system.css?v=141"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
+if html.count('href="assets/design-system.css?v=142"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
     raise SystemExit("HTML must link one consolidated stylesheet and no retired split CSS layers.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -139,9 +139,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v143';") or "'./assets/design-system.css?v=141'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v144';") or "'./assets/design-system.css?v=142'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=141"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=142"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
