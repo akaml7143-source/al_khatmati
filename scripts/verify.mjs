@@ -430,7 +430,7 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('font-size:clamp(27px,7.8vw,42px)!important;') &&
   heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
   heartCss.includes('color:#8F001A!important;') &&
-  paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;') && paletteCss.includes('background-color:transparent!important;') && paletteCss.includes('background-image:none!important;') && paletteCss.includes('border:0!important;') && paletteCss.includes('border-radius:0!important;') && paletteCss.includes('box-shadow:none!important;') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen .heart-page-number,') && paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;') && paletteCss.includes('background-color:transparent!important;') && paletteCss.includes('background-image:none!important;') && paletteCss.includes('border:0!important;') && paletteCss.includes('border-radius:0!important;') && paletteCss.includes('box-shadow:none!important;') &&
   heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
