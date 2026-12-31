@@ -220,6 +220,32 @@ try{
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
    [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius>=8&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+  const rowDividers=await page.evaluate(()=>{
+   const attendanceRow=document.querySelector('#attendance-rows .attendance-row');
+   const studentRow=document.querySelector('#students-list .student-entry');
+   const attendanceHeading=document.querySelector('#attendance-screen .attendance-paper-heading');
+   const studentsHeading=document.querySelector('#students-screen .students-page-header');
+   const attendanceField=document.querySelector('#attendance-rows .attendance-name-link');
+   const attendanceSerial=document.querySelector('#attendance-rows .attendance-serial');
+   const studentSerial=studentRow?.querySelector('.serial');
+   const studentName=document.querySelector('#students-list .student-open-table');
+   const style=el=>getComputedStyle(el);
+   const ar=attendanceSerial.getBoundingClientRect(),sr=studentSerial.getBoundingClientRect();
+   return {
+    attendanceRow:style(attendanceRow).borderBottomWidth,studentRow:style(studentRow).borderBottomWidth,
+    attendanceHeading:style(attendanceHeading).borderBottomWidth,studentsHeading:style(studentsHeading).borderBottomWidth,
+    attendanceFieldHeight:parseFloat(style(attendanceField).height),attendanceSerialWidth:ar.width,attendanceSerialHeight:ar.height,
+    attendanceSerialRadius:style(attendanceSerial).borderRadius,studentSerialWidth:sr.width,studentSerialHeight:sr.height,
+    studentSerialRadius:style(studentSerial).borderRadius,nameBackground:style(studentName).backgroundColor,
+    tableHeadingBorder:style(document.querySelector('.student-list-table-heading')).borderTopWidth,
+    attendanceColumnsBorder:style(document.querySelector('.attendance-columns')).borderTopWidth
+   };
+  });
+  check(vp.label+': attendance and student-list divider lines are removed while fields, circles and heading boxes remain',
+   rowDividers.attendanceRow==='0px'&&rowDividers.studentRow==='0px'&&rowDividers.attendanceHeading==='0px'&&rowDividers.studentsHeading==='0px'&&
+   rowDividers.attendanceFieldHeight===36&&rowDividers.attendanceSerialWidth===36&&rowDividers.attendanceSerialHeight===36&&rowDividers.attendanceSerialRadius==='50%'&&
+   rowDividers.studentSerialWidth===36&&rowDividers.studentSerialHeight===36&&rowDividers.studentSerialRadius==='50%'&&
+   rowDividers.nameBackground==='rgb(245, 242, 232)'&&rowDividers.tableHeadingBorder==='1px'&&rowDividers.attendanceColumnsBorder==='1px',JSON.stringify(rowDividers));
   const actionButtons=await page.evaluate(()=>{
    const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#students-screen #students-settings-button','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#settings-screen #backup-create-btn'];
    return selectors.map(selector=>{const el=document.querySelector(selector);if(!el)return {selector,missing:true};const s=getComputedStyle(el);return {selector,bg:s.backgroundColor,color:s.color};});
@@ -685,8 +711,9 @@ try{
  const firstGlyph=first.querySelector('.heart-page-glyph');
  const emptyGlyph=empty.querySelector('.heart-page-glyph');
  const firstNumber=first.querySelector('.heart-page-number');
+ const emptyNumber=empty.querySelector('.heart-page-number');
  const firstStyle=getComputedStyle(firstGlyph),emptyStyle=getComputedStyle(emptyGlyph);
- const numberStyle=getComputedStyle(empty.querySelector('.heart-page-number'));
+ const numberStyle=getComputedStyle(emptyNumber);
  const completedNumberStyle=getComputedStyle(firstNumber);
  const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
@@ -705,7 +732,9 @@ try{
    glyphCssWidth:parseFloat(firstStyle.width),glyphCssHeight:parseFloat(firstStyle.height),
    columns:gridStyle.gridTemplateColumns.trim().split(/\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
    scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
-   numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,emptyOutline:emptyStyle.filter,
+   numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,numberGridRow:numberStyle.gridRowStart,numberGridColumn:numberStyle.gridColumnStart,numberZIndex:numberStyle.zIndex,numberPosition:numberStyle.position,
+   numberBorder:numberStyle.borderTopWidth,completedNumberBorder:completedNumberStyle.borderTopWidth,numberRadius:numberStyle.borderTopLeftRadius,completedNumberRadius:completedNumberStyle.borderTopLeftRadius,
+   numberPadding:numberStyle.padding,completedNumberPadding:completedNumberStyle.padding,numberRect:emptyNumber.getBoundingClientRect().toJSON(),completedNumberRect:firstNumber.getBoundingClientRect().toJSON(),heartChildCount:first.children.length,emptyOutline:emptyStyle.filter,
     firstPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-one')),
     secondPeak:parseFloat(first.style.getPropertyValue('--heart-beat-peak-two')),
    viewportWidth:window.innerWidth,viewportHeight:window.innerHeight,
@@ -756,8 +785,14 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   heartMetrics.glyph==='❤️'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphColor==='rgb(143, 0, 26)'&&
   heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.emptyStrokeWidth==='0px'&&
   heartMetrics.maskImage==='none'&&heartMetrics.firstFilter.includes('saturate(1.8)'),JSON.stringify(heartMetrics));
-check(vp.label+': all heart numbers are black on ivory badges',
- heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(23, 23, 23)'&&heartMetrics.completedNumberColor==='rgb(23, 23, 23)'&&heartMetrics.numberBadgeBg==='rgb(245, 242, 232)'&&heartMetrics.completedNumberBg==='rgb(245, 242, 232)'&&heartMetrics.numberFontSize===16&&heartMetrics.numberFontWeight==='500'&&heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
+check(vp.label+': page number appears directly inside the heart without a badge',
+ heartMetrics.number==='١'&&heartMetrics.numberColor==='rgb(107, 38, 56)'&&heartMetrics.completedNumberColor==='rgb(255, 255, 255)'&&
+ heartMetrics.numberBadgeBg==='rgba(0, 0, 0, 0)'&&heartMetrics.completedNumberBg==='rgba(0, 0, 0, 0)'&&
+ heartMetrics.numberBorder==='0px'&&heartMetrics.completedNumberBorder==='0px'&&heartMetrics.numberRadius==='0px'&&heartMetrics.completedNumberRadius==='0px'&&
+ heartMetrics.numberPadding==='0px'&&heartMetrics.completedNumberPadding==='0px'&&heartMetrics.numberFontSize===15&&heartMetrics.numberFontWeight==='700'&&
+ heartMetrics.numberGridRow==='1'&&heartMetrics.numberGridColumn==='1'&&heartMetrics.numberZIndex==='3'&&heartMetrics.numberPosition==='relative'&&heartMetrics.heartChildCount===2&&
+ Math.abs((heartMetrics.numberRect.x+heartMetrics.numberRect.width/2)-(heartMetrics.emptyCellWidth?heartMetrics.numberRect.x+heartMetrics.numberRect.width/2:0))<1&&
+ heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
