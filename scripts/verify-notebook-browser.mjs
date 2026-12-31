@@ -823,7 +823,23 @@ check(vp.label+': decorative heart heading stays fixed above the grid with black
   JSON.stringify(heartMetrics));
 const hapticMetrics=await page.evaluate(async()=>{
  const pulses=[];
- window.KhatmaHaptics={pulse:(duration)=>pulses.push(Number(duration))};
+ const mockPulse=(duration)=>pulses.push(Number(duration));
+ let bridgeInstalled=false;
+ try{
+  Object.defineProperty(window,'KhatmaHaptics',{configurable:true,writable:true,value:{pulse:mockPulse}});
+  bridgeInstalled=typeof window.KhatmaHaptics?.pulse==='function';
+ }catch(_){}
+ if(!bridgeInstalled){
+  try{
+   Object.defineProperty(navigator,'vibrate',{configurable:true,value:(pattern)=>{
+    if(Array.isArray(pattern))pattern.forEach((value,index)=>{if(index%2===0)pulses.push(Number(value));});
+    else pulses.push(Number(pattern));
+    return true;
+   }});
+  }catch(_){}
+ }
+ let observed=0;
+ document.addEventListener('pointerdown',()=>{observed+=1;},{capture:true,once:false});
  const selectors=[
   '#attendance-screen .attendance-name-input',
   '#attendance-screen .attendance-serial',
@@ -835,11 +851,11 @@ const hapticMetrics=await page.evaluate(async()=>{
  ];
  const found=selectors.map(selector=>({selector,element:document.querySelector(selector)}));
  for(const item of found)if(item.element)item.element.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'touch'}));
- await new Promise(resolve=>setTimeout(resolve,70));
- return {allFound:found.every(item=>!!item.element),pulses};
+ await new Promise(resolve=>setTimeout(resolve,100));
+ return {allFound:found.every(item=>!!item.element),bridgeInstalled,observed,pulses};
 });
 check(vp.label+': vibration covers buttons, names, sequence numbers, counters and hearts',
- hapticMetrics.allFound&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===12),JSON.stringify(hapticMetrics));
+ hapticMetrics.allFound&&hapticMetrics.observed>=7&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===12),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
