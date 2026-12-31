@@ -203,6 +203,13 @@ body[data-app-theme="white"] .welcome-screen .swipe-thumb{
 #students-screen button.bottom-nav-btn,#certificate-screen button.bottom-nav-btn,#settings-screen button.bottom-nav-btn{color:var(--admin-petrol)!important;background:var(--admin-paper)!important;border-color:var(--admin-line)!important}
 
 
+
+
+/* Remove horizontal separators from the attendance and student-list pages only. Keep all entry fields, sequence circles and heading boxes unchanged. */
+#attendance-screen .attendance-paper-heading,
+#attendance-screen .attendance-row,
+#students-screen .students-page-header,
+#students-screen .student-entry{border-bottom:0!important;}
 /* ===== Consolidated heart and backup layout rules ===== */
 
 #certificate-screen .heart-stage{display:flex;flex:0 0 auto;align-items:stretch;justify-content:center;box-sizing:border-box;width:100%;height:clamp(270px,58dvh,620px);min-height:270px;margin:0 auto;overflow:hidden}
@@ -1175,3 +1182,18 @@ html:root[data-color-theme] body #certificate-screen .heart-heading-title{
     animation:none!important;animation-delay:0s!important;
   }
 }
+
+
+/* Show each Quran page number directly on its heart glyph — no badge, background or outline. */
+html:root[data-color-theme] body #certificate-screen .heart-page-number,
+html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{
+  grid-area:1/1!important;position:relative!important;z-index:3!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+  width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  font-family:"Markazi Text",Tahoma,Arial,sans-serif!important;font-size:15px!important;font-weight:700!important;
+  line-height:1!important;text-align:center!important;text-shadow:none!important;pointer-events:none!important;transform:none!important;
+}
+html:root[data-color-theme] body #certificate-screen .heart-page-number{color:var(--app-accent,#6B2638)!important;}
+html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{color:#FFFFFF!important;}
