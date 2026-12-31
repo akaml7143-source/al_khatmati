@@ -580,7 +580,7 @@ check('Attendance and student-list separator lines are removed while row sizing 
   baseCss.includes('#students-screen .students-page-header,') &&
   baseCss.includes('#students-screen .student-entry{border-bottom:0!important;}') &&
   baseCss.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
-  baseCss.includes('#students-screen .student-entry{grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px;'));
+  baseCss.includes('#students-screen .student-entry{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px;padding:4px 3px}'));
 check('Heart page numbers overlay the heart glyph without a separate badge',
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen .heart-page-number,') &&
   paletteCss.includes('color:var(--app-accent,#6B2638)!important;') &&
