@@ -295,14 +295,10 @@ try{
    const choices=[...theme.querySelectorAll('.app-theme-choice')];
    const size=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {width:parseFloat(s.width),height:parseFloat(s.height),radius:parseFloat(s.borderTopLeftRadius),bg:s.backgroundColor,border:s.borderTopWidth};};
    const backStyle=size(back),inputStyle=getComputedStyle(password),eyeStyle=getComputedStyle(eye);
-   const swatches=choices.map(button=>({labels:[...button.children].filter(x=>!x.classList.contains('theme-swatch')).length,
-     circle:button.querySelector('.theme-swatch')?size(button.querySelector('.theme-swatch')):null,
-     aria:button.getAttribute('aria-label')}));
-   const description=theme.querySelector('.theme-help');
-   settings.className=originalClass;
-   return {backStyle,input:{direction:inputStyle.direction,align:inputStyle.textAlign,paddingLeft:inputStyle.paddingLeft,paddingRight:inputStyle.paddingRight},
-    eye:{left:eyeStyle.left,right:eyeStyle.right,position:eyeStyle.position},
-    diagnostics:{
+   // Copy computed values before restoring the original settings classes: CSSStyleDeclaration is live.
+   const input={direction:inputStyle.direction,align:inputStyle.textAlign,paddingLeft:inputStyle.paddingLeft,paddingRight:inputStyle.paddingRight};
+   const eyeMetrics={left:eyeStyle.left,right:eyeStyle.right,position:eyeStyle.position};
+   const diagnostics={
       rootTheme:document.documentElement.getAttribute('data-color-theme'),
       settingsClass:settings.className,
       passwordParent:password.parentElement?.className,
@@ -311,7 +307,13 @@ try{
       inputMatches:password.matches('#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password'),
       eyeMatches:eye.matches('#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye'),
       rules:[...document.styleSheets].flatMap(sheet=>{try{return [...sheet.cssRules].filter(rule=>rule.selectorText?.includes('backup-restore-password')||rule.selectorText?.includes('backup-password-eye')).map(rule=>rule.selectorText)}catch(_){return []}}).slice(-8)
-    },swatches,hasDescription:!!description};
+   };
+   const swatches=choices.map(button=>({labels:[...button.children].filter(x=>!x.classList.contains('theme-swatch')).length,
+     circle:button.querySelector('.theme-swatch')?size(button.querySelector('.theme-swatch')):null,
+     aria:button.getAttribute('aria-label')}));
+   const description=theme.querySelector('.theme-help');
+   settings.className=originalClass;
+   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description};
   });
   check(vp.label+': backup return button matches the app action dimensions',
    compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.width<=145&&compactSettingsControls.backStyle.height===34&&
