@@ -1266,3 +1266,42 @@ html:root[data-color-theme] body #certificate-screen .heart-heading-title{
 html:root[data-color-theme] body #certificate-screen .certificate-sticky-header{
   color:#171717!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
 }
+
+
+/* Final active-screen overrides: neutralize retired glass shadows and ensure contrast. */
+body #attendance-screen.active .attendance-bottom-nav>button.bottom-nav-btn,
+body #students-screen.active .students-bottom-nav>button.bottom-nav-btn,
+body #certificate-screen.active>.bottom-nav>button.bottom-nav-btn,
+body #settings-screen.active .settings-bottom-nav>button.bottom-nav-btn{
+  background:var(--app-accent)!important;
+  background-color:var(--app-accent)!important;
+  color:#FFFFFF!important;
+  border-color:var(--app-accent)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:0 3px 9px var(--app-accent-shadow)!important;
+}
+body #settings-screen.active .settings-bottom-nav{
+  justify-content:center!important;
+}
+body #settings-screen.active .settings-detail .student-manage-name{
+  color:#171717!important;
+}
+body #settings-screen.active .settings-statistics-card{
+  color:#171717!important;
+  background:#F5F2E8!important;
+  background-color:#F5F2E8!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body #settings-screen.active .settings-statistics-card .settings-statistics-value,
+body #settings-screen.active .settings-statistics-card .settings-statistics-label{
+  color:#171717!important;
+}
+body #settings-screen.active .settings-statistics-card .settings-statistics-title{
+  color:var(--app-accent)!important;
+}
+body #certificate-screen.active .certificate-sticky-header h2.heart-heading-title{
+  color:#171717!important;
+  border-color:var(--app-accent)!important;
+}
