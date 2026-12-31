@@ -922,6 +922,8 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
   --app-burgundy:#6B2638;
   --app-accent:#6B2638;
   --app-accent-deep:#4B1B28;
+  --admin-canvas:#F5F2E8;
+  --admin-ink:#171717;
 }
 :root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835}
 :root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F}
@@ -1026,7 +1028,7 @@ html[data-color-theme] body :is(#attendance-screen .attendance-serial,#students-
 /* Completed hearts remain blood-burgundy; the page number is plain text on the glyph. */
 #certificate-screen .heart-page-glyph{color:#fff!important;-webkit-text-stroke:1.15px rgba(107,38,56,.62)!important}
 #certificate-screen .heart-page.is-completed .heart-page-glyph{color:#8F001A!important;-webkit-text-stroke:0 transparent!important}
-#certificate-screen .heart-heading-title{color:#171717!important;border:3px double var(--app-accent,#6B2638)!important}
+#certificate-screen .heart-heading-title{color:#171717!important;border:3px double var(--app-accent,#6B2638)!important;}
 html:root[data-color-theme] body #certificate-screen .heart-page-number,
 html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{
   grid-area:1/1!important;
@@ -1067,3 +1069,74 @@ html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .h
 
 /* Keep labels and icons inside coloured settings buttons in high contrast. */
 html[data-color-theme] body #settings-screen .settings-menu-card :is(strong,small,.arrow){color:#FFFFFF!important}
+
+
+/* Backup dashboard: preserve the four-card layout and make its accents follow the selected theme. */
+#settings-screen.backup-dashboard-open,
+#settings-screen.backup-dashboard-open #settings-detail-backup,
+#settings-screen.backup-dashboard-open .backup-workspace{
+  color:#171717!important;background:#F5F2E8!important;background-image:none!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{
+  color:#FFFFFF!important;background:var(--app-accent)!important;background-color:var(--app-accent)!important;
+  background-image:none!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .settings-detail-title{color:#FFFFFF!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{
+  color:#171717!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-summary-icon{color:var(--app-accent)!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
+  color:#171717!important;background:#F5F2E8!important;background-image:none!important;
+  border-color:color-mix(in srgb,var(--app-accent) 38%,transparent)!important;
+  box-shadow:0 4px 12px rgba(23,23,23,.07)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{color:var(--app-accent)!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{
+  color:var(--app-accent)!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-help{color:#171717!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-passphrase-note span,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time span{color:var(--app-accent)!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{
+  color:#FFFFFF!important;background:var(--app-accent)!important;background-color:var(--app-accent)!important;
+  background-image:none!important;border-color:var(--app-accent)!important;box-shadow:none!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-action.secondary{
+  color:var(--app-accent)!important;background:#F5F2E8!important;background-image:none!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-empty,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{
+  color:#171717!important;background:#F5F2E8!important;background-image:none!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{
+  color:#FFFFFF!important;background:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error,
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-status.error .backup-status-icon{
+  color:var(--app-accent)!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button,
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button.danger{
+  color:var(--app-accent)!important;background:#F5F2E8!important;background-image:none!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{color:#171717!important}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{
+  color:#171717!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input[type=file]::file-selector-button{
+  color:#FFFFFF!important;background:var(--app-accent)!important;border-color:var(--app-accent)!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{color:var(--app-accent)!important}
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+  color:#FFFFFF!important;background:var(--app-accent)!important;border-color:var(--app-accent)!important;box-shadow:none!important;
+}
+html[data-color-theme] body #settings-screen.backup-dashboard-open .backup-action,
+html[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+  background:var(--app-accent)!important;background-color:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#FFFFFF!important;
+}
