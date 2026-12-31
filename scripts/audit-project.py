@@ -412,11 +412,14 @@ if "#settings-screen .settings-statistics-card{background:transparent!important;
     raise SystemExit("Statistics must use separate white cards rather than a single white wrapper.")
 if "#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label" not in css:
     raise SystemExit("Statistics heading, numbers and labels must remain black.")
+heart_grid_start = html.find("function buildPageGrid()")
+heart_grid_end = html.find("function showHeartsView(", heart_grid_start)
+heart_grid_source = html[heart_grid_start:heart_grid_end] if heart_grid_start >= 0 and heart_grid_end > heart_grid_start else ""
 if not all(token in html for token in (
     "target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')",
     "vibrate(button ? [12, 22, 14] : 14)",
-)) or "openMushafPage(page);\n          vibrate(14);" in html:
-    raise SystemExit("Haptics must cover buttons, names, serial numbers and hearts without duplicate heart pulses.")
+)) or "openMushafPage(page);" not in heart_grid_source or "vibrate(" in heart_grid_source:
+    raise SystemExit("Haptics must cover buttons, names, serial numbers and hearts without a duplicate heart pulse.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
