@@ -448,9 +448,10 @@ if not all(token in css for token in (
     "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
     "width:clamp(130px,38vw,145px)!important;",
     "height:34px!important;",
-    "#settings-screen.backup-dashboard-open #backup-restore-password{",
+    "#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{",
     "padding-right:10px!important;",
     "padding-left:34px!important;",
+    "#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{",
     "left:9px!important;",
     "#settings-screen .app-theme-choice>span:not(.theme-swatch){display:none!important}",
 )) or 'class="theme-help"' in html or "<span>أخضر</span>" in html:
