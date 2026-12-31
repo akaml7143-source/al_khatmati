@@ -105,9 +105,9 @@ if not theme_hexes.issubset({"#F5F2E8", "#171717", "#6B2638", "#4B1B28", "#256B5
     raise SystemExit("The active theme layer contains a colour outside the approved ivory, black, burgundy, green and sand palette.")
 if not all(token in palette_css for token in (
     "--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717",
-    ':root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D}',
-    ':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}',
-    "--admin-petrol:var(--app-accent)", "--admin-line:var(--app-accent)",
+    ':root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D;--app-accent-shadow:rgba(198,83,27,.18)}',
+    ':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}',
+    "--admin-petrol:var(--app-accent)", "--admin-line:var(--app-accent)", "--app-accent-shadow:rgba(107,38,56,.18)",
     "html[data-color-theme] body #settings-screen button:not(.app-theme-choice)",
     "#settings-screen .theme-swatch-sky{background:#247FA6}",
     "html[data-color-theme] body #attendance-screen button:not(.attendance-serial)",
