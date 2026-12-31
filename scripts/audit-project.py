@@ -177,6 +177,7 @@ if not all(token in mushaf_config for token in (
     "d68ff2d53d4ddc872587fd1961a3dd760c20a332",
     'tools:keep="@font/uthmanic_hafs"',
     'MAIN / "res" / "font" / "uthmanic_hafs.ttf"',
+    'MAIN / "assets" / "mushaf" / "uthmanic_hafs.ttf"',
     'MAIN / "assets" / "licenses" / "KFGQPC-UthmanicHafs-LICENSE.txt"',
 )):
     raise SystemExit("The exact pinned Uthmanic Hafs font and its redistribution licence must be installed in APK resources.")

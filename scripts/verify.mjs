@@ -968,6 +968,7 @@ check('Immutable Quran text, layout and font lock runs three complete 604-page p
   mushafConfig.includes("d68ff2d53d4ddc872587fd1961a3dd760c20a332") &&
   mushafConfig.includes('tools:keep="@font/uthmanic_hafs"') &&
   mushafConfig.includes('uthmanic_hafs.ttf') &&
+  mushafConfig.includes('MAIN / "assets" / "mushaf" / "uthmanic_hafs.ttf"') &&
   mushafConfig.includes('KFGQPC-UthmanicHafs-LICENSE.txt') &&
   quranAudit.includes('VERSION_TAG = LOCK["upstream"]["tag"]') &&
   quranAudit.includes('required = ("MushafLayoutTest",)') &&

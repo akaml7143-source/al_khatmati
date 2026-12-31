@@ -228,7 +228,7 @@ jobs:
           expected = {
               "assets/mushaf/hafs.tsv": "2977bbf22668ed266df65443e636008b423eed0c",
               "assets/mushaf/layout.txt": "1171e6d80d958086a1e6bfca260ab805cb2286ae",
-              "res/font/uthmanic_hafs.ttf": "1584d9248d22af73e336310d1017ffe0e801b38c",
+              "assets/mushaf/uthmanic_hafs.ttf": "1584d9248d22af73e336310d1017ffe0e801b38c",
               "assets/licenses/KFGQPC-UthmanicHafs-LICENSE.txt": "d68ff2d53d4ddc872587fd1961a3dd760c20a332",
           }
           with zipfile.ZipFile(apk) as archive:
@@ -247,6 +247,37 @@ jobs:
                   if actual != expected_blob:
                       raise SystemExit("Quran text/layout/font inside APK differs from the immutable lock: " + path)
                   print(f"PASS APK asset: {path} ({len(data):,} bytes; exact immutable hash matched)")
+              font_entries = sorted(
+                  name for name in names
+                  if name.rsplit("/", 1)[-1].lower() == "uthmanic_hafs.ttf"
+              )
+              print("Uthmanic font files found in APK: " + ", ".join(font_entries))
+              for font_path in font_entries:
+                  font_data = archive.read(font_path)
+                  font_hash = subprocess.run(
+                      ["git", "hash-object", "--stdin"], input=font_data,
+                      check=True, capture_output=True
+                  ).stdout.decode().strip()
+                  if font_hash != "1584d9248d22af73e336310d1017ffe0e801b38c":
+                      raise SystemExit("Unexpected Uthmanic font variant in APK: " + font_path)
+          aapt2 = next(
+              (
+                  str(path) for path in __import__("pathlib").Path(
+                      __import__("os").environ["ANDROID_HOME"], "build-tools"
+                  ).rglob("aapt2")
+                  if path.is_file()
+              ),
+              None
+          )
+          if not aapt2:
+              raise SystemExit("aapt2 was not found; cannot verify the compiled Mushaf font resource.")
+          resource_dump = subprocess.run(
+              [aapt2, "dump", "resources", apk],
+              check=True, capture_output=True, text=True
+          ).stdout
+          if "uthmanic_hafs" not in resource_dump:
+              raise SystemExit("The compiled Android resource table is missing the native Uthmanic Hafs font used by MushafFont.")
+          print("PASS Android resource table contains the native Uthmanic Hafs font resource.")
           print("PASS final APK contains the exact pinned Quran text, 604-page layout, Uthmanic Hafs font and its original licence.")
           PY
       - name: Upload signed release APK

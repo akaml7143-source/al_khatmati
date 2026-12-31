@@ -251,6 +251,12 @@ uthmanic_font_path.write_bytes(uthmanic_font)
 if git_blob_sha1(uthmanic_font_path.read_bytes()) != EXPECTED_FONT_BLOB:
     raise SystemExit("The installed Uthmanic Hafs font differs from the pinned source.")
 
+uthmanic_font_asset_path = MAIN / "assets" / "mushaf" / "uthmanic_hafs.ttf"
+uthmanic_font_asset_path.parent.mkdir(parents=True, exist_ok=True)
+uthmanic_font_asset_path.write_bytes(uthmanic_font)
+if git_blob_sha1(uthmanic_font_asset_path.read_bytes()) != EXPECTED_FONT_BLOB:
+    raise SystemExit("The app asset copy of the Uthmanic Hafs font differs from the pinned source.")
+
 uthmanic_license = fetch_pinned_upstream_file(
     "licenses/KFGQPC-UthmanicHafs-LICENSE.txt",
     EXPECTED_FONT_LICENSE_BLOB
@@ -301,6 +307,8 @@ if "sana_alexandria" not in native_source or not (MAIN / "res" / "font" / "sana_
     raise SystemExit("The original Sana Al-Ayat Alexandria UI font was not installed.")
 if not uthmanic_font_path.is_file() or git_blob_sha1(uthmanic_font_path.read_bytes()) != EXPECTED_FONT_BLOB:
     raise SystemExit("The exact immutable KFGQPC Uthmanic Hafs font is not installed in app resources.")
+if not uthmanic_font_asset_path.is_file() or git_blob_sha1(uthmanic_font_asset_path.read_bytes()) != EXPECTED_FONT_BLOB:
+    raise SystemExit("The exact immutable KFGQPC Uthmanic Hafs font is not installed in APK assets.")
 if not uthmanic_license_path.is_file() or git_blob_sha1(uthmanic_license_path.read_bytes()) != EXPECTED_FONT_LICENSE_BLOB:
     raise SystemExit("The original KFGQPC Uthmanic Hafs font licence is missing or modified.")
 if not keep_xml.is_file() or 'tools:keep="@font/uthmanic_hafs"' not in keep_xml.read_text(encoding="utf-8"):
@@ -310,6 +318,6 @@ if native_line not in main_activity.read_text(encoding="utf-8"):
 
 print("PASS original mushaf-text 1.4.1 installed with Tajweed colours disabled and the exact 604-page KFGQPC painter.")
 print("PASS original Sana Al-Ayat ap_icon.png, Alexandria variable font and OFL notice copied byte-for-byte.")
-print("PASS exact locked Uthmanic Hafs font and its original KFGQPC licence installed unchanged; Android resource keep rule added.")
+print("PASS exact locked Uthmanic Hafs font installed unchanged as Android font resource and offline APK asset; original KFGQPC licence included.")
 print("PASS Gradle 8.11.1, AGP 8.9.3, Kotlin/Compose 2.0.0, compileSdk 35 and JitPack configured.")
 print("PASS existing student/attendance WebView storage remains untouched; native bridge is attached to the same WebView.")
