@@ -11,8 +11,8 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
-const heartCss = read('www/assets/heart-backup-ui.css');
-const paletteCss = read('www/assets/palette-silver-burgundy.css');
+const heartCss = css;
+const paletteCss = css;
 const mushafNative = read('native/MushafComposeOverlay.kt');
 const mushafBridge = read('native/KhatmaMushafNativeBridge.java');
 const mushafConfig = read('scripts/configure-mushaf-compose.py');
@@ -150,7 +150,10 @@ check('The hearts screen opens the original native Sana Al-Ayat Mushaf renderer'
   html.includes("window.khatmaMushafNativeEvent = function") &&
   html.includes("eventName === 'complete'") &&
   html.includes("eventName === 'bookmark'") &&
-  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("grid.dataset.pageClickDelegation !== 'true'") &&
+  html.includes("grid.addEventListener('click', (event) => {") &&
+  html.includes("event.target.closest('.heart-page')") &&
+  !html.includes("heart.addEventListener('click'") &&
   html.includes("openMushafPage(page);") &&
   !html.includes("else togglePage(page);") &&
   mushafNative.includes('MushafPager(') &&
@@ -626,13 +629,13 @@ check('Student/date card stays above the white grid with no title, progress or f
   heartCss.includes('overflow-y:auto!important;') && heartCss.includes('overscroll-behavior-y:contain'));
 check('Application statistics provide four equal white tiles with black text',
   html.includes('إحصائيات التطبيق') && !html.includes('إحصائيات الختمة') &&
-  ['total-students-stat','total-pages-stat','work-days-stat','completed-khatmas-stat'].every(id => html.includes('id="' + id + '"')) &&
+  ['total-students-stat','total-pages-stat','work-days-stat','total-ayahs-stat'].every(id => html.includes('id="' + id + '"')) &&
   css.includes('#settings-screen .settings-statistics-card{background:transparent!important;') &&
   css.includes('#settings-screen .settings-statistics-item{background:#F5F2E8!important;') &&
   css.includes('border:1px solid var(--admin-line)!important;') &&
   css.includes('#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value') &&
   css.includes('#settings-screen .student-manage-name{color:#000!important}') &&
-  html.includes('طلاب أتمّوا الختمة'));
+  html.includes('الآيات المقروءة') && !html.includes('طلاب أتمّوا الختمة'));
 check('Application resumes its last live page; a fresh WebView still starts on the swipe welcome page',
   html.includes("let activeScreenId = 'welcome-screen'") &&
   html.includes('Returning from Android\'s background must not navigate away from the current screen.') &&
@@ -670,9 +673,13 @@ const workdayTotals = appStatistics.calculateStudentStatistics([
   {completedPages:Array.from({length:604},(_,index)=>index+1)},
   {completedPages:[1,1,2]}
 ],testAttendanceStorage,'student_daily_log_v1_','2026-12-15','2026-12-17',604);
-check('Workdays count unique dates with at least one saved attendance name since 15/12/2026, and completed khatmas count unique 604-page students',
-  workdayTotals.totalStudents===2&&workdayTotals.totalPagesRead===606&&workdayTotals.workDays===2&&workdayTotals.completedStudents===1,
+check('Workdays remain unique and ayah totals use exact counts from completed Quran pages',
+  workdayTotals.totalStudents===2&&workdayTotals.totalPagesRead===606&&workdayTotals.totalAyahsRead===6248&&workdayTotals.workDays===2,
   JSON.stringify(workdayTotals));
+check('The immutable Madinah page map contains exactly 6,236 ayahs over 604 pages',
+  appStatistics.totalAyahCount===6236 && appStatistics.pageAyahCount(1)===7 &&
+  appStatistics.pageAyahCount(604)===15 && appStatistics.pageAyahCount(0)===0 &&
+  appStatistics.pageAyahCount(605)===0);
 check('Student list names begin at the right edge of their RTL cells',
   css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
   css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
@@ -766,12 +773,13 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   html.includes('assets/markazi-text-fonts/fonts.css') &&
   html.includes('assets/design-system.css?v=138') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=138') &&
-  sw.includes('./assets/heart-backup-ui.css?v=21') &&
-  sw.includes('./assets/palette-silver-burgundy.css?v=9') &&
-  html.includes('assets/palette-silver-burgundy.css?v=9') &&
-  fontInstaller.includes('heart-backup-ui.css?v=21') &&
-  fontInstaller.includes('palette-silver-burgundy.css?v=9') &&
+  sw.includes('./assets/design-system.css?v=139') &&
+  !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
+  html.includes('assets/design-system.css?v=139') &&
+  !html.includes('heart-backup-ui.css') && !html.includes('palette-silver-burgundy.css') &&
+  fontInstaller.includes('./assets/design-system.css?v=139') &&
+  !fontInstaller.includes('./assets/heart-backup-ui.css?v=21') &&
+  !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
