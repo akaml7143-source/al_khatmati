@@ -18,8 +18,14 @@ const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt')
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const allCss=css;
-const homeSwipeRule=paletteCss.match(/#welcome-screen \.swipe-thumb\{[^}]*\}/)?.[0]||'';
-if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||!homeSwipeRule.includes('background:#6B2638')||!paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb{'))throw new Error('Approved palette or home button scope is incorrect.');
+const homeSwipeRule=paletteCss.match(/html\[data-color-theme\] body #welcome-screen \.swipe-thumb,[\s\S]*?\{([^}]*)\}/)?.[1]||'';
+if(!paletteCss.includes('--app-ivory:#F5F2E8')||
+ !paletteCss.includes('--app-burgundy:#6B2638')||
+ !paletteCss.includes('--app-black:#171717')||
+ !paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}')||
+ !homeSwipeRule.includes('background:var(--app-accent)!important;')||
+ !paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)')||
+ !paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'))throw new Error('Five-theme palette or dynamic home-button scope is incorrect.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
