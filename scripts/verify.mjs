@@ -715,7 +715,7 @@ check('Empty and completed hearts share one visible glyph; pulse is gentle, vari
   heartCss.includes('@media(prefers-reduced-motion:reduce)') &&
   html.includes('const beatStrength = 1.04 + (page % 6) * 0.004;') &&
   !heartCss.includes('#certificate-screen .heart-page-glyph{animation:khatma-heart-beat') &&
-  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("grid.addEventListener('click', (event) => {") &&
   html.includes("openMushafPage(page);") &&
   !html.includes("else togglePage(page);"));
 check('All four working screens share the same full-height independent scroll model',
@@ -885,7 +885,7 @@ check('The student name itself stays visible as a direct hearts link and the pen
   !html.includes('attendance-heart-link') && html.includes('field.hidden = true'));
 check('Tapping a numbered heart opens the original native Mushaf with tactile feedback and preserves student completion',
   html.includes("heart.className = 'heart-page'") &&
-  html.includes("heart.addEventListener('click', () => {") &&
+  html.includes("grid.addEventListener('click', (event) => {") &&
   html.includes("openMushafPage(page);") &&
   !html.includes("else togglePage(page);") &&
   html.includes('window.KhatmaMushafNative') &&
