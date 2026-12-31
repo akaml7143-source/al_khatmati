@@ -1501,3 +1501,28 @@ html:root[data-color-theme] body #certificate-screen.active .heart-pages-grid{
   margin:0 auto!important;
   padding:0!important;
 }
+
+
+/* Highest-specificity restore code layout: Arabic text begins at the right, eye stays on the left. */
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input#backup-restore-password{
+  direction:rtl!important;
+  text-align:right!important;
+  text-indent:0!important;
+  white-space:nowrap!important;
+  padding:5px 10px 5px 34px!important;
+  padding-inline-start:10px!important;
+  padding-inline-end:34px!important;
+}
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-shell .backup-password-eye{
+  position:absolute!important;
+  top:50%!important;
+  right:auto!important;
+  left:9px!important;
+  transform:translateY(-50%)!important;
+  pointer-events:none!important;
+}
+
+/* Keep the visible perimeter crisp and consistent on high-density screens. */
+html:root[data-color-theme] body #certificate-screen.active #certificate{
+  border:1px solid var(--app-accent)!important;
+}
