@@ -17,6 +17,7 @@ const paletteCss=css.slice(paletteLayerAt+PALETTE_LAYER_MARKER.length);
 const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt'),'utf8');
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
+const nativeSetup=await readFile(resolve(root,'scripts/configure-android-native.py'),'utf8');
 const allCss=css;
 const homeSwipeRule=paletteCss.match(/html\[data-color-theme\] body #welcome-screen \.swipe-thumb,[\s\S]*?\{([^}]*)\}/)?.[1]||'';
 if(!paletteCss.includes('--app-ivory:#F5F2E8')||
@@ -839,7 +840,7 @@ check(vp.label+': haptic routes cover buttons, names, sequence numbers, counters
  html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')")&&
  html.includes("vibrate(button ? [12, 22, 14] : 14)")&&
  html.includes("}, { capture:true });")&&
- nativeScript.includes('KhatmaHapticsBridge')&&nativeScript.includes('VIBRATE'),JSON.stringify(hapticMetrics));
+ nativeSetup.includes('KhatmaHapticsBridge')&&nativeSetup.includes('VIBRATE')&&nativeSetup.includes('addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics")'),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
