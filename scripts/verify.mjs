@@ -430,7 +430,7 @@ check('Application controls use the glass treatment while only completed heart g
   heartCss.includes('font-size:clamp(27px,7.8vw,42px)!important;') &&
   heartCss.includes('font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;') &&
   heartCss.includes('color:#8F001A!important;') &&
-  paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:#171717!important;background:#F5F2E8!important;') &&
+  paletteCss.includes('#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{') && paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') && paletteCss.includes('border:0!important;border-radius:0!important;') &&
   heartCss.includes('-webkit-text-stroke:0 transparent!important;') &&
   heartCss.includes('#certificate-screen .heart-page-number{') && heartCss.includes('font-size:16px!important;') &&
   heartCss.includes('animation:khatma-heart-beat-soft') &&
@@ -484,7 +484,7 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
-  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("color:#171717!important;background:#F5F2E8!important;") &&
+  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("color:var(--app-accent,#6B2638)!important;") && paletteCss.includes("color:#FFFFFF!important;") && paletteCss.includes("background:transparent!important;background-color:transparent!important;background-image:none!important;") && paletteCss.includes("border:0!important;border-radius:0!important;") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
   html.includes('class="student-meta student-meta-card"') &&
@@ -574,6 +574,17 @@ const allowedAdminColors = new Set([
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
   css.length < 170000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
+check('Attendance and student-list separator lines are removed while row sizing is preserved',
+  baseCss.includes('#attendance-screen .attendance-paper-heading,\\n#attendance-screen .attendance-row,\\n#students-screen .students-page-header,\\n#students-screen .student-entry{border-bottom:0!important;}') &&
+  baseCss.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
+  baseCss.includes('#students-screen .student-entry{grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px;'));
+check('Heart page numbers overlay the heart glyph without a separate badge',
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen .heart-page-number,') &&
+  paletteCss.includes('color:var(--app-accent,#6B2638)!important;') &&
+  paletteCss.includes('color:#FFFFFF!important;') &&
+  paletteCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') &&
+  paletteCss.includes('border:0!important;border-radius:0!important;box-shadow:none!important;'));
+
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
@@ -598,7 +609,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/design-system.css?v=139') && !html.includes('palette-silver-burgundy.css') &&
+  html.includes('assets/design-system.css?v=140') && !html.includes('palette-silver-burgundy.css') &&
   paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
@@ -608,7 +619,7 @@ check('Native Quran buttons use the same deep burgundy and the current page digi
 check('Heart heading has a fixed burgundy double frame and black title',
   html.includes('<h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>') &&
   paletteCss.includes('border:3px double #6B2638!important;') &&
-  paletteCss.includes('color:#171717!important;background:#F5F2E8!important;'));
+  paletteCss.includes('color:var(--app-accent,#6B2638)!important;') && paletteCss.includes('color:#FFFFFF!important;') && paletteCss.includes('background:transparent!important;background-color:transparent!important;background-image:none!important;') && paletteCss.includes('border:0!important;border-radius:0!important;'));
 check('Burgundy controls override legacy glass and white-mode rules',
   paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') &&
   paletteCss.includes('#students-screen .students-header-actions button.students-add-btn') &&
@@ -775,15 +786,15 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=139') &&
+  fontInstaller.includes('design-system.css?v=140') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=139') &&
+  html.includes('assets/design-system.css?v=140') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=139') &&
+  sw.includes('./assets/design-system.css?v=140') &&
   !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
-  html.includes('assets/design-system.css?v=139') &&
+  html.includes('assets/design-system.css?v=140') &&
   !html.includes('heart-backup-ui.css') && !html.includes('palette-silver-burgundy.css') &&
-  fontInstaller.includes('./assets/design-system.css?v=139') &&
+  fontInstaller.includes('./assets/design-system.css?v=140') &&
   !fontInstaller.includes('./assets/heart-backup-ui.css?v=21') &&
   !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
@@ -860,7 +871,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=139"'));
+  html.includes('href="assets/design-system.css?v=140"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
