@@ -1056,8 +1056,8 @@ html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .h
   pointer-events:none!important;
   transform:none!important;
 }
-html:root[data-color-theme] body #certificate-screen .heart-page-number{color:var(--app-accent,#6B2638)!important}
-html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{color:#FFFFFF!important}
+html:root[data-color-theme] body #certificate-screen .heart-page-number{color:var(--app-accent,#6B2638)!important;}
+html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-number{color:#FFFFFF!important;}
 @media(prefers-reduced-motion:reduce){
   html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .heart-page-glyph{
     animation:none!important;
