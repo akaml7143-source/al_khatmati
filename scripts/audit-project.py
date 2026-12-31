@@ -64,7 +64,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if html.count('href="assets/design-system.css?v=140"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
+if html.count('href="assets/design-system.css?v=141"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
     raise SystemExit("HTML must link one consolidated stylesheet and no retired split CSS layers.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -101,9 +101,17 @@ for token, value in palette.items():
         raise SystemExit(f"Incorrect palette token: {token}={value}")
 # The base stylesheet retains legacy fallback declarations; validate the active theme layer.
 theme_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", palette_css)}
-if not theme_hexes.issubset({"#F5F2E8", "#6B2638", "#171717", "#276749", "#A98243", "#8A682F", "#4B1B28", "#256B54", "#174835", "#8A6A35", "#60461F", "#8F001A", "#FFFFFF", "#C6531B", "#85310D"}):
+if not theme_hexes.issubset({"#F5F2E8", "#171717", "#6B2638", "#4B1B28", "#256B54", "#174835", "#8A6A35", "#60461F", "#C6531B", "#85310D", "#247FA6", "#164E68", "#8F001A", "#FFFFFF"}):
     raise SystemExit("The active theme layer contains a colour outside the approved ivory, black, burgundy, green and sand palette.")
-if not all(token in palette_css for token in ("--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717", ':root[data-color-theme="orange"]{--app-accent:#C6531B')):
+if not all(token in palette_css for token in (
+    "--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717",
+    ':root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D}',
+    ':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}',
+    "--admin-petrol:var(--app-accent)", "--admin-line:var(--app-accent)",
+    "html[data-color-theme] body #settings-screen button:not(.app-theme-choice)",
+    "#settings-screen .theme-swatch-sky{background:#247FA6}",
+    "html[data-color-theme] body #attendance-screen button:not(.attendance-serial)",
+)):
     raise SystemExit("The approved ivory, burgundy and black theme values are incomplete.")
 
 for required in (
@@ -131,9 +139,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v142';") or "'./assets/design-system.css?v=140'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v143';") or "'./assets/design-system.css?v=141'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=140"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=141"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
@@ -404,6 +412,11 @@ if "#settings-screen .settings-statistics-card{background:transparent!important;
     raise SystemExit("Statistics must use separate white cards rather than a single white wrapper.")
 if "#settings-screen .settings-statistics-title,#settings-screen .settings-statistics-value,#settings-screen .settings-statistics-label" not in css:
     raise SystemExit("Statistics heading, numbers and labels must remain black.")
+if not all(token in html for token in (
+    "target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')",
+    "vibrate(button ? [12, 22, 14] : 14)",
+)) or "openMushafPage(page);\\n          vibrate(14);" in html:
+    raise SystemExit("Haptics must cover buttons, names, serial numbers and hearts without duplicate heart pulses.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
@@ -437,6 +450,15 @@ if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-he
 no_separator_rule = (
     "#attendance-screen .attendance-paper-heading,\n#attendance-screen .attendance-row,\n#students-screen .students-page-header,\n#students-screen .student-entry{border-bottom:0!important;}"
 )
+if not all(token in base_stylesheet for token in (
+    "#attendance-screen .attendance-name-input,",
+    "#attendance-screen a.attendance-name-link{",
+    "border:1px solid var(--admin-line);",
+    "border-radius:9px;",
+    "background:#F5F2E8;",
+    "gap:5px;",
+)):
+    raise SystemExit("Attendance name fields must be framed rounded ivory rectangles with regular spacing.")
 if no_separator_rule not in base_stylesheet:
     raise SystemExit("Attendance and student-list horizontal separators must be removed without changing row geometry.")
 if "#students-screen.active{position:fixed;" not in css or "#students-screen .students-list{display:flex;flex:1 1 auto;flex-direction:column;height:0;min-height:0;overflow-x:hidden;overflow-y:auto" not in css:
