@@ -901,13 +901,14 @@ check('Only the student names list scrolls; its title, table headings and bottom
   css.includes('.heart-count-circle') && css.includes('background:#fff!important') &&
   html.includes('aria-label="التسلسل، الاسم الثلاثي، قرأ"') && html.includes('<span>قرأ</span><span class="student-ranking-check"') &&
   html.includes("heartCount.className = 'heart-count-circle'"));
-check('Recognized student name remains visible as a direct hearts link with a trailing pencil',
-  css.includes('#attendance-screen a.attendance-name-link{display:block;flex:1 1 auto;box-sizing:border-box;width:auto;') &&
-  css.includes('text-decoration:underline') &&
+check('Recognized attendance names remain clickable and keep the trailing edit pencil inside the outlined cell',
   html.includes('link.textContent = student.name') &&
   html.includes("mark.className = 'attendance-edit-name'") &&
   html.includes('cell.append(link, mark)') &&
-  html.includes("openStudent(linkedId, 'attendance-screen')"));
+  html.includes("openStudent(linkedId, 'attendance-screen')") &&
+  css.includes('#attendance-screen .attendance-name-link{height:34px;min-height:34px;max-height:34px;') &&
+  css.includes('border-radius:7px!important;') &&
+  css.includes('text-decoration:none!important;'));
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
