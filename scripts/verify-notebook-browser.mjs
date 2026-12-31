@@ -301,7 +301,17 @@ try{
    const description=theme.querySelector('.theme-help');
    settings.className=originalClass;
    return {backStyle,input:{direction:inputStyle.direction,align:inputStyle.textAlign,paddingLeft:inputStyle.paddingLeft,paddingRight:inputStyle.paddingRight},
-    eye:{left:eyeStyle.left,right:eyeStyle.right},swatches,hasDescription:!!description};
+    eye:{left:eyeStyle.left,right:eyeStyle.right,position:eyeStyle.position},
+    diagnostics:{
+      rootTheme:document.documentElement.getAttribute('data-color-theme'),
+      settingsClass:settings.className,
+      passwordParent:password.parentElement?.className,
+      detailId:password.closest('.settings-detail')?.id,
+      panelClass:password.closest('.backup-panel')?.className,
+      inputMatches:password.matches('#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password'),
+      eyeMatches:eye.matches('#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye'),
+      rules:[...document.styleSheets].flatMap(sheet=>{try{return [...sheet.cssRules].filter(rule=>rule.selectorText?.includes('backup-restore-password')||rule.selectorText?.includes('backup-password-eye')).map(rule=>rule.selectorText)}catch(_){return []}}).slice(-8)
+    },swatches,hasDescription:!!description};
   });
   check(vp.label+': backup return button matches the app action dimensions',
    compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.width<=145&&compactSettingsControls.backStyle.height===34&&
