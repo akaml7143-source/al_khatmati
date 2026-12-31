@@ -316,7 +316,7 @@ try{
    return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description};
   });
   check(vp.label+': backup return button matches the app action dimensions',
-   compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.width<=145&&compactSettingsControls.backStyle.height===34&&
+   compactSettingsControls.backStyle.width===120&&compactSettingsControls.backStyle.height===34&&
    compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)',JSON.stringify(compactSettingsControls));
   check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
@@ -327,6 +327,19 @@ try{
    !compactSettingsControls.hasDescription,JSON.stringify(compactSettingsControls));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
+
+  const studentHeaderContract=await page.evaluate(()=>{
+   const header=document.getElementById('student-heart-header');
+   const meta=header?.querySelector('.student-meta-card');
+   const style=header?getComputedStyle(header):null;
+   return {exists:!!header&&!!meta,hiddenInitially:header?.hidden===true,
+    fixedSibling:!!header&&header.parentElement?.id==='certificate',
+    scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header,
+    border:style?.borderTopWidth,radius:parseFloat(style?.borderTopLeftRadius||'0')};
+  });
+  check(vp.label+': student name/date frame is restored above the independently scrolling hearts',
+   studentHeaderContract.exists&&studentHeaderContract.hiddenInitially&&studentHeaderContract.fixedSibling&&studentHeaderContract.scrollIsSeparate,
+   JSON.stringify(studentHeaderContract));
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,

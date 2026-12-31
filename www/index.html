@@ -126,6 +126,12 @@
     <section id="certificate-screen" class="screen certificate-screen" aria-label="متابعة صفحات القراءة">
       <div class="certificate-scroll">
         <article id="certificate" class="certificate" aria-label="صفحات القراءة">
+          <div id="student-heart-header" class="certificate-sticky-header" hidden aria-live="polite">
+            <div class="student-meta student-meta-card">
+              <span class="meta-name" id="heart-student-name"></span>
+              <span class="meta-date" id="heart-student-date"></span>
+            </div>
+          </div>
           <div id="heart-stage" class="heart-stage">
             <div id="heart-pages-scroll" class="heart-pages-scroll" role="group" aria-label="قائمة صفحات المصحف">
               <div id="heart-pages-grid" class="heart-pages-grid" aria-label="صفحات القراءة"></div>
@@ -2593,6 +2599,12 @@
       studentCardReturnScreen = returnScreen;
       activeStudentId = id;
       showHeartsView();
+      const heartHeader = $('student-heart-header');
+      if (heartHeader) {
+        $('heart-student-name').textContent = 'الطالب: ' + student.name;
+        $('heart-student-date').textContent = 'التاريخ: ' + formatDate(student.dateOfRegistration || todayLocalIso());
+        heartHeader.hidden = false;
+      }
       updatePageStates(student);
       showScreen('certificate-screen');
     }
@@ -2821,6 +2833,8 @@
     $('attendance-open-students').addEventListener('click', () => { renderStudents(); showScreen('students-screen'); });
     $('back-students').addEventListener('click', () => {
       showHeartsView();
+      const heartHeader = $('student-heart-header');
+      if (heartHeader) heartHeader.hidden = true;
       activeStudentId = null;
       const destination = studentCardReturnScreen || 'students-screen';
       studentCardReturnScreen = 'students-screen';
