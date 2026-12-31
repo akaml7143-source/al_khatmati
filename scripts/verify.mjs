@@ -786,6 +786,7 @@ check('Touch ripple and button jiggle remain active on inner-page actions',
 check('Haptics cover buttons, attendance names and numbers, student counters and hearts',
   html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')") &&
   html.includes("vibrate(button ? [12, 22, 14] : 14)") &&
+  html.includes("}, { capture:true });") &&
   !extractFunctionSource(html,'buildPageGrid').includes('vibrate(') &&
   nativeScript.includes('KhatmaHapticsBridge') && nativeScript.includes('VIBRATE'));
 check('Legacy selectors for attendance, students and settings were removed from the preserved home/heart layer',
