@@ -321,7 +321,7 @@ try{
   check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
    compactSettingsControls.input.paddingRight==='10px'&&compactSettingsControls.input.paddingLeft==='34px'&&
-   compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.right==='auto',JSON.stringify(compactSettingsControls));
+   compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.position==='absolute',JSON.stringify(compactSettingsControls));
   check(vp.label+': colour page shows only five centered circles inside compact frames',
    compactSettingsControls.swatches.length===5&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
    !compactSettingsControls.hasDescription,JSON.stringify(compactSettingsControls));
