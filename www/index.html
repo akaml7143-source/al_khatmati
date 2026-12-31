@@ -9,9 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=138">
-  <link rel="stylesheet" href="assets/heart-backup-ui.css?v=21">
-  <link rel="stylesheet" href="assets/palette-silver-burgundy.css?v=9">
+  <link rel="stylesheet" href="assets/design-system.css?v=139">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -155,7 +153,7 @@
         </header>
 
         <div id="settings-home" class="settings-menu">
-          <button class="settings-menu-card" type="button" aria-controls="settings-detail-statistics" aria-expanded="false" data-settings-panel="statistics"><span><strong>إحصائيات التطبيق</strong><small>ملخص أعداد الطلاب والصفحات وأيام الدوام والختمات</small></span><span class="arrow">‹</span></button>
+          <button class="settings-menu-card" type="button" aria-controls="settings-detail-statistics" aria-expanded="false" data-settings-panel="statistics"><span><strong>إحصائيات التطبيق</strong><small>ملخص أعداد الطلاب والصفحات والآيات وأيام الدوام</small></span><span class="arrow">‹</span></button>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-manage" aria-expanded="false" data-settings-panel="manage"><span><strong>معلومات الطلاب</strong><small>بيانات الطلاب وتعديلها وحذفها</small></span><span class="arrow">‹</span></button>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-backup" aria-expanded="false" data-settings-panel="backup"><span><strong>النسخ الاحتياطي والاستعادة</strong><small>حفظ نسخة مشفّرة على الجهاز أو مشاركتها كملف</small></span><span class="arrow">‹</span></button>
           <button class="settings-menu-card" type="button" aria-controls="settings-detail-theme" aria-expanded="false" data-settings-panel="theme"><span><strong>تغيير الألوان</strong><small>اختر اللون المناسب لواجهة التطبيق</small></span><span class="arrow">‹</span></button>
@@ -178,8 +176,8 @@
               <span class="settings-statistics-label">أيام الدوام</span>
             </div>
             <div class="settings-statistics-item">
-              <strong id="completed-khatmas-stat" class="settings-statistics-value" data-stat-value="0">٠</strong>
-              <span class="settings-statistics-label">طلاب أتمّوا الختمة</span>
+              <strong id="total-ayahs-stat" class="settings-statistics-value" data-stat-value="0">٠</strong>
+              <span class="settings-statistics-label">الآيات المقروءة</span>
             </div>
           </section>
         </section>
@@ -1280,8 +1278,8 @@
       const studentsValue = $('total-students-stat');
       const pagesValue = $('total-pages-stat');
       const workDaysValue = $('work-days-stat');
-      const completedKhatmasValue = $('completed-khatmas-stat');
-      if (!studentsValue || !pagesValue || !workDaysValue || !completedKhatmasValue) return;
+      const ayahsValue = $('total-ayahs-stat');
+      if (!studentsValue || !pagesValue || !workDaysValue || !ayahsValue) return;
       const totals = window.KhatmaAttendanceStatistics.calculateStudentStatistics(
         students, window.localStorage, ATTENDANCE_STORAGE_PREFIX,
         ATTENDANCE_FIRST_DAY, attendanceCurrentDay(), TOTAL_PAGES
@@ -1290,7 +1288,7 @@
       animateStatisticValue(studentsValue, totals.totalStudents, shouldAnimate);
       animateStatisticValue(pagesValue, totals.totalPagesRead, shouldAnimate);
       animateStatisticValue(workDaysValue, totals.workDays, shouldAnimate);
-      animateStatisticValue(completedKhatmasValue, totals.completedStudents, shouldAnimate);
+      animateStatisticValue(ayahsValue, totals.totalAyahsRead, shouldAnimate);
     }
 
     function saveStudents() {
@@ -2341,6 +2339,17 @@
     function buildPageGrid() {
       const grid = $('heart-pages-grid');
       if (!grid) return;
+      if (grid.dataset.pageClickDelegation !== 'true') {
+        grid.addEventListener('click', (event) => {
+          const heart = event.target instanceof Element ? event.target.closest('.heart-page') : null;
+          if (!heart || !grid.contains(heart)) return;
+          const page = Number(heart.dataset.page);
+          if (!Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
+          openMushafPage(page);
+          vibrate(14);
+        });
+        grid.dataset.pageClickDelegation = 'true';
+      }
       grid.replaceChildren();
       const fragment = document.createDocumentFragment();
       for (let page = 1; page <= TOTAL_PAGES; page += 1) {
@@ -2365,10 +2374,6 @@
         number.setAttribute('aria-hidden', 'true');
         number.textContent = arabicDigits(page);
         heart.append(glyph, number);
-        heart.addEventListener('click', () => {
-          openMushafPage(page);
-          vibrate(14);
-        });
         fragment.append(heart);
       }
       grid.append(fragment);
