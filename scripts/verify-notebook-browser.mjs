@@ -6,12 +6,18 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
-const heartCss=await readFile(resolve(root,'www/assets/heart-backup-ui.css'),'utf8');
-const paletteCss=await readFile(resolve(root,'www/assets/palette-silver-burgundy.css'),'utf8');
+const HEART_LAYER_MARKER='/* ===== Consolidated heart and backup layout rules ===== */';
+const PALETTE_LAYER_MARKER='/* ===== Consolidated ivory and burgundy palette rules ===== */';
+const heartLayerAt=css.indexOf(HEART_LAYER_MARKER);
+const paletteLayerAt=css.indexOf(PALETTE_LAYER_MARKER);
+if(heartLayerAt<0||paletteLayerAt<=heartLayerAt)throw new Error('Consolidated CSS layer markers are missing or out of order.');
+const baseCss=css.slice(0,heartLayerAt);
+const heartCss=css.slice(heartLayerAt+HEART_LAYER_MARKER.length,paletteLayerAt);
+const paletteCss=css.slice(paletteLayerAt+PALETTE_LAYER_MARKER.length);
 const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt'),'utf8');
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
-const allCss=css+'\n'+heartCss+'\n'+paletteCss;
+const allCss=css;
 const homeSwipeRule=paletteCss.match(/#welcome-screen \.swipe-thumb\{[^}]*\}/)?.[0]||'';
 if(!paletteCss.includes('--app-ivory:#F5F2E8')||!paletteCss.includes('--app-burgundy:#6B2638')||!paletteCss.includes('--app-black:#171717')||!paletteCss.includes('#attendance-screen.active')||!paletteCss.includes('#settings-screen.active')||!homeSwipeRule.includes('background:#6B2638')||!paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb{'))throw new Error('Approved palette or home button scope is incorrect.');
 
@@ -22,9 +28,9 @@ if(!heartCss.includes('#students-screen button.student-open.student-open-table{b
  !heartCss.includes('max-width:170px!important;'))
  throw new Error('Application footer buttons must be 155–170px wide with a 12px gap.');
 const marker='ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
-const at=css.lastIndexOf(marker);
-if(at<0||css.length>=80000)throw new Error('Missing or oversized consolidated admin stylesheet.');
-const base=css.slice(0,at),admin=css.slice(at);
+const at=baseCss.lastIndexOf(marker);
+if(at<0||css.length>=170000||baseCss.length>=80000)throw new Error('Missing or oversized consolidated admin stylesheet.');
+const base=baseCss.slice(0,at),admin=baseCss.slice(at);
 if(/\.screen\s*:\s*not\(\s*\.welcome-screen\s*\)|\.attendance-day-nav-btn|\.bottom-nav-btn|\.students-header-actions|\.student-manage-row/.test(base))
  throw new Error('Legacy inner-page rules remain in the preserved home/heart layer.');
 for(const token of ['--admin-canvas:#F5F2E8','--admin-paper:#F5F2E8','--admin-petrol:#6B2638','--admin-control-height:34px','--admin-field-height:36px'])
