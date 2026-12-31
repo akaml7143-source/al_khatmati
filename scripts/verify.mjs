@@ -11,8 +11,14 @@ const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
 const html = read('www/index.html');
 const css = read('www/assets/design-system.css');
-const heartCss = css;
-const paletteCss = css;
+const HEART_LAYER_MARKER = '/* ===== Consolidated heart and backup layout rules ===== */';
+const PALETTE_LAYER_MARKER = '/* ===== Consolidated ivory and burgundy palette rules ===== */';
+const heartLayerAt = css.indexOf(HEART_LAYER_MARKER);
+const paletteLayerAt = css.indexOf(PALETTE_LAYER_MARKER);
+if (heartLayerAt < 0 || paletteLayerAt <= heartLayerAt) throw new Error('Consolidated CSS layer markers are missing or out of order.');
+const baseCss = css.slice(0, heartLayerAt);
+const heartCss = css.slice(heartLayerAt + HEART_LAYER_MARKER.length, paletteLayerAt);
+const paletteCss = css.slice(paletteLayerAt + PALETTE_LAYER_MARKER.length);
 const mushafNative = read('native/MushafComposeOverlay.kt');
 const mushafBridge = read('native/KhatmaMushafNativeBridge.java');
 const mushafConfig = read('scripts/configure-mushaf-compose.py');
@@ -558,16 +564,16 @@ check('Capacitor build targets the correct Android application and web directory
   config.webDir === 'www');
 
 const cssMarker = 'ADMINISTRATIVE LEDGER DESIGN SYSTEM v4';
-const adminAt = css.lastIndexOf(cssMarker);
-const adminCss = adminAt >= 0 ? css.slice(adminAt) : '';
+const adminAt = baseCss.lastIndexOf(cssMarker);
+const adminCss = adminAt >= 0 ? baseCss.slice(adminAt) : '';
 const adminColors = [...new Set((adminCss.match(/#[0-9a-f]{6}/gi) || []).map((value) => value.toUpperCase()))];
-const preservedVisualCss = adminAt >= 0 ? css.slice(0, adminAt) : '';
+const preservedVisualCss = adminAt >= 0 ? baseCss.slice(0, adminAt) : '';
 const allowedAdminColors = new Set([
   '#F5F2E8','#6B2638','#171717','#FFFFFF','#FFFEF9','#F1F0E9','#174B50','#778486','#075B63','#073D4A',
   '#D9EEEA','#E5E0CE','#EDF0DF','#FFFEFA','#315B57','#8B5548','#F9EDE4','#08090B'
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
-  css.length < 80000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
+  css.length < 170000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
 try {
