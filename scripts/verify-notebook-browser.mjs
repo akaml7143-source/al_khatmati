@@ -877,8 +877,8 @@ check(vp.label+': completed hearts have varied, sufficiently visible heartbeat t
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': only the fixed outer heart frame remains; the 604 hearts scroll underneath with an 8px inset',
-  !heartMetrics.hasHeading&&heartMetrics.headingText===''&&!heartMetrics.metaVisible&&
+check(vp.label+': student/date frame remains visible above the scrolling 604 hearts with an 8px inset',
+  !heartMetrics.hasHeading&&heartMetrics.headingText===''&&heartMetrics.metaVisible&&
   heartMetrics.headerPosition==='static'&&heartMetrics.headerBorderStyle==='solid'&&
   heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1px'&&
   heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius==='14px'&&heartMetrics.framePadding==='0px'&&

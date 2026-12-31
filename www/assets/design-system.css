@@ -1648,7 +1648,7 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
 /* Final user-requested layout refinements. */
 
 html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
- display:inline-flex!important;flex:0 1 145px!important;width:130px!important;min-width:130px!important;max-width:145px!important;
+ display:inline-flex!important;flex:0 0 120px!important;width:120px!important;min-width:120px!important;max-width:120px!important;
  height:34px!important;min-height:34px!important;max-height:34px!important;margin:0 auto!important;padding:0 10px!important;
  color:#FFFFFF!important;background:var(--app-accent)!important;background-color:var(--app-accent)!important;
  border:1px solid var(--app-accent)!important;border-radius:10px!important;box-shadow:0 3px 9px var(--app-accent-shadow)!important;
@@ -1656,7 +1656,7 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
 }
 #attendance-screen .attendance-row{
  display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;align-items:center!important;gap:5px!important;
- min-height:44px!important;margin:0!important;padding:4px 3px!important;border-bottom:1px solid var(--admin-line)!important;
+ min-height:44px!important;margin:0!important;padding:4px 3px!important;border-bottom:0!important;
 }
 #attendance-screen .attendance-name-cell{
  display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;min-height:34px!important;gap:5px!important;

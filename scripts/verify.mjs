@@ -657,7 +657,7 @@ check('Theme page displays the exact instruction above the five colour circles',
   paletteCss.includes('#settings-screen .theme-instruction{'));
 check('Backup return button uses the shared app navigation dimensions and appearance',
   paletteCss.includes('html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
-  paletteCss.includes('width:130px!important;') && paletteCss.includes('min-width:130px!important;') &&
+  paletteCss.includes('width:120px!important;') && paletteCss.includes('min-width:120px!important;') && paletteCss.includes('flex:0 0 120px!important;') &&
   paletteCss.includes('height:34px!important;') && paletteCss.includes('border-radius:10px!important;') &&
   paletteCss.includes('background:var(--app-accent)!important;'));
 check('Attendance name fields match the student-list name cell geometry and visual style',
