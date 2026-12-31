@@ -924,12 +924,13 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
   --app-accent-deep:#4B1B28;
   --admin-canvas:#F5F2E8;
   --admin-ink:#171717;
+  --app-accent-shadow:rgba(107,38,56,.18);
 }
-:root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835}
-:root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F}
-:root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28}
-:root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D}
-:root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}
+:root[data-color-theme="green"]{--app-accent:#256B54;--app-accent-deep:#174835;--app-accent-shadow:rgba(37,107,84,.18)}
+:root[data-color-theme="sand"]{--app-accent:#8A6A35;--app-accent-deep:#60461F;--app-accent-shadow:rgba(138,106,53,.18)}
+:root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28;--app-accent-shadow:rgba(107,38,56,.18)}
+:root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D;--app-accent-shadow:rgba(198,83,27,.18)}
+:root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}
 :root[data-color-theme]{
   --app-burgundy:var(--app-accent);
   --admin-petrol:var(--app-accent);
@@ -1140,3 +1141,83 @@ html[data-color-theme] body #settings-screen.backup-dashboard-open .backup-actio
 html[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
   background:var(--app-accent)!important;background-color:var(--app-accent)!important;border-color:var(--app-accent)!important;color:#FFFFFF!important;
 }
+
+
+/* Restore inner-page geometry/contrast that belongs to the compact palette contract. */
+#attendance-screen .attendance-bottom-nav>.bottom-nav-btn,
+#students-screen .students-bottom-nav>.bottom-nav-btn,
+#certificate-screen>.bottom-nav>.bottom-nav-btn,
+#settings-screen .settings-bottom-nav>.bottom-nav-btn,
+#settings-screen.manage-dashboard-open .settings-bottom-nav>.bottom-nav-btn,
+#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn,
+#attendance-screen button#attendance-search-toggle,
+#students-screen button#student-search-toggle{
+  box-shadow:0 3px 9px var(--app-accent-shadow)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#attendance-screen .attendance-bottom-nav,
+#students-screen .students-bottom-nav,
+#certificate-screen>.bottom-nav,
+#settings-screen .settings-bottom-nav{
+  justify-content:space-between!important;
+  gap:6px!important;
+  padding:0 3px!important;
+}
+#attendance-screen .attendance-bottom-nav>.bottom-nav-btn,
+#students-screen .students-bottom-nav>.bottom-nav-btn,
+#certificate-screen>.bottom-nav>.bottom-nav-btn,
+#settings-screen .settings-bottom-nav>.bottom-nav-btn{
+  width:130px!important;
+  min-width:130px!important;
+  max-width:145px!important;
+  flex:0 1 145px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  border-radius:10px!important;
+}
+#students-screen .student-name,
+#students-screen button.student-open.student-open-table,
+#students-screen .student-manage-name{color:#171717!important}
+#settings-screen .settings-statistics-title{color:var(--app-accent)!important}
+#settings-screen .settings-statistics-value,
+#settings-screen .settings-statistics-label{color:#171717!important}
+#certificate-screen .heart-page-glyph{
+  color:#FFFFFF!important;
+  -webkit-text-stroke:0 transparent!important;
+}
+#certificate-screen .heart-page.is-completed .heart-page-glyph{
+  color:#8F001A!important;
+  -webkit-text-stroke:0 transparent!important;
+}
+#certificate-screen .certificate-sticky-header{
+  position:sticky!important;
+  top:calc(max(env(safe-area-inset-top,0px),24px) + 2px)!important;
+  z-index:30!important;
+  box-sizing:border-box!important;
+  width:min(100%,1000px)!important;
+  margin:0 auto 6px!important;
+  padding:9px 14px 11px!important;
+  color:#171717!important;
+  background:#F5F2E8!important;
+  border:3px double var(--app-accent)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--app-accent) 8%,transparent),0 4px 12px rgba(23,23,23,.08)!important;
+}
+#certificate-screen .certificate-sticky-header::before,
+#certificate-screen .certificate-sticky-header::after{
+  position:absolute;z-index:1;color:var(--app-accent)!important;font-size:17px!important;line-height:1!important;pointer-events:none!important;
+}
+#certificate-screen .certificate-sticky-header::before{content:"❦";top:2px;right:10px}
+#certificate-screen .certificate-sticky-header::after{content:"❦";bottom:2px;left:10px}
+#certificate-screen .heart-heading-title{
+  display:block!important;margin:0 0 5px!important;padding:0!important;
+  color:#171717!important;font-size:clamp(20px,4.8vw,24px)!important;
+  font-weight:900!important;line-height:1.25!important;text-align:center!important;
+}
+#certificate-screen .student-meta.student-meta-card{color:#171717!important;font-size:clamp(15px,3.8vw,18px)!important;font-weight:900!important}
+#certificate-screen .student-meta-card .meta-name,
+#certificate-screen .student-meta-card .meta-date,
+#certificate-screen .student-meta-card .meta-name span,
+#certificate-screen .student-meta-card .meta-date span{color:#171717!important;font-weight:900!important}
