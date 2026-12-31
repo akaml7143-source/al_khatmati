@@ -717,7 +717,7 @@ try{
   const heartMetrics=await page.evaluate(()=>{
  const screen=document.getElementById('certificate-screen');
  const scroll=document.getElementById('heart-pages-scroll');
- const header=screen.querySelector('.certificate-sticky-header');
+ const frame=document.getElementById('certificate');
  const stage=document.querySelector('.heart-stage');
  const grid=document.getElementById('heart-pages-grid');
  const hearts=[...grid.querySelectorAll('.heart-page')];
@@ -732,12 +732,15 @@ try{
  const completedNumberStyle=getComputedStyle(firstNumber);
  const durations=new Set(hearts.filter(x=>x.classList.contains('is-completed')).map(x=>getComputedStyle(x.querySelector('.heart-page-glyph')).animationDuration));
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
- const headerTop=header.getBoundingClientRect().top,footerTop=nav.getBoundingClientRect().top;
+ const frameRectBefore=frame.getBoundingClientRect(),firstHeartRectBefore=first.getBoundingClientRect();
+ const footerTop=nav.getBoundingClientRect().top;
+ const frameStyle=getComputedStyle(frame);
  const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),scrollRect=scroll.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
  const glyphRect=firstGlyph.getBoundingClientRect(),emptyGlyphRect=emptyGlyph.getBoundingClientRect();
  const cellRect=first.getBoundingClientRect(),emptyCellRect=empty.getBoundingClientRect();
  const gridStyle=getComputedStyle(grid),scrollStyle=getComputedStyle(scroll);
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
+ const frameRectAfter=frame.getBoundingClientRect(),firstHeartRectAfter=first.getBoundingClientRect();
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
@@ -746,7 +749,7 @@ try{
    cellWidth:cellRect.width,cellHeight:cellRect.height,emptyCellWidth:emptyCellRect.width,emptyCellHeight:emptyCellRect.height,
    glyphCssWidth:parseFloat(firstStyle.width),glyphCssHeight:parseFloat(firstStyle.height),
    columns:gridStyle.gridTemplateColumns.trim().split(/\s+/).length,columnGap:gridStyle.columnGap,rowGap:gridStyle.rowGap,
-   scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
+   scrollPaddingTop:scrollStyle.paddingTop,scrollPaddingLeft:scrollStyle.paddingLeft,scrollPaddingRight:scrollStyle.paddingRight,scrollPaddingBottom:scrollStyle.paddingBottom,
    numberFontSize:parseFloat(numberStyle.fontSize),numberFontWeight:numberStyle.fontWeight,numberGridRow:numberStyle.gridRowStart,numberGridColumn:numberStyle.gridColumnStart,numberZIndex:numberStyle.zIndex,numberPosition:numberStyle.position,
    numberBorder:numberStyle.borderTopWidth,completedNumberBorder:completedNumberStyle.borderTopWidth,numberRadius:numberStyle.borderTopLeftRadius,completedNumberRadius:completedNumberStyle.borderTopLeftRadius,
    numberPadding:numberStyle.padding,completedNumberPadding:completedNumberStyle.padding,numberRect:emptyNumber.getBoundingClientRect().toJSON(),completedNumberRect:firstNumber.getBoundingClientRect().toJSON(),heartChildCount:first.children.length,emptyOutline:emptyStyle.filter,
@@ -759,13 +762,17 @@ try{
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
    number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,emptyGlyphBounds:emptyGlyph.getBoundingClientRect().toJSON(),completedGlyphBounds:firstGlyph.getBoundingClientRect().toJSON(),animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
-   headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+   headerTop:frameRectBefore.top,headerAfter:frameRectAfter.top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+   frameBottomBefore:frameRectBefore.bottom,frameBottomAfter:frameRectAfter.bottom,
+   firstHeartTopBefore:firstHeartRectBefore.top,firstHeartTopAfter:firstHeartRectAfter.top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
-   hasHeading:!!header.querySelector('.heart-heading-title'),headingText:header.querySelector('.heart-heading-title')?.textContent.trim(),headingColor:getComputedStyle(header.querySelector('.heart-heading-title')).color,headerPosition:getComputedStyle(header).position,headerBorderStyle:getComputedStyle(header).borderTopStyle,headerBorderColor:getComputedStyle(header).borderTopColor,hasProgress:!!screen.querySelector('.tree-progress'),
-   hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!header.querySelector('.student-meta-card'),
+   hasHeading:!!screen.querySelector('.heart-heading-title'),headingText:screen.querySelector('.heart-heading-title')?.textContent.trim()||'',headingColor:'',
+   headerPosition:frameStyle.position,headerBorderStyle:frameStyle.borderTopStyle,headerBorderColor:frameStyle.borderTopColor,headerBorderWidth:frameStyle.borderTopWidth,
+   hasProgress:!!screen.querySelector('.tree-progress'),
+   hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!screen.querySelector('.student-meta-card'),
    glyphTransform:firstStyle.transform,emptyTransform:getComputedStyle(emptyGlyph).transform,
    gridWidth:Math.round(gridRect.width),heartScrollWidth:Math.round(scrollRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
-   headerBg:getComputedStyle(header).backgroundColor,headerRadius:getComputedStyle(header).borderRadius,
+   headerBg:frameStyle.backgroundColor,headerRadius:frameStyle.borderRadius,framePadding:frameStyle.padding,
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
    overflow:gridRect.left<stageRect.left-1||gridRect.right>stageRect.right+1||
      stageRect.left<screenRect.left-1||stageRect.right>screenRect.right+1};
@@ -796,7 +803,7 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0&&heartMetrics.gridWidth>=heartMetrics.stageWidth-40&&heartMetrics.heartScrollWidth>=heartMetrics.stageWidth-1,JSON.stringify(heartMetrics));
  check(vp.label+': Emoji states 🤍/❤️ show a white empty heart and blood-burgundy completion',
-  heartMetrics.scrollPaddingLeft==='18px'&&heartMetrics.scrollPaddingRight==='18px'&&heartMetrics.scrollPaddingBottom===((vp.width>vp.height&&vp.height<=560)?'26px':'32px')&&
+  heartMetrics.scrollPaddingTop==='8px'&&heartMetrics.scrollPaddingLeft==='8px'&&heartMetrics.scrollPaddingRight==='8px'&&heartMetrics.scrollPaddingBottom==='8px'&&
   heartMetrics.glyph==='❤️'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphColor==='rgb(143, 0, 26)'&&
   heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.emptyStrokeWidth==='0px'&&
   heartMetrics.maskImage==='none'&&heartMetrics.firstFilter.includes('saturate(1.8)'),JSON.stringify(heartMetrics));
@@ -816,11 +823,14 @@ check(vp.label+': completed hearts have varied, sufficiently visible heartbeat t
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': decorative heart heading stays fixed above the grid with black text and burgundy double frame',
-  heartMetrics.hasHeading&&heartMetrics.headingText==='متابعة الختمة القرآنية'&&heartMetrics.headingColor==='rgb(23, 23, 23)'&&heartMetrics.headerPosition==='sticky'&&heartMetrics.headerBorderStyle==='double'&&heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&!heartMetrics.hasProgress&&!heartMetrics.hasFeedback&&heartMetrics.metaVisible&&
-  heartMetrics.screenScroll===0&&Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&
-  Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(245, 242, 232)'&&
-  heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
+check(vp.label+': only the fixed outer heart frame remains; the 604 hearts scroll underneath with an 8px inset',
+  !heartMetrics.hasHeading&&heartMetrics.headingText===''&&!heartMetrics.metaVisible&&
+  heartMetrics.headerPosition==='static'&&heartMetrics.headerBorderStyle==='solid'&&
+  heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1.5px'&&
+  heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius==='14px'&&heartMetrics.framePadding==='0px'&&
+  heartMetrics.hasProgress===false&&heartMetrics.hasFeedback===false&&heartMetrics.screenScroll===0&&heartMetrics.innerScroll>0&&
+  Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.frameBottomBefore-heartMetrics.frameBottomAfter)<1&&
+  Math.abs(heartMetrics.firstHeartTopBefore-heartMetrics.firstHeartTopAfter)>=30&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1,
   JSON.stringify(heartMetrics));
 const hapticMetrics=await page.evaluate(()=>{
  const selectors=[
@@ -837,10 +847,10 @@ const hapticMetrics=await page.evaluate(()=>{
 });
 check(vp.label+': haptic routes cover buttons, names, sequence numbers, counters and hearts',
  hapticMetrics.allFound&&hapticMetrics.count===7&&
- html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')")&&
+ html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle,.student-name,.heart-page')")&&
  html.includes("vibrate(button ? [12, 22, 14] : 14)")&&
  html.includes("}, { capture:true });")&&
- nativeSetup.includes('KhatmaHapticsBridge')&&nativeSetup.includes('VIBRATE')&&nativeSetup.includes('addJavascriptInterface(new KhatmaHapticsBridge(this), "KhatmaHaptics")'),JSON.stringify(hapticMetrics));
+ nativeSetup.includes('KhatmaHapticsBridge')&&nativeSetup.includes('VIBRATE')&&nativeSetup.includes('addJavascriptInterface(new KhatmaHapticsBridge(this, webView), "KhatmaHaptics")')&&nativeSetup.includes('HapticFeedbackConstants.KEYBOARD_TAP')&&nativeSetup.includes('performHapticFeedback')&&nativeSetup.includes('runOnUiThread'),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
