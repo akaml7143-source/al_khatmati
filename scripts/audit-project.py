@@ -415,7 +415,7 @@ if "#settings-screen .settings-statistics-title,#settings-screen .settings-stati
 if not all(token in html for token in (
     "target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')",
     "vibrate(button ? [12, 22, 14] : 14)",
-)) or "openMushafPage(page);\\n          vibrate(14);" in html:
+)) or "openMushafPage(page);\n          vibrate(14);" in html:
     raise SystemExit("Haptics must cover buttons, names, serial numbers and hearts without duplicate heart pulses.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
