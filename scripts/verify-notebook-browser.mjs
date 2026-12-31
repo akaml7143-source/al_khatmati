@@ -312,11 +312,12 @@ try{
      circle:button.querySelector('.theme-swatch')?size(button.querySelector('.theme-swatch')):null,
      aria:button.getAttribute('aria-label')}));
    const description=theme.querySelector('.theme-help');
+   const instruction=theme.querySelector('.theme-instruction');
    settings.className=originalClass;
-   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description};
+   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description,instructionText:instruction?.textContent.trim()||''};
   });
   check(vp.label+': backup return button matches the app action dimensions',
-   compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.width<=145&&compactSettingsControls.backStyle.height===34&&
+   compactSettingsControls.backStyle.width===120&&compactSettingsControls.backStyle.height===34&&
    compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)',JSON.stringify(compactSettingsControls));
   check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
@@ -324,9 +325,19 @@ try{
    compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.position==='absolute',JSON.stringify(compactSettingsControls));
   check(vp.label+': colour page shows only five centered circles inside compact frames',
    compactSettingsControls.swatches.length===5&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
-   !compactSettingsControls.hasDescription,JSON.stringify(compactSettingsControls));
+   !compactSettingsControls.hasDescription&&compactSettingsControls.instructionText==='اختر أحد الألوان،',JSON.stringify(compactSettingsControls));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
+  const studentHeaderContract=await page.evaluate(()=>{
+   const header=document.getElementById('student-heart-header');
+   const meta=header?.querySelector('.student-meta-card');
+   return {exists:!!header&&!!meta,hiddenInitially:header?.hidden===true,
+    fixedSibling:!!header&&header.parentElement?.id==='certificate',
+    scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header};
+  });
+  check(vp.label+': student name/date frame is restored above the independently scrolling hearts',
+   studentHeaderContract.exists&&studentHeaderContract.hiddenInitially&&studentHeaderContract.fixedSibling&&studentHeaderContract.scrollIsSeparate,
+   JSON.stringify(studentHeaderContract));
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
    return {width:Math.round(r.width),height:Math.round(r.height),clientWidth:el.clientWidth,background:s.backgroundColor,color:s.color,
@@ -864,8 +875,8 @@ check(vp.label+': completed hearts have varied, sufficiently visible heartbeat t
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': only the fixed outer heart frame remains; the 604 hearts scroll underneath with an 8px inset',
-  !heartMetrics.hasHeading&&heartMetrics.headingText===''&&!heartMetrics.metaVisible&&
+check(vp.label+': student/date frame remains above the 604 hearts while they scroll underneath with an 8px inset',
+  !heartMetrics.hasHeading&&heartMetrics.headingText===''&&heartMetrics.metaVisible&&
   heartMetrics.headerPosition==='static'&&heartMetrics.headerBorderStyle==='solid'&&
   heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1px'&&
   heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius==='14px'&&heartMetrics.framePadding==='0px'&&
