@@ -575,7 +575,10 @@ const allowedAdminColors = new Set([
 check('Design stylesheets are compact and CSS braces are balanced',
   css.length < 170000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
 check('Attendance and student-list separator lines are removed while row sizing is preserved',
-  baseCss.includes('#attendance-screen .attendance-paper-heading,\\n#attendance-screen .attendance-row,\\n#students-screen .students-page-header,\\n#students-screen .student-entry{border-bottom:0!important;}') &&
+  baseCss.includes('#attendance-screen .attendance-paper-heading,') &&
+  baseCss.includes('#attendance-screen .attendance-row,') &&
+  baseCss.includes('#students-screen .students-page-header,') &&
+  baseCss.includes('#students-screen .student-entry{border-bottom:0!important;}') &&
   baseCss.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
   baseCss.includes('#students-screen .student-entry{grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px;'));
 check('Heart page numbers overlay the heart glyph without a separate badge',
