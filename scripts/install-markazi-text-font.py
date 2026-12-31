@@ -27,8 +27,10 @@ SELECTED_FONT_PATHS = {
 }
 if not ARCHIVE.is_file():
     raise SystemExit("Missing Markazi Text archive: scripts/markazi-text.zip")
-if not HTML.is_file() or not CSS.is_file() or not (ASSETS / "heart-backup-ui.css").is_file() or not SW.is_file():
+if not HTML.is_file() or not CSS.is_file() or not SW.is_file():
     raise SystemExit("Application HTML, consolidated design stylesheet or service worker is missing")
+if any((ASSETS / name).exists() for name in ("heart-backup-ui.css", "palette-silver-burgundy.css")):
+    raise SystemExit("Retired split CSS layers must be removed after consolidation.")
 
 # Clean any output left by the previous font before extracting the new family.
 if OUTPUT.exists():
@@ -119,7 +121,7 @@ if "Vahid" in html or "vahid-fonts" in html:
 sw = SW.read_text(encoding="utf-8")
 # Preserve the cache version explicitly set in www/sw.js; do not reset it during font installation.
 shell = [
-    "./", "./index.html", "./assets/design-system.css?v=138", "./assets/heart-backup-ui.css?v=21", "./assets/palette-silver-burgundy.css?v=9", "./date-utils.js", "./student-ranking.js",
+    "./", "./index.html", "./assets/design-system.css?v=139", "./date-utils.js", "./student-ranking.js",
     "./attendance-student-link.js", "./attendance-statistics.js", "./manifest.webmanifest", "./assets/1798325656825.jpg", "./assets/k8u.png",
     "./assets/markazi-text-fonts/fonts.css"
 ]
