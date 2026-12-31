@@ -658,9 +658,10 @@ check('Backup back button, password placeholder and five circle-only palette cho
   paletteCss.includes('#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
   paletteCss.includes('width:clamp(130px,38vw,145px)!important;') &&
   paletteCss.includes('height:34px!important;') &&
-  paletteCss.includes('#settings-screen.backup-dashboard-open #backup-restore-password{') &&
+  paletteCss.includes('#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{') &&
   paletteCss.includes('padding-right:10px!important;') &&
   paletteCss.includes('padding-left:34px!important;') &&
+  paletteCss.includes('#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{') &&
   paletteCss.includes('left:9px!important;') &&
   html.includes('aria-label="أزرق سمائي"') &&
   !html.includes('class="theme-help"') &&
