@@ -197,6 +197,10 @@ check('Mushaf has two matching 155–170dp footer actions, equal top/bottom spac
   mushafNative.includes('val buttonWidth = minOf(132.dp') &&
   mushafNative.includes('MushafMoonButton(') &&
   mushafNative.includes('MushafPenButton(') &&
+  mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
+  mushafNative.includes('.background(MushafPetrol)') &&
+  mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
+  html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
   mushafNative.includes('onNightModeChanged') &&
   mushafNative.includes('onPenChanged') &&
   mushafNative.includes('nightMode = nightMode') &&
@@ -490,7 +494,8 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   paletteCss.includes("border:0!important;") && paletteCss.includes("border-radius:0!important;") && paletteCss.includes("box-shadow:none!important;") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
-  html.includes('class="student-meta student-meta-card"') &&
+  !html.includes('certificate-sticky-header') &&
+  !html.includes('class="student-meta student-meta-card"') &&
   !html.includes('id="heart-pen-toggle"') &&
   !html.includes('id="heart-mushaf-theme-toggle"'));
 check('Backup reminder days/time and offline notification actions are configured',
@@ -583,13 +588,16 @@ check('Attendance name fields have full rounded visible outlines and compact spa
   baseCss.includes('border:1px solid var(--admin-line);') &&
   baseCss.includes('border-radius:9px;') &&
   baseCss.includes('background:#F5F2E8;') &&
-  baseCss.includes('gap:5px;'));
+  baseCss.includes('gap:5px;') &&
+  css.includes('html:root[data-color-theme] body #attendance-screen .attendance-name-input,') &&
+  css.includes('height:34px!important;') &&
+  css.includes('border-radius:7px!important;'));
 check('Attendance and student-list separator lines are removed while row sizing is preserved',
   baseCss.includes('#attendance-screen .attendance-paper-heading,') &&
   baseCss.includes('#attendance-screen .attendance-row,') &&
   baseCss.includes('#students-screen .students-page-header,') &&
   baseCss.includes('#students-screen .student-entry{border-bottom:0!important;}') &&
-  baseCss.includes('#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;') &&
+  baseCss.includes('#attendance-screen .attendance-name-input{display:block;flex:1 1 auto;box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;max-height:34px;') &&
   baseCss.includes('#students-screen .student-entry{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px;padding:4px 3px}'));
 check('Heart page numbers overlay the heart glyph without a separate badge',
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen .heart-page-number,') &&
@@ -641,6 +649,20 @@ check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #settings-screen button:not(.app-theme-choice)') &&
   paletteCss.includes('html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button') &&
   paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'));
+check('Backup back button, password placeholder and five circle-only palette choices use compact layout',
+  paletteCss.includes('#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
+  paletteCss.includes('width:clamp(130px,38vw,145px)!important;') &&
+  paletteCss.includes('height:34px!important;') &&
+  paletteCss.includes('#settings-screen.backup-dashboard-open #backup-restore-password{') &&
+  paletteCss.includes('padding-right:10px!important;') &&
+  paletteCss.includes('padding-left:34px!important;') &&
+  paletteCss.includes('left:9px!important;') &&
+  html.includes('aria-label="أزرق سمائي"') &&
+  !html.includes('class="theme-help"') &&
+  !html.includes('<span>أخضر</span>') &&
+  paletteCss.includes('width:56px!important;') &&
+  paletteCss.includes('height:56px!important;') &&
+  paletteCss.includes('display:none!important'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
@@ -648,18 +670,18 @@ check('Legacy CSS palettes and retired selectors are absent',
   css.includes('#certificate-screen button:not(.heart-page)') &&
   css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center') &&
   (css.match(/scaleX\(-1\)/g)||[]).length===2);
-check('Student/date card stays above the white grid with no title, progress or feedback',
-  html.includes('class="certificate-sticky-header"') &&
-  html.includes('class="student-meta student-meta-card"') &&
-  html.includes('aria-label="متابعة صفحات القراءة"') &&
-  html.indexOf('class="certificate-sticky-header"') < html.indexOf('class="certificate-scroll"') &&
-  html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
-  !html.includes('certificate-heading-title') && !html.includes('tree-progress') &&
-  !html.includes('heart-page-feedback') && !html.includes('قلوب الختمة') &&
-  adminCss.includes('#certificate-screen.active{display:flex;flex-direction:column;overflow:hidden;background:#fff;') &&
-  adminCss.includes('#certificate-screen .certificate-sticky-header{position:relative;') &&
-  adminCss.includes('#certificate-screen .certificate-scroll{position:relative;') &&
-  heartCss.includes('overflow-y:auto!important;') && heartCss.includes('overscroll-behavior-y:contain'));
+check('Hearts page keeps only the fixed outer frame; the inner page list scrolls',
+  !html.includes('certificate-sticky-header') &&
+  !html.includes('heart-heading-title') &&
+  !html.includes('student-meta-card') &&
+  html.includes('id="certificate"') && html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #certificate{') &&
+  paletteCss.includes('border:1.5px solid var(--app-accent)!important;') &&
+  paletteCss.includes('border-radius:14px!important;') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{') &&
+  paletteCss.includes('padding:8px!important;') &&
+  paletteCss.includes('overflow-y:auto!important;') &&
+  paletteCss.includes('overflow:hidden!important;'));
 check('Application statistics provide four equal white tiles with black text',
   html.includes('إحصائيات التطبيق') && !html.includes('إحصائيات الختمة') &&
   ['total-students-stat','total-pages-stat','work-days-stat','total-ayahs-stat'].every(id => html.includes('id="' + id + '"')) &&
@@ -784,11 +806,17 @@ check('Touch ripple and button jiggle remain active on inner-page actions',
   html.includes("button.classList.add('app-button-press')") &&
   html.includes('vibrate(button ? [12, 22, 14] : 14)'));
 check('Haptics cover buttons, attendance names and numbers, student counters and hearts',
-  html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')") &&
+  html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle,.student-name,.heart-page')") &&
   html.includes("vibrate(button ? [12, 22, 14] : 14)") &&
+  html.includes("if (elapsed === 0) bridge.pulse(pulse);") &&
   html.includes("}, { capture:true });") &&
+  html.includes("document.addEventListener('keydown'") &&
   !extractFunctionSource(html,'buildPageGrid').includes('vibrate(') &&
-  nativeScript.includes('KhatmaHapticsBridge') && nativeScript.includes('VIBRATE'));
+  nativeScript.includes('KhatmaHapticsBridge') && nativeScript.includes('VIBRATE') &&
+  nativeScript.includes('HapticFeedbackConstants.KEYBOARD_TAP') &&
+  nativeScript.includes('performHapticFeedback') &&
+  nativeScript.includes('activity.runOnUiThread') &&
+  nativeScript.includes('new KhatmaHapticsBridge(this, webView)'));
 check('Legacy selectors for attendance, students and settings were removed from the preserved home/heart layer',
   !['.screen:not(.welcome-screen)','.attendance-topline','.attendance-day-nav-btn','.attendance-search-toggle',
     '.bottom-nav-btn','.students-header-actions','.student-manage-row','.students-screen-content',
