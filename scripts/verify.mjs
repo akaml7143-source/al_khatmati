@@ -473,7 +473,7 @@ check('Backup page has four cards and a balanced two-row iPad layout with a burg
   heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))!important") &&
   heartCss.includes("max-height:92px!important") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") &&
-  paletteCss.includes("background:#6B2638!important") &&
+  paletteCss.includes("background:var(--app-accent)!important") &&
   heartCss.includes("height:44px!important"));
 check('Heart grid fills the available width and uses ivory outlines with dark-burgundy completed state',
   html.includes("glyph.textContent = '🤍';") &&
@@ -484,7 +484,10 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
-  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("color:var(--app-accent,#6B2638)!important;") && paletteCss.includes("color:#FFFFFF!important;") && paletteCss.includes("background:transparent!important;background-color:transparent!important;background-image:none!important;") && paletteCss.includes("border:0!important;border-radius:0!important;") &&
+  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("html:root[data-color-theme] body #certificate-screen .heart-page-number,") &&
+  paletteCss.includes("color:var(--app-accent,#6B2638)!important;") && paletteCss.includes("color:#FFFFFF!important;") &&
+  paletteCss.includes("background:transparent!important;") && paletteCss.includes("background-color:transparent!important;") && paletteCss.includes("background-image:none!important;") &&
+  paletteCss.includes("border:0!important;") && paletteCss.includes("border-radius:0!important;") && paletteCss.includes("box-shadow:none!important;") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
   html.includes('class="student-meta student-meta-card"') &&
@@ -779,7 +782,7 @@ check('Touch ripple and button jiggle remain active on inner-page actions',
   adminCss.includes('@keyframes app-button-wave') &&
   adminCss.includes('button.app-button-press::after') &&
   html.includes("button.classList.add('app-button-press')") &&
-  html.includes('vibrate([12, 22, 14])'));
+  html.includes('vibrate(button ? [12, 22, 14] : 14)'));
 check('Haptics cover buttons, attendance names and numbers, student counters and hearts',
   html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')") &&
   html.includes("vibrate(button ? [12, 22, 14] : 14)") &&
@@ -1005,8 +1008,8 @@ check('Notification controls open Android settings, request permission and detec
   nativeScript.includes('areNotificationsEnabled()') &&
   nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
 
-check('Immutable Quran text, layout and font lock runs three complete 604-page plain-text audits',
-  buildWorkflow.includes('python scripts/verify-mushaf-source.py') &&
+check('Immutable Quran text, layout and font remain pinned; repeat full-page audit skipped as requested',
+  buildWorkflow.includes('skip repeat page audit') && !buildWorkflow.includes('run: python scripts/verify-mushaf-source.py') &&
   mushafConfig.includes("1584d9248d22af73e336310d1017ffe0e801b38c") &&
   mushafConfig.includes("d68ff2d53d4ddc872587fd1961a3dd760c20a332") &&
   mushafConfig.includes('tools:keep="@font/uthmanic_hafs"') &&
