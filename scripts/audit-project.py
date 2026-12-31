@@ -29,8 +29,12 @@ html = HTML.read_text(encoding="utf-8")
 css = CSS.read_text(encoding="utf-8")
 if any((WWW / "assets" / name).exists() for name in ("heart-backup-ui.css", "palette-silver-burgundy.css")):
     raise SystemExit("Retired split CSS files must be absent from the cleaned project.")
-heart_css = css
-palette_css = css
+heart_marker = "/* ===== Consolidated heart and backup layout rules ===== */"
+palette_marker = "/* ===== Consolidated ivory and burgundy palette rules ===== */"
+if heart_marker not in css or palette_marker not in css:
+    raise SystemExit("The consolidated stylesheet is missing its original cascade layer markers.")
+base_stylesheet, style_tail = css.split(heart_marker, 1)
+heart_css, palette_css = style_tail.split(palette_marker, 1)
 sw = SW.read_text(encoding="utf-8")
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
@@ -72,9 +76,9 @@ if min(theme_call, load_call, attendance_call) < 0 or not (theme_call < load_cal
     raise SystemExit("Theme activation must precede data initialization.")
 
 marker = "ADMINISTRATIVE LEDGER DESIGN SYSTEM v4"
-if marker not in css:
+if marker not in base_stylesheet:
     raise SystemExit("The v2 administrative stylesheet block is missing.")
-admin_css = css[css.rfind(marker):]
+admin_css = base_stylesheet[base_stylesheet.rfind(marker):]
 palette = {
     "--admin-canvas": "#F5F2E8",
     "--admin-paper": "#F5F2E8",
