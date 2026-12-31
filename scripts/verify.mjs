@@ -630,7 +630,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:var(--app-accent)','--admin-line:var(--app-accent)']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/design-system.css?v=144') && !html.includes('palette-silver-burgundy.css') &&
+  html.includes('assets/design-system.css?v=145') && !html.includes('palette-silver-burgundy.css') &&
   paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
   paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
@@ -841,15 +841,15 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=144') &&
+  fontInstaller.includes('design-system.css?v=145') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=144') &&
+  html.includes('assets/design-system.css?v=145') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=144') &&
+  sw.includes('./assets/design-system.css?v=145') &&
   !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
-  html.includes('assets/design-system.css?v=144') &&
+  html.includes('assets/design-system.css?v=145') &&
   !html.includes('heart-backup-ui.css') && !html.includes('palette-silver-burgundy.css') &&
-  fontInstaller.includes('./assets/design-system.css?v=144') &&
+  fontInstaller.includes('./assets/design-system.css?v=145') &&
   !fontInstaller.includes('./assets/heart-backup-ui.css?v=21') &&
   !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
@@ -926,7 +926,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=144"'));
+  html.includes('href="assets/design-system.css?v=145"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
