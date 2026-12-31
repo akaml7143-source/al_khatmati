@@ -1221,3 +1221,48 @@ html[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bot
 #certificate-screen .student-meta-card .meta-date,
 #certificate-screen .student-meta-card .meta-name span,
 #certificate-screen .student-meta-card .meta-date span{color:#171717!important;font-weight:900!important}
+
+
+/* Highest-priority theme corrections for older glass/legacy selectors. */
+html:root[data-color-theme] body #attendance-screen .attendance-bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #students-screen .students-bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #certificate-screen>.bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #settings-screen .settings-bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #settings-screen.manage-dashboard-open .settings-bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn,
+html:root[data-color-theme] body #attendance-screen button#attendance-search-toggle,
+html:root[data-color-theme] body #students-screen button#student-search-toggle{
+  background:var(--app-accent)!important;
+  background-color:var(--app-accent)!important;
+  border-color:var(--app-accent)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 3px 9px var(--app-accent-shadow)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html:root[data-color-theme] body #settings-screen .student-manage-name,
+html:root[data-color-theme] body #students-screen .student-manage-name,
+html:root[data-color-theme] body #students-screen .student-name,
+html:root[data-color-theme] body #students-screen button.student-open.student-open-table .student-name{
+  color:#171717!important;
+}
+html:root[data-color-theme] body #settings-screen .settings-statistics-card{
+  color:#171717!important;background:#F5F2E8!important;border:0!important;box-shadow:none!important;
+}
+html:root[data-color-theme] body #settings-screen .settings-statistics-item{
+  color:#171717!important;background:#F5F2E8!important;border:1px solid var(--admin-line)!important;
+}
+html:root[data-color-theme] body #settings-screen .settings-statistics-value,
+html:root[data-color-theme] body #settings-screen .settings-statistics-label{
+  color:#171717!important;
+}
+html:root[data-color-theme] body #settings-screen .settings-statistics-title{
+  color:var(--app-accent)!important;
+}
+html:root[data-color-theme] body #certificate-screen .heart-heading-title{
+  color:#171717!important;
+  border-color:var(--app-accent)!important;
+}
+html:root[data-color-theme] body #certificate-screen .certificate-sticky-header{
+  color:#171717!important;background:#F5F2E8!important;border-color:var(--app-accent)!important;
+}
