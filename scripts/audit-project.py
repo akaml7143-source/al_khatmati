@@ -435,27 +435,45 @@ if not all(token in html for token in (
     "new KhatmaHapticsBridge(this, webView)",
 )):
     raise SystemExit("Native haptics must execute on the Android UI thread with view feedback and vibrator fallback.")
-if 'class="certificate-sticky-header"' in html or 'class="student-meta student-meta-card"' in html or not all(token in css for token in (
+if not all(token in html for token in (
+    'id="student-heart-header" class="certificate-sticky-header"',
+    'class="student-meta student-meta-card"',
+    'id="heart-student-name"',
+    'id="heart-student-date"',
+    'id="heart-pages-scroll"',
+)) or not all(token in css for token in (
     "html:root[data-color-theme] body #certificate-screen.active #certificate{",
     "border:1.5px solid var(--app-accent)!important;",
     "border-radius:14px!important;",
     "html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{",
     "padding:8px!important;",
     "overflow-y:auto!important;",
+    "html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{",
 )):
-    raise SystemExit("The hearts page must keep only its fixed outer frame, with an 8px inset and internal scrolling.")
+    raise SystemExit("The student/date frame must stay above the hearts while only the inner 604-page list scrolls with an 8px inset.")
 if not all(token in css for token in (
     "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
     "width:clamp(130px,38vw,145px)!important;",
     "height:34px!important;",
+    "padding:0 10px!important;",
     "#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{",
     "padding-right:10px!important;",
     "padding-left:34px!important;",
     "#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{",
     "left:9px!important;",
     "#settings-screen .app-theme-choice>span:not(.theme-swatch){display:none!important}",
-)) or 'class="theme-help"' in html or "<span>أخضر</span>" in html:
+)) or 'class="theme-help"' in html or "<span>أخضر</span>" in html or '<p class="theme-instruction">اختر أحد الألوان،</p>' not in html:
     raise SystemExit("Backup controls and circle-only theme choices do not match the approved compact design.")
+if not all(token in css for token in (
+    "#attendance-screen .attendance-name-input,",
+    "#attendance-screen a.attendance-name-link,",
+    "#students-screen button.student-open.student-open-table{",
+    "height:34px!important;",
+    "background:#F5F2E8!important;",
+    "border:1px solid var(--admin-line)!important;",
+    "border-radius:7px!important;",
+)) or not all(token in html for token in ('id="attendance-rows"', 'id="students-list"')):
+    raise SystemExit("Attendance name boxes must match the student-directory name cell dimensions and shape.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
