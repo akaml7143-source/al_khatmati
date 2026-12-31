@@ -494,8 +494,10 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   paletteCss.includes("border:0!important;") && paletteCss.includes("border-radius:0!important;") && paletteCss.includes("box-shadow:none!important;") &&
   heartCss.includes("animation:khatma-heart-beat-soft") &&
   heartCss.includes("transform:scale(var(--heart-beat-peak-one,1.04))") &&
-  !html.includes('certificate-sticky-header') &&
-  !html.includes('class="student-meta student-meta-card"') &&
+  html.includes('id="student-heart-header" class="certificate-sticky-header"') &&
+  html.includes('class="student-meta student-meta-card"') &&
+  html.includes('id="heart-student-name"') && html.includes('id="heart-student-date"') &&
+  html.includes("heartHeader.hidden = false;") &&
   !html.includes('id="heart-pen-toggle"') &&
   !html.includes('id="heart-mushaf-theme-toggle"'));
 check('Backup reminder days/time and offline notification actions are configured',
@@ -638,12 +640,15 @@ check('Native Quran buttons use the same deep burgundy and the current page digi
   mushafNative.includes('containerColor = MushafPetrol') &&
   mushafNative.includes('text = toArabicDigits(currentPage)') &&
   mushafNative.includes('color = Color(0xFF171717)'));
-check('Hearts page has only a fixed outer frame and scrollable inner grid with an 8px inset',
-  !html.includes('certificate-sticky-header') && !html.includes('heart-heading-title') &&
-  !html.includes('student-meta-card') &&
+check('Hearts page restores the student/date frame above a scrollable inner grid with an 8px inset',
+  html.includes('id="student-heart-header" class="certificate-sticky-header"') &&
+  html.includes('class="student-meta student-meta-card"') &&
+  html.includes('id="heart-student-name"') && html.includes('id="heart-student-date"') &&
+  html.includes("heartHeader.hidden = false;") && !html.includes('heart-heading-title') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #certificate{') &&
   paletteCss.includes('border:1.5px solid var(--app-accent)!important;') &&
   paletteCss.includes('border-radius:14px!important;') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{') &&
   paletteCss.includes('padding:8px!important;') && paletteCss.includes('overflow:hidden!important;') &&
   paletteCss.includes('overflow-y:auto!important;'));
@@ -676,11 +681,11 @@ check('Legacy CSS palettes and retired selectors are absent',
   css.includes('#certificate-screen button:not(.heart-page)') &&
   css.includes('#attendance-note-overlay .attendance-note-diamond{box-sizing:border-box;display:grid;place-items:center;width:min(64vw,58vh,420px);max-width:420px;max-height:58vh;aspect-ratio:1;margin:0;padding:0;overflow:hidden;color:#111;background:#fff;border:1.5px solid var(--admin-petrol);border-radius:2px;box-shadow:0 18px 42px rgba(15,55,74,.22),inset 0 0 0 4px rgba(214,178,94,.18);transform:rotate(-45deg) scaleX(-1)!important;transform-origin:center center') &&
   (css.match(/scaleX\(-1\)/g)||[]).length===2);
-check('Hearts page keeps only the fixed outer frame; the inner page list scrolls',
-  !html.includes('certificate-sticky-header') &&
-  !html.includes('heart-heading-title') &&
-  !html.includes('student-meta-card') &&
+check('Hearts page keeps the student/date frame above the independently scrolling page list',
+  html.includes('id="student-heart-header" class="certificate-sticky-header"') &&
+  html.includes('class="student-meta student-meta-card"') &&
   html.includes('id="certificate"') && html.includes('id="heart-pages-scroll"') && html.includes('id="heart-pages-grid"') &&
+  paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #certificate{') &&
   paletteCss.includes('border:1.5px solid var(--app-accent)!important;') &&
   paletteCss.includes('border-radius:14px!important;') &&
