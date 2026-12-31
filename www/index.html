@@ -2809,7 +2809,7 @@
         if (button.isConnected) button.classList.add('app-button-press');
       });
       window.setTimeout(() => button.classList.remove('app-button-press'), 420);
-    });
+    }, { capture:true });
 
     $('back-welcome').addEventListener('click', () => {
       refreshAttendanceDayBoundary();
