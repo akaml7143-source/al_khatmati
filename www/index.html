@@ -124,13 +124,6 @@
 </nav></section>
 
     <section id="certificate-screen" class="screen certificate-screen" aria-label="متابعة صفحات القراءة">
-      <header class="certificate-sticky-header">
-        <h2 class="heart-heading-title">متابعة الختمة القرآنية</h2>
-        <div class="student-meta student-meta-card" dir="rtl">
-          <div class="meta-name">الاسم: <span id="certificate-student-name">اسم الطالب</span></div>
-          <div class="meta-date">التاريخ: <span id="certificate-date">٢٠٢٦ . ١٢ . ١٥</span></div>
-        </div>
-      </header>
       <div class="certificate-scroll">
         <article id="certificate" class="certificate" aria-label="صفحات القراءة">
           <div id="heart-stage" class="heart-stage">
@@ -201,13 +194,12 @@
 
         <section id="settings-detail-theme" class="settings-detail" hidden>
           <h3 class="settings-detail-title">تغيير الألوان</h3>
-          <p class="theme-help">اختر أحد الألوان الخمسة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
           <div class="app-theme-choices" role="group" aria-label="ألوان التطبيق">
-            <button type="button" class="app-theme-choice" data-color-choice="green"><span class="theme-swatch theme-swatch-green"></span><span>أخضر</span></button>
-            <button type="button" class="app-theme-choice" data-color-choice="sand"><span class="theme-swatch theme-swatch-sand"></span><span>ذهبي رملي</span></button>
-            <button type="button" class="app-theme-choice" data-color-choice="crimson"><span class="theme-swatch theme-swatch-crimson"></span><span>قرمزي</span></button>
-            <button type="button" class="app-theme-choice" data-color-choice="orange"><span class="theme-swatch theme-swatch-orange"></span><span>برتقالي</span></button>
-            <button type="button" class="app-theme-choice" data-color-choice="sky"><span class="theme-swatch theme-swatch-sky"></span><span>أزرق سمائي</span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="green" aria-label="أخضر" title="أخضر"><span class="theme-swatch theme-swatch-green"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="sand" aria-label="ذهبي رملي" title="ذهبي رملي"><span class="theme-swatch theme-swatch-sand"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="crimson" aria-label="قرمزي" title="قرمزي"><span class="theme-swatch theme-swatch-crimson"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="orange" aria-label="برتقالي" title="برتقالي"><span class="theme-swatch theme-swatch-orange"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="sky" aria-label="أزرق سمائي" title="أزرق سمائي"><span class="theme-swatch theme-swatch-sky"></span></button>
           </div>
         </section>
 
@@ -1571,7 +1563,6 @@
         Object.assign(student, previous);
         return;
       }
-      if (activeStudentId === student.id) $('certificate-student-name').textContent = student.name;
       closeEditName();
       renderStudents();
       renderManageStudents();
@@ -2602,8 +2593,6 @@
       studentCardReturnScreen = returnScreen;
       activeStudentId = id;
       showHeartsView();
-      $('certificate-student-name').textContent = student.name;
-      $('certificate-date').textContent = formatDate(student.dateOfRegistration);
       updatePageStates(student);
       showScreen('certificate-screen');
     }
@@ -2712,7 +2701,8 @@
             pattern.forEach((duration, index) => {
               if (index % 2 === 0 && Number(duration) > 0) {
                 const pulse = Math.max(10, Math.min(90, Number(duration)));
-                window.setTimeout(() => bridge.pulse(pulse), elapsed);
+                if (elapsed === 0) bridge.pulse(pulse);
+                else window.setTimeout(() => bridge.pulse(pulse), elapsed);
               }
               elapsed += Math.max(0, Number(duration) || 0);
             });
@@ -2794,7 +2784,7 @@
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
       const button = target.closest('button');
-      const numberOrName = target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle');
+      const numberOrName = target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle,.student-name,.heart-page');
       if (!button && !numberOrName) return;
       if (button && button.disabled) return;
       // The welcome swipe already has its own progress/finish haptics.
@@ -2809,6 +2799,17 @@
         if (button.isConnected) button.classList.add('app-button-press');
       });
       window.setTimeout(() => button.classList.remove('app-button-press'), 420);
+    }, { capture:true });
+
+    // Keyboard activation must provide the same tactile response as a touch.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const control = target.closest('button,.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle,.student-name,.heart-page');
+      if (!control || control.disabled) return;
+      if (control === swipeHandle || control.closest('.welcome-screen')) return;
+      vibrate(14);
     }, { capture:true });
 
     $('back-welcome').addEventListener('click', () => {
