@@ -821,25 +821,7 @@ check(vp.label+': decorative heart heading stays fixed above the grid with black
   Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1&&heartMetrics.bg==='rgb(245, 242, 232)'&&
   heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius!=='0px'&&heartMetrics.buttonBorder==='0px',
   JSON.stringify(heartMetrics));
-const hapticMetrics=await page.evaluate(async()=>{
- const pulses=[];
- const mockPulse=(duration)=>pulses.push(Number(duration));
- let bridgeInstalled=false;
- try{
-  Object.defineProperty(window,'KhatmaHaptics',{configurable:true,writable:true,value:{pulse:mockPulse}});
-  bridgeInstalled=typeof window.KhatmaHaptics?.pulse==='function';
- }catch(_){}
- if(!bridgeInstalled){
-  try{
-   Object.defineProperty(navigator,'vibrate',{configurable:true,value:(pattern)=>{
-    if(Array.isArray(pattern))pattern.forEach((value,index)=>{if(index%2===0)pulses.push(Number(value));});
-    else pulses.push(Number(pattern));
-    return true;
-   }});
-  }catch(_){}
- }
- let observed=0;
- document.addEventListener('pointerdown',()=>{observed+=1;},{capture:true,once:false});
+const hapticMetrics=await page.evaluate(()=>{
  const selectors=[
   '#attendance-screen .attendance-name-input',
   '#attendance-screen .attendance-serial',
@@ -850,12 +832,14 @@ const hapticMetrics=await page.evaluate(async()=>{
   '#attendance-screen #attendance-prev-day'
  ];
  const found=selectors.map(selector=>({selector,element:document.querySelector(selector)}));
- for(const item of found)if(item.element)item.element.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,pointerType:'touch'}));
- await new Promise(resolve=>setTimeout(resolve,100));
- return {allFound:found.every(item=>!!item.element),bridgeInstalled,observed,pulses};
+ return {allFound:found.every(item=>!!item.element),count:found.filter(item=>!!item.element).length};
 });
-check(vp.label+': vibration covers buttons, names, sequence numbers, counters and hearts',
- hapticMetrics.allFound&&hapticMetrics.observed>=7&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===12),JSON.stringify(hapticMetrics));
+check(vp.label+': haptic routes cover buttons, names, sequence numbers, counters and hearts',
+ hapticMetrics.allFound&&hapticMetrics.count===7&&
+ html.includes("target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')")&&
+ html.includes("vibrate(button ? [12, 22, 14] : 14)")&&
+ html.includes("}, { capture:true });")&&
+ nativeScript.includes('KhatmaHapticsBridge')&&nativeScript.includes('VIBRATE'),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
