@@ -1526,3 +1526,27 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open #setting
 html:root[data-color-theme] body #certificate-screen.active #certificate{
   border:1px solid var(--app-accent)!important;
 }
+
+
+/* Restore secret field: explicit RTL physical spacing overrides the compact panel reset. */
+#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{
+  direction:rtl!important;
+  text-align:right!important;
+  text-indent:0!important;
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+  padding-left:34px!important;
+  padding-right:10px!important;
+  white-space:nowrap!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-shell{
+  position:relative!important;
+}
+#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{
+  position:absolute!important;
+  top:50%!important;
+  right:auto!important;
+  left:9px!important;
+  transform:translateY(-50%)!important;
+  pointer-events:none!important;
+}
