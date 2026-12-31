@@ -420,11 +420,41 @@ heart_grid_start = html.find("function buildPageGrid()")
 heart_grid_end = html.find("function showHeartsView(", heart_grid_start)
 heart_grid_source = html[heart_grid_start:heart_grid_end] if heart_grid_start >= 0 and heart_grid_end > heart_grid_start else ""
 if not all(token in html for token in (
-    "target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle')",
+    "target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle,.student-name,.heart-page')",
     "vibrate(button ? [12, 22, 14] : 14)",
     "}, { capture:true });",
 )) or "openMushafPage(page);" not in heart_grid_source or "vibrate(" in heart_grid_source:
     raise SystemExit("Haptics must cover buttons, names, serial numbers and hearts without a duplicate heart pulse.")
+if not all(token in html for token in (
+    "if (elapsed === 0) bridge.pulse(pulse);",
+    "document.addEventListener('keydown'",
+)) or not all(token in native_setup for token in (
+    "HapticFeedbackConstants.KEYBOARD_TAP",
+    "performHapticFeedback",
+    "activity.runOnUiThread",
+    "new KhatmaHapticsBridge(this, webView)",
+)):
+    raise SystemExit("Native haptics must execute on the Android UI thread with view feedback and vibrator fallback.")
+if 'class="certificate-sticky-header"' in html or 'class="student-meta student-meta-card"' in html or not all(token in css for token in (
+    "html:root[data-color-theme] body #certificate-screen.active #certificate{",
+    "border:1.5px solid var(--app-accent)!important;",
+    "border-radius:14px!important;",
+    "html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{",
+    "padding:8px!important;",
+    "overflow-y:auto!important;",
+)):
+    raise SystemExit("The hearts page must keep only its fixed outer frame, with an 8px inset and internal scrolling.")
+if not all(token in css for token in (
+    "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
+    "width:clamp(130px,38vw,145px)!important;",
+    "height:34px!important;",
+    "#settings-screen.backup-dashboard-open #backup-restore-password{",
+    "padding-right:10px!important;",
+    "padding-left:34px!important;",
+    "left:9px!important;",
+    "#settings-screen .app-theme-choice>span:not(.theme-swatch){display:none!important}",
+)) or 'class="theme-help"' in html or "<span>أخضر</span>" in html:
+    raise SystemExit("Backup controls and circle-only theme choices do not match the approved compact design.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
@@ -453,8 +483,8 @@ if "#attendance-screen .attendance-rows{display:block!important;" not in css or 
     raise SystemExit("Attendance rows must scroll inside the card.")
 if "#attendance-screen .attendance-row{grid-template-columns:42px minmax(0,1fr);height:auto;min-height:42px!important;" not in css:
     raise SystemExit("Attendance rows have been reduced below the previous 42px row height.")
-if "#attendance-screen .attendance-name-input{height:36px;min-height:36px;max-height:36px;" not in css or "#attendance-screen .attendance-name-link{height:36px;min-height:36px;max-height:36px;" not in css:
-    raise SystemExit("Attendance name fields must retain the previous 36px size.")
+if "#attendance-screen .attendance-name-input{display:block;flex:1 1 auto;box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;max-height:34px;" not in css or "#attendance-screen .attendance-name-link{height:34px;min-height:34px;max-height:34px;" not in css:
+    raise SystemExit("Attendance name fields must match the compact 34px student-list cells.")
 no_separator_rule = (
     "#attendance-screen .attendance-paper-heading,\n#attendance-screen .attendance-row,\n#students-screen .students-page-header,\n#students-screen .student-entry{border-bottom:0!important;}"
 )
