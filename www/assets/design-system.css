@@ -1321,3 +1321,183 @@ html:root[data-color-theme] body #settings-screen.active .settings-bottom-nav>.b
   margin-left:auto!important;
   margin-right:auto!important;
 }
+
+
+/* Backup: use the same compact action-button dimensions as the app's other pages. */
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+  display:inline-flex!important;
+  flex:0 1 145px!important;
+  width:clamp(130px,38vw,145px)!important;
+  min-width:130px!important;
+  max-width:145px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0 auto!important;
+  padding:0 10px!important;
+  color:#FFFFFF!important;
+  background:var(--app-accent)!important;
+  background-color:var(--app-accent)!important;
+  border:1px solid var(--app-accent)!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 9px var(--app-accent-shadow)!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+
+/* Keep the restore placeholder clear of the eye icon in right-to-left fields. */
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open #backup-restore-password{
+  direction:rtl!important;
+  text-align:right!important;
+  text-indent:0!important;
+  white-space:nowrap!important;
+  padding-right:10px!important;
+  padding-left:34px!important;
+  padding-inline-start:34px!important;
+  padding-inline-end:10px!important;
+  font-size:14px!important;
+}
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open .backup-password-eye{
+  right:auto!important;
+  left:9px!important;
+}
+
+/* Five accent swatches only: centered circles inside compact square frames. */
+html:root[data-color-theme] body #settings-screen .app-theme-choices{
+  justify-items:center!important;
+  align-items:center!important;
+}
+html:root[data-color-theme] body #settings-screen .app-theme-choice{
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:56px!important;
+  min-width:56px!important;
+  max-width:56px!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  gap:0!important;
+  border-radius:12px!important;
+}
+html:root[data-color-theme] body #settings-screen .app-theme-choice .theme-swatch{
+  width:28px!important;
+  height:28px!important;
+  flex:0 0 28px!important;
+  margin:0!important;
+}
+html:root[data-color-theme] body #settings-screen .app-theme-choice>span:not(.theme-swatch){display:none!important}
+
+/* Attendance name fields use the same 34px ivory outlined cells as the student list. */
+html:root[data-color-theme] body #attendance-screen .attendance-name-input,
+html:root[data-color-theme] body #attendance-screen a.attendance-name-link{
+  display:flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0 9px!important;
+  color:#171717!important;
+  background:#F5F2E8!important;
+  border:1px solid var(--app-accent)!important;
+  border-radius:7px!important;
+  outline:0!important;
+  box-shadow:none!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  text-align:right!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+html:root[data-color-theme] body #attendance-screen .attendance-name-input:focus,
+html:root[data-color-theme] body #attendance-screen a.attendance-name-link:focus-visible{
+  border-color:var(--app-accent)!important;
+  outline:2px solid var(--app-accent)!important;
+  outline-offset:1px!important;
+}
+
+/* The outer heart frame stays still; only its inner 604-page list scrolls. */
+html:root[data-color-theme] body #certificate-screen.active .certificate-scroll{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;
+}
+html:root[data-color-theme] body #certificate-screen.active #certificate{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#F5F2E8!important;
+  border:1.5px solid var(--app-accent)!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 12px rgba(23,23,23,.07)!important;
+}
+html:root[data-color-theme] body #certificate-screen.active .heart-stage{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;
+}
+html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{
+  display:block!important;
+  flex:1 1 auto!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:8px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  background:transparent!important;
+  border:0!important;
+}
+html:root[data-color-theme] body #certificate-screen.active .heart-pages-grid{
+  margin:0 auto!important;
+  padding:0!important;
+}
