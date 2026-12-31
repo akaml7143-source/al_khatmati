@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WWW = ROOT / "www"
 HTML = WWW / "index.html"
 CSS = WWW / "assets" / "design-system.css"
-HEART_CSS = WWW / "assets" / "heart-backup-ui.css"
-PALETTE_CSS = WWW / "assets" / "palette-silver-burgundy.css"
+HEART_CSS = CSS
+PALETTE_CSS = CSS
 SW = WWW / "sw.js"
 MANIFEST = WWW / "manifest.webmanifest"
 NATIVE_MUSHAF = ROOT / "native" / "MushafComposeOverlay.kt"
@@ -20,15 +20,17 @@ THULUTH_LICENSE = ROOT / "android" / "app" / "src" / "main" / "assets" / "fonts"
 MUSHAF_CONFIG = ROOT / "scripts" / "configure-mushaf-compose.py"
 MUSHAF_LOCK_PATH = ROOT / "scripts" / "mushaf-integrity.lock.json"
 MUSHAF_VERIFY_PATH = ROOT / "scripts" / "verify-mushaf-source.py"
-REQUIRED = (HTML, CSS, HEART_CSS, PALETTE_CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, MUSHAF_LOCK_PATH, MUSHAF_VERIFY_PATH, ROOT / "package.json")
+REQUIRED = (HTML, CSS, SW, MANIFEST, NATIVE_MUSHAF, NATIVE_BRIDGE, MUSHAF_CONFIG, MUSHAF_LOCK_PATH, MUSHAF_VERIFY_PATH, ROOT / "package.json")
 for path in REQUIRED:
     if not path.is_file() or path.stat().st_size == 0:
         raise SystemExit(f"Missing or empty source: {path.relative_to(ROOT)}")
 
 html = HTML.read_text(encoding="utf-8")
 css = CSS.read_text(encoding="utf-8")
-heart_css = HEART_CSS.read_text(encoding="utf-8")
-palette_css = PALETTE_CSS.read_text(encoding="utf-8")
+if any((WWW / "assets" / name).exists() for name in ("heart-backup-ui.css", "palette-silver-burgundy.css")):
+    raise SystemExit("Retired split CSS files must be absent from the cleaned project.")
+heart_css = css
+palette_css = css
 sw = SW.read_text(encoding="utf-8")
 manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
 package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
@@ -48,8 +50,8 @@ if {item["path"]: item["gitBlobSha1"] for item in mushaf_lock.get("upstream", {}
     raise SystemExit("Quran text, Madinah layout or Uthmanic Hafs font differs from the immutable lock.")
 
 
-if len(css) > 80000:
-    raise SystemExit("The consolidated design stylesheet exceeds 80 KB.")
+if len(css.encode("utf-8")) > 170000:
+    raise SystemExit("The single consolidated design stylesheet exceeds 170 KB.")
 if re.search(r"school-v8|school-notebook|data-notebook-layout|charcoal-copper|#2B4C6F|#2C4968|#B0BCC8|#FAF7F1", css):
     raise SystemExit("A retired colour or notebook layout remains in the active stylesheet.")
 if "<style>" in html or "</style>" in html:
@@ -58,8 +60,8 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if 'href="assets/design-system.css?v=138"' not in html or 'href="assets/heart-backup-ui.css?v=21"' not in html or 'href="assets/palette-silver-burgundy.css?v=9"' not in html:
-    raise SystemExit("HTML does not link the current design-system, heart-layout and burgundy palette CSS versions.")
+if html.count('href="assets/design-system.css?v=139"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
+    raise SystemExit("HTML must link one consolidated stylesheet and no retired split CSS layers.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
 
@@ -125,9 +127,9 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v140';") or "'./assets/design-system.css?v=138'" not in sw or "'./assets/heart-backup-ui.css?v=21'" not in sw or "'./assets/palette-silver-burgundy.css?v=9'" not in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v141';") or "'./assets/design-system.css?v=139'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
-if '"./assets/design-system.css?v=138"' not in font_installer or '"./assets/heart-backup-ui.css?v=21"' not in font_installer or '"./assets/palette-silver-burgundy.css?v=9"' not in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
+if '"./assets/design-system.css?v=139"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
 if 'src="assets/k8u.png"' not in html or "assets/Kh.png" in html + sw + font_installer:
     raise SystemExit("Homepage image or offline shell does not use k8u.png consistently.")
