@@ -592,8 +592,8 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:#6B2638']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/palette-silver-burgundy.css?v=9') &&
-  paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb') && !paletteCss.includes('Mushaf'));
+  html.includes('assets/design-system.css?v=139') && !html.includes('palette-silver-burgundy.css') &&
+  paletteCss.includes('#welcome-screen .swipe-thumb{') && paletteCss.includes('body[data-app-theme="white"] #welcome-screen .swipe-thumb'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
   mushafNative.includes('private val MushafPetrol: Color get() = MushafAccentState.value') &&
   mushafNative.includes('containerColor = MushafPetrol') &&
@@ -769,9 +769,9 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=138') &&
+  fontInstaller.includes('design-system.css?v=139') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=138') &&
+  html.includes('assets/design-system.css?v=139') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
   sw.includes('./assets/design-system.css?v=139') &&
   !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
@@ -854,7 +854,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=138"'));
+  html.includes('href="assets/design-system.css?v=139"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',
