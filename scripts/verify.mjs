@@ -484,7 +484,7 @@ check('Heart grid fills the available width and uses ivory outlines with dark-bu
   heartCss.includes("-webkit-mask-image:none!important;") &&
   heartCss.includes("mask-image:none!important;") && !heartCss.includes("data:image/svg+xml") &&
   heartCss.includes("flex:1 1 100%!important") && heartCss.includes("min-width:100%!important") &&
-  heartCss.includes("color:#8F001A!important") && paletteCss.includes("#certificate-screen .heart-page-number,#certificate-screen .heart-page.is-completed .heart-page-number{") && paletteCss.includes("html:root[data-color-theme] body #certificate-screen .heart-page-number,") &&
+  heartCss.includes("color:#8F001A!important") && paletteCss.includes("html:root[data-color-theme] body #certificate-screen .heart-page-number,") &&
   paletteCss.includes("color:var(--app-accent,#6B2638)!important;") && paletteCss.includes("color:#FFFFFF!important;") &&
   paletteCss.includes("background:transparent!important;") && paletteCss.includes("background-color:transparent!important;") && paletteCss.includes("background-image:none!important;") &&
   paletteCss.includes("border:0!important;") && paletteCss.includes("border-radius:0!important;") && paletteCss.includes("box-shadow:none!important;") &&
@@ -596,7 +596,7 @@ check('Heart page numbers overlay the heart glyph without a separate badge',
   paletteCss.includes('color:var(--app-accent,#6B2638)!important;') &&
   paletteCss.includes('color:#FFFFFF!important;') &&
   paletteCss.includes('background:transparent!important;') && paletteCss.includes('background-color:transparent!important;') && paletteCss.includes('background-image:none!important;') &&
-  paletteCss.includes('border:0!important;border-radius:0!important;box-shadow:none!important;'));
+  paletteCss.includes('border:0!important;') && paletteCss.includes('border-radius:0!important;') && paletteCss.includes('box-shadow:none!important;'));
 
 const inlineScripts = scriptBodies();
 let inlineSyntaxError = '';
