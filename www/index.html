@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=140">
+  <link rel="stylesheet" href="assets/design-system.css?v=141">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -201,12 +201,13 @@
 
         <section id="settings-detail-theme" class="settings-detail" hidden>
           <h3 class="settings-detail-title">تغيير الألوان</h3>
-          <p class="theme-help">اختر أحد الألوان الأربعة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
+          <p class="theme-help">اختر أحد الألوان الخمسة، ويبقى اختيارك محفوظاً عند فتح التطبيق لاحقاً. اللون الأصلي يبقى افتراضياً عند التثبيت.</p>
           <div class="app-theme-choices" role="group" aria-label="ألوان التطبيق">
             <button type="button" class="app-theme-choice" data-color-choice="green"><span class="theme-swatch theme-swatch-green"></span><span>أخضر</span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sand"><span class="theme-swatch theme-swatch-sand"></span><span>ذهبي رملي</span></button>
             <button type="button" class="app-theme-choice" data-color-choice="crimson"><span class="theme-swatch theme-swatch-crimson"></span><span>قرمزي</span></button>
             <button type="button" class="app-theme-choice" data-color-choice="orange"><span class="theme-swatch theme-swatch-orange"></span><span>برتقالي</span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="sky"><span class="theme-swatch theme-swatch-sky"></span><span>أزرق سمائي</span></button>
           </div>
         </section>
 
@@ -2154,7 +2155,8 @@
       green: { label: 'أخضر', color: '#256B54' },
       sand: { label: 'ذهبي رملي', color: '#8A6A35' },
       crimson: { label: 'قرمزي', color: '#6B2638' },
-      orange: { label: 'برتقالي', color: '#C6531B' }
+      orange: { label: 'برتقالي', color: '#C6531B' },
+      sky: { label: 'أزرق سمائي', color: '#247FA6' }
     };
     function updateBrowserThemeColor() {
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -2346,7 +2348,6 @@
           const page = Number(heart.dataset.page);
           if (!Number.isInteger(page) || page < 1 || page > TOTAL_PAGES) return;
           openMushafPage(page);
-          vibrate(14);
         });
         grid.dataset.pageClickDelegation = 'true';
       }
@@ -2790,11 +2791,16 @@
     });
 
     document.addEventListener('pointerdown', (event) => {
-      const button = event.target.closest('button');
-      if (!button || button.disabled) return;
-      // Preserve the home swipe control exactly as designed; animate all other app buttons.
-      if (button === swipeHandle || button.closest('.welcome-screen')) return;
-      vibrate([12, 22, 14]);
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const button = target.closest('button');
+      const numberOrName = target.closest('.attendance-name-input,.attendance-name-link,.attendance-serial,.serial,.heart-count-circle');
+      if (!button && !numberOrName) return;
+      if (button && button.disabled) return;
+      // The welcome swipe already has its own progress/finish haptics.
+      if (button && (button === swipeHandle || button.closest('.welcome-screen'))) return;
+      vibrate(button ? [12, 22, 14] : 14);
+      if (!button) return;
       // Avoid synchronous geometry reads and forced layout on every tap.
       button.style.setProperty('--tap-x', '50%');
       button.style.setProperty('--tap-y', '50%');
