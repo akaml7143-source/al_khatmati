@@ -170,7 +170,7 @@ if any(token in html for token in ("قلوب الختمة", "tree-progress", "he
     raise SystemExit("Removed heart-page heading, progress bar or feedback has returned.")
 if any(token not in html for token in ("function buildPageGrid()", "heart.className = 'heart-page'", "glyph.textContent = '🤍';", "function applyHeartPageState(heart, page, isDone)", "if (glyph) glyph.textContent = isDone ? '❤️' : '🤍';", "function updateSinglePageState(student, page)", "function flushPendingHeartSave()", "function queuePendingHeartSave(student, before)")) or "function pulsePageCell(page)" in html or "\\u2764\\ufe0f\\u200d\\U0001fa79" in html:
     raise SystemExit("Stable heart glyph, red completed state, targeted page update or durable pending save is incomplete.")
-if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "heart.addEventListener('click', () => {", "openMushafPage(page);")) or "else togglePage(page);" in html:
+if any(token not in html for token in ('id="heart-stage"', 'id="mushaf-panel"', 'function openMushafPage(page)', 'window.KhatmaMushafNative', 'function updateMushafCompletionState()', "grid.dataset.pageClickDelegation !== 'true'", "grid.addEventListener('click', (event) => {", "event.target.closest('.heart-page')", "openMushafPage(page);")) or "heart.addEventListener('click'" in html or "else togglePage(page);" in html:
     raise SystemExit("Every heart tap must open its matching native Mushaf page without marking it complete.")
 native_mushaf = NATIVE_MUSHAF.read_text(encoding="utf-8")
 native_bridge = NATIVE_BRIDGE.read_text(encoding="utf-8")
