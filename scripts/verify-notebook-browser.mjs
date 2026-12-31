@@ -22,7 +22,7 @@ const homeSwipeRule=paletteCss.match(/html\[data-color-theme\] body #welcome-scr
 if(!paletteCss.includes('--app-ivory:#F5F2E8')||
  !paletteCss.includes('--app-burgundy:#6B2638')||
  !paletteCss.includes('--app-black:#171717')||
- !paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}')||
+ !paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}')||
  !homeSwipeRule.includes('background:var(--app-accent)!important;')||
  !paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)')||
  !paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'))throw new Error('Five-theme palette or dynamic home-button scope is incorrect.');
