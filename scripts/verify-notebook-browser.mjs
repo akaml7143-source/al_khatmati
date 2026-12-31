@@ -690,8 +690,8 @@ try{
   check(vp.label+': forty full-size attendance rows scroll inside the fixed card',
    attendanceLayout.count===40&&attendanceLayout.scrolls&&attendanceLayout.overflow==='auto'&&attendanceLayout.lastVisible&&
    attendanceLayout.firstRowHeight>=42&&Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
-  check(vp.label+': attendance name fields and serials retain the previous 36px size',
-   attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===36);
+  check(vp.label+': attendance name fields match student-list sizing while serials stay 36px',
+   attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===34);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   const attendanceCardSize=await page.$eval('#attendance-screen .attendance-paper',el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height)}});
@@ -855,7 +855,7 @@ check(vp.label+': heart grid stays within the screen and scrolls internally',
 check(vp.label+': only the fixed outer heart frame remains; the 604 hearts scroll underneath with an 8px inset',
   !heartMetrics.hasHeading&&heartMetrics.headingText===''&&!heartMetrics.metaVisible&&
   heartMetrics.headerPosition==='static'&&heartMetrics.headerBorderStyle==='solid'&&
-  heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1.5px'&&
+  heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1px'&&
   heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius==='14px'&&heartMetrics.framePadding==='0px'&&
   heartMetrics.hasProgress===false&&heartMetrics.hasFeedback===false&&heartMetrics.screenScroll===0&&heartMetrics.innerScroll>0&&
   Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.frameBottomBefore-heartMetrics.frameBottomAfter)<1&&
