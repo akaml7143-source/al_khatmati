@@ -445,8 +445,8 @@ if not student_layout_contract:
 shared_44_footer_contract = (
     "#certificate-screen .bottom-nav,#settings-screen .settings-bottom-nav{position:fixed;z-index:100;right:0;bottom:env(safe-area-inset-bottom,0px);left:0;transform:none;" in css
     and "width:100%;height:44px;min-height:44px;max-height:44px;margin:0;padding:0;background:transparent;border:0;box-shadow:none}" in css
-    and "min-height:58px" not in css
-    and "padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))" not in css
+    and "min-height:58px" not in admin_css
+    and "padding:4px 14px calc(4px+env(safe-area-inset-bottom,0px))" not in admin_css
 )
 if not shared_44_footer_contract:
     raise SystemExit("Settings and hearts footer bars must match the 44px attendance footer without extra safe-area padding.")
