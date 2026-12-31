@@ -1064,3 +1064,6 @@ html:root[data-color-theme] body #certificate-screen .heart-page.is-completed .h
     animation-delay:0s!important;
   }
 }
+
+/* Keep labels and icons inside coloured settings buttons in high contrast. */
+html[data-color-theme] body #settings-screen .settings-menu-card :is(strong,small,.arrow){color:#FFFFFF!important}
