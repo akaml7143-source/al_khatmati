@@ -385,7 +385,7 @@ check('604 hearts use seven square columns, a empty 🤍 and completed blood-bur
 check('Five selectable palettes include sky blue and update native Mushaf accent',
   html.includes("sky: { label: 'أزرق سمائي', color: '#247FA6' }") &&
   html.includes('data-color-choice="sky"') &&
-  paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68}') &&
+  paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}') &&
   html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
   mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
   mushafNative.includes('secondary = MushafGold,') &&
