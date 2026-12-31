@@ -833,7 +833,7 @@ const hapticMetrics=await page.evaluate(async()=>{
  return {allFound:found.every(item=>!!item.element),pulses};
 });
 check(vp.label+': vibration covers buttons, names, sequence numbers, counters and hearts',
- hapticMetrics.allFound&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===24),JSON.stringify(hapticMetrics));
+ hapticMetrics.allFound&&hapticMetrics.pulses.length>=7&&hapticMetrics.pulses.some(x=>x===14)&&hapticMetrics.pulses.some(x=>x===12),JSON.stringify(hapticMetrics));
 const nativeBridgeMetrics=await page.evaluate(()=>{
  const panel=document.getElementById('mushaf-panel');
  const screen=document.getElementById('certificate-screen');
