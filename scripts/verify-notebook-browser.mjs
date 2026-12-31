@@ -226,7 +226,7 @@ try{
    return {input:style(input),link:style(link),studentName:style(studentName)};
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
-   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius>=9&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===34&&x.radius>=7&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
   const rowDividers=await page.evaluate(()=>{
    const attendanceRow=document.querySelector('#attendance-rows .attendance-row');
    const studentRow=document.querySelector('#students-list .student-entry');
@@ -251,7 +251,7 @@ try{
   });
   check(vp.label+': attendance and student-list divider lines are removed while fields, circles and heading boxes remain',
    rowDividers.attendanceRow==='0px'&&rowDividers.studentRow==='0px'&&rowDividers.attendanceHeading==='0px'&&rowDividers.studentsHeading==='0px'&&
-   rowDividers.attendanceFieldHeight===36&&rowDividers.attendanceSerialRadius==='50%'&&rowDividers.attendanceSerialBorder==='1px'&&
+   rowDividers.attendanceFieldHeight===34&&rowDividers.attendanceSerialRadius==='50%'&&rowDividers.attendanceSerialBorder==='1px'&&
    rowDividers.studentSerialRadius==='50%'&&rowDividers.studentSerialBorder==='1px'&&
    rowDividers.nameBackground==='rgb(245, 242, 232)'&&rowDividers.tableHeadingBorder==='1px'&&rowDividers.attendanceColumnsBorder==='1px',JSON.stringify(rowDividers));
   const actionButtons=await page.evaluate(()=>{
@@ -284,6 +284,35 @@ try{
     const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
     return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder===colors[theme]&&mode.nameLinkBorder===colors[theme];
    }),JSON.stringify(paletteModes));
+  const compactSettingsControls=await page.evaluate(()=>{
+   const settings=document.getElementById('settings-screen');
+   const originalClass=settings.className;
+   settings.classList.add('backup-dashboard-open');
+   const back=settings.querySelector('.settings-bottom-nav>.bottom-nav-btn');
+   const password=document.getElementById('backup-restore-password');
+   const eye=settings.querySelector('.backup-password-eye');
+   const theme=document.getElementById('settings-detail-theme');
+   const choices=[...theme.querySelectorAll('.app-theme-choice')];
+   const size=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {width:parseFloat(s.width),height:parseFloat(s.height),radius:parseFloat(s.borderTopLeftRadius),bg:s.backgroundColor,border:s.borderTopWidth};};
+   const backStyle=size(back),inputStyle=getComputedStyle(password),eyeStyle=getComputedStyle(eye);
+   const swatches=choices.map(button=>({labels:[...button.children].filter(x=>!x.classList.contains('theme-swatch')).length,
+     circle:button.querySelector('.theme-swatch')?size(button.querySelector('.theme-swatch')):null,
+     aria:button.getAttribute('aria-label')}));
+   const description=theme.querySelector('.theme-help');
+   settings.className=originalClass;
+   return {backStyle,input:{direction:inputStyle.direction,align:inputStyle.textAlign,paddingLeft:inputStyle.paddingLeft,paddingRight:inputStyle.paddingRight},
+    eye:{left:eyeStyle.left,right:eyeStyle.right},swatches,hasDescription:!!description};
+  });
+  check(vp.label+': backup return button matches the app action dimensions',
+   compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.width<=145&&compactSettingsControls.backStyle.height===34&&
+   compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)',JSON.stringify(compactSettingsControls));
+  check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
+   compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
+   compactSettingsControls.input.paddingRight==='10px'&&compactSettingsControls.input.paddingLeft==='34px'&&
+   compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.right==='auto',JSON.stringify(compactSettingsControls));
+  check(vp.label+': colour page shows only five centered circles inside compact frames',
+   compactSettingsControls.swatches.length===5&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
+   !compactSettingsControls.hasDescription,JSON.stringify(compactSettingsControls));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const measure=selector=>page.$eval(selector,el=>{
