@@ -742,7 +742,7 @@ try{
    maskImage:firstStyle.webkitMaskImage||firstStyle.maskImage,
    emptyStrokeColor:emptyStyle.webkitTextStrokeColor,
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
-   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,animation:firstStyle.animationName,
+   number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,emptyGlyphBounds:emptyGlyphRect.toJSON(),completedGlyphBounds:glyphRect.toJSON(),animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
    headerTop,headerAfter:header.getBoundingClientRect().top,footerTop,footerAfter:nav.getBoundingClientRect().top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
@@ -791,7 +791,10 @@ check(vp.label+': page number appears directly inside the heart without a badge'
  heartMetrics.numberBorder==='0px'&&heartMetrics.completedNumberBorder==='0px'&&heartMetrics.numberRadius==='0px'&&heartMetrics.completedNumberRadius==='0px'&&
  heartMetrics.numberPadding==='0px'&&heartMetrics.completedNumberPadding==='0px'&&heartMetrics.numberFontSize===15&&heartMetrics.numberFontWeight==='700'&&
  heartMetrics.numberGridRow==='1'&&heartMetrics.numberGridColumn==='1'&&heartMetrics.numberZIndex==='3'&&heartMetrics.numberPosition==='relative'&&heartMetrics.heartChildCount===2&&
- Math.abs((heartMetrics.numberRect.x+heartMetrics.numberRect.width/2)-(heartMetrics.emptyCellWidth?heartMetrics.numberRect.x+heartMetrics.numberRect.width/2:0))<1&&
+ Math.abs((heartMetrics.numberRect.x+heartMetrics.numberRect.width/2)-(heartMetrics.emptyGlyphBounds.x+heartMetrics.emptyGlyphBounds.width/2))<1&&
+ Math.abs((heartMetrics.numberRect.y+heartMetrics.numberRect.height/2)-(heartMetrics.emptyGlyphBounds.y+heartMetrics.emptyGlyphBounds.height/2))<1&&
+ Math.abs((heartMetrics.completedNumberRect.x+heartMetrics.completedNumberRect.width/2)-(heartMetrics.completedGlyphBounds.x+heartMetrics.completedGlyphBounds.width/2))<1&&
+ Math.abs((heartMetrics.completedNumberRect.y+heartMetrics.completedNumberRect.height/2)-(heartMetrics.completedGlyphBounds.y+heartMetrics.completedGlyphBounds.height/2))<1&&
  heartMetrics.completedNumberShadow==='none'&&heartMetrics.label.includes('الصفحة ١'),JSON.stringify(heartMetrics));
 check(vp.label+': completed hearts have varied, sufficiently visible heartbeat timings',
  heartMetrics.animation==='khatma-heart-beat-soft'&&heartMetrics.varied&&
