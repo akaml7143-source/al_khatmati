@@ -1758,3 +1758,46 @@ html:root[data-color-theme] body #certificate-screen.active #student-heart-heade
     max-width:none!important;
   }
 }
+
+/* Attendance page: refine name fields only; preserve row, serial-circle and pencil geometry. */
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell > .attendance-name-input,
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell > .attendance-name-link{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  margin:0!important;
+  padding:0 12px 0 10px!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  background:#F5F2E8!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:11px!important;
+  outline:0!important;
+  box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  font-family:inherit!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  text-align:right!important;
+  text-decoration:none!important;
+  text-indent:0!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+}
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell > .attendance-name-input:focus,
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell > .attendance-name-link:focus-visible{
+  border-color:rgba(255,255,255,.98)!important;
+  outline:2px solid var(--app-accent)!important;
+  outline-offset:1px!important;
+  box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
