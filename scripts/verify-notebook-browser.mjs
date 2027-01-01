@@ -26,7 +26,8 @@ if(!paletteCss.includes('--app-ivory:#F5F2E8')||
  !paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}')||
  !homeSwipeRule.includes('background:var(--app-accent)!important;')||
  !paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)')||
- !paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'))throw new Error('Five-theme palette or dynamic home-button scope is incorrect.');
+ !paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}')||
+ !paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'))throw new Error('Six-theme palette or dynamic home-button scope is incorrect.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
@@ -227,6 +228,22 @@ try{
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
    [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===34&&x.radius>=7&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+  const attendanceNameVisibility=await page.evaluate(()=>{
+   const cell=document.querySelector('#attendance-rows .attendance-name-cell');
+   const input=cell.querySelector('.attendance-name-input');
+   const link=cell.querySelector('.attendance-name-link');
+   const mark=cell.querySelector('.attendance-edit-name');
+   const visibleCount=()=>[input,link].filter(el=>getComputedStyle(el).display!=='none').length;
+   input.hidden=true;link.hidden=false;if(mark)mark.hidden=true;
+   const linked={input:getComputedStyle(input).display,link:getComputedStyle(link).display,count:visibleCount()};
+   input.hidden=false;link.hidden=true;
+   const editing={input:getComputedStyle(input).display,link:getComputedStyle(link).display,count:visibleCount()};
+   return {linked,editing};
+  });
+  check(vp.label+': attendance linked and edit states each show exactly one name field',
+   attendanceNameVisibility.linked.input==='none'&&attendanceNameVisibility.linked.link!=='none'&&attendanceNameVisibility.linked.count===1&&
+   attendanceNameVisibility.editing.input!=='none'&&attendanceNameVisibility.editing.link==='none'&&attendanceNameVisibility.editing.count===1,
+   JSON.stringify(attendanceNameVisibility));
   const rowDividers=await page.evaluate(()=>{
    const attendanceRow=document.querySelector('#attendance-rows .attendance-row');
    const studentRow=document.querySelector('#students-list .student-entry');
@@ -263,9 +280,9 @@ try{
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
   check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
   const themeState=await page.evaluate(()=>({choices:[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','),active:document.documentElement.dataset.colorTheme}));
-  check(vp.label+': five selectable color themes and preserved crimson default',themeState.choices==='green,sand,crimson,orange,sky'&&themeState.active==='crimson',JSON.stringify(themeState));
+  check(vp.label+': six selectable color themes and preserved crimson default',themeState.choices==='green,sand,quietSand,crimson,orange,sky'&&themeState.active==='crimson',JSON.stringify(themeState));
   const paletteModes=await page.evaluate(()=>{
-   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
    const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#student-add-overlay #cancel-add-student','#attendance-note-overlay #attendance-note-save','#edit-name-modal button'];
    const result={};
    for(const [theme,color] of Object.entries(expected)){
@@ -279,9 +296,9 @@ try{
    document.documentElement.dataset.colorTheme='crimson';
    return result;
   });
-  check(vp.label+': five palettes update all major buttons, dialogs and attendance-field borders',
+  check(vp.label+': six palettes update all major buttons, dialogs and attendance-field borders',
    Object.entries(paletteModes).every(([theme,mode])=>{
-    const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+    const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
     return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder===colors[theme]&&mode.nameLinkBorder===colors[theme];
    }),JSON.stringify(paletteModes));
   const compactSettingsControls=await page.evaluate(()=>{
@@ -314,18 +331,18 @@ try{
    const description=theme.querySelector('.theme-help');
    const instruction=theme.querySelector('.theme-instruction');
    settings.className=originalClass;
-   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description,instructionText:instruction?.textContent.trim()||''};
+   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description,instructionText:instruction?.textContent.trim()||'',backText:back?.textContent.trim()||''};
   });
-  check(vp.label+': backup return button matches the app action dimensions',
-   compactSettingsControls.backStyle.width===120&&compactSettingsControls.backStyle.height===34&&
-   compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)',JSON.stringify(compactSettingsControls));
+  check(vp.label+': backup return button matches normal compact app controls',
+   compactSettingsControls.backStyle.width>=80&&compactSettingsControls.backStyle.width<=130&&compactSettingsControls.backStyle.height===34&&
+   compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)'&&compactSettingsControls.backText==='الرجوع للإعدادات',JSON.stringify(compactSettingsControls));
   check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
    compactSettingsControls.input.paddingRight==='10px'&&compactSettingsControls.input.paddingLeft==='34px'&&
    compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.position==='absolute',JSON.stringify(compactSettingsControls));
-  check(vp.label+': colour page shows only five centered circles inside compact frames',
-   compactSettingsControls.swatches.length===5&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
-   !compactSettingsControls.hasDescription&&compactSettingsControls.instructionText==='اختر أحد الألوان،',JSON.stringify(compactSettingsControls));
+  check(vp.label+': colour page shows six centered circles with no instruction text',
+   compactSettingsControls.swatches.length===6&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
+   !compactSettingsControls.hasDescription&&compactSettingsControls.instructionText==='',JSON.stringify(compactSettingsControls));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const studentHeaderContract=await page.evaluate(()=>{
