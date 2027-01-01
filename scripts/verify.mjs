@@ -615,16 +615,21 @@ const allowedAdminColors = new Set([
 ]);
 check('Design stylesheets are compact and CSS braces are balanced',
   css.length < 170000 && heartCss.length < 56000 && countCssBraces(css) && countCssBraces(heartCss));
-check('Attendance name fields have full rounded visible outlines and compact spacing',
+check('Attendance name fields use the refined 36px ivory, white-outline, soft-shadow contract',
   baseCss.includes('#attendance-screen .attendance-name-input,') &&
   baseCss.includes('#attendance-screen a.attendance-name-link{') &&
   baseCss.includes('border:1px solid var(--admin-line);') &&
   baseCss.includes('border-radius:9px;') &&
   baseCss.includes('background:#F5F2E8;') &&
   baseCss.includes('gap:5px;') &&
-  css.includes('html:root[data-color-theme] body #attendance-screen .attendance-name-input,') &&
-  css.includes('height:34px!important;') &&
-  css.includes('border-radius:7px!important;'));
+  css.includes('/* Attendance page: refine name fields only; preserve row, serial-circle and pencil geometry. */') &&
+  css.includes('height:36px!important;') &&
+  css.includes('padding:0 12px 0 10px!important;') &&
+  css.includes('border:1px solid rgba(255,255,255,.96)!important;') &&
+  css.includes('border-radius:11px!important;') &&
+  css.includes('box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;') &&
+  css.includes('font-size:17px!important;') &&
+  css.includes('text-align:right!important;'));
 check('Attendance and student-list separator lines are removed while row sizing is preserved',
   baseCss.includes('#attendance-screen .attendance-paper-heading,') &&
   baseCss.includes('#attendance-screen .attendance-row,') &&
