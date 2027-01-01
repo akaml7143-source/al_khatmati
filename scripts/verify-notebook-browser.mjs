@@ -528,19 +528,14 @@ try{
      const screenRect=screen.getBoundingClientRect();
      const rects=panels.map(panel=>panel.getBoundingClientRect());
      const styles=panels.map(panel=>getComputedStyle(panel));
-     const twoColumns=window.innerWidth>=700;
      const listStyle=getComputedStyle(list);
      const hero=document.querySelector('.backup-hero');
      const heroTitle=hero?.querySelector('.settings-detail-title');
      const cardOrder=rects.every((r,i)=>!i||r.top>=rects[i-1].top);
-     const orderedRows=twoColumns
-       ? Math.abs(rects[0].top-rects[1].top)<3&&Math.abs(rects[2].top-rects[3].top)<3&&rects[2].top>rects[0].bottom-1
-       : rects.every((r,i)=>r.width>=workspace.clientWidth-34&&(!i||r.top>=rects[i-1].bottom-1));
+     const orderedRows=rects.every((r,i)=>r.width>=workspace.clientWidth-40&&(!i||r.top>=rects[i-1].bottom-1));
      return {columns:ws.gridTemplateColumns.trim().split(/\s+/).length,
-      expectedColumns:twoColumns?2:1,
-      equalWidths:twoColumns
-       ? Math.abs(rects[0].width-rects[1].width)<2&&Math.abs(rects[2].width-rects[3].width)<2
-       : Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
+      expectedColumns:1,
+      equalWidths:Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
       orderedRows,cardOrder,width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       viewportWidth:window.innerWidth,screenLeft:screenRect.left,screenRight:screenRect.right,screenFrameWidth:screenRect.width,
       fullViewportFrame:Math.abs(screenRect.left)<1&&screenRect.right>=window.innerWidth-1&&screenRect.width>=window.innerWidth-1,
@@ -549,15 +544,15 @@ try{
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(245, 242, 232)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
       hero:!!hero&&hero.getBoundingClientRect().height>=(window.innerHeight<=560?55:(window.innerWidth<=600?85:95))&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
       savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
-      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsFill:!(window.innerWidth>=700&&window.innerHeight>=700)||Math.min(...rects.map(r=>r.height))>=Math.max(180,window.innerHeight*.22),footerTop:nav.getBoundingClientRect().top,
+      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsReadable:window.innerWidth<700||rects.every(r=>r.width>=workspace.clientWidth-40&&r.height>=60),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='أدخل رمز النسخة',
       panel:!detail.hidden};
     });
-    check(vp.label+': backup page fills the viewport without scrolling and uses balanced iPad cards',
-     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.tabletCardsFill&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(vp.height<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
+    check(vp.label+': backup page fills the viewport with the same four stacked cards on phones and iPads',
+     backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.tabletCardsReadable&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(vp.height<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
   }

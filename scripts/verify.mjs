@@ -477,7 +477,7 @@ check('Backup screen uses the full Android WebView viewport, not a centered cont
   heartCss.includes('transform:none!important;') &&
   heartCss.includes('width:100vw!important;') &&
   heartCss.includes('max-width:100vw!important;'));
-check('Backup page has four cards and a balanced two-row iPad layout with a burgundy hero',
+check('Backup page keeps the four mobile cards stacked on iPads with a burgundy hero',
   html.includes('class="backup-hero"') &&
   html.includes('class="backup-title-icon"') &&
   html.includes('class="backup-restore-fields"') &&
@@ -485,8 +485,10 @@ check('Backup page has four cards and a balanced two-row iPad layout with a burg
   heartCss.includes("#settings-screen.backup-dashboard-open{") &&
   heartCss.includes("overflow-y:auto!important") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
-  heartCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important") &&
-  heartCss.includes("grid-template-rows:repeat(2,minmax(0,1fr))!important") &&
+  css.includes("/* Tablet backup layout: keep the four mobile cards in one vertical column. */") &&
+  css.includes("grid-template-columns:minmax(0,1fr)!important") &&
+  css.includes("grid-template-rows:repeat(4,auto)!important") &&
+  css.includes("grid-column:1 / -1!important") &&
   heartCss.includes("max-height:92px!important") &&
   heartCss.includes("#settings-screen.backup-dashboard-open .settings-bottom-nav{") &&
   paletteCss.includes("background:var(--app-accent)!important") &&
