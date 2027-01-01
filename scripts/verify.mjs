@@ -509,7 +509,7 @@ check('Backup reminder days/time and offline notification actions are configured
   nativeScript.includes('Calendar.SATURDAY') && nativeScript.includes('set(Calendar.HOUR_OF_DAY, 20)') &&
   nativeScript.includes('هل تريد نسخة احتياطية؟') && nativeScript.includes('ACTION_ACCEPT') && nativeScript.includes('ACTION_LATER'));
 check('Settings back remains fixed at 44px on the home and all settings subpages',
-  html.includes("panel === 'home' ? 'رجوع' : 'رجوع للإعدادات'") &&
+  html.includes("panel === 'home' ? 'رجوع' : panel === 'backup' ? 'الرجوع للإعدادات' : 'رجوع للإعدادات'") &&
   html.includes("if ($('settings-screen').classList.contains('settings-subpage-open')) showSettingsPanel('home')") &&
   html.includes('id="close-settings"') &&
   !html.includes('class="settings-back"') &&
