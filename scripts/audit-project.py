@@ -167,6 +167,11 @@ if manifest.get("name") != "الختمة الفردية" or manifest.get("backgr
     raise SystemExit("PWA identity or ivory background/theme colour is inconsistent.")
 native_setup = (ROOT / "scripts" / "configure-android-native.py").read_text(encoding="utf-8")
 if not all(token in native_setup for token in (
+    "AtomicFile atomic = new AtomicFile(target)",
+    "KhatmaBackupScheduleReceiver",
+    "ACTION_TIME_CHANGED", "ACTION_TIMEZONE_CHANGED", "ACTION_BOOT_COMPLETED",
+    "ACTION_MY_PACKAGE_REPLACED", "KhatmaWeeklyBackupWorker.reschedule(context)",
+    "public static void reschedule(Context context)",
     'resizeableActivity", "false"', 'supportsPictureInPicture", "false"',
     "PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES", 'android.supports_size_changes',
     'value", "true")',
