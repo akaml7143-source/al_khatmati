@@ -1566,14 +1566,14 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
   min-height:34px!important;
   max-height:34px!important;
   margin:0 auto!important;
-  padding:0 10px!important;
+  padding:0 6px!important;
   color:#FFFFFF!important;
   background:var(--app-accent)!important;
   background-color:var(--app-accent)!important;
   border:1px solid var(--app-accent)!important;
   border-radius:10px!important;
   box-shadow:0 3px 9px var(--app-accent-shadow)!important;
-  font-size:14px!important;
+  font-size:13px!important;
   font-weight:800!important;
 }
 #certificate-screen #student-heart-header.certificate-sticky-header{
