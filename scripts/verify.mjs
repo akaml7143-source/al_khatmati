@@ -693,8 +693,10 @@ check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'));
 check('Backup return button matches the hearts footer button dimensions and nine palette circles remain present',
   paletteCss.includes('html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
-  paletteCss.includes('flex:0 1 165px!important;') &&
-  paletteCss.includes('width:clamp(155px,42vw,170px)!important;') &&
+  paletteCss.includes('#certificate-screen>.bottom-nav>.bottom-nav-btn,') &&
+  paletteCss.includes('flex:0 1 145px!important;') &&
+  paletteCss.includes('width:130px!important;') &&
+  paletteCss.includes('max-width:145px!important;') &&
   paletteCss.includes('padding:0 8px!important;') &&
   paletteCss.includes('height:34px!important;') &&
   html.includes("panel === 'backup' ? 'الرجوع للإعدادات'") &&

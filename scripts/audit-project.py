@@ -492,8 +492,10 @@ if not all(token in html for token in (
     raise SystemExit("The backup share UI must wait for the native chooser callback instead of reporting a false failure.")
 if not all(token in css for token in (
     "html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
-    "flex:0 1 165px!important;",
-    "width:clamp(155px,42vw,170px)!important;",
+    "#certificate-screen>.bottom-nav>.bottom-nav-btn,",
+    "flex:0 1 145px!important;",
+    "width:130px!important;",
+    "max-width:145px!important;",
     "height:34px!important;",
     "padding:0 8px!important;",
     "#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{",

@@ -1726,16 +1726,17 @@ html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{
 }
 
 
-/* Match the backup return control to the exact footer-button geometry used on the hearts page. */
+/* Use one shared final geometry for the hearts footer and backup return control. */
+#certificate-screen>.bottom-nav>.bottom-nav-btn,
 html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
   display:inline-flex!important;
-  flex:0 1 165px!important;
+  flex:0 1 145px!important;
   align-items:center!important;
   justify-content:center!important;
   box-sizing:border-box!important;
-  width:clamp(155px,42vw,170px)!important;
-  min-width:min(155px,calc((100vw - 48px)/2))!important;
-  max-width:170px!important;
+  width:130px!important;
+  min-width:130px!important;
+  max-width:145px!important;
   height:34px!important;
   min-height:34px!important;
   max-height:34px!important;
@@ -1748,6 +1749,7 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
   white-space:nowrap!important;
 }
 @media(max-width:360px){
+  #certificate-screen>.bottom-nav>.bottom-nav-btn,
   html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
     flex:0 0 130px!important;
     width:130px!important;
