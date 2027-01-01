@@ -739,12 +739,11 @@ body[data-app-theme="white"] #welcome-screen .swipe-thumb{
   font-size:14px!important;font-weight:900!important;box-shadow:0 4px 12px rgba(27,67,63,.12)!important;
 }
 @media(min-width:700px){
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{max-width:980px;margin-inline:auto!important}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{max-width:900px;margin-inline:auto!important}
   #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding-inline:max(18px,calc((100vw - 980px)/2))!important;
+    grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;gap:7px!important;padding-inline:max(18px,calc((100vw - 936px)/2))!important;
   }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel{grid-column:2}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-saved-panel{grid-column:1}
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{grid-column:1 / -1!important}
 }
 @media(max-width:380px){
   #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{padding-inline:9px!important;gap:7px!important}
@@ -820,7 +819,7 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
 #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:34px!important}
 #settings-screen.backup-dashboard-open .settings-bottom-nav{bottom:calc(4px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:600px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:96px!important;min-height:96px!important}#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{gap:6px!important;padding:6px 10px 3px!important}}
-@media(min-width:700px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto!important;align-content:start!important}}
+@media(min-width:700px) and (orientation:portrait){#settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;align-content:start!important}}
 @media(orientation:landscape) and (max-height:560px){
  #settings-screen.backup-dashboard-open{padding-top:calc(max(env(safe-area-inset-top,0px),20px) + 1px)!important;padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex-basis:58px!important;min-height:58px!important;margin:1px 8px 0!important;padding:4px 56px 22px 8px!important;border-radius:15px 15px 12px 12px!important}
@@ -858,39 +857,12 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
 /* Stretch the actual heart scroller instead of letting it shrink to min-content width. */
 #certificate-screen .heart-pages-scroll{display:block!important;flex:1 1 100%!important;align-self:stretch!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;min-height:0!important}
 #certificate-screen .heart-pages-grid{width:100%!important;min-width:100%!important;max-width:none!important}
-/* iPad layout: four larger backup cards fill two balanced rows. */
+/* iPad backup layout: preserve the phone's four-card vertical order. */
 @media(min-width:700px) and (min-height:700px){
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex:0 0 108px!important;min-height:108px!important;margin:8px 18px 0!important;padding:14px 78px 38px 18px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
-  flex:1 1 0!important;height:0!important;min-height:0!important;max-height:none!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
-  grid-auto-rows:minmax(0,1fr)!important;align-content:stretch!important;align-items:stretch!important;
-  gap:12px!important;padding:12px 20px 10px!important;overflow:visible!important
- }
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
-  height:100%!important;min-height:0!important;max-height:none!important;justify-content:space-between!important;
-  padding:14px 16px!important;overflow:hidden!important
- }
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{gap:10px!important;margin-bottom:8px!important;font-size:clamp(19px,2.1vw,23px)!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:40px!important;width:40px!important;height:40px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{width:24px!important;height:24px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p,
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-time{font-size:14px!important;line-height:1.4!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{gap:10px!important;margin:8px 0!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{min-height:44px!important;padding:10px 12px!important;font-size:15px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{min-height:40px!important;padding:8px 5px!important;font-size:12px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,
- #settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{padding:9px 11px!important;font-size:13px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{flex:1 1 auto!important;max-height:none!important;min-height:0!important;grid-auto-rows:minmax(42px,auto)!important;gap:7px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{padding:8px 10px!important;gap:6px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading strong{font-size:13px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading small{font-size:12px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{min-height:30px!important;font-size:11px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{gap:12px!important;margin:5px 0 10px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{font-size:14px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:44px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{flex:0 0 96px!important;min-height:96px!important;margin:3px 18px 0!important;padding:10px 68px 35px 12px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;grid-auto-rows:auto!important;align-content:start!important;gap:7px!important;padding:7px 20px 4px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{grid-column:1 / -1!important;height:auto!important;max-height:none!important;justify-content:flex-start!important;padding:8px 12px!important;overflow:visible!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{flex:0 1 auto!important;max-height:64px!important;min-height:0!important}
 }
 
 /* Final emoji state contract: empty 🤍, completed blood-burgundy ❤️. */
@@ -1763,56 +1735,4 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
 /* Move the name/date card upward by 8px while keeping its layout slot, creating 8px more space above the hearts. */
 html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
   top:-8px!important;
-}
-
-
-/* Tablet backup layout: keep the four mobile cards in one vertical column. */
-@media (min-width:700px) {
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero{
-    flex:0 0 96px!important;min-height:96px!important;width:calc(100% - 36px)!important;max-width:900px!important;
-    margin:3px auto 0!important;padding:10px 68px 35px 12px!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
-    flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;
-    grid-auto-flow:row!important;grid-auto-rows:auto!important;align-content:start!important;align-items:stretch!important;
-    gap:7px!important;box-sizing:border-box!important;width:100%!important;max-width:936px!important;
-    margin:-1px auto 0!important;padding:7px 18px 4px!important;overflow:visible!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
-    grid-column:1 / -1!important;grid-row:auto!important;box-sizing:border-box!important;
-    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
-    justify-content:flex-start!important;padding:8px 12px!important;overflow:visible!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-create-panel{min-height:104px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel{min-height:116px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-saved-panel{min-height:82px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel{min-height:116px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{
-    gap:8px!important;margin-bottom:3px!important;font-size:clamp(14px,4vw,19px)!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{
-    flex-basis:29px!important;width:29px!important;height:29px!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{width:19px!important;height:19px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel p{margin-bottom:3px!important;font-size:11px!important;line-height:1.2!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-actions{gap:5px!important;margin:2px 0!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-action{min-height:34px!important;padding:6px 5px!important;font-size:clamp(11px,1.5vw,14px)!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-reminder-panel .backup-action{min-height:30px!important;padding:5px 3px!important;font-size:10px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup #backup-weekly-status,
-  #settings-screen.backup-dashboard-open #settings-detail-backup #backup-status{padding:4px 6px!important;font-size:10px!important;line-height:1.2!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-status-icon{flex-basis:23px!important;width:23px!important;height:23px!important;font-size:13px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-list{
-    flex:0 1 auto!important;max-height:64px!important;min-height:0!important;grid-auto-rows:minmax(27px,auto)!important;gap:3px!important;
-  }
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record{gap:2px!important;padding:3px 5px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading strong{font-size:11px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-heading small{font-size:10px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-record-actions button{min-height:21px!important;padding:2px 3px!important;font-size:9px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-fields{gap:6px!important;margin:0 0 5px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field{gap:2px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel .backup-field label{font-size:11px!important;line-height:1.05!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-restore-panel input{height:32px!important;min-height:32px!important;max-height:32px!important;padding:4px 6px!important;font-size:10px!important}
-  #settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-file-btn{min-height:34px!important}
 }

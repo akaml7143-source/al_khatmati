@@ -485,7 +485,7 @@ check('Backup page keeps the four mobile cards stacked on iPads with a burgundy 
   heartCss.includes("#settings-screen.backup-dashboard-open{") &&
   heartCss.includes("overflow-y:auto!important") &&
   heartCss.includes("grid-template-columns:minmax(0,1fr)!important") &&
-  css.includes("/* Tablet backup layout: keep the four mobile cards in one vertical column. */") &&
+  css.includes("/* iPad backup layout: preserve the phone's four-card vertical order. */") &&
   css.includes("grid-template-columns:minmax(0,1fr)!important") &&
   css.includes("grid-template-rows:repeat(4,auto)!important") &&
   css.includes("grid-column:1 / -1!important") &&
