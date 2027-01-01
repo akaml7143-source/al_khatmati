@@ -123,6 +123,7 @@ sw = SW.read_text(encoding="utf-8")
 shell = [
     "./", "./index.html", "./assets/design-system.css?v=149", "./date-utils.js", "./student-ranking.js",
     "./attendance-student-link.js", "./attendance-statistics.js", "./manifest.webmanifest", "./assets/1798325656825.jpg", "./assets/k8u.png",
+    "./assets/heart-header-ornament.svg", "./assets/heart-header-ornament.css",
     "./assets/markazi-text-fonts/fonts.css"
 ]
 shell.extend("./assets/markazi-text-fonts/" + item[0] for item in generated)
