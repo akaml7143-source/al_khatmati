@@ -101,15 +101,17 @@ for token, value in palette.items():
         raise SystemExit(f"Incorrect palette token: {token}={value}")
 # The base stylesheet retains legacy fallback declarations; validate the active theme layer.
 theme_hexes = {value.upper() for value in re.findall(r"#[0-9a-fA-F]{6}", palette_css)}
-if not theme_hexes.issubset({"#F5F2E8", "#171717", "#6B2638", "#4B1B28", "#256B54", "#174835", "#8A6A35", "#60461F", "#C6531B", "#85310D", "#247FA6", "#164E68", "#8F001A", "#FFFFFF", "#D8D1C6"}):
+if not theme_hexes.issubset({"#F5F2E8", "#171717", "#6B2638", "#4B1B28", "#256B54", "#174835", "#8A6A35", "#60461F", "#807055", "#5C4F3D", "#C6531B", "#85310D", "#247FA6", "#164E68", "#8F001A", "#FFFFFF", "#D8D1C6"}):
     raise SystemExit("The active theme layer contains a colour outside the approved ivory, black, burgundy, green and sand palette.")
 if not all(token in palette_css for token in (
     "--app-ivory:#F5F2E8", "--app-burgundy:#6B2638", "--app-black:#171717",
     ':root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D;--app-accent-shadow:rgba(198,83,27,.18)}',
     ':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}',
+    ':root[data-color-theme="quietSand"]{--app-accent:#807055;--app-accent-deep:#5C4F3D;--app-accent-shadow:rgba(128,112,85,.18)}',
     "--admin-petrol:var(--app-accent)", "--admin-line:var(--app-accent)", "--app-accent-shadow:rgba(107,38,56,.18)",
     "html[data-color-theme] body #settings-screen button:not(.app-theme-choice)",
     "#settings-screen .theme-swatch-sky{background:#247FA6}",
+    "#settings-screen .theme-swatch-quietSand{background:#807055}",
     "html[data-color-theme] body #attendance-screen button:not(.attendance-serial)",
 )):
     raise SystemExit("The approved ivory, burgundy and black theme values are incomplete.")
@@ -139,7 +141,7 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v150';") or "'./assets/design-system.css?v=148'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v151';") or "'./assets/design-system.css?v=148'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=148"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
@@ -453,8 +455,10 @@ if not all(token in html for token in (
     raise SystemExit("The student/date frame must stay above the hearts while only the inner 604-page list scrolls with an 8px inset.")
 if not all(token in css for token in (
     "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
-    "flex:0 0 120px!important;",
-    "width:120px!important;",
+    "flex:0 0 auto!important;",
+    "width:max-content!important;",
+    "min-width:0!important;",
+    "max-width:calc(100vw - 32px)!important;",
     "width:clamp(130px,38vw,145px)!important;",
     "height:34px!important;",
     "#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{",
@@ -463,8 +467,14 @@ if not all(token in css for token in (
     "#settings-screen.backup-dashboard-open #settings-detail-backup .backup-password-eye{",
     "left:9px!important;",
     "#settings-screen .app-theme-choice>span:not(.theme-swatch){display:none!important}",
-)) or 'class="theme-help"' in html or "<span>أخضر</span>" in html or '<p class="theme-instruction">اختر أحد الألوان،</p>' not in html:
+)) or 'class="theme-help"' in html or "<span>أخضر</span>" in html or 'class="theme-instruction"' in html or "quietSand: { label: 'رمل هادئ', color: '#807055' }" not in html:
     raise SystemExit("Backup controls and circle-only theme choices do not match the approved compact design.")
+if not all(token in css for token in (
+    "html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-input[hidden],",
+    "html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-link[hidden],",
+    "display:none!important;",
+)) or "field.hidden = true;" not in html or "link.hidden = false;" not in html:
+    raise SystemExit("A linked attendance name must hide its input to prevent duplicate adjacent name boxes.")
 if "const STORAGE_KEY = 'khatma_students_cards_v1'" not in html:
     raise SystemExit("Student persistence key changed.")
 if "ATTENDANCE_STORAGE_PREFIX = 'student_daily_log_v1_'" not in html:
