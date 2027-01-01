@@ -1113,6 +1113,32 @@ check('Notification controls open Android settings, request permission and detec
   nativeScript.includes('areNotificationsEnabled()') &&
   nativeScript.includes('getNotificationChannel(CHANNEL_ID)'));
 
+const manualBackupStart = nativeScript.indexOf('public String saveBackupFile');
+const manualBackupEnd = nativeScript.indexOf('private void pruneOldBackups', manualBackupStart);
+const manualBackupSource = manualBackupStart >= 0 && manualBackupEnd > manualBackupStart
+  ? nativeScript.slice(manualBackupStart, manualBackupEnd) : '';
+check('Manual backup replacement is crash-safe and interrupted backups recover cleanly',
+  manualBackupSource.includes('AtomicFile atomic = new AtomicFile(target)') &&
+  manualBackupSource.includes('atomic.finishWrite(output)') &&
+  nativeScript.includes('private void recoverInterruptedBackupFiles()') &&
+  nativeScript.includes('new AtomicFile(file).openRead()'));
+check('Backup sharing uses a secure content URI, UI-thread chooser and asynchronous completion',
+  nativeScript.includes('FileProvider.getUriForFile') &&
+  nativeScript.includes('ClipData.newUri') &&
+  nativeScript.includes('activity.runOnUiThread(() -> {') &&
+  nativeScript.includes('Intent.createChooser(send, "مشاركة النسخة الاحتياطية")') &&
+  nativeScript.includes('return "QUEUED"') &&
+  html.includes('window.__khatmaBackupShareResult = (result) =>') &&
+  html.includes("shareState !== 'QUEUED'"));
+check('Weekly reminder receiver is named in the manifest and watches boot/time changes',
+  nativeScript.includes('schedule_receiver.set(f"{{{ANDROID_NS}}}name", schedule_receiver_name)') &&
+  nativeScript.includes('ACTION_BOOT_COMPLETED') &&
+  nativeScript.includes('ACTION_TIMEZONE_CHANGED'));
+check('WorkManager snapshot recovery and native setup validation execute in the right order',
+  nativeScript.includes('new AtomicFile(file).openRead()') &&
+  nativeScript.indexOf('worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java")') <
+    nativeScript.indexOf('if "AtomicFile atomic = new AtomicFile(target)" not in worker_check'));
+
 check('Immutable Quran text, layout and font remain pinned; repeat full-page audit skipped as requested',
   buildWorkflow.includes('skip repeat page audit') && !buildWorkflow.includes('run: python scripts/verify-mushaf-source.py') &&
   mushafConfig.includes("1584d9248d22af73e336310d1017ffe0e801b38c") &&

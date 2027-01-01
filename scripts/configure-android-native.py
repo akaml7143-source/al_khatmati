@@ -173,6 +173,7 @@ schedule_receiver = next(
 )
 if schedule_receiver is None:
     schedule_receiver = ET.SubElement(application, "receiver")
+schedule_receiver.set(f"{{{ANDROID_NS}}}name", schedule_receiver_name)
 schedule_receiver.set(f"{{{ANDROID_NS}}}enabled", "true")
 schedule_receiver.set(f"{{{ANDROID_NS}}}exported", "false")
 for child in list(schedule_receiver):
@@ -421,6 +422,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.util.AtomicFile;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -481,24 +483,25 @@ public final class KhatmaBackupBridge {
 
     @JavascriptInterface
     public String saveBackupFile(String fileName, String base64Data) {
-        File temporary = null;
+        AtomicFile atomic = null;
+        FileOutputStream output = null;
         try {
             if (!validName(fileName) || base64Data == null) return "ERROR";
             byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
             if (bytes.length < 32 || bytes.length > MAX_BYTES) return "ERROR";
             File target = backupFile(fileName);
-            temporary = new File(target.getParentFile(), fileName + ".tmp");
-            try (FileOutputStream output = new FileOutputStream(temporary, false)) {
-                output.write(bytes);
-                output.flush();
-                output.getFD().sync();
-            }
-            if (target.exists() && !target.delete()) throw new IOException("Cannot replace backup");
-            if (!temporary.renameTo(target)) throw new IOException("Cannot finalize backup");
-            pruneOldBackups();
+            atomic = new AtomicFile(target);
+            output = atomic.startWrite();
+            output.write(bytes);
+            output.flush();
+            output.getFD().sync();
+            atomic.finishWrite(output);
+            output = null;
+            // A cleanup failure must not report a failed backup after the new file is safely committed.
+            try { pruneOldBackups(); } catch (IOException ignored) { }
             return "OK";
         } catch (Exception error) {
-            if (temporary != null && temporary.exists()) temporary.delete();
+            if (atomic != null && output != null) atomic.failWrite(output);
             return "ERROR";
         }
     }
@@ -523,9 +526,33 @@ public final class KhatmaBackupBridge {
         }
     }
 
+    private void recoverInterruptedBackupFiles() throws IOException {
+        File directory = backupDirectory();
+        File[] interrupted = directory.listFiles((folder, name) ->
+            name.endsWith(".bak") && validName(name.substring(0, name.length() - 4)));
+        if (interrupted != null) {
+            for (File backup : interrupted) {
+                String targetName = backup.getName().substring(0, backup.getName().length() - 4);
+                File target = new File(directory, targetName);
+                try (FileInputStream recovered = new AtomicFile(target).openRead()) {
+                    // AtomicFile restores the last complete version before exposing the stream.
+                }
+            }
+        }
+        File[] oldTemporaryFiles = directory.listFiles((folder, name) ->
+            name.endsWith(".tmp") && validName(name.substring(0, name.length() - 4)));
+        if (oldTemporaryFiles != null) {
+            for (File temporary : oldTemporaryFiles) {
+                String targetName = temporary.getName().substring(0, temporary.getName().length() - 4);
+                if (new File(directory, targetName).isFile()) temporary.delete();
+            }
+        }
+    }
+
     @JavascriptInterface
     public String listBackupFiles() {
         try {
+            recoverInterruptedBackupFiles();
             File[] files = backupDirectory().listFiles((directory, name) -> validName(name));
             JSONArray result = new JSONArray();
             if (files == null) return result.toString();
@@ -546,18 +573,20 @@ public final class KhatmaBackupBridge {
     @JavascriptInterface
     public String readBackupFile(String fileName) {
         try {
+            recoverInterruptedBackupFiles();
             File file = backupFile(fileName);
-            if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "";
-            byte[] bytes = new byte[(int) file.length()];
-            try (FileInputStream input = new FileInputStream(file)) {
+            try (FileInputStream input = new AtomicFile(file).openRead()) {
+                long length = file.length();
+                if (length < 32 || length > MAX_BYTES) return "";
+                byte[] bytes = new byte[(int) length];
                 int offset = 0;
                 while (offset < bytes.length) {
                     int count = input.read(bytes, offset, bytes.length - offset);
                     if (count < 0) throw new IOException("Unexpected end of backup");
                     offset += count;
                 }
+                return Base64.encodeToString(bytes, Base64.NO_WRAP);
             }
-            return Base64.encodeToString(bytes, Base64.NO_WRAP);
         } catch (Exception error) {
             return "";
         }
@@ -836,17 +865,18 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
     }
 
     private static byte[] read(File file) throws Exception {
-        if (!file.isFile() || file.length() < 30 || file.length() > MAX_BYTES + 64) throw new IllegalStateException("Protected file unavailable");
-        byte[] result = new byte[(int) file.length()];
-        try (FileInputStream input = new FileInputStream(file)) {
+        try (FileInputStream input = new AtomicFile(file).openRead()) {
+            long length = file.length();
+            if (length < 30 || length > MAX_BYTES + 64) throw new IllegalStateException("Protected file unavailable");
+            byte[] result = new byte[(int) length];
             int offset = 0;
             while (offset < result.length) {
                 int count = input.read(result, offset, result.length - offset);
                 if (count < 0) throw new IllegalStateException("Unexpected end of protected file");
                 offset += count;
             }
+            return result;
         }
-        return result;
     }
 
     private static void writeAtomic(File target, byte[] bytes) throws Exception {
@@ -1203,9 +1233,9 @@ if not any(
 schedule_receiver_check = (JAVA_ROOT / "KhatmaBackupScheduleReceiver.java").read_text(encoding="utf-8")
 if not all(token in schedule_receiver_check for token in ["ACTION_TIME_CHANGED", "ACTION_TIMEZONE_CHANGED", "ACTION_BOOT_COMPLETED", "ACTION_MY_PACKAGE_REPLACED", "reschedule(context)"]):
     raise SystemExit("Weekly reminder rescheduling triggers are incomplete")
+worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").read_text(encoding="utf-8")
 if "AtomicFile atomic = new AtomicFile(target)" not in worker_check or "public static void reschedule(Context context)" not in worker_check:
     raise SystemExit("Atomic snapshot writes or public reminder rescheduling are missing")
-worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").read_text(encoding="utf-8")
 if not all(token in worker_check for token in ["Calendar.MONDAY", "Calendar.WEDNESDAY", "Calendar.SATURDAY", "set(Calendar.HOUR_OF_DAY, 20)", "هل تريد نسخة احتياطية؟", "نسخ الآن"]):
     raise SystemExit("Backup reminder schedule or actions are missing")
 if "androidx.work:work-runtime:2.9.1" not in gradle_app.read_text(encoding="utf-8"):
