@@ -1738,8 +1738,8 @@ html:root[data-color-theme] body #certificate-screen.active #student-heart-heade
 }
 
 /* Tablet backup layout contract: keep all four backup sections in one vertical column on iPad,
-   regardless of orientation or available viewport height. Phone-only compact landscape remains unchanged. */
-@media(min-width:700px){
+   including compact split-screen layouts, while preserving the two-row phone landscape layout. */
+@media(min-width:700px) and (min-height:500px) and (max-aspect-ratio:2/1){
   #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
