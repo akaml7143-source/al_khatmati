@@ -828,7 +828,7 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero-icon svg{width:23px!important;height:23px!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-hero .backup-summary{right:8px!important;bottom:3px!important;left:8px!important;min-height:17px!important;padding:2px 5px!important;gap:3px!important;font-size:9px!important;line-height:1.05!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:5px 8px 2px!important}
- #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{padding:5px 6px!important}
+ #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{grid-column:auto!important;padding:5px 6px!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel-title{gap:4px!important;margin-bottom:2px!important;font-size:12px!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon{flex-basis:22px!important;width:22px!important;height:22px!important;border-radius:7px!important}
  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-title-icon svg{width:15px!important;height:15px!important}
