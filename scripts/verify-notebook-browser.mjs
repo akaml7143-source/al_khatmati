@@ -238,7 +238,8 @@ try{
    const linked={input:getComputedStyle(input).display,link:getComputedStyle(link).display,count:visibleCount()};
    input.hidden=false;link.hidden=true;
    const editing={input:getComputedStyle(input).display,link:getComputedStyle(link).display,count:visibleCount()};
-   return {linked,editing};
+   input.hidden=true;link.hidden=false;if(mark)mark.hidden=false;
+    return {linked,editing};
   });
   check(vp.label+': attendance linked and edit states each show exactly one name field',
    attendanceNameVisibility.linked.input==='none'&&attendanceNameVisibility.linked.link!=='none'&&attendanceNameVisibility.linked.count===1&&
@@ -306,6 +307,7 @@ try{
    const originalClass=settings.className;
    settings.classList.add('backup-dashboard-open');
    const back=settings.querySelector('.settings-bottom-nav>.bottom-nav-btn');
+   back.textContent='الرجوع للإعدادات';
    const password=document.getElementById('backup-restore-password');
    const eye=settings.querySelector('.backup-password-eye');
    const theme=document.getElementById('settings-detail-theme');
