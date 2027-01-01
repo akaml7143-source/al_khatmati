@@ -797,9 +797,21 @@ check('The immutable Madinah page map contains exactly 6,236 ayahs over 604 page
   appStatistics.totalAyahCount===6236 && appStatistics.pageAyahCount(1)===7 &&
   appStatistics.pageAyahCount(604)===15 && appStatistics.pageAyahCount(0)===0 &&
   appStatistics.pageAyahCount(605)===0);
-check('Student list names begin at the right edge of their RTL cells',
-  css.includes('justify-content:flex-start!important;direction:rtl!important;text-align:right!important') &&
-  css.includes('#students-screen .student-name{width:100%;text-align:right!important}'));
+check('Student list names use the ivory white-outline 36px rounded name-cell contract while serial and completion circles remain separate',
+  css.includes('/* Student list: apply the same ivory name-cell finish without changing serial or completion circles. */') &&
+  css.includes('html:root[data-color-theme] body #students-screen button.student-open.student-open-table{') &&
+  css.includes('height:36px!important;') &&
+  css.includes('padding:0 12px 0 10px!important;') &&
+  css.includes('background:#F5F2E8!important;') &&
+  css.includes('border:1px solid rgba(255,255,255,.96)!important;') &&
+  css.includes('border-radius:11px!important;') &&
+  css.includes('box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;') &&
+  css.includes('font-size:17px!important;') &&
+  css.includes('font-weight:700!important;') &&
+  css.includes('direction:rtl!important;') &&
+  css.includes('text-align:right!important;') &&
+  css.includes('html:root[data-color-theme] body #students-screen button.student-open.student-open-table .student-name{') &&
+  css.includes('#students-screen .serial') && css.includes('#students-screen .heart-count-circle'));
 check('Backup screenshot layout keeps its four cards distinct and scrollable with two-column tablet adaptation',
   heartCss.includes('.backup-create-panel{min-height:116px!important}') &&
   heartCss.includes('.backup-reminder-panel{min-height:129px!important}') &&
