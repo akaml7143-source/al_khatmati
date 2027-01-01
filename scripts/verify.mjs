@@ -386,10 +386,13 @@ check('604 hearts use seven square columns, a empty 🤍 and completed blood-bur
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
-check('Five selectable palettes include sky blue and update native Mushaf accent',
+check('Six selectable palettes include quiet sand and sky blue and update native Mushaf accent',
   html.includes("sky: { label: 'أزرق سمائي', color: '#247FA6' }") &&
+  html.includes("quietSand: { label: 'رمل هادئ', color: '#807055' }") &&
   html.includes('data-color-choice="sky"') &&
+  html.includes('data-color-choice="quietSand"') &&
   paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}') &&
+  paletteCss.includes(':root[data-color-theme="quietSand"]{--app-accent:#807055;--app-accent-deep:#5C4F3D;--app-accent-shadow:rgba(128,112,85,.18)}') &&
   html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
   mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
   mushafNative.includes('secondary = MushafGold,') &&
@@ -658,11 +661,16 @@ check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #students-screen button:not(.student-open-table):not(.app-theme-choice)') &&
   paletteCss.includes('html[data-color-theme] body #settings-screen button:not(.app-theme-choice)') &&
   paletteCss.includes('html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button') &&
-  paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}'));
-check('Backup back button, password placeholder and five circle-only palette choices use compact layout',
+  paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}') &&
+  paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'));
+check('Backup return button uses compact size, password placeholder is aligned and six palette circles are present',
   paletteCss.includes('#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
-  paletteCss.includes('width:clamp(130px,38vw,145px)!important;') &&
+  paletteCss.includes('width:max-content!important;') &&
+  paletteCss.includes('flex:0 0 auto!important;') &&
   paletteCss.includes('height:34px!important;') &&
+  html.includes("panel === 'backup' ? 'الرجوع للإعدادات'") &&
+  html.includes('aria-label="رمل هادئ"') &&
+  !html.includes('class="theme-instruction"') &&
   paletteCss.includes('#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{') &&
   paletteCss.includes('padding-right:10px!important;') &&
   paletteCss.includes('padding-left:34px!important;') &&
@@ -674,6 +682,11 @@ check('Backup back button, password placeholder and five circle-only palette cho
   paletteCss.includes('width:56px!important;') &&
   paletteCss.includes('height:56px!important;') &&
   paletteCss.includes('display:none!important'));
+check('Attendance linked-name state hides the original field to prevent duplicate visible names',
+  html.includes('field.hidden = true;') && html.includes('link.hidden = false;') &&
+  paletteCss.includes('html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-input[hidden],') &&
+  paletteCss.includes('html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-link[hidden],') &&
+  paletteCss.includes('display:none!important;'));
 check('Legacy CSS palettes and retired selectors are absent',
   !/--(?:cream|paper|emerald|emerald-dark|gold|gold-light|ink|line|ui-bg|ui-panel|ui-panel-soft|ui-field|ui-text|ui-muted|ui-border|ui-accent|ui-accent-strong|ui-nav|ui-nav-text|ui-danger-bg|ui-danger-text|ui-gold-bg|ui-shadow):/.test(css) &&
   !/#4f6d2d|#8b2d1d|#9b2424|#fff1f0|#efc4c1/i.test(html+css) &&
@@ -860,6 +873,7 @@ check('The shared Markazi Text font rule, CSS URL and offline shell cache agree'
   !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
+  sw.includes("const CACHE_NAME = 'al-khatmati-v151'") &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
