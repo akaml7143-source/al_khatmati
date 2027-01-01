@@ -6,10 +6,11 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
+const ornamentCss=await readFile(resolve(root,'www/assets/heart-header-ornament.css'),'utf8');
 const ornament=await readFile(resolve(root,'www/assets/heart-header-ornament.svg'),'utf8');
 const serviceWorker=await readFile(resolve(root,'www/sw.js'),'utf8');
 if(!ornament.includes('viewBox="0 0 2172 397"')||
- !css.includes('background-image:url("./heart-header-ornament.svg")!important;')||
+ !ornamentCss.includes('background-image:url("./heart-header-ornament.svg")!important;')||
  !serviceWorker.includes("'./assets/heart-header-ornament.svg'"))
  throw new Error('The scalable Islamic ornament is not integrated into the heart header and offline cache.');
 const HEART_LAYER_MARKER='/* ===== Consolidated heart and backup layout rules ===== */';
