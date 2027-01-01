@@ -646,7 +646,7 @@ for path in sorted((ROOT / "scripts").glob("*.py")):
     ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     print(f"PASS Python syntax: {path.relative_to(ROOT)}")
 
-suffixes = {".html", ".css", ".js", ".mjs", ".py", ".kt", ".java", ".md", ".json", ".yml", ".yaml", ".webmanifest"}
+suffixes = {".html", ".css", ".js", ".mjs", ".py", ".kt", ".java", ".md", ".json", ".yml", ".yaml", ".webmanifest", ".svg"}
 roots = (ROOT / "scripts", ROOT / "native", WWW)
 sources = [ROOT / "README.md", ROOT / "package.json", ROOT / "capacitor.config.json", ROOT / ".github" / "workflows" / "build-apk.yml"]
 for base in roots:

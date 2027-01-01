@@ -1861,3 +1861,89 @@ html:root[data-color-theme] body #students-screen button.student-open.student-op
   outline:2px solid var(--app-accent)!important;
   outline-offset:1px!important;
 }
+
+/* Persian Islamic illumination: symmetrical ornament above the 604-heart grid. */
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
+  position:relative!important;
+  z-index:8!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 16px)!important;
+  max-width:760px!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:5.47 / 1!important;
+  margin:8px auto 0!important;
+  padding:0 20%!important;
+  overflow:hidden!important;
+  color:#493323!important;
+  background-color:#FFF8EC!important;
+  background-image:url("./heart-header-ornament.svg")!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:0 3px 8px rgba(73,51,35,.12)!important;
+}
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header[hidden]{
+  display:none!important;
+}
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header .student-meta.student-meta-card{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  box-sizing:border-box!important;
+  width:60%!important;
+  max-width:60%!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  color:#493323!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  font-family:inherit!important;
+  font-size:clamp(11px,1.65vw,16px)!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  text-shadow:none!important;
+}
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header .meta-name,
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header .meta-date{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  color:#493323!important;
+  -webkit-text-fill-color:#493323!important;
+  font-family:inherit!important;
+  font-size:inherit!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+@media(orientation:landscape) and (max-height:600px){
+  html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
+    width:min(calc(100% - 16px),547px)!important;
+    max-width:547px!important;
+    margin-top:4px!important;
+  }
+}

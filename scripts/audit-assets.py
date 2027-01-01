@@ -2,6 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 from PIL import Image
 import json
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 WWW = ROOT / "www"
@@ -36,6 +37,17 @@ def check_image(path: Path, expected_format: str, minimum: int):
 
 check_image(ASSETS / "k8u.png", "PNG", 512)
 check_image(ASSETS / "1798325656825.jpg", "JPEG", 512)
+
+ornament_path = ASSETS / "heart-header-ornament.svg"
+try:
+    ornament_root = ET.parse(ornament_path).getroot()
+except (OSError, ET.ParseError) as error:
+    raise SystemExit(f"Islamic heart-header ornament is missing or invalid: {error}")
+if ornament_root.tag.split("}")[-1] != "svg" or ornament_root.attrib.get("viewBox") != "0 0 2172 397":
+    raise SystemExit("Heart-header ornament must be a scalable 5.47:1 SVG frame.")
+if not all(color in ornament_path.read_text(encoding="utf-8") for color in ("#171B55", "#B69A60", "#D8BD80", "#FFF8EC", "#493323", "#8FAEB2")):
+    raise SystemExit("Heart-header ornament is missing one of its approved Persian illumination colours.")
+print("PASS www/assets/heart-header-ornament.svg (2172x397 viewBox, symmetrical vector artwork)")
 
 if not FONT_ARCHIVE.is_file():
     raise SystemExit("Missing scripts/markazi-text.zip")

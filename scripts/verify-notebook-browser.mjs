@@ -6,6 +6,12 @@ import { chromium } from 'playwright';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'www/index.html'),'utf8');
 const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
+const ornament=await readFile(resolve(root,'www/assets/heart-header-ornament.svg'),'utf8');
+const serviceWorker=await readFile(resolve(root,'www/sw.js'),'utf8');
+if(!ornament.includes('viewBox="0 0 2172 397"')||
+ !css.includes('background-image:url("./heart-header-ornament.svg")!important;')||
+ !serviceWorker.includes("'./assets/heart-header-ornament.svg'"))
+ throw new Error('The scalable Islamic ornament is not integrated into the heart header and offline cache.');
 const HEART_LAYER_MARKER='/* ===== Consolidated heart and backup layout rules ===== */';
 const PALETTE_LAYER_MARKER='/* ===== Consolidated ivory and burgundy palette rules ===== */';
 const heartLayerAt=css.indexOf(HEART_LAYER_MARKER);
@@ -883,13 +889,24 @@ try{
  const pages=new Set(hearts.map(x=>Number(x.dataset.page)));
  const frameRectBefore=frame.getBoundingClientRect(),firstHeartRectBefore=first.getBoundingClientRect();
  const footerTop=nav.getBoundingClientRect().top;
+ const header=document.getElementById('student-heart-header');
+ const headerRectBefore=header.getBoundingClientRect();
+ const meta=document.querySelector('#student-heart-header .student-meta');
+ const metaName=document.getElementById('heart-student-name');
+ const metaDate=document.getElementById('heart-student-date');
  const frameStyle=getComputedStyle(frame);
+ const headerStyle=getComputedStyle(header);
+ const metaStyle=getComputedStyle(meta);
+ const nameStyle=getComputedStyle(metaName);
+ const dateStyle=getComputedStyle(metaDate);
+ const metaRect=meta.getBoundingClientRect();
  const stageRect=stage.getBoundingClientRect(),gridRect=grid.getBoundingClientRect(),scrollRect=scroll.getBoundingClientRect(),screenRect=screen.getBoundingClientRect();
  const glyphRect=firstGlyph.getBoundingClientRect(),emptyGlyphRect=emptyGlyph.getBoundingClientRect();
  const cellRect=first.getBoundingClientRect(),emptyCellRect=empty.getBoundingClientRect();
  const gridStyle=getComputedStyle(grid),scrollStyle=getComputedStyle(scroll);
  scroll.scrollTop=Math.min(120,scroll.scrollHeight-scroll.clientHeight);
  const frameRectAfter=frame.getBoundingClientRect(),firstHeartRectAfter=first.getBoundingClientRect();
+ const headerRectAfter=header.getBoundingClientRect();
  return {count:hearts.length,pages:pages.size,firstPage:first.dataset.page,lastPage:last.dataset.page,
    firstDone:first.classList.contains('is-completed'),fifthDone:fifth.classList.contains('is-completed'),
    empty:!empty.classList.contains('is-completed'),glyph:firstGlyph.textContent,emptyGlyph:emptyGlyph.textContent,
@@ -911,17 +928,22 @@ try{
    emptyStrokeWidth:emptyStyle.webkitTextStrokeWidth,
    number:firstNumber.textContent.trim(),numberColor:numberStyle.color,completedNumberColor:completedNumberStyle.color,numberBadgeBg:numberStyle.backgroundColor,completedNumberBg:completedNumberStyle.backgroundColor,completedNumberShadow:completedNumberStyle.textShadow,glyphColor:firstStyle.color,emptyStyleColor:emptyStyle.color,emptyGlyphBounds:emptyGlyph.getBoundingClientRect().toJSON(),completedGlyphBounds:firstGlyph.getBoundingClientRect().toJSON(),animation:firstStyle.animationName,
    varied:durations.size>1,label:first.getAttribute('aria-label'),
-   headerTop:frameRectBefore.top,headerAfter:frameRectAfter.top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+   headerTop:headerRectBefore.top,headerAfter:headerRectAfter.top,footerTop,footerAfter:nav.getBoundingClientRect().top,
+   headerBottomBefore:headerRectBefore.bottom,headerBottomAfter:headerRectAfter.bottom,
    frameBottomBefore:frameRectBefore.bottom,frameBottomAfter:frameRectAfter.bottom,
    firstHeartTopBefore:firstHeartRectBefore.top,firstHeartTopAfter:firstHeartRectAfter.top,
    screenScroll:screen.scrollTop,innerScroll:scroll.scrollTop,bg:getComputedStyle(scroll).backgroundColor,
    hasHeading:!!screen.querySelector('.heart-heading-title'),headingText:screen.querySelector('.heart-heading-title')?.textContent.trim()||'',headingColor:'',
-   headerPosition:frameStyle.position,headerBorderStyle:frameStyle.borderTopStyle,headerBorderColor:frameStyle.borderTopColor,headerBorderWidth:frameStyle.borderTopWidth,
+   headerPosition:headerStyle.position,headerBorderStyle:headerStyle.borderTopStyle,headerBorderColor:headerStyle.borderTopColor,headerBorderWidth:headerStyle.borderTopWidth,
    hasProgress:!!screen.querySelector('.tree-progress'),
    hasFeedback:!!screen.querySelector('#heart-page-feedback'),metaVisible:!!screen.querySelector('.student-meta-card'),
    glyphTransform:firstStyle.transform,emptyTransform:getComputedStyle(emptyGlyph).transform,
    gridWidth:Math.round(gridRect.width),heartScrollWidth:Math.round(scrollRect.width),stageWidth:Math.round(stageRect.width),stageHeight:Math.round(stageRect.height),
-   headerBg:frameStyle.backgroundColor,headerRadius:frameStyle.borderRadius,framePadding:frameStyle.padding,
+   headerBg:headerStyle.backgroundColor,headerRadius:headerStyle.borderRadius,framePadding:frameStyle.padding,
+   headerBackgroundImage:headerStyle.backgroundImage,headerBackgroundSize:headerStyle.backgroundSize,
+   headerWidth:headerRectBefore.width,headerHeight:headerRectBefore.height,headerAspectRatio:headerRectBefore.width/headerRectBefore.height,
+   metaCenterX:metaRect.left+metaRect.width/2,headerCenterX:headerRectBefore.left+headerRectBefore.width/2,metaWidth:metaRect.width,
+   nameColor:nameStyle.color,dateColor:dateStyle.color,nameAlign:nameStyle.textAlign,dateAlign:dateStyle.textAlign,
    buttonBorder:getComputedStyle(first).borderWidth,numberShadow:numberStyle.textShadow,
    overflow:gridRect.left<stageRect.left-1||gridRect.right>stageRect.right+1||
      stageRect.left<screenRect.left-1||stageRect.right>screenRect.right+1};
@@ -972,13 +994,17 @@ check(vp.label+': completed hearts have varied, sufficiently visible heartbeat t
  heartMetrics.firstPeak>=1.04&&heartMetrics.secondPeak>=1.052,JSON.stringify(heartMetrics));
 check(vp.label+': heart grid stays within the screen and scrolls internally',
  !heartMetrics.overflow&&heartMetrics.gridWidth<=heartMetrics.stageWidth+1&&heartMetrics.stageHeight>=100,JSON.stringify(heartMetrics));
-check(vp.label+': student/date frame remains above the 604 hearts while they scroll underneath with an 8px inset',
+check(vp.label+': Persian Islamic ornamental frame is centred above the 604 hearts',
   !heartMetrics.hasHeading&&heartMetrics.headingText===''&&heartMetrics.metaVisible&&
-  heartMetrics.headerPosition==='static'&&heartMetrics.headerBorderStyle==='solid'&&
-  heartMetrics.headerBorderColor==='rgb(107, 38, 56)'&&heartMetrics.headerBorderWidth==='1px'&&
-  heartMetrics.headerBg==='rgb(245, 242, 232)'&&heartMetrics.headerRadius==='14px'&&heartMetrics.framePadding==='0px'&&
+  heartMetrics.headerPosition==='relative'&&heartMetrics.headerBackgroundImage.includes('heart-header-ornament.svg')&&
+  heartMetrics.headerBackgroundSize==='100% 100%'&&Math.abs(heartMetrics.headerAspectRatio-5.47)<0.08&&heartMetrics.headerHeight>=58&&
+  heartMetrics.headerBorderWidth==='0px'&&heartMetrics.headerRadius==='0px'&&heartMetrics.framePadding==='0px'&&
+  heartMetrics.nameColor==='rgb(73, 51, 35)'&&heartMetrics.dateColor==='rgb(73, 51, 35)'&&
+  heartMetrics.nameAlign==='center'&&heartMetrics.dateAlign==='center'&&heartMetrics.metaWidth<=heartMetrics.headerWidth*0.61&&
+  Math.abs(heartMetrics.metaCenterX-heartMetrics.headerCenterX)<2&&
   heartMetrics.hasProgress===false&&heartMetrics.hasFeedback===false&&heartMetrics.screenScroll===0&&heartMetrics.innerScroll>0&&
-  Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.frameBottomBefore-heartMetrics.frameBottomAfter)<1&&
+  Math.abs(heartMetrics.headerTop-heartMetrics.headerAfter)<1&&Math.abs(heartMetrics.headerBottomBefore-heartMetrics.headerBottomAfter)<1&&
+  Math.abs(heartMetrics.frameBottomBefore-heartMetrics.frameBottomAfter)<1&&
   Math.abs(heartMetrics.firstHeartTopBefore-heartMetrics.firstHeartTopAfter)>=30&&Math.abs(heartMetrics.footerTop-heartMetrics.footerAfter)<1,
   JSON.stringify(heartMetrics));
 const hapticMetrics=await page.evaluate(()=>{
