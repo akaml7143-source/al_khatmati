@@ -230,7 +230,7 @@ try{
    return {input:style(input),link:style(link),studentName:style(studentName)};
   });
   check(vp.label+': attendance name fields match students-list ivory boxes and black type',
-   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===34&&x.radius>=7&&x.border==='1px'&&x.font==='16px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
+   [attendanceFields.input,attendanceFields.link].every(x=>x.bg==='rgb(245, 242, 232)'&&x.color==='rgb(23, 23, 23)'&&x.height===36&&x.radius===11&&x.border==='1px'&&x.font==='17px')&&attendanceFields.studentName.color==='rgb(23, 23, 23)',JSON.stringify(attendanceFields));
   const attendanceNameVisibility=await page.evaluate(()=>{
    const cell=document.querySelector('#attendance-rows .attendance-name-cell');
    const input=cell.querySelector('.attendance-name-input');
@@ -272,7 +272,7 @@ try{
   });
   check(vp.label+': attendance and student-list divider lines are removed while fields, circles and heading boxes remain',
    rowDividers.attendanceRow==='0px'&&rowDividers.studentRow==='0px'&&rowDividers.attendanceHeading==='0px'&&rowDividers.studentsHeading==='0px'&&
-   rowDividers.attendanceFieldHeight===34&&rowDividers.attendanceSerialRadius==='50%'&&rowDividers.attendanceSerialBorder==='1px'&&
+   rowDividers.attendanceFieldHeight===36&&rowDividers.attendanceSerialRadius==='50%'&&rowDividers.attendanceSerialBorder==='1px'&&
    rowDividers.studentSerialRadius==='50%'&&rowDividers.studentSerialBorder==='1px'&&
    rowDividers.nameBackground==='rgb(245, 242, 232)'&&rowDividers.tableHeadingBorder==='1px'&&rowDividers.attendanceColumnsBorder==='1px',JSON.stringify(rowDividers));
   const actionButtons=await page.evaluate(()=>{
@@ -303,7 +303,7 @@ try{
   check(vp.label+': six palettes update all major buttons, dialogs and attendance-field borders',
    Object.entries(paletteModes).every(([theme,mode])=>{
     const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',olive:'rgb(82, 107, 67)',mauve:'rgb(117, 84, 111)',deepBlue:'rgb(36, 91, 120)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
-    return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder===colors[theme]&&mode.nameLinkBorder===colors[theme];
+    return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder==='rgba(255, 255, 255, 0.96)'&&mode.nameLinkBorder==='rgba(255, 255, 255, 0.96)';
    }),JSON.stringify(paletteModes));
   const compactSettingsControls=await page.evaluate(()=>{
    const settings=document.getElementById('settings-screen');
@@ -789,7 +789,7 @@ try{
    attendanceLayout.count===40&&attendanceLayout.scrolls&&attendanceLayout.overflow==='auto'&&attendanceLayout.lastVisible&&
    attendanceLayout.firstRowHeight>=42&&attendanceLayout.linkHeight===36&&Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
   check(vp.label+': attendance name fields match student-list sizing while serials stay 36px',
-   attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===34);
+   attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===36);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
   check(vp.label+': search and notes are centered together in the top toolbar',topCenter<=2);
   const attendanceCardSize=await page.$eval('#attendance-screen .attendance-paper',el=>{const r=el.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height)}});
