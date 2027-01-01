@@ -931,6 +931,7 @@ body:has(>main.app-shell>#settings-screen.active.backup-dashboard-open) main.app
 :root[data-color-theme="crimson"]{--app-accent:#6B2638;--app-accent-deep:#4B1B28;--app-accent-shadow:rgba(107,38,56,.18)}
 :root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D;--app-accent-shadow:rgba(198,83,27,.18)}
 :root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}
+:root[data-color-theme="quietSand"]{--app-accent:#807055;--app-accent-deep:#5C4F3D;--app-accent-shadow:rgba(128,112,85,.18)}
 :root[data-color-theme]{
   --app-burgundy:var(--app-accent);
   --admin-petrol:var(--app-accent);
@@ -978,7 +979,7 @@ html[data-color-theme] body :is(#attendance-screen .attendance-serial,#students-
   border-color:var(--app-accent)!important;
 }
 
-/* Five theme choices: three columns on phones, five on wider screens. */
+/* Six theme choices: three columns on phones, six on wider screens. */
 #settings-screen .app-theme-choices{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -986,7 +987,7 @@ html[data-color-theme] body :is(#attendance-screen .attendance-serial,#students-
   margin:18px 0;
 }
 @media(min-width:600px){
-  #settings-screen .app-theme-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #settings-screen .app-theme-choices{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 #settings-screen .app-theme-choice{
   display:flex;
@@ -1022,6 +1023,7 @@ html[data-color-theme] body :is(#attendance-screen .attendance-serial,#students-
 #settings-screen .theme-swatch-crimson{background:#6B2638}
 #settings-screen .theme-swatch-orange{background:#C6531B}
 #settings-screen .theme-swatch-sky{background:#247FA6}
+#settings-screen .theme-swatch-quietSand{background:#807055}
 #settings-screen .theme-help{color:#171717!important;line-height:1.7}
 #settings-screen .backup-new-code-fields{margin:12px 0}
 #settings-screen .backup-new-code-fields input{width:100%;min-width:0;box-sizing:border-box}
@@ -1556,10 +1558,10 @@ html:root[data-color-theme] body #certificate-screen.active #certificate{
 html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn,
 #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
   display:inline-flex!important;
-  flex:0 0 120px!important;
-  width:120px!important;
-  min-width:120px!important;
-  max-width:120px!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:calc(100vw - 32px)!important;
   height:34px!important;
   min-height:34px!important;
   max-height:34px!important;
@@ -1663,12 +1665,11 @@ html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{
   overscroll-behavior-y:contain!important;
   -webkit-overflow-scrolling:touch!important;
 }
-#settings-screen .theme-instruction{
-  display:block!important;
-  margin:6px 0 10px!important;
-  color:var(--admin-ink)!important;
-  font-size:14px!important;
-  font-weight:800!important;
-  line-height:1.4!important;
-  text-align:center!important;
+
+
+/* Linked attendance names and edit fields are mutually exclusive; override higher-specificity display rules. */
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-input[hidden],
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-name-link[hidden],
+html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-edit-name[hidden]{
+  display:none!important;
 }
