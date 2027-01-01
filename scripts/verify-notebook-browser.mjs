@@ -893,7 +893,7 @@ check(vp.label+': Sana grid has seven columns, 8px gaps and square heart cells',
   Math.abs(heartMetrics.cellHeight-heartMetrics.emptyCellHeight)<0.5&&
   heartMetrics.glyphCssWidth>0&&heartMetrics.glyphCssHeight>0&&heartMetrics.gridWidth>=heartMetrics.stageWidth-40&&heartMetrics.heartScrollWidth>=heartMetrics.stageWidth-1,JSON.stringify(heartMetrics));
  check(vp.label+': Emoji states 🤍/❤️ show a white empty heart and blood-burgundy completion',
-  heartMetrics.scrollPaddingTop==='8px'&&heartMetrics.scrollPaddingLeft==='8px'&&heartMetrics.scrollPaddingRight==='8px'&&heartMetrics.scrollPaddingBottom==='8px'&&
+  heartMetrics.scrollPaddingTop==='10px'&&heartMetrics.scrollPaddingLeft==='10px'&&heartMetrics.scrollPaddingRight==='10px'&&heartMetrics.scrollPaddingBottom==='10px'&&
   heartMetrics.glyph==='❤️'&&heartMetrics.emptyGlyph==='🤍'&&heartMetrics.glyphColor==='rgb(143, 0, 26)'&&
   heartMetrics.emptyStyleColor==='rgb(255, 255, 255)'&&heartMetrics.emptyStrokeWidth==='0px'&&
   heartMetrics.maskImage==='none'&&heartMetrics.firstFilter.includes('saturate(1.8)'),JSON.stringify(heartMetrics));
