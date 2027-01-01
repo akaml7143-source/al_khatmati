@@ -1736,3 +1736,25 @@ html:root[data-color-theme] body #settings-screen.backup-dashboard-open .setting
 html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
   top:-8px!important;
 }
+
+/* Tablet backup layout contract: keep all four backup sections in one vertical column on iPad,
+   regardless of orientation or available viewport height. Phone-only compact landscape remains unchanged. */
+@media(min-width:700px){
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-workspace{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:repeat(4,auto)!important;
+    grid-auto-flow:row!important;
+    grid-auto-rows:auto!important;
+    align-content:start!important;
+    justify-content:stretch!important;
+  }
+  #settings-screen.backup-dashboard-open #settings-detail-backup .backup-panel{
+    grid-column:1 / -1!important;
+    grid-row:auto!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+}
