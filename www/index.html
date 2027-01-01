@@ -200,10 +200,10 @@
 
         <section id="settings-detail-theme" class="settings-detail" hidden>
           <h3 class="settings-detail-title">تغيير الألوان</h3>
-          <p class="theme-instruction">اختر أحد الألوان،</p>
           <div class="app-theme-choices" role="group" aria-label="ألوان التطبيق">
             <button type="button" class="app-theme-choice" data-color-choice="green" aria-label="أخضر" title="أخضر"><span class="theme-swatch theme-swatch-green"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sand" aria-label="ذهبي رملي" title="ذهبي رملي"><span class="theme-swatch theme-swatch-sand"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="quietSand" aria-label="رمل هادئ" title="رمل هادئ"><span class="theme-swatch theme-swatch-quietSand"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="crimson" aria-label="قرمزي" title="قرمزي"><span class="theme-swatch theme-swatch-crimson"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="orange" aria-label="برتقالي" title="برتقالي"><span class="theme-swatch theme-swatch-orange"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sky" aria-label="أزرق سمائي" title="أزرق سمائي"><span class="theme-swatch theme-swatch-sky"></span></button>
@@ -1586,7 +1586,7 @@
       if (!allowedPanels.includes(panel)) panel = 'home';
       const backButton = $('close-settings');
       if (backButton) {
-        backButton.textContent = panel === 'home' ? 'رجوع' : 'رجوع للإعدادات';
+        backButton.textContent = panel === 'home' ? 'رجوع' : panel === 'backup' ? 'الرجوع للإعدادات' : 'رجوع للإعدادات';
         backButton.setAttribute('aria-label', panel === 'home' ? 'العودة إلى الصفحة السابقة' : 'العودة إلى إعدادات التطبيق');
       }
       if (panel !== 'manage' && $('manage-student-search-panel')) {
@@ -2152,6 +2152,7 @@
     const APP_COLOR_THEMES = {
       green: { label: 'أخضر', color: '#256B54' },
       sand: { label: 'ذهبي رملي', color: '#8A6A35' },
+      quietSand: { label: 'رمل هادئ', color: '#807055' },
       crimson: { label: 'قرمزي', color: '#6B2638' },
       orange: { label: 'برتقالي', color: '#C6531B' },
       sky: { label: 'أزرق سمائي', color: '#247FA6' }
