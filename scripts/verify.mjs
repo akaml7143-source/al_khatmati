@@ -1118,13 +1118,19 @@ const manualBackupEnd = nativeScript.indexOf('private void pruneOldBackups', man
 const manualBackupSource = manualBackupStart >= 0 && manualBackupEnd > manualBackupStart
   ? nativeScript.slice(manualBackupStart, manualBackupEnd) : '';
 check('Manual backup replacement is crash-safe and interrupted backups recover cleanly',
-  manualBackupSource.includes('AtomicFile atomic = new AtomicFile(target)') &&
+  manualBackupSource.includes('atomic = new AtomicFile(target)') &&
+  manualBackupSource.includes('output.getFD().sync()') &&
   manualBackupSource.includes('atomic.finishWrite(output)') &&
+  manualBackupSource.includes('atomic.failWrite(output)') &&
   nativeScript.includes('private void recoverInterruptedBackupFiles()') &&
-  nativeScript.includes('new AtomicFile(file).openRead()'));
-check('Backup sharing uses a secure content URI, UI-thread chooser and asynchronous completion',
+  nativeScript.includes('new AtomicFile(file).openRead()') &&
+  nativeScript.includes('recoverInterruptedBackupFiles();') &&
+  nativeScript.includes('if (temporary.isFile()) temporary.delete();'));
+check('Backup sharing uses a recovered secure content URI, UI-thread chooser and asynchronous completion',
+  nativeScript.includes('recoverInterruptedBackupFiles();') &&
   nativeScript.includes('FileProvider.getUriForFile') &&
   nativeScript.includes('ClipData.newUri') &&
+  nativeScript.includes('Intent.FLAG_GRANT_READ_URI_PERMISSION') &&
   nativeScript.includes('activity.runOnUiThread(() -> {') &&
   nativeScript.includes('Intent.createChooser(send, "مشاركة النسخة الاحتياطية")') &&
   nativeScript.includes('return "QUEUED"') &&
@@ -1134,6 +1140,8 @@ check('Weekly reminder receiver is named in the manifest and watches boot/time c
   nativeScript.includes('schedule_receiver.set(f"{{{ANDROID_NS}}}name", schedule_receiver_name)') &&
   nativeScript.includes('ACTION_BOOT_COMPLETED') &&
   nativeScript.includes('ACTION_TIMEZONE_CHANGED'));
+check('Weekly snapshot bytes are flushed and synced before AtomicFile commit',
+  nativeScript.includes('output.write(bytes);\n            output.flush();\n            output.getFD().sync();\n            atomic.finishWrite(output);'));
 check('WorkManager snapshot recovery and native setup validation execute in the right order',
   nativeScript.includes('new AtomicFile(file).openRead()') &&
   nativeScript.indexOf('worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java")') <

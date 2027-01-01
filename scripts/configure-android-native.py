@@ -489,6 +489,7 @@ public final class KhatmaBackupBridge {
             if (!validName(fileName) || base64Data == null) return "ERROR";
             byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
             if (bytes.length < 32 || bytes.length > MAX_BYTES) return "ERROR";
+            recoverInterruptedBackupFiles();
             File target = backupFile(fileName);
             atomic = new AtomicFile(target);
             output = atomic.startWrite();
@@ -501,7 +502,9 @@ public final class KhatmaBackupBridge {
             try { pruneOldBackups(); } catch (IOException ignored) { }
             return "OK";
         } catch (Exception error) {
-            if (atomic != null && output != null) atomic.failWrite(output);
+            if (atomic != null && output != null) {
+                try { atomic.failWrite(output); } catch (RuntimeException ignored) { }
+            }
             return "ERROR";
         }
     }
@@ -543,8 +546,8 @@ public final class KhatmaBackupBridge {
             name.endsWith(".tmp") && validName(name.substring(0, name.length() - 4)));
         if (oldTemporaryFiles != null) {
             for (File temporary : oldTemporaryFiles) {
-                String targetName = temporary.getName().substring(0, temporary.getName().length() - 4);
-                if (new File(directory, targetName).isFile()) temporary.delete();
+                // A .tmp file is never a committed backup; remove interrupted temporary files.
+                if (temporary.isFile()) temporary.delete();
             }
         }
     }
@@ -659,6 +662,7 @@ public final class KhatmaBackupBridge {
     public String shareBackupFile(String fileName) {
         final File file;
         try {
+            recoverInterruptedBackupFiles();
             file = backupFile(fileName);
         } catch (Exception error) {
             return "FILE_NOT_FOUND";
@@ -885,6 +889,8 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
         try {
             output = atomic.startWrite();
             output.write(bytes);
+            output.flush();
+            output.getFD().sync();
             atomic.finishWrite(output);
         } catch (Exception error) {
             if (output != null) atomic.failWrite(output);
