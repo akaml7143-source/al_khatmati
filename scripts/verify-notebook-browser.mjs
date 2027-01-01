@@ -531,11 +531,16 @@ try{
      const listStyle=getComputedStyle(list);
      const hero=document.querySelector('.backup-hero');
      const heroTitle=hero?.querySelector('.settings-detail-title');
+     const compactLandscape=window.matchMedia('(orientation: landscape) and (max-height:560px)').matches;
      const cardOrder=rects.every((r,i)=>!i||r.top>=rects[i-1].top);
-     const orderedRows=rects.every((r,i)=>r.width>=workspace.clientWidth-40&&(!i||r.top>=rects[i-1].bottom-1));
+     const orderedRows=compactLandscape
+       ? Math.abs(rects[0].top-rects[1].top)<3&&Math.abs(rects[2].top-rects[3].top)<3&&rects[2].top>rects[0].bottom-1
+       : rects.every((r,i)=>r.width>=workspace.clientWidth-40&&(!i||r.top>=rects[i-1].bottom-1));
      return {columns:ws.gridTemplateColumns.trim().split(/\s+/).length,
-      expectedColumns:1,
-      equalWidths:Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
+      expectedColumns:compactLandscape?2:1,
+      equalWidths:compactLandscape
+       ? Math.abs(rects[0].width-rects[1].width)<2&&Math.abs(rects[2].width-rects[3].width)<2
+       : Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,
       orderedRows,cardOrder,width:screen.clientWidth,scrollWidth:screen.scrollWidth,
       viewportWidth:window.innerWidth,screenLeft:screenRect.left,screenRight:screenRect.right,screenFrameWidth:screenRect.width,
       fullViewportFrame:Math.abs(screenRect.left)<1&&screenRect.right>=window.innerWidth-1&&screenRect.width>=window.innerWidth-1,
@@ -544,14 +549,14 @@ try{
       separateCards:panels.length===4&&styles.every(style=>style.backgroundColor==='rgb(245, 242, 232)'&&style.borderTopWidth==='1px'&&parseFloat(style.borderTopLeftRadius)>=10),
       hero:!!hero&&hero.getBoundingClientRect().height>=(window.innerHeight<=560?55:(window.innerWidth<=600?85:95))&&!!heroTitle&&heroTitle.textContent.includes('النسخ الاحتياطي'),
       savedListScroll:listStyle.overflowY==='auto'&&list.scrollHeight>list.clientHeight&&list.clientHeight>0,
-      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsReadable:window.innerWidth<700||rects.every(r=>r.width>=workspace.clientWidth-40&&r.height>=60),footerTop:nav.getBoundingClientRect().top,
+      lastPanelBottom:Math.max(...rects.map(r=>r.bottom)),panelHeights:rects.map(r=>Math.round(r.height)),tabletCardsReadable:compactLandscape||window.innerWidth<700||rects.every(r=>r.width>=workspace.clientWidth-40&&r.height>=60),footerTop:nav.getBoundingClientRect().top,
       footer:Math.round(nav.getBoundingClientRect().height),position:getComputedStyle(nav).position,
       backVisible:!back.hidden&&back.getBoundingClientRect().height>0,
       controls:!!document.querySelector('.backup-passphrase-note')&&['backup-create-btn','backup-download-latest-btn','backup-weekly-enable-btn','backup-weekly-disable-btn','backup-notification-settings-btn','backup-list','backup-import-file','backup-restore-password','backup-restore-file-btn'].every(id=>!!document.getElementById(id)),
       restoreMasked:document.getElementById('backup-restore-password').type==='password'&&document.getElementById('backup-restore-password').placeholder==='أدخل رمز النسخة',
       panel:!detail.hidden};
     });
-    check(vp.label+': backup page fills the viewport with the same four stacked cards on phones and iPads',
+    check(vp.label+': backup page keeps four-card order, stacking iPad layouts and preserving compact phone landscape',
      backup.columns===backup.expectedColumns&&backup.equalWidths&&backup.orderedRows&&backup.cardOrder&&backup.hero&&backup.separateCards&&backup.tabletCardsReadable&&backup.fullViewportFrame&&backup.pageDoesNotScroll&&backup.lastPanelBottom<=backup.footerTop+1&&backup.workspaceVisible&&backup.scrollWidth<=backup.width+1&&backup.savedListScroll&&backup.footer===(vp.height<=560?38:44)&&backup.position==='fixed'&&backup.backVisible&&backup.controls&&backup.restoreMasked&&backup.panel,
      JSON.stringify(backup));
    }
