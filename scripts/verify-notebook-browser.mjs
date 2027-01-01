@@ -30,7 +30,7 @@ const nativeMushaf=await readFile(resolve(root,'native/MushafComposeOverlay.kt')
 const nativeBridge=await readFile(resolve(root,'native/KhatmaMushafNativeBridge.java'),'utf8');
 const nativeConfig=await readFile(resolve(root,'scripts/configure-mushaf-compose.py'),'utf8');
 const nativeSetup=await readFile(resolve(root,'scripts/configure-android-native.py'),'utf8');
-const allCss=css;
+const allCss=css+'\n'+ornamentCss;
 const homeSwipeRule=paletteCss.match(/html\[data-color-theme\] body #welcome-screen \.swipe-thumb,[\s\S]*?\{([^}]*)\}/)?.[1]||'';
 if(!paletteCss.includes('--app-ivory:#F5F2E8')||
  !paletteCss.includes('--app-burgundy:#6B2638')||
