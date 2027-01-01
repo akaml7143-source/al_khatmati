@@ -728,6 +728,30 @@ try{
    const name=cell.querySelector('.attendance-name-link'),pen=cell.querySelector('.attendance-edit-name');
    return !!name&&!!pen&&!!(name.compareDocumentPosition(pen)&Node.DOCUMENT_POSITION_FOLLOWING);
   });
+  const attendanceNameStyle=await page.evaluate(()=>{
+   const link=document.querySelector('#attendance-rows .attendance-name-link');
+   const input=document.querySelector('#attendance-rows .attendance-name-input');
+   const serial=document.querySelector('#attendance-rows .attendance-serial');
+   const cell=link.closest('.attendance-name-cell');
+   const read=el=>{
+    const s=getComputedStyle(el),r=el.getBoundingClientRect();
+    return {height:parseFloat(s.height),background:s.backgroundColor,border:s.borderTopColor,
+     borderWidth:s.borderTopWidth,radius:s.borderTopLeftRadius,shadow:s.boxShadow,
+     color:s.color,fontSize:parseFloat(s.fontSize),fontWeight:parseInt(s.fontWeight,10),
+     align:s.textAlign,paddingRight:s.paddingRight,width:r.width};
+   };
+   const lr=link.getBoundingClientRect(),cr=cell.getBoundingClientRect(),sr=serial.getBoundingClientRect();
+   return {link:read(link),input:read(input),cellWidth:cr.width,
+    linkFillsCell:lr.width>=cr.width-32,
+    circleGap:Math.max(0,Math.max(sr.left-cr.right,cr.left-sr.right))};
+  });
+  const nameStyleOK=[attendanceNameStyle.link,attendanceNameStyle.input].every(style=>
+   style.height===36&&style.background==='rgb(245, 242, 232)'&&style.border.includes('255, 255, 255')&&
+   style.borderWidth==='1px'&&style.radius==='11px'&&style.shadow!=='none'&&style.color==='rgb(23, 23, 23)'&&
+   style.fontSize===17&&style.fontWeight>=600&&style.align==='right'&&style.paddingRight==='12px');
+  check(vp.label+': attendance name fields use the new ivory rounded soft-shadow style only',
+   nameStyleOK&&attendanceNameStyle.linkFillsCell&&attendanceNameStyle.circleGap>=4,
+   JSON.stringify(attendanceNameStyle));
   check(vp.label+': attendance begins with forty visible rows',defaultRows===40,'rows='+defaultRows);
   check(vp.label+': recognised name stays visible as a direct hearts link with pencil after it',nameLink.tag==='A'&&nameLink.text==='اسم طالب تجريبي'&&nameLink.icons===0&&nameLink.display==='flex'&&nameLink.color!=='rgb(255, 255, 255)'&&nameAndPenOrder);
   const editPen=await page.$eval('#attendance-rows .attendance-edit-name',el=>({text:el.textContent.trim(),tag:el.tagName,display:getComputedStyle(el).display,hidden:el.hidden,disabled:el.disabled}));
@@ -763,7 +787,7 @@ try{
   });
   check(vp.label+': forty full-size attendance rows scroll inside the fixed card',
    attendanceLayout.count===40&&attendanceLayout.scrolls&&attendanceLayout.overflow==='auto'&&attendanceLayout.lastVisible&&
-   attendanceLayout.firstRowHeight>=42&&Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
+   attendanceLayout.firstRowHeight>=42&&attendanceLayout.linkHeight===36&&Math.abs(attendanceLayout.cardTop-cardTopBefore)<1&&attendanceLayout.listTop>attendanceLayout.cardTop);
   check(vp.label+': attendance name fields match student-list sizing while serials stay 36px',
    attendanceLayout.serialWidth===36&&attendanceLayout.serialHeight===36&&attendanceLayout.serialRadius==='50%'&&attendanceLayout.linkHeight===34);
   const topCenter=await page.$eval('.attendance-topbar-center',el=>{const r=el.getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)});
