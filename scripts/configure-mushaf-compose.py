@@ -290,7 +290,7 @@ main_activity = JAVA_ROOT / "MainActivity.java"
 if not main_activity.is_file():
     raise SystemExit("Capacitor MainActivity.java is missing.")
 main_source = main_activity.read_text(encoding="utf-8")
-backup_line = '        webView.addJavascriptInterface(new KhatmaBackupBridge(this), "KhatmaBackup");'
+backup_line = '        webView.addJavascriptInterface(new KhatmaBackupBridge(this, webView), "KhatmaBackup");'
 native_line = '        webView.addJavascriptInterface(new KhatmaMushafNativeBridge(this, webView), "KhatmaMushafNative");'
 if native_line not in main_source:
     if backup_line not in main_source:
