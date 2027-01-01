@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/markazi-text-fonts/fonts.css">
   
-  <link rel="stylesheet" href="assets/design-system.css?v=148">
+  <link rel="stylesheet" href="assets/design-system.css?v=149">
 </head>
 <body data-app-theme="white">
   <main class="app-shell">
@@ -204,6 +204,9 @@
             <button type="button" class="app-theme-choice" data-color-choice="green" aria-label="أخضر" title="أخضر"><span class="theme-swatch theme-swatch-green"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sand" aria-label="ذهبي رملي" title="ذهبي رملي"><span class="theme-swatch theme-swatch-sand"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="quietSand" aria-label="رمل هادئ" title="رمل هادئ"><span class="theme-swatch theme-swatch-quietSand"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="olive" aria-label="زيتوني هادئ" title="زيتوني هادئ"><span class="theme-swatch theme-swatch-olive"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="mauve" aria-label="بنفسجي هادئ" title="بنفسجي هادئ"><span class="theme-swatch theme-swatch-mauve"></span></button>
+            <button type="button" class="app-theme-choice" data-color-choice="deepBlue" aria-label="أزرق عميق" title="أزرق عميق"><span class="theme-swatch theme-swatch-deepBlue"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="crimson" aria-label="قرمزي" title="قرمزي"><span class="theme-swatch theme-swatch-crimson"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="orange" aria-label="برتقالي" title="برتقالي"><span class="theme-swatch theme-swatch-orange"></span></button>
             <button type="button" class="app-theme-choice" data-color-choice="sky" aria-label="أزرق سمائي" title="أزرق سمائي"><span class="theme-swatch theme-swatch-sky"></span></button>
@@ -2149,10 +2152,28 @@
       });
     }
 
+    let appToastTimer = null;
+    function showAppToast(message) {
+      const toast = $('app-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.hidden = false;
+      toast.classList.add('show');
+      if (appToastTimer !== null) window.clearTimeout(appToastTimer);
+      appToastTimer = window.setTimeout(() => {
+        toast.classList.remove('show');
+        toast.hidden = true;
+        appToastTimer = null;
+      }, 2200);
+    }
+
     const APP_COLOR_THEMES = {
       green: { label: 'أخضر', color: '#256B54' },
       sand: { label: 'ذهبي رملي', color: '#8A6A35' },
       quietSand: { label: 'رمل هادئ', color: '#807055' },
+      olive: { label: 'زيتوني هادئ', color: '#526B43' },
+      mauve: { label: 'بنفسجي هادئ', color: '#75546F' },
+      deepBlue: { label: 'أزرق عميق', color: '#245B78' },
       crimson: { label: 'قرمزي', color: '#6B2638' },
       orange: { label: 'برتقالي', color: '#C6531B' },
       sky: { label: 'أزرق سمائي', color: '#247FA6' }
@@ -2162,7 +2183,7 @@
       const key = document.documentElement.dataset.colorTheme || 'crimson';
       if (meta) meta.setAttribute('content', APP_COLOR_THEMES[key]?.color || APP_COLOR_THEMES.crimson.color);
     }
-    function setAppColorTheme(theme, persist = true) {
+    function setAppColorTheme(theme, persist = true, notify = false) {
       const key = Object.prototype.hasOwnProperty.call(APP_COLOR_THEMES, theme) ? theme : 'crimson';
       document.documentElement.dataset.colorTheme = key;
       if (persist) {
@@ -2172,6 +2193,7 @@
       updateBrowserThemeColor();
       updateThemeChoiceState();
       try { window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color); } catch (_) {}
+      if (notify) showAppToast('تم اختيار ' + APP_COLOR_THEMES[key].label);
     }
     function updateThemeChoiceState() {
       const active = document.documentElement.dataset.colorTheme || 'crimson';
@@ -2189,7 +2211,7 @@
       } catch (error) { console.warn('تعذر قراءة لون التطبيق المحفوظ:', error); }
       setAppColorTheme(saved, false);
       document.querySelectorAll('[data-color-choice]').forEach((button) => {
-        button.addEventListener('click', () => setAppColorTheme(button.dataset.colorChoice));
+        button.addEventListener('click', () => setAppColorTheme(button.dataset.colorChoice, true, true));
       });
     }
     function applyAppColorTheme() {
@@ -3012,5 +3034,6 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch((error) => console.warn('تعذر تفعيل العمل دون اتصال:', error)));
     }
   </script>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 </body>
 </html>

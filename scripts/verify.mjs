@@ -386,17 +386,26 @@ check('604 hearts use seven square columns, a empty 🤍 and completed blood-bur
   heartCss.includes('animation:khatma-heart-beat-soft var(--heart-beat-duration,3.2s) ease-in-out infinite!important;') &&
   heartCss.includes('transform:scale(var(--heart-beat-peak-one,1.04))') &&
   heartCss.includes('@media(prefers-reduced-motion:reduce)'));
-check('Six selectable palettes include quiet sand and sky blue and update native Mushaf accent',
-  html.includes("sky: { label: 'أزرق سمائي', color: '#247FA6' }") &&
-  html.includes("quietSand: { label: 'رمل هادئ', color: '#807055' }") &&
-  html.includes('data-color-choice="sky"') &&
-  html.includes('data-color-choice="quietSand"') &&
-  paletteCss.includes(':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}') &&
-  paletteCss.includes(':root[data-color-theme="quietSand"]{--app-accent:#807055;--app-accent-deep:#5C4F3D;--app-accent-shadow:rgba(128,112,85,.18)}') &&
+check('Nine selectable palettes include three new coordinated colours and update native Mushaf accent',
+  html.includes("olive: { label: 'زيتوني هادئ', color: '#526B43' }") &&
+  html.includes("mauve: { label: 'بنفسجي هادئ', color: '#75546F' }") &&
+  html.includes("deepBlue: { label: 'أزرق عميق', color: '#245B78' }") &&
+  html.includes('data-color-choice="olive"') &&
+  html.includes('data-color-choice="mauve"') &&
+  html.includes('data-color-choice="deepBlue"') &&
+  paletteCss.includes(':root[data-color-theme="olive"]{--app-accent:#526B43;--app-accent-deep:#35472C;--app-accent-shadow:rgba(82,107,67,.18)}') &&
+  paletteCss.includes(':root[data-color-theme="mauve"]{--app-accent:#75546F;--app-accent-deep:#523C4E;--app-accent-shadow:rgba(117,84,111,.18)}') &&
+  paletteCss.includes(':root[data-color-theme="deepBlue"]{--app-accent:#245B78;--app-accent-deep:#173D52;--app-accent-shadow:rgba(36,91,120,.18)}') &&
   html.includes('window.KhatmaMushafNative?.setAccentColor(APP_COLOR_THEMES[key].color)') &&
   mushafNative.includes('fun updateAccentColor(accentColor: String)') &&
   mushafNative.includes('secondary = MushafGold,') &&
   !mushafNative.includes('secondary = Color(0xFFD6B66F),'));
+check('Selecting a palette displays its Arabic confirmation toast without notifying during startup',
+  html.includes("if (notify) showAppToast('تم اختيار ' + APP_COLOR_THEMES[key].label)") &&
+  html.includes("button.addEventListener('click', () => setAppColorTheme(button.dataset.colorChoice, true, true))") &&
+  html.includes('id="app-toast" class="app-toast"') &&
+  paletteCss.includes('.app-toast.show{') &&
+  paletteCss.includes('visibility:visible!important;'));
 check('Android launcher icon is generated from the supplied image and linked to the installed app',
   existsSync(resolve(www, 'assets/1798325656825.jpg')) &&
   manifest.icons.some((item) => item.src === './assets/1798325656825.jpg') &&
@@ -529,6 +538,16 @@ check('Backup creates a new user-defined passphrase and leaves all code fields e
   html.includes("backupStartDate: '2026-12-15'") && html.includes('backupEndDate') &&
   html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'") &&
   !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
+check('Saved backup sharing grants the encrypted file URI and only reports success after chooser launch',
+  html.includes('data-backup-share') &&
+  html.includes("requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK'") &&
+  nativeScript.includes('public String shareBackupFile(String fileName)') &&
+  nativeScript.includes('send.setDataAndType(uri, "application/octet-stream")') &&
+  nativeScript.includes('send.putExtra(Intent.EXTRA_STREAM, uri)') &&
+  nativeScript.includes('chooser.setClipData(clipData)') &&
+  nativeScript.includes('chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)') &&
+  nativeScript.includes('launched.await(5, TimeUnit.SECONDS)') &&
+  !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
 check('Backup download uses a fixed filename and replaces older Downloads copy',
   html.includes('backup-download-latest-btn') &&
   html.includes('khatmati_backup_latest.khatmati') &&
@@ -635,7 +654,7 @@ check('Inner pages use ivory, dark burgundy and black without changing layout to
   ['--admin-control-height:34px','--admin-field-height:36px'].every((token) => adminCss.includes(token)) &&
   ['--app-ivory:#F5F2E8','--app-burgundy:#6B2638','--app-black:#171717','--admin-canvas:#F5F2E8','--admin-ink:#171717','--admin-petrol:var(--app-accent)','--admin-line:var(--app-accent)']
     .every((token) => paletteCss.includes(token)) &&
-  html.includes('assets/design-system.css?v=148') && !html.includes('palette-silver-burgundy.css') &&
+  html.includes('assets/design-system.css?v=149') && !html.includes('palette-silver-burgundy.css') &&
   paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
   paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)'));
 check('Native Quran buttons use the same deep burgundy and the current page digit is black',
@@ -643,7 +662,7 @@ check('Native Quran buttons use the same deep burgundy and the current page digi
   mushafNative.includes('containerColor = MushafPetrol') &&
   mushafNative.includes('text = toArabicDigits(currentPage)') &&
   mushafNative.includes('color = Color(0xFF171717)'));
-check('Hearts page restores the student/date frame above a scrollable inner grid with an 8px inset',
+check('Hearts page restores the student/date frame above a scrollable inner grid with a 10px inset',
   html.includes('id="student-heart-header" class="certificate-sticky-header"') &&
   html.includes('class="student-meta student-meta-card"') &&
   html.includes('id="heart-student-name"') && html.includes('id="heart-student-date"') &&
@@ -653,7 +672,8 @@ check('Hearts page restores the student/date frame above a scrollable inner grid
   paletteCss.includes('border-radius:14px!important;') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{') &&
-  paletteCss.includes('padding:8px!important;') && paletteCss.includes('overflow:hidden!important;') &&
+  paletteCss.includes('margin:0 auto 0!important;') &&
+  paletteCss.includes('padding:10px!important;') && paletteCss.includes('overflow:hidden!important;') &&
   paletteCss.includes('overflow-y:auto!important;'));
 check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #welcome-screen .swipe-thumb') &&
@@ -663,7 +683,7 @@ check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button') &&
   paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}') &&
   paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'));
-check('Backup return button uses compact size, password placeholder is aligned and six palette circles are present',
+check('Backup return button uses compact size, password placeholder is aligned and nine palette circles are present',
   paletteCss.includes('#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
   paletteCss.includes('width:max-content!important;') &&
   paletteCss.includes('flex:0 0 auto!important;') &&
@@ -860,20 +880,20 @@ check('The home artwork and dedicated 604-heart stylesheet remain intact',
   !adminCss.includes('#welcome-screen'));
 check('The shared Markazi Text font rule, CSS URL and offline shell cache agree',
   fontInstaller.includes('required_rule not in css') &&
-  fontInstaller.includes('design-system.css?v=148') &&
+  fontInstaller.includes('design-system.css?v=149') &&
   html.includes('assets/markazi-text-fonts/fonts.css') &&
-  html.includes('assets/design-system.css?v=148') &&
+  html.includes('assets/design-system.css?v=149') &&
   css.includes('*, *::before, *::after { font-family: "Markazi Text", Tahoma, Arial, sans-serif !important; }') &&
-  sw.includes('./assets/design-system.css?v=148') &&
+  sw.includes('./assets/design-system.css?v=149') &&
   !sw.includes('heart-backup-ui.css') && !sw.includes('palette-silver-burgundy.css') &&
-  html.includes('assets/design-system.css?v=148') &&
+  html.includes('assets/design-system.css?v=149') &&
   !html.includes('heart-backup-ui.css') && !html.includes('palette-silver-burgundy.css') &&
-  fontInstaller.includes('./assets/design-system.css?v=148') &&
+  fontInstaller.includes('./assets/design-system.css?v=149') &&
   !fontInstaller.includes('./assets/heart-backup-ui.css?v=21') &&
   !fontInstaller.includes('./assets/palette-silver-burgundy.css?v=9') &&
   fontInstaller.includes('./attendance-statistics.js') &&
   sw.includes('./attendance-statistics.js') && !sw.includes('heart-anatomy.svg') &&
-  sw.includes("const CACHE_NAME = 'al-khatmati-v151'") &&
+  sw.includes("const CACHE_NAME = 'al-khatmati-v152'") &&
   /const CACHE_NAME = ['"]al-khatmati-v[0-9]+['"]/.test(sw));
 check('The attendance note keeps readable RTL text on the visible right and expands writing space without changing the diamond paper size',
   css.includes('width:92%;height:92%') &&
@@ -947,7 +967,7 @@ check('All local HTML script, image, stylesheet and manifest references exist',
   brokenRefs.join(', '));
 check('External styles are not duplicated in inline style blocks',
   !/<style\b/i.test(html) &&
-  html.includes('href="assets/design-system.css?v=148"'));
+  html.includes('href="assets/design-system.css?v=149"'));
 
 
 check('Attendance recovers saved names and IDs, then starts with forty rows',

@@ -389,6 +389,8 @@ import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.regex.Pattern;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -571,23 +573,34 @@ public final class KhatmaBackupBridge {
             File file = backupFile(fileName);
             if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "ERROR";
             Uri uri = FileProvider.getUriForFile(activity, "APP_ID.fileprovider", file);
-            Intent send = new Intent(Intent.ACTION_SEND);
-            send.setType("application/octet-stream");
-            send.putExtra(Intent.EXTRA_STREAM, uri);
-            send.putExtra(Intent.EXTRA_SUBJECT, "نسخة احتياطية مشفّرة للختمة القرآنية الفردية");
-            send.putExtra(Intent.EXTRA_TEXT, "ملف نسخة احتياطية مشفّر. يلزم إدخال كلمة المرور داخل التطبيق لاستعادته.");
-            send.setClipData(ClipData.newUri(activity.getContentResolver(), "نسخة الختمة الاحتياطية", uri));
-            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            CountDownLatch launched = new CountDownLatch(1);
+            String[] launchResult = new String[]{"ERROR"};
             activity.runOnUiThread(() -> {
                 try {
+                    if (activity.isFinishing() || activity.isDestroyed()) return;
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setDataAndType(uri, "application/octet-stream");
+                    send.putExtra(Intent.EXTRA_STREAM, uri);
+                    send.putExtra(Intent.EXTRA_SUBJECT, "نسخة احتياطية مشفّرة للختمة القرآنية الفردية");
+                    send.putExtra(Intent.EXTRA_TEXT, "ملف نسخة احتياطية مشفّر. يلزم إدخال كلمة المرور داخل التطبيق لاستعادته.");
+                    ClipData clipData = ClipData.newUri(activity.getContentResolver(), "نسخة الختمة الاحتياطية", uri);
+                    send.setClipData(clipData);
+                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     Intent chooser = Intent.createChooser(send, "مشاركة النسخة الاحتياطية");
+                    chooser.setClipData(clipData);
                     chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     activity.startActivity(chooser);
-                } catch (RuntimeException ignored) {
-                    // The app remains usable if the device has no compatible sharing target.
+                    launchResult[0] = "OK";
+                } catch (RuntimeException error) {
+                    launchResult[0] = "ERROR";
+                } finally {
+                    launched.countDown();
                 }
             });
-            return "OK";
+            return launched.await(5, TimeUnit.SECONDS) ? launchResult[0] : "ERROR";
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            return "ERROR";
         } catch (Exception error) {
             return "ERROR";
         }

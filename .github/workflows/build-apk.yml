@@ -150,7 +150,7 @@ jobs:
           node --check scripts/verify-notebook-browser.mjs
       - name: Verify app source, launcher icon and native haptics
         run: npm test
-      - name: Verify five selectable palettes, responsive settings, 604 emoji hearts and heartbeat behavior in Chromium
+      - name: Verify nine selectable palettes, responsive settings, 604 emoji hearts and heartbeat behavior in Chromium
         run: node scripts/verify-notebook-browser.mjs
       - name: Force a fresh offline cache for every APK build
         run: |

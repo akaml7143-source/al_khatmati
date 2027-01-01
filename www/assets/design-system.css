@@ -1673,3 +1673,54 @@ html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.atten
 html:root[data-color-theme] body #attendance-screen .attendance-name-cell>.attendance-edit-name[hidden]{
   display:none!important;
 }
+
+
+/* Nine selectable palettes. The three added shades preserve strong white-text contrast. */
+:root[data-color-theme="olive"]{--app-accent:#526B43;--app-accent-deep:#35472C;--app-accent-shadow:rgba(82,107,67,.18)}
+:root[data-color-theme="mauve"]{--app-accent:#75546F;--app-accent-deep:#523C4E;--app-accent-shadow:rgba(117,84,111,.18)}
+:root[data-color-theme="deepBlue"]{--app-accent:#245B78;--app-accent-deep:#173D52;--app-accent-shadow:rgba(36,91,120,.18)}
+#settings-screen .theme-swatch-olive{background:#526B43}
+#settings-screen .theme-swatch-mauve{background:#75546F}
+#settings-screen .theme-swatch-deepBlue{background:#245B78}
+
+/* Selection confirmation toast: compact, readable and non-blocking. */
+.app-toast{
+  position:fixed!important;
+  z-index:10000!important;
+  top:calc(max(env(safe-area-inset-top,0px),12px) + 8px)!important;
+  left:50%!important;
+  max-width:calc(100vw - 32px)!important;
+  box-sizing:border-box!important;
+  padding:10px 18px!important;
+  color:#fff!important;
+  background:var(--app-accent,#6B2638)!important;
+  border:1px solid var(--app-accent,#6B2638)!important;
+  border-radius:12px!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.2)!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  transform:translate(-50%,-10px)!important;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease!important;
+  pointer-events:none!important;
+}
+.app-toast.show{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:translate(-50%,0)!important;
+}
+@media(prefers-reduced-motion:reduce){.app-toast{transition:none!important}}
+
+/* Raise the student/date card and inset the heart grid by exactly 10px. */
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
+  margin:0 auto 0!important;
+}
+html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{
+  padding:10px!important;
+}

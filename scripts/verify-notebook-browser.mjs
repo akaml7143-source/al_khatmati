@@ -27,7 +27,10 @@ if(!paletteCss.includes('--app-ivory:#F5F2E8')||
  !homeSwipeRule.includes('background:var(--app-accent)!important;')||
  !paletteCss.includes('html[data-color-theme] body #attendance-screen button:not(.attendance-serial)')||
  !paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}')||
- !paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'))throw new Error('Six-theme palette or dynamic home-button scope is incorrect.');
+ !paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}')||
+ !paletteCss.includes('#settings-screen .theme-swatch-olive{background:#526B43}')||
+ !paletteCss.includes('#settings-screen .theme-swatch-mauve{background:#75546F}')||
+ !paletteCss.includes('#settings-screen .theme-swatch-deepBlue{background:#245B78}'))throw new Error('Nine-theme palette or dynamic home-button scope is incorrect.');
 
 if(!heartCss.includes('#students-screen button.student-open.student-open-table{background:#F5F2E8!important;background-color:#F5F2E8!important;background-image:none!important}')||
  !heartCss.includes('gap:12px!important;')||
@@ -281,9 +284,9 @@ try{
   const settingsOrder=await page.evaluate(()=>[...document.querySelectorAll('#settings-home [data-settings-panel]')].map(x=>x.dataset.settingsPanel).join(','));
   check(vp.label+': settings menu order is statistics, students, backup, colors, about',settingsOrder==='statistics,manage,backup,theme,about',settingsOrder);
   const themeState=await page.evaluate(()=>({choices:[...document.querySelectorAll('#settings-detail-theme [data-color-choice]')].map(x=>x.dataset.colorChoice).join(','),active:document.documentElement.dataset.colorTheme}));
-  check(vp.label+': six selectable color themes and preserved crimson default',themeState.choices==='green,sand,quietSand,crimson,orange,sky'&&themeState.active==='crimson',JSON.stringify(themeState));
+  check(vp.label+': nine selectable color themes and preserved crimson default',themeState.choices==='green,sand,quietSand,olive,mauve,deepBlue,crimson,orange,sky'&&themeState.active==='crimson',JSON.stringify(themeState));
   const paletteModes=await page.evaluate(()=>{
-   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+   const expected={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',olive:'rgb(82, 107, 67)',mauve:'rgb(117, 84, 111)',deepBlue:'rgb(36, 91, 120)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
    const selectors=['#welcome-screen .swipe-thumb','#attendance-screen #attendance-prev-day','#students-screen #show-add-student','#certificate-screen .bottom-nav-btn','#settings-screen .settings-menu-card','#student-add-overlay #cancel-add-student','#attendance-note-overlay #attendance-note-save','#edit-name-modal button'];
    const result={};
    for(const [theme,color] of Object.entries(expected)){
@@ -299,7 +302,7 @@ try{
   });
   check(vp.label+': six palettes update all major buttons, dialogs and attendance-field borders',
    Object.entries(paletteModes).every(([theme,mode])=>{
-    const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
+    const colors={green:'rgb(37, 107, 84)',sand:'rgb(138, 106, 53)',quietSand:'rgb(128, 112, 85)',olive:'rgb(82, 107, 67)',mauve:'rgb(117, 84, 111)',deepBlue:'rgb(36, 91, 120)',crimson:'rgb(107, 38, 56)',orange:'rgb(198, 83, 27)',sky:'rgb(36, 127, 166)'};
     return mode.buttons.every(x=>!x.missing&&x.color===colors[theme])&&mode.nameInputBorder===colors[theme]&&mode.nameLinkBorder===colors[theme];
    }),JSON.stringify(paletteModes));
   const compactSettingsControls=await page.evaluate(()=>{
@@ -342,9 +345,21 @@ try{
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
    compactSettingsControls.input.paddingRight==='10px'&&compactSettingsControls.input.paddingLeft==='34px'&&
    compactSettingsControls.eye.left==='9px'&&compactSettingsControls.eye.position==='absolute',JSON.stringify(compactSettingsControls));
-  check(vp.label+': colour page shows six centered circles with no instruction text',
-   compactSettingsControls.swatches.length===6&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
+  check(vp.label+': colour page shows nine centered circles with no instruction text',
+   compactSettingsControls.swatches.length===9&&compactSettingsControls.swatches.every(x=>x.labels===0&&x.aria&&x.circle&&x.circle.width===28&&x.circle.height===28)&&
    !compactSettingsControls.hasDescription&&compactSettingsControls.instructionText==='',JSON.stringify(compactSettingsControls));
+  const toastState=await page.evaluate(()=>{
+   const toast=document.getElementById('app-toast');
+   if(!toast)return {exists:false};
+   const initiallyHidden=toast.hidden;
+   toast.hidden=false;
+   toast.classList.add('show');
+   const style=getComputedStyle(toast);
+   return {exists:true,initiallyHidden,live:toast.getAttribute('aria-live'),position:style.position,visible:style.visibility==='visible'&&style.opacity==='1'};
+  });
+  check(vp.label+': theme selection toast is accessible and becomes visible above the app',
+   toastState.exists&&toastState.initiallyHidden&&toastState.live==='polite'&&toastState.position==='fixed'&&toastState.visible,
+   JSON.stringify(toastState));
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const studentHeaderContract=await page.evaluate(()=>{
@@ -352,10 +367,13 @@ try{
    const meta=header?.querySelector('.student-meta-card');
    return {exists:!!header&&!!meta,hiddenInitially:header?.hidden===true,
     fixedSibling:!!header&&header.parentElement?.id==='certificate',
-    scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header};
+    scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header,
+    headerMarginTop:getComputedStyle(header).marginTop,
+    heartInset:getComputedStyle(document.getElementById('heart-pages-scroll')).paddingTop};
   });
   check(vp.label+': student name/date frame is restored above the independently scrolling hearts',
-   studentHeaderContract.exists&&studentHeaderContract.hiddenInitially&&studentHeaderContract.fixedSibling&&studentHeaderContract.scrollIsSeparate,
+   studentHeaderContract.exists&&studentHeaderContract.hiddenInitially&&studentHeaderContract.fixedSibling&&studentHeaderContract.scrollIsSeparate&&
+    studentHeaderContract.headerMarginTop==='0px'&&studentHeaderContract.heartInset==='10px',
    JSON.stringify(studentHeaderContract));
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();

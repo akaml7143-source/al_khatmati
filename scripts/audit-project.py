@@ -64,7 +64,7 @@ if 'data-design-system="administrative-ledger-v4"' not in html or 'data-admin-la
     raise SystemExit("Static administrative-ledger v2 markers are missing.")
 if "document.documentElement.dataset.adminLayout = 'admin-v4'" not in html:
     raise SystemExit("Runtime admin-v4 marker is missing.")
-if html.count('href="assets/design-system.css?v=148"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
+if html.count('href="assets/design-system.css?v=149"') != 1 or "heart-backup-ui.css" in html or "palette-silver-burgundy.css" in html:
     raise SystemExit("HTML must link one consolidated stylesheet and no retired split CSS layers.")
 if "data-notebook-layout=" in html or "dataset.notebookLayout" in html:
     raise SystemExit("Retired notebook layout is still activated.")
@@ -108,10 +108,16 @@ if not all(token in palette_css for token in (
     ':root[data-color-theme="orange"]{--app-accent:#C6531B;--app-accent-deep:#85310D;--app-accent-shadow:rgba(198,83,27,.18)}',
     ':root[data-color-theme="sky"]{--app-accent:#247FA6;--app-accent-deep:#164E68;--app-accent-shadow:rgba(36,127,166,.18)}',
     ':root[data-color-theme="quietSand"]{--app-accent:#807055;--app-accent-deep:#5C4F3D;--app-accent-shadow:rgba(128,112,85,.18)}',
+    ':root[data-color-theme="olive"]{--app-accent:#526B43;--app-accent-deep:#35472C;--app-accent-shadow:rgba(82,107,67,.18)}',
+    ':root[data-color-theme="mauve"]{--app-accent:#75546F;--app-accent-deep:#523C4E;--app-accent-shadow:rgba(117,84,111,.18)}',
+    ':root[data-color-theme="deepBlue"]{--app-accent:#245B78;--app-accent-deep:#173D52;--app-accent-shadow:rgba(36,91,120,.18)}',
     "--admin-petrol:var(--app-accent)", "--admin-line:var(--app-accent)", "--app-accent-shadow:rgba(107,38,56,.18)",
     "html[data-color-theme] body #settings-screen button:not(.app-theme-choice)",
     "#settings-screen .theme-swatch-sky{background:#247FA6}",
     "#settings-screen .theme-swatch-quietSand{background:#807055}",
+    "#settings-screen .theme-swatch-olive{background:#526B43}",
+    "#settings-screen .theme-swatch-mauve{background:#75546F}",
+    "#settings-screen .theme-swatch-deepBlue{background:#245B78}",
     "html[data-color-theme] body #attendance-screen button:not(.attendance-serial)",
 )):
     raise SystemExit("The approved ivory, burgundy and black theme values are incomplete.")
@@ -141,7 +147,7 @@ if any(f'"{script}"' not in sw and f"'{script}'" not in sw for script in require
     raise SystemExit("The service-worker cache is missing an application JavaScript module.")
 if any(f'"{script}"' not in font_installer and f"'{script}'" not in font_installer for script in required_offline_scripts):
     raise SystemExit("The font installer and service-worker offline shell do not include the same application modules.")
-if not sw.startswith("const CACHE_NAME = 'al-khatmati-v151';") or "'./assets/design-system.css?v=148'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
+if not sw.startswith("const CACHE_NAME = 'al-khatmati-v152';") or "'./assets/design-system.css?v=148'" not in sw or "heart-backup-ui.css" in sw or "palette-silver-burgundy.css" in sw or "'./assets/1798325656825.jpg'" not in sw:
     raise SystemExit("Service worker cache or stylesheet URL is stale.")
 if '"./assets/design-system.css?v=148"' not in font_installer or "heart-backup-ui.css?v=21" in font_installer or "palette-silver-burgundy.css?v=9" in font_installer or '"./assets/k8u.png"' not in font_installer or '"./assets/1798325656825.jpg"' not in font_installer:
     raise SystemExit("Font installer does not preserve the current stylesheet URL.")
@@ -449,10 +455,29 @@ if not all(token in html for token in (
     "border-radius:14px!important;",
     "html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{",
     "html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{",
-    "padding:8px!important;",
+    "padding:10px!important;",
     "overflow-y:auto!important;",
 )):
-    raise SystemExit("The student/date frame must stay above the hearts while only the inner 604-page list scrolls with an 8px inset.")
+    raise SystemExit("The student/date card must sit higher and the hearts must have a 10px inner inset.")
+if not all(token in html for token in (
+    'id="app-toast" class="app-toast"',
+    "تم اختيار ",
+    "button.dataset.colorChoice, true, true",
+)) or not all(token in css for token in (
+    ".app-toast.show{",
+    "visibility:visible!important;",
+    "#settings-screen .theme-swatch-olive{background:#526B43}",
+    "#settings-screen .theme-swatch-mauve{background:#75546F}",
+    "#settings-screen .theme-swatch-deepBlue{background:#245B78}",
+)):
+    raise SystemExit("Colour selection confirmation or one of the new colour swatches is missing.")
+if not all(token in native_setup for token in (
+    "public String shareBackupFile(String fileName)",
+    'send.setDataAndType(uri, "application/octet-stream")',
+    "chooser.setClipData(clipData)",
+    "launched.await(5, TimeUnit.SECONDS)",
+)):
+    raise SystemExit("The backup share bridge must grant the URI and confirm that the Android chooser launched.")
 if not all(token in css for token in (
     "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
     "flex:0 0 auto!important;",
