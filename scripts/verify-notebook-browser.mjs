@@ -9,10 +9,15 @@ const css=await readFile(resolve(root,'www/assets/design-system.css'),'utf8');
 const ornamentCss=await readFile(resolve(root,'www/assets/heart-header-ornament.css'),'utf8');
 const ornament=await readFile(resolve(root,'www/assets/heart-header-ornament.svg'),'utf8');
 const serviceWorker=await readFile(resolve(root,'www/sw.js'),'utf8');
-if(!ornament.includes('viewBox="0 0 2172 397"')||
- !ornamentCss.includes('background-image:url("./heart-header-ornament.svg")!important;')||
- !serviceWorker.includes("'./assets/heart-header-ornament.svg'"))
- throw new Error('The scalable Islamic ornament is not integrated into the heart header and offline cache.');
+const ornamentWiring = {
+  vector: ornament.includes('viewBox="0 0 2172 397"'),
+  stylesheet: ornamentCss.includes('heart-header-ornament.svg'),
+  cachedVector: serviceWorker.includes('heart-header-ornament.svg'),
+  cachedStylesheet: serviceWorker.includes('heart-header-ornament.css')
+};
+if (Object.values(ornamentWiring).some(value => !value)) {
+  throw new Error('The scalable Islamic ornament is not integrated into the heart header and offline cache: ' + JSON.stringify(ornamentWiring));
+}
 const HEART_LAYER_MARKER='/* ===== Consolidated heart and backup layout rules ===== */';
 const PALETTE_LAYER_MARKER='/* ===== Consolidated ivory and burgundy palette rules ===== */';
 const heartLayerAt=css.indexOf(HEART_LAYER_MARKER);

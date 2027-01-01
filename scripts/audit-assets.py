@@ -91,6 +91,10 @@ if "Vahid" in index or (ASSETS / "vahid.zip").exists() or (ASSETS / "vahid-fonts
 sw = (WWW / "sw.js").read_text(encoding="utf-8")
 if "markazi-text-fonts/" not in sw or "vahid-fonts/" in sw:
     raise SystemExit("Service worker does not cache Markazi fonts or retains Vahid cache references")
+if "./assets/heart-header-ornament.svg" not in sw or "./assets/heart-header-ornament.css" not in sw:
+    raise SystemExit("Service worker does not cache the Islamic heart-header vector and stylesheet")
+if 'assets/heart-header-ornament.css' not in index:
+    raise SystemExit("The heart-header ornament stylesheet is not linked from the app shell")
 
 manifest_data = json.loads((WWW / "manifest.webmanifest").read_text(encoding="utf-8"))
 if not any(item.get("src") == "./assets/1798325656825.jpg" and item.get("type") == "image/jpeg"
