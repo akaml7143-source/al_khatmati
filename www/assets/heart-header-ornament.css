@@ -14,7 +14,8 @@ html:root[data-color-theme] body #certificate-screen.active #student-heart-heade
   min-height:0!important;
   height:auto!important;
   aspect-ratio:5.47 / 1!important;
-  margin:8px auto 0!important;
+  top:-8px!important;
+  margin:0 auto!important;
   padding:0 20%!important;
   overflow:hidden!important;
   color:#493323!important;
@@ -80,6 +81,7 @@ html:root[data-color-theme] body #certificate-screen.active #student-heart-heade
   html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
     width:min(calc(100% - 16px),547px)!important;
     max-width:547px!important;
-    margin-top:4px!important;
+    top:-8px!important;
+    margin-top:0!important;
   }
 }
