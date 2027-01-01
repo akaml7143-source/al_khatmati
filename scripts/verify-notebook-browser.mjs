@@ -218,6 +218,10 @@ try{
    '155–170px / 12px');
   await page.evaluate(()=>{
    document.documentElement.dataset.colorTheme='crimson';
+   const heartHeader=document.getElementById('student-heart-header');
+   heartHeader.hidden=false;
+   document.getElementById('heart-student-name').textContent='الطالب: طالب تجريبي';
+   document.getElementById('heart-student-date').textContent='التاريخ: ١/١/٢٠٢٧';
    document.getElementById('attendance-rows').innerHTML=Array.from({length:40},(_,i)=>
     '<div class="attendance-row"><span class="attendance-serial" draggable="true" data-attendance-index="'+i+'">'+(i+1)+'</span><div class="attendance-name-cell"><input class="attendance-name-input" value="اسم طالب تجريبي" hidden><a class="attendance-name-link" href="#student-hearts" data-student-id="demo">اسم طالب تجريبي</a><button class="attendance-edit-name" type="button" aria-label="تعديل اسم الطالب">✎</button></div></div>').join('');
    document.getElementById('students-list').innerHTML=Array.from({length:70},(_,i)=>
