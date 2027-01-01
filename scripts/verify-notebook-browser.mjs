@@ -818,16 +818,38 @@ try{
    Math.abs(fixedStudents.cardWidth-attendanceCardSize.width)<=1&&Math.abs(fixedStudents.cardHeight-attendanceCardSize.height)<=1,
    JSON.stringify({students:{width:fixedStudents.cardWidth,height:fixedStudents.cardHeight},attendance:attendanceCardSize}));
   const studentCells=await page.evaluate(()=>{
-   const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle');
-   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect(),openStyle=getComputedStyle(open);
-   return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,serialWidth:sr.width,serialHeight:sr.height,
-    serialRadius:getComputedStyle(serial).borderRadius,heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,heartValue:heart.textContent.trim(),nameBg:openStyle.backgroundColor,nameGlass:openStyle.backdropFilter.includes('blur(12px)')&&openStyle.backdropFilter.includes('saturate('),nameWeight:getComputedStyle(row.querySelector('.student-name')).fontWeight,buttonHeight:or.height,
-    nameAlign:getComputedStyle(open).textAlign,nameJustify:getComputedStyle(open).justifyContent,nameTextAlign:getComputedStyle(row.querySelector('.student-name')).textAlign,nameDirection:getComputedStyle(open).direction,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
+   const row=document.querySelector('.student-entry'),serial=row.querySelector('.serial'),open=row.querySelector('.student-open'),heart=row.querySelector('.heart-count-circle'),name=row.querySelector('.student-name');
+   const sr=serial.getBoundingClientRect(),or=open.getBoundingClientRect(),hr=heart.getBoundingClientRect();
+   const openStyle=getComputedStyle(open),nameStyle=getComputedStyle(name);
+   return {tracks:getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length,
+    serialWidth:sr.width,serialHeight:sr.height,serialRadius:getComputedStyle(serial).borderRadius,
+    serialBorder:getComputedStyle(serial).borderTopWidth,serialBg:getComputedStyle(serial).backgroundColor,
+    heartWidth:hr.width,heartHeight:hr.height,heartRadius:getComputedStyle(heart).borderRadius,
+    heartBorder:getComputedStyle(heart).borderTopWidth,heartBg:getComputedStyle(heart).backgroundColor,heartValue:heart.textContent.trim(),
+    nameBg:openStyle.backgroundColor,nameBorder:openStyle.borderTopColor,nameBorderWidth:openStyle.borderTopWidth,
+    nameRadius:openStyle.borderTopLeftRadius,nameShadow:openStyle.boxShadow,nameBackdrop:openStyle.backdropFilter,
+    namePaddingRight:openStyle.paddingRight,nameFont:openStyle.fontSize,nameWeight:openStyle.fontWeight,
+    buttonHeight:or.height,nameAlign:openStyle.textAlign,nameJustify:openStyle.justifyContent,nameTextAlign:nameStyle.textAlign,
+    nameDirection:openStyle.direction,nameTextColor:nameStyle.color,nameTextSize:nameStyle.fontSize,nameTextWeight:nameStyle.fontWeight,
+    nameTextHeight:name.getBoundingClientRect().height,nameChildOnly:open.children.length===1&&open.firstElementChild.classList.contains('student-name')};
   });
   const readHeading=await page.$eval('.student-list-read-heading',el=>({text:el.textContent.replace(/\s+/g,' ').trim(),checkColor:getComputedStyle(el.querySelector('.student-ranking-check')).color}));
   check(vp.label+': reading heading uses the burgundy icon colour',readHeading.text.includes('قرأ')&&readHeading.checkColor==='rgb(107, 38, 56)',JSON.stringify(readHeading));
-  check(vp.label+': student rows keep matching counters and white cells with names aligned at the RTL start edge',
-   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&studentCells.serialRadius==='50%'&&studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&/^\d+$/.test(studentCells.heartValue)&&studentCells.nameBg==='rgb(245, 242, 232)'&&studentCells.nameGlass&&Number(studentCells.nameWeight)>=700&&studentCells.buttonHeight>=34&&studentCells.nameAlign==='right'&&['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&studentCells.nameDirection==='rtl'&&studentCells.nameChildOnly,JSON.stringify(studentCells));
+  check(vp.label+': student name cell uses the ivory white-outline 36px rounded style',
+   studentCells.nameBg==='rgb(245, 242, 232)'&&studentCells.nameBorder==='rgba(255, 255, 255, 0.96)'&&
+   studentCells.nameBorderWidth==='1px'&&studentCells.nameRadius==='11px'&&studentCells.nameShadow!=='none'&&
+   studentCells.nameBackdrop==='none'&&studentCells.namePaddingRight==='12px'&&studentCells.nameFont==='17px'&&
+   studentCells.nameWeight==='700'&&studentCells.buttonHeight===36&&studentCells.nameAlign==='right'&&
+   ['flex-start','flow-start'].includes(studentCells.nameJustify)&&studentCells.nameTextAlign==='right'&&
+   studentCells.nameDirection==='rtl'&&studentCells.nameTextColor==='rgb(23, 23, 23)'&&
+   studentCells.nameTextSize==='17px'&&studentCells.nameTextWeight==='700'&&studentCells.nameTextHeight>0&&studentCells.nameChildOnly,
+   JSON.stringify(studentCells));
+  check(vp.label+': student serial and completion circles keep their original 36px shape and ivory surface',
+   studentCells.tracks===3&&studentCells.serialWidth===36&&studentCells.serialHeight===36&&
+   studentCells.serialRadius==='50%'&&studentCells.serialBorder==='1px'&&studentCells.serialBg==='rgb(245, 242, 232)'&&
+   studentCells.heartWidth===36&&studentCells.heartHeight===36&&studentCells.heartRadius==='50%'&&
+   studentCells.heartBorder==='1px'&&studentCells.heartBg==='rgb(245, 242, 232)'&&/^\d+$/.test(studentCells.heartValue),
+   JSON.stringify(studentCells));
 
   await activate('certificate-screen');
   const certificateScreen=await measure('#certificate-screen'),certificateNav=await measure('#certificate-screen .bottom-nav');
