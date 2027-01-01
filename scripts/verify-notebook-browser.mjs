@@ -363,6 +363,7 @@ try{
   const settingsLabels=await page.evaluate(()=>[...document.querySelectorAll('#settings-home .settings-menu-card strong')].every(x=>getComputedStyle(x).color==='rgb(255, 255, 255)'));
   check(vp.label+': settings cards use white text',settingsLabels);
   const studentHeaderContract=await page.evaluate(()=>{
+   document.getElementById('certificate-screen').classList.add('active');
    const header=document.getElementById('student-heart-header');
    const meta=header?.querySelector('.student-meta-card');
    return {exists:!!header&&!!meta,hiddenInitially:header?.hidden===true,
