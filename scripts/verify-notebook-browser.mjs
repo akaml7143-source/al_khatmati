@@ -219,6 +219,7 @@ try{
   await page.evaluate(()=>{
    document.documentElement.dataset.colorTheme='crimson';
    const heartHeader=document.getElementById('student-heart-header');
+   window.__studentHeaderHiddenOnLoad=heartHeader.hidden;
    heartHeader.hidden=false;
    document.getElementById('heart-student-name').textContent='الطالب: طالب تجريبي';
    document.getElementById('heart-student-date').textContent='التاريخ: ١/١/٢٠٢٧';
@@ -394,7 +395,7 @@ try{
    document.getElementById('certificate-screen').classList.add('active');
    const header=document.getElementById('student-heart-header');
    const meta=header?.querySelector('.student-meta-card');
-   return {exists:!!header&&!!meta,hiddenInitially:header?.hidden===true,
+   return {exists:!!header&&!!meta,hiddenInitially:window.__studentHeaderHiddenOnLoad===true,
     fixedSibling:!!header&&header.parentElement?.id==='certificate',
     scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header,
     headerMarginTop:getComputedStyle(header).marginTop,
