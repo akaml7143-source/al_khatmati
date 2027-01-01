@@ -1801,3 +1801,63 @@ html:root[data-color-theme] body #attendance-screen .attendance-name-cell > .att
   outline-offset:1px!important;
   box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;
 }
+
+/* Student list: apply the same ivory name-cell finish without changing serial or completion circles. */
+html:root[data-color-theme] body #students-screen button.student-open.student-open-table{
+  display:flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  margin:0!important;
+  padding:0 12px 0 10px!important;
+  overflow:hidden!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  background:#F5F2E8!important;
+  background-color:#F5F2E8!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:11px!important;
+  outline:0!important;
+  box-shadow:0 2px 5px rgba(23,23,23,.07),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  font-family:inherit!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  direction:rtl!important;
+  text-align:right!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+}
+html:root[data-color-theme] body #students-screen button.student-open.student-open-table .student-name{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  font-family:inherit!important;
+  font-size:17px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  text-align:right!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+html:root[data-color-theme] body #students-screen button.student-open.student-open-table:focus-visible{
+  outline:2px solid var(--app-accent)!important;
+  outline-offset:1px!important;
+}
