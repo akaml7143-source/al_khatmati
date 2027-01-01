@@ -296,7 +296,7 @@ public class MainActivity extends BridgeActivity {{
         WebView webView = getBridge().getWebView();
         webView.setHapticFeedbackEnabled(true);
         webView.addJavascriptInterface(new KhatmaHapticsBridge(this, webView), "KhatmaHaptics");
-        webView.addJavascriptInterface(new KhatmaBackupBridge(this), "KhatmaBackup");
+        webView.addJavascriptInterface(new KhatmaBackupBridge(this, webView), "KhatmaBackup");
         webView.addJavascriptInterface(new KhatmaWindowModeBridge(), "KhatmaWindowMode");
         // addJavascriptInterface becomes visible to page scripts after a page load.
         webView.post(webView::reload);
@@ -373,6 +373,7 @@ import android.content.ClipData;
 import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -380,6 +381,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileInputStream;
@@ -389,8 +391,6 @@ import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.regex.Pattern;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -399,9 +399,26 @@ public final class KhatmaBackupBridge {
     private static final int MAX_BACKUPS = 10;
     private static final int MAX_BYTES = 25 * 1024 * 1024;
     private final MainActivity activity;
+    private final WebView webView;
 
-    public KhatmaBackupBridge(MainActivity activity) {
+    public KhatmaBackupBridge(MainActivity activity, WebView webView) {
         this.activity = activity;
+        this.webView = webView;
+    }
+
+    private void deliverShareResult(String result) {
+        if (webView == null) return;
+        String script = "if (typeof window.__khatmaBackupShareResult === 'function') {"
+            + "window.__khatmaBackupShareResult('" + result + "');}";
+        webView.post(() -> {
+            try {
+                if (!activity.isFinishing() && !activity.isDestroyed()) {
+                    webView.evaluateJavascript(script, null);
+                }
+            } catch (RuntimeException ignored) {
+                // The chooser result is best-effort if the WebView is already closing.
+            }
+        });
     }
 
     private File backupDirectory() throws IOException {
@@ -569,41 +586,55 @@ public final class KhatmaBackupBridge {
 
     @JavascriptInterface
     public String shareBackupFile(String fileName) {
+        final File file;
         try {
-            File file = backupFile(fileName);
-            if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "ERROR";
-            Uri uri = FileProvider.getUriForFile(activity, "APP_ID.fileprovider", file);
-            CountDownLatch launched = new CountDownLatch(1);
-            String[] launchResult = new String[]{"ERROR"};
-            activity.runOnUiThread(() -> {
-                try {
-                    if (activity.isFinishing() || activity.isDestroyed()) return;
-                    Intent send = new Intent(Intent.ACTION_SEND);
-                    send.setDataAndType(uri, "application/octet-stream");
-                    send.putExtra(Intent.EXTRA_STREAM, uri);
-                    send.putExtra(Intent.EXTRA_SUBJECT, "نسخة احتياطية مشفّرة للختمة القرآنية الفردية");
-                    send.putExtra(Intent.EXTRA_TEXT, "ملف نسخة احتياطية مشفّر. يلزم إدخال كلمة المرور داخل التطبيق لاستعادته.");
-                    ClipData clipData = ClipData.newUri(activity.getContentResolver(), "نسخة الختمة الاحتياطية", uri);
-                    send.setClipData(clipData);
-                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    Intent chooser = Intent.createChooser(send, "مشاركة النسخة الاحتياطية");
-                    chooser.setClipData(clipData);
-                    chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    activity.startActivity(chooser);
-                    launchResult[0] = "OK";
-                } catch (RuntimeException error) {
-                    launchResult[0] = "ERROR";
-                } finally {
-                    launched.countDown();
-                }
-            });
-            return launched.await(5, TimeUnit.SECONDS) ? launchResult[0] : "ERROR";
-        } catch (InterruptedException error) {
-            Thread.currentThread().interrupt();
-            return "ERROR";
+            file = backupFile(fileName);
         } catch (Exception error) {
-            return "ERROR";
+            return "FILE_NOT_FOUND";
         }
+        if (!file.isFile() || file.length() < 32 || file.length() > MAX_BYTES) return "FILE_NOT_FOUND";
+
+        final Uri uri;
+        try {
+            // Resolve the authority from the installed package instead of relying on a duplicated literal.
+            uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".fileprovider", file);
+        } catch (IllegalArgumentException error) {
+            return "URI_ERROR";
+        } catch (RuntimeException error) {
+            return "URI_ERROR";
+        }
+
+        // Android WebView JavaScript bridges run on a private background thread.
+        // Queue the chooser on the Activity UI thread and report its real launch result
+        // asynchronously to JavaScript instead of blocking that bridge thread with a latch.
+        activity.runOnUiThread(() -> {
+            try {
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    deliverShareResult("LAUNCH_ERROR");
+                    return;
+                }
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("application/octet-stream");
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.putExtra(Intent.EXTRA_SUBJECT, "نسخة احتياطية مشفّرة للختمة القرآنية الفردية");
+                send.putExtra(Intent.EXTRA_TEXT, "ملف نسخة احتياطية مشفّر. يلزم إدخال كلمة المرور داخل التطبيق لاستعادته.");
+                ClipData clipData = ClipData.newUri(activity.getContentResolver(), "نسخة الختمة الاحتياطية", uri);
+                send.setClipData(clipData);
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                Intent chooser = Intent.createChooser(send, "مشاركة النسخة الاحتياطية");
+                chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                activity.startActivity(chooser);
+                deliverShareResult("OK");
+            } catch (ActivityNotFoundException error) {
+                deliverShareResult("NO_TARGET");
+            } catch (SecurityException error) {
+                deliverShareResult("PERMISSION_ERROR");
+            } catch (RuntimeException error) {
+                deliverShareResult("LAUNCH_ERROR");
+            }
+        });
+        return "QUEUED";
     }
 
     @JavascriptInterface

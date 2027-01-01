@@ -1724,3 +1724,41 @@ html:root[data-color-theme] body #certificate-screen.active #student-heart-heade
 html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{
   padding:10px!important;
 }
+
+
+/* Match the backup return control to the exact footer-button geometry used on the hearts page. */
+html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+  display:inline-flex!important;
+  flex:0 1 165px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:clamp(155px,42vw,170px)!important;
+  min-width:min(155px,calc((100vw - 48px)/2))!important;
+  max-width:170px!important;
+  height:34px!important;
+  min-height:34px!important;
+  max-height:34px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  border-radius:10px!important;
+  font-size:13px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{
+    flex:0 0 130px!important;
+    width:130px!important;
+    min-width:130px!important;
+    max-width:130px!important;
+    padding-inline:5px!important;
+    font-size:12px!important;
+  }
+}
+
+/* Move the name/date card upward by 8px while keeping its layout slot, creating 8px more space above the hearts. */
+html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{
+  top:-8px!important;
+}

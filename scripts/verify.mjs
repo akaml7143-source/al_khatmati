@@ -538,15 +538,22 @@ check('Backup creates a new user-defined passphrase and leaves all code fields e
   html.includes("backupStartDate: '2026-12-15'") && html.includes('backupEndDate') &&
   html.includes("backupMode: 'FULL_CUMULATIVE_SNAPSHOT'") &&
   !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
-check('Saved backup sharing grants the encrypted file URI and only reports success after chooser launch',
+check('Saved backup share uses an asynchronous UI-thread chooser and returns launch status to the app',
   html.includes('data-backup-share') &&
-  html.includes("requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK'") &&
+  html.includes('window.__khatmaBackupShareResult = (result) =>') &&
+  html.includes('const shareState = bridge.shareBackupFile(fileName)') &&
+  html.includes("shareState !== 'QUEUED'") &&
+  html.includes('setBackupStatus(\'يجري فتح قائمة مشاركة النسخة الاحتياطية…\')') &&
   nativeScript.includes('public String shareBackupFile(String fileName)') &&
-  nativeScript.includes('send.setDataAndType(uri, "application/octet-stream")') &&
+  nativeScript.includes('activity.getPackageName() + ".fileprovider"') &&
+  nativeScript.includes('send.setType("application/octet-stream")') &&
   nativeScript.includes('send.putExtra(Intent.EXTRA_STREAM, uri)') &&
-  nativeScript.includes('chooser.setClipData(clipData)') &&
-  nativeScript.includes('chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)') &&
-  nativeScript.includes('launched.await(5, TimeUnit.SECONDS)') &&
+  nativeScript.includes('activity.runOnUiThread(() -> {') &&
+  nativeScript.includes('deliverShareResult("OK")') &&
+  nativeScript.includes('deliverShareResult("PERMISSION_ERROR")') &&
+  nativeScript.includes('return "QUEUED"') &&
+  nativeScript.includes('webView.evaluateJavascript(script, null)') &&
+  !nativeScript.includes('CountDownLatch') &&
   !nativeScript.includes('shareBackupFileToEmail') && !nativeScript.includes('Intent.EXTRA_EMAIL'));
 check('Backup download uses a fixed filename and replaces older Downloads copy',
   html.includes('backup-download-latest-btn') &&
@@ -673,6 +680,7 @@ check('Hearts page restores the student/date frame above a scrollable inner grid
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{') &&
   paletteCss.includes('html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{') &&
   paletteCss.includes('margin:0 auto 0!important;') &&
+  paletteCss.includes('top:-8px!important;') &&
   paletteCss.includes('padding:10px!important;') && paletteCss.includes('overflow:hidden!important;') &&
   paletteCss.includes('overflow-y:auto!important;'));
 check('All action buttons and dialogs follow the selected palette',
@@ -683,10 +691,11 @@ check('All action buttons and dialogs follow the selected palette',
   paletteCss.includes('html[data-color-theme] body #attendance-note-overlay .attendance-note-actions button') &&
   paletteCss.includes('#settings-screen .theme-swatch-sky{background:#247FA6}') &&
   paletteCss.includes('#settings-screen .theme-swatch-quietSand{background:#807055}'));
-check('Backup return button uses compact size, password placeholder is aligned and nine palette circles are present',
-  paletteCss.includes('#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
-  paletteCss.includes('width:max-content!important;') &&
-  paletteCss.includes('flex:0 0 auto!important;') &&
+check('Backup return button matches the hearts footer button dimensions and nine palette circles remain present',
+  paletteCss.includes('html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{') &&
+  paletteCss.includes('flex:0 1 165px!important;') &&
+  paletteCss.includes('width:clamp(155px,42vw,170px)!important;') &&
+  paletteCss.includes('padding:0 8px!important;') &&
   paletteCss.includes('height:34px!important;') &&
   html.includes("panel === 'backup' ? 'الرجوع للإعدادات'") &&
   html.includes('aria-label="رمل هادئ"') &&

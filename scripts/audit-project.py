@@ -456,9 +456,10 @@ if not all(token in html for token in (
     "html:root[data-color-theme] body #certificate-screen.active #student-heart-header.certificate-sticky-header{",
     "html:root[data-color-theme] body #certificate-screen.active .heart-pages-scroll{",
     "padding:10px!important;",
+    "top:-8px!important;",
     "overflow-y:auto!important;",
 )):
-    raise SystemExit("The student/date card must sit higher and the hearts must have a 10px inner inset.")
+    raise SystemExit("The student/date card must be raised by 8px and the hearts must have a 10px inner inset.")
 if not all(token in html for token in (
     'id="app-toast" class="app-toast"',
     "تم اختيار ",
@@ -473,19 +474,28 @@ if not all(token in html for token in (
     raise SystemExit("Colour selection confirmation or one of the new colour swatches is missing.")
 if not all(token in native_setup for token in (
     "public String shareBackupFile(String fileName)",
-    'send.setDataAndType(uri, "application/octet-stream")',
-    "chooser.setClipData(clipData)",
-    "launched.await(5, TimeUnit.SECONDS)",
+    'activity.getPackageName() + ".fileprovider"',
+    'send.setType("application/octet-stream")',
+    "activity.runOnUiThread(() -> {",
+    'deliverShareResult("OK")',
+    'deliverShareResult("PERMISSION_ERROR")',
+    'return "QUEUED";',
+    "webView.evaluateJavascript(script, null)",
+)) or "CountDownLatch" in native_setup or "send.setDataAndType(uri" in native_setup:
+    raise SystemExit("The backup share bridge must queue the chooser on the UI thread and deliver its launch result asynchronously.")
+if not all(token in html for token in (
+    "window.__khatmaBackupShareResult = (result) =>",
+    "const shareState = bridge.shareBackupFile(fileName)",
+    "shareState !== 'QUEUED'",
+    "setBackupStatus('يجري فتح قائمة مشاركة النسخة الاحتياطية…')",
 )):
-    raise SystemExit("The backup share bridge must grant the URI and confirm that the Android chooser launched.")
+    raise SystemExit("The backup share UI must wait for the native chooser callback instead of reporting a false failure.")
 if not all(token in css for token in (
-    "#settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
-    "flex:0 0 auto!important;",
-    "width:max-content!important;",
-    "min-width:0!important;",
-    "max-width:calc(100vw - 32px)!important;",
-    "width:clamp(130px,38vw,145px)!important;",
+    "html:root[data-color-theme] body #settings-screen.backup-dashboard-open .settings-bottom-nav>.bottom-nav-btn{",
+    "flex:0 1 165px!important;",
+    "width:clamp(155px,42vw,170px)!important;",
     "height:34px!important;",
+    "padding:0 8px!important;",
     "#settings-screen.backup-dashboard-open #settings-detail-backup #backup-restore-password{",
     "padding-right:10px!important;",
     "padding-left:34px!important;",

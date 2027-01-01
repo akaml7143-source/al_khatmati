@@ -2138,8 +2138,34 @@
           if (restoreButton) await restoreLocalBackup(restoreButton.dataset.backupRestore);
           if (downloadButton) downloadBackupToDevice(downloadButton.dataset.backupDownload);
           if (shareButton) {
-            if (requireBackupBridge().shareBackupFile(shareButton.dataset.backupShare) !== 'OK') throw new Error('تعذر فتح قائمة مشاركة الملف.');
-            setBackupStatus('اختَر وجهة خاصة وموثوقة من قائمة المشاركة لإرسال ملف النسخة المشفّر؛ لا تنشره في قناة عامة.');
+            const fileName = shareButton.dataset.backupShare;
+            const bridge = requireBackupBridge();
+            window.__khatmaBackupShareResult = (result) => {
+              window.__khatmaBackupShareResult = null;
+              if (result === 'OK') {
+                setBackupStatus('اختَر وجهة خاصة وموثوقة لمشاركة ملف النسخة المشفّر؛ لا تنشره في قناة عامة.');
+              } else {
+                const messages = {
+                  FILE_NOT_FOUND: 'ملف النسخة المحددة غير موجود. حدّث قائمة النسخ وحاول مجدداً.',
+                  URI_ERROR: 'تعذر تجهيز رابط آمن لملف النسخة.',
+                  NO_TARGET: 'لا يوجد تطبيق متاح لمشاركة الملفات على الجهاز.',
+                  PERMISSION_ERROR: 'لم يسمح الجهاز بقراءة ملف النسخة للمشاركة.',
+                  LAUNCH_ERROR: 'تعذر تشغيل نافذة مشاركة النسخة على الجهاز.'
+                };
+                setBackupStatus(messages[result] || 'تعذر فتح قائمة مشاركة الملف. أعد المحاولة بعد إغلاق هذه الصفحة وفتحها.', true);
+              }
+            };
+            const shareState = bridge.shareBackupFile(fileName);
+            if (shareState !== 'QUEUED') {
+              window.__khatmaBackupShareResult = null;
+              const messages = {
+                FILE_NOT_FOUND: 'ملف النسخة المحددة غير موجود. حدّث قائمة النسخ وحاول مجدداً.',
+                URI_ERROR: 'تعذر تجهيز رابط آمن لملف النسخة.',
+                ERROR: 'تعذر تجهيز ملف النسخة للمشاركة.'
+              };
+              throw new Error(messages[shareState] || 'تعذر بدء مشاركة ملف النسخة.');
+            }
+            setBackupStatus('يجري فتح قائمة مشاركة النسخة الاحتياطية…');
           }
           if (deleteButton) {
             const fileName = deleteButton.dataset.backupDelete;

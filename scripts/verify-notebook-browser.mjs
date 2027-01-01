@@ -308,15 +308,19 @@ try{
   const compactSettingsControls=await page.evaluate(()=>{
    const settings=document.getElementById('settings-screen');
    const originalClass=settings.className;
+   const certificate=document.getElementById('certificate-screen');
+   const originalCertificateClass=certificate.className;
    settings.classList.add('backup-dashboard-open');
+   certificate.classList.add('active');
    const back=settings.querySelector('.settings-bottom-nav>.bottom-nav-btn');
+   const heartBack=certificate.querySelector('.bottom-nav>.bottom-nav-btn');
    back.textContent='الرجوع للإعدادات';
    const password=document.getElementById('backup-restore-password');
    const eye=settings.querySelector('.backup-password-eye');
    const theme=document.getElementById('settings-detail-theme');
    const choices=[...theme.querySelectorAll('.app-theme-choice')];
-   const size=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {width:parseFloat(s.width),height:parseFloat(s.height),radius:parseFloat(s.borderTopLeftRadius),bg:s.backgroundColor,border:s.borderTopWidth};};
-   const backStyle=size(back),inputStyle=getComputedStyle(password),eyeStyle=getComputedStyle(eye);
+   const size=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {width:parseFloat(s.width),height:parseFloat(s.height),radius:parseFloat(s.borderTopLeftRadius),bg:s.backgroundColor,border:s.borderTopWidth,fontSize:parseFloat(s.fontSize),paddingLeft:s.paddingLeft,paddingRight:s.paddingRight,rectWidth:r.width,rectHeight:r.height};};
+   const backStyle=size(back),heartBackStyle=size(heartBack),inputStyle=getComputedStyle(password),eyeStyle=getComputedStyle(eye);
    // Copy computed values before restoring the original settings classes: CSSStyleDeclaration is live.
    const input={direction:inputStyle.direction,align:inputStyle.textAlign,paddingLeft:inputStyle.paddingLeft,paddingRight:inputStyle.paddingRight};
    const eyeMetrics={left:eyeStyle.left,right:eyeStyle.right,position:eyeStyle.position};
@@ -336,11 +340,19 @@ try{
    const description=theme.querySelector('.theme-help');
    const instruction=theme.querySelector('.theme-instruction');
    settings.className=originalClass;
-   return {backStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description,instructionText:instruction?.textContent.trim()||'',backText:back?.textContent.trim()||''};
+   certificate.className=originalCertificateClass;
+   return {backStyle,heartBackStyle,input,eye:eyeMetrics,diagnostics,swatches,hasDescription:!!description,instructionText:instruction?.textContent.trim()||'',backText:back?.textContent.trim()||''};
   });
-  check(vp.label+': backup return button matches normal compact app controls',
-   compactSettingsControls.backStyle.width>=80&&compactSettingsControls.backStyle.width<=130&&compactSettingsControls.backStyle.height===34&&
-   compactSettingsControls.backStyle.radius===10&&compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)'&&compactSettingsControls.backText==='الرجوع للإعدادات',JSON.stringify(compactSettingsControls));
+  check(vp.label+': backup return button matches the hearts footer button geometry exactly',
+   compactSettingsControls.backStyle.width===compactSettingsControls.heartBackStyle.width&&
+   compactSettingsControls.backStyle.height===compactSettingsControls.heartBackStyle.height&&
+   compactSettingsControls.backStyle.radius===compactSettingsControls.heartBackStyle.radius&&
+   compactSettingsControls.backStyle.fontSize===compactSettingsControls.heartBackStyle.fontSize&&
+   compactSettingsControls.backStyle.paddingLeft===compactSettingsControls.heartBackStyle.paddingLeft&&
+   compactSettingsControls.backStyle.paddingRight===compactSettingsControls.heartBackStyle.paddingRight&&
+   compactSettingsControls.backStyle.width>=130&&compactSettingsControls.backStyle.height===34&&
+   compactSettingsControls.backStyle.bg==='rgb(107, 38, 56)'&&compactSettingsControls.backText==='الرجوع للإعدادات',
+   JSON.stringify(compactSettingsControls));
   check(vp.label+': restore password placeholder is RTL and does not sit behind the eye icon',
    compactSettingsControls.input.direction==='rtl'&&compactSettingsControls.input.align==='right'&&
    compactSettingsControls.input.paddingRight==='10px'&&compactSettingsControls.input.paddingLeft==='34px'&&
@@ -370,11 +382,12 @@ try{
     fixedSibling:!!header&&header.parentElement?.id==='certificate',
     scrollIsSeparate:!!document.getElementById('heart-pages-scroll')&&document.getElementById('heart-pages-scroll').closest('.heart-stage')!==header,
     headerMarginTop:getComputedStyle(header).marginTop,
-    heartInset:getComputedStyle(document.getElementById('heart-pages-scroll')).paddingTop};
+    heartInset:getComputedStyle(document.getElementById('heart-pages-scroll')).paddingTop,
+    headerTop:getComputedStyle(header).top};
   });
   check(vp.label+': student name/date frame is restored above the independently scrolling hearts',
    studentHeaderContract.exists&&studentHeaderContract.hiddenInitially&&studentHeaderContract.fixedSibling&&studentHeaderContract.scrollIsSeparate&&
-    studentHeaderContract.headerMarginTop==='0px'&&studentHeaderContract.heartInset==='10px',
+    studentHeaderContract.headerMarginTop==='0px'&&studentHeaderContract.heartInset==='10px'&&studentHeaderContract.headerTop==='-8px',
    JSON.stringify(studentHeaderContract));
   const measure=selector=>page.$eval(selector,el=>{
    const s=getComputedStyle(el),r=el.getBoundingClientRect();
