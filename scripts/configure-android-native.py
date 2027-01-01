@@ -23,6 +23,7 @@ tree = ET.parse(MANIFEST)
 manifest = tree.getroot()
 permission_name = "android.permission.VIBRATE"
 notification_permission_name = "android.permission.POST_NOTIFICATIONS"
+boot_permission_name = "android.permission.RECEIVE_BOOT_COMPLETED"
 has_permission = any(
     element.tag.endswith("uses-permission")
     and element.attrib.get(f"{{{ANDROID_NS}}}name") == permission_name
@@ -47,6 +48,18 @@ if not any(
     if application_for_permission is None:
         raise SystemExit("Android manifest has no application element")
     manifest.insert(list(manifest).index(application_for_permission), notification_permission)
+
+if not any(
+    element.tag.endswith("uses-permission")
+    and element.attrib.get(f"{{{ANDROID_NS}}}name") == boot_permission_name
+    for element in list(manifest)
+):
+    boot_permission = ET.Element("uses-permission")
+    boot_permission.set(f"{{{ANDROID_NS}}}name", boot_permission_name)
+    application_for_boot = next((item for item in list(manifest) if item.tag.endswith("application")), None)
+    if application_for_boot is None:
+        raise SystemExit("Android manifest has no application element")
+    manifest.insert(list(manifest).index(application_for_boot), boot_permission)
 # Keep the activity's WebView viewport fixed instead of resizing or panning when the keyboard appears.
 launcher_activity = None
 for activity in manifest.iter():
@@ -150,6 +163,30 @@ if receiver is None:
 receiver.set(f"{{{ANDROID_NS}}}name", receiver_name)
 receiver.set(f"{{{ANDROID_NS}}}enabled", "true")
 receiver.set(f"{{{ANDROID_NS}}}exported", "false")
+
+schedule_receiver_name = f"{APP_ID}.KhatmaBackupScheduleReceiver"
+schedule_receiver = next(
+    (item for item in list(application)
+     if item.tag.endswith("receiver")
+     and item.attrib.get(f"{{{ANDROID_NS}}}name") == schedule_receiver_name),
+    None
+)
+if schedule_receiver is None:
+    schedule_receiver = ET.SubElement(application, "receiver")
+schedule_receiver.set(f"{{{ANDROID_NS}}}enabled", "true")
+schedule_receiver.set(f"{{{ANDROID_NS}}}exported", "false")
+for child in list(schedule_receiver):
+    if child.tag.endswith("intent-filter"):
+        schedule_receiver.remove(child)
+schedule_filter = ET.SubElement(schedule_receiver, "intent-filter")
+for action_name in (
+    "android.intent.action.TIME_SET",
+    "android.intent.action.TIMEZONE_CHANGED",
+    "android.intent.action.BOOT_COMPLETED",
+    "android.intent.action.MY_PACKAGE_REPLACED",
+):
+    action = ET.SubElement(schedule_filter, "action")
+    action.set(f"{{{ANDROID_NS}}}name", action_name)
 
 resources = ANDROID / "res" / "xml"
 resources.mkdir(parents=True, exist_ok=True)
@@ -273,6 +310,11 @@ public class MainActivity extends BridgeActivity {{
     @Override
     public void onCreate(Bundle savedInstanceState) {{
         super.onCreate(savedInstanceState);
+        try {{
+            KhatmaWeeklyBackupWorker.reschedule(this);
+        }} catch (RuntimeException error) {{
+            Log.w("KhatmaBackup", "Could not refresh the weekly reminder schedule.", error);
+        }}
         Window window = getWindow();
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
 
@@ -706,6 +748,7 @@ import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.util.AtomicFile;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.work.Data;
@@ -807,14 +850,16 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
     }
 
     private static void writeAtomic(File target, byte[] bytes) throws Exception {
-        File temporary = new File(target.getParentFile(), target.getName() + ".tmp");
-        try (FileOutputStream output = new FileOutputStream(temporary, false)) {
+        AtomicFile atomic = new AtomicFile(target);
+        FileOutputStream output = null;
+        try {
+            output = atomic.startWrite();
             output.write(bytes);
-            output.flush();
-            output.getFD().sync();
+            atomic.finishWrite(output);
+        } catch (Exception error) {
+            if (output != null) atomic.failWrite(output);
+            throw error;
         }
-        if (target.exists() && !target.delete()) throw new IllegalStateException("Cannot replace protected file");
-        if (!temporary.renameTo(target)) throw new IllegalStateException("Cannot finalize protected file");
     }
 
     public static boolean saveSnapshot(Context context, String storageJson) {
@@ -852,6 +897,10 @@ public final class KhatmaWeeklyBackupWorker extends Worker {
 
     public static boolean isEnabled(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("enabled", false);
+    }
+
+    public static void reschedule(Context context) {
+        if (isEnabled(context)) schedule(context);
     }
 
     public static String status(Context context) {
@@ -1118,8 +1167,44 @@ if not (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").is_file():
     raise SystemExit("Khatma weekly backup worker was not generated")
 if not (JAVA_ROOT / "KhatmaBackupActionReceiver.java").is_file():
     raise SystemExit("Khatma backup notification receiver was not generated")
+
+schedule_receiver_source = r'''package PACKAGE_NAME;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+
+public final class KhatmaBackupScheduleReceiver extends BroadcastReceiver {
+    @Override public void onReceive(Context context, Intent intent) {
+        if (intent == null || !KhatmaWeeklyBackupWorker.isEnabled(context)) return;
+        String action = intent.getAction();
+        if (Intent.ACTION_TIME_CHANGED.equals(action)
+            || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+            || Intent.ACTION_BOOT_COMPLETED.equals(action)
+            || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+            KhatmaWeeklyBackupWorker.reschedule(context);
+        }
+    }
+}
+'''.replace("PACKAGE_NAME", package_name)
+(JAVA_ROOT / "KhatmaBackupScheduleReceiver.java").write_text(schedule_receiver_source, encoding="utf-8")
+if not (JAVA_ROOT / "KhatmaBackupScheduleReceiver.java").is_file():
+    raise SystemExit("Khatma backup schedule receiver was not generated")
 if not any(item.tag.endswith("receiver") and item.attrib.get(f"{{{ANDROID_NS}}}name") == receiver_name for item in list(check_root.find("application"))):
     raise SystemExit("Khatma backup notification receiver is not registered")
+if not any(item.tag.endswith("receiver") and item.attrib.get(f"{{{ANDROID_NS}}}name") == schedule_receiver_name for item in list(check_root.find("application"))):
+    raise SystemExit("Khatma backup schedule receiver is not registered")
+if not any(
+    element.tag.endswith("uses-permission")
+    and element.attrib.get(f"{{{ANDROID_NS}}}name") == boot_permission_name
+    for element in list(check_root)
+):
+    raise SystemExit("Android boot receiver permission was not added")
+schedule_receiver_check = (JAVA_ROOT / "KhatmaBackupScheduleReceiver.java").read_text(encoding="utf-8")
+if not all(token in schedule_receiver_check for token in ["ACTION_TIME_CHANGED", "ACTION_TIMEZONE_CHANGED", "ACTION_BOOT_COMPLETED", "ACTION_MY_PACKAGE_REPLACED", "reschedule(context)"]):
+    raise SystemExit("Weekly reminder rescheduling triggers are incomplete")
+if "AtomicFile atomic = new AtomicFile(target)" not in worker_check or "public static void reschedule(Context context)" not in worker_check:
+    raise SystemExit("Atomic snapshot writes or public reminder rescheduling are missing")
 worker_check = (JAVA_ROOT / "KhatmaWeeklyBackupWorker.java").read_text(encoding="utf-8")
 if not all(token in worker_check for token in ["Calendar.MONDAY", "Calendar.WEDNESDAY", "Calendar.SATURDAY", "set(Calendar.HOUR_OF_DAY, 20)", "هل تريد نسخة احتياطية؟", "نسخ الآن"]):
     raise SystemExit("Backup reminder schedule or actions are missing")
